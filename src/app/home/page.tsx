@@ -281,9 +281,9 @@ export default function HomePage() {
                   </p>
                   <p className="text-[11px] text-amber-800">
                     {t({
-                      mr: "मित्र/अँबेसेडर कोडने ₹१९९ वर डिस्काउंट मिळवा.",
-                      semi: "Ambassador code वर ₹199 मधून त्वरित सूट मिळवा.",
-                      en: "Unlock full year at ₹199 (discount with coupon).",
+                      mr: "अँबेसेडर कोडने ₹९०० वर ₹१०० सूट मिळवा (फक्त ₹८००!).",
+                      semi: "Ambassador code वर ₹900 मधून ₹100 सूट (फक्त ₹800).",
+                      en: "Unlock full year at ₹900 (₹800 with Ambassador coupon).",
                     })}
                   </p>
                 </div>
@@ -309,9 +309,9 @@ export default function HomePage() {
                     </Badge>
                     <h2 className="text-lg font-extrabold text-slate-900 leading-snug">
                       {t({
-                        mr: "अभ्यास सुरू ठेवण्यासाठी संपूर्ण कोर्स अनलॉक करा!",
-                        semi: "पुढील सर्व 13 Chapters अनलॉक करा — फक्त ₹199/वर्ष",
-                        en: "Unlock All 13 Chapters — Just ₹199 for Full Year!",
+                        mr: "पुढील सर्व १३ प्रकरणे अनलॉक करा — ₹९००/वर्ष",
+                        semi: "पुढील सर्व 13 Chapters अनलॉक करा — ₹900/वर्ष",
+                        en: "Unlock All 13 Chapters — ₹900 for Full Year!",
                       })}
                     </h2>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -328,9 +328,9 @@ export default function HomePage() {
                   <Tag className="h-3.5 w-3.5 text-orange-500 shrink-0" />
                   <span>
                     {t({
-                      mr: "अँबेसेडर कूपन कोड असल्यास ₹५० पर्यंत सूट!",
-                      semi: "Ambassador Coupon Code असल्यास ₹50 पर्यंत डिस्काउंट!",
-                      en: "Have an Ambassador Coupon? Save up to ₹50 instantly!",
+                      mr: "अँबेसेडर कूपन कोड वापरल्यास ₹१०० सूट — फक्त ₹८०० भरा!",
+                      semi: "Ambassador Coupon Code असल्यास ₹100 डिस्काउंट (फक्त ₹800)!",
+                      en: "Have an Ambassador Coupon? Get ₹100 Off — Pay only ₹800!",
                     })}
                   </span>
                 </div>
@@ -340,9 +340,9 @@ export default function HomePage() {
                     <Button size="lg" variant="accent" className="w-full">
                       <Crown className="h-4 w-4" />
                       {t({
-                        mr: "₹१९९ मध्ये अनलॉक करा (UPI / Card)",
-                        semi: "Unlock Full Course Now (₹199)",
-                        en: "Unlock Full Course Now (₹199)",
+                        mr: "आता अनलॉक करा (₹८०० / ₹९००)",
+                        semi: "Unlock Full Course Now (₹900)",
+                        en: "Unlock Full Course Now (₹900)",
                       })}
                     </Button>
                   </Link>

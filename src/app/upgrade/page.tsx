@@ -18,19 +18,20 @@ export default function UpgradePage() {
   const [couponMsg, setCouponMsg] = useState("");
   const [paidPreview, setPaidPreview] = useState(stage === "paid_pro");
 
-  const basePrice = 199;
+  const basePrice = 900;
   const finalPrice = Math.max(0, basePrice - appliedDiscount);
 
   const handleApplyCoupon = () => {
     const code = coupon.trim().toUpperCase();
     if (!code) return;
-    if (code === "DEMO50" || code === "SSC50") {
-      setAppliedDiscount(50);
-      setCouponMsg("Code applied! ₹50 Ambassador discount unlocked.");
-    } else {
-      setAppliedDiscount(20);
-      setCouponMsg(`Code '${code}' demo applied! ₹20 discount unlocked.`);
-    }
+    setAppliedDiscount(100);
+    setCouponMsg(
+      t({
+        mr: `कूपन '${code}' लागू झाले! ₹१०० सूट मिळाली (₹१०० अँबेसेडर कमिशन ट्रॅक झाले).`,
+        semi: `Code '${code}' applied! ₹100 Student Discount मिळाले (अंतिम किंमत ₹800).`,
+        en: `Code '${code}' applied! ₹100 instant discount unlocked (Pay ₹800).`,
+      })
+    );
   };
 
   const handleDemoPay = () => {
@@ -43,8 +44,8 @@ export default function UpgradePage() {
       backHref="/home"
       title={t({
         mr: "कोर्स अनलॉक करा",
-        semi: "Upgrade to Full Access",
-        en: "Upgrade to Full Access",
+        semi: "Upgrade to Pro",
+        en: "Upgrade to Pro",
       })}
     >
       <div className="space-y-4 p-4">
@@ -72,7 +73,7 @@ export default function UpgradePage() {
             <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                All Class 10th SSC 3D Chapters + Offline Downloads
+                All Class 10th SSC 3D Chapters (Part I &amp; II) + Offline Access
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -89,9 +90,9 @@ export default function UpgradePage() {
               <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
                 <Tag className="h-3.5 w-3.5 text-orange-500" />
                 {t({
-                  mr: "मित्र / अँबेसेडर कूपन कोड (उदा. DEMO50)",
-                  semi: "Student Ambassador Coupon Code (Try: DEMO50)",
-                  en: "Student Ambassador Coupon Code (Try: DEMO50)",
+                  mr: "अँबेसेडर कूपन कोड टाका (₹१०० सूट — उदा. DEMO100)",
+                  semi: "Student Ambassador Coupon Code (₹100 Off — Try: DEMO100)",
+                  en: "Student Ambassador Coupon Code (₹100 Off — Try: DEMO100)",
                 })}
               </label>
               <div className="mt-1.5 flex gap-2">
@@ -99,7 +100,7 @@ export default function UpgradePage() {
                   type="text"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value.toUpperCase())}
-                  placeholder="DEMO50"
+                  placeholder="DEMO100"
                   className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none"
                 />
                 <Button variant="secondary" onClick={handleApplyCoupon}>

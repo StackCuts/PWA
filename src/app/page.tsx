@@ -179,18 +179,18 @@ export default function LandingPage() {
                 </span>
                 <h2 className="text-xl font-extrabold sm:text-2xl">
                   {t({
-                    mr: "संपूर्ण वर्षाचा अभ्यास फक्त ₹१९९ मध्ये",
-                    semi: "संपूर्ण वर्षभराचा 3D कोर्स फक्त ₹199 मध्ये",
-                    en: "Full Academic Year Access at just ₹199",
+                    mr: "संपूर्ण वर्षाचा अभ्यास फक्त ₹९०० मध्ये",
+                    semi: "संपूर्ण वर्षभराचा 3D कोर्स — ₹900 / वर्ष",
+                    en: "Full Academic Year Access at ₹900 / Year",
                   })}
                 </h2>
                 <ul className="space-y-1 text-xs text-blue-100 sm:text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300" />
                     {t({
-                      mr: "मित्र/अँबेसेडर कोड वापरल्यास अतिरिक्त सवलत",
-                      semi: "Ambassador Coupon Code वर त्वरित डिस्काउंट",
-                      en: "Instant discount with Student Ambassador Coupon Code",
+                      mr: "स्टुडंट अँबेसेडर कूपन कोड वापरल्यास ₹१०० सवलत (फक्त ₹८००!)",
+                      semi: "Ambassador Coupon Code वर त्वरित ₹100 डिस्काउंट (फक्त ₹800!)",
+                      en: "Get ₹100 instant discount with Ambassador Coupon (Pay only ₹800!)",
                     })}
                   </li>
                   <li className="flex items-center gap-2">

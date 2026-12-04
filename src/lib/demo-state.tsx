@@ -50,7 +50,7 @@ export const STAGE_LABELS: Record<
   trial_expired: {
     short: "Stage 2: Expired",
     title: "Trial Expired (Payment Needed)",
-    desc: "Shows ₹199 Unlock banner, Ambassador discount info & locked books.",
+    desc: "Shows ₹900 Unlock banner (₹800 with ₹100 coupon) & locked books.",
   },
   paid_pro: {
     short: "Stage 3: Pro",

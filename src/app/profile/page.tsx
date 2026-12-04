@@ -76,16 +76,16 @@ export default function ProfilePage() {
                 <div>
                   <p className="text-sm font-bold text-slate-900">
                     {t({
-                      mr: "संपूर्ण कोर्स अनलॉक करा (₹१९९/वर्ष)",
-                      semi: "Full Year Access अनलॉक करा (₹199)",
-                      en: "Unlock Full Year Access (₹199)",
+                      mr: "संपूर्ण कोर्स अनलॉक करा (₹९००/वर्ष)",
+                      semi: "Full Year Access अनलॉक करा (₹900)",
+                      en: "Unlock Full Year Access (₹900)",
                     })}
                   </p>
                   <p className="text-xs text-slate-600">
                     {t({
-                      mr: "अँबेसेडर कोडवर अतिरिक्त सूट मिळवा",
-                      semi: "Ambassador coupon code लावून डिस्काउंट मिळवा",
-                      en: "Apply an ambassador coupon code for instant discount",
+                      mr: "अँबेसेडर कोडने ₹१०० सूट मिळवा (फक्त ₹८००!)",
+                      semi: "Ambassador coupon code लावून ₹100 डिस्काउंट मिळवा",
+                      en: "Apply an ambassador coupon code for ₹100 instant off",
                     })}
                   </p>
                 </div>

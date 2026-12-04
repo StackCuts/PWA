@@ -5,30 +5,32 @@ import { Box, Download } from "lucide-react";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
-import { UI_COPY, useLanguage } from "@/lib/i18n";
 
 export function PublicHeader() {
-  const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white shadow-xs">
-            <Box className="h-5 w-5" />
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3.5 sm:px-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 min-w-0 notranslate"
+          translate="no"
+        >
+          <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white shadow-xs">
+            <Box className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
-          <div className="leading-tight">
-            <span className="block text-sm font-extrabold tracking-tight text-slate-900">
-              {t(UI_COPY.brandName)}
+          <div className="leading-tight min-w-0">
+            <span className="block truncate text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
+              Ganit3D
             </span>
-            <span className="block text-[10px] font-medium text-slate-500">
+            <span className="hidden sm:block text-[10px] font-semibold text-slate-500">
               Class 10th SSC
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <LanguageSwitcher compact />
           {!isStandalone && (
             <Button
@@ -41,8 +43,10 @@ export function PublicHeader() {
               Install
             </Button>
           )}
-          <Link href="/home">
-            <Button size="sm">{t({ mr: "ॲप उघडा", semi: "Open App", en: "Open App" })}</Button>
+          <Link href="/home" className="notranslate" translate="no">
+            <Button size="sm" className="whitespace-nowrap px-3.5">
+              Open App
+            </Button>
           </Link>
         </div>
       </div>

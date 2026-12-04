@@ -29,7 +29,7 @@ The product must feel like a **true Android app** after installation, not a trad
    * `/` is the **Public Landing Page** (for first-time visitors, WhatsApp referrals, SEO, and Payment Gateway KYC verification).
    * Once installed on the home screen, opening the app launches directly into `/home/` (the Student App Home).
 4. **Native Navigation Pattern:**
-   * **Top Sticky Bar:** Clean App logo/screen title on the left + **1-Tap Language Switcher Pill** (`मराठी | Semi | EN`) + compact Trial/Pro icon on the right (Offline indicator shows only when offline to keep the header clutter-free).
+   * **Top Sticky Bar:** Clean App logo (`Ganit3D`, `notranslate`) on the left + **Language Dropdown (`🌐 मराठी / Semi / EN` with `notranslate`)** + compact Trial/Pro icon or English **`Open App`** CTA on the right (Offline indicator shows only when offline to keep the header clutter-free).
    * **Bottom Tab Bar (Inside App — English-Only Single-Word Labels):** Clean 4-tab thumb-friendly navigation (**`Home` | `Books` | `Practice` | `Profile`**)—no mixed Marathi/English clutter and no website marketing footer inside the authenticated app shell.
 5. **Touch & 3D Gesture Hygiene:**
    * Proper `touch-action` and `overscroll-behavior` rules on the 3D canvas so rotating 3D shapes with a finger never triggers accidental browser pull-to-refresh.
@@ -138,10 +138,12 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
 4. **Compliance (India):**
    * **Udyam Registration (MSME):** Free online registration via `udyamregistration.gov.in` (Aadhaar + PAN + Bank Account) for smooth Sole Proprietorship gateway KYC.
    * **GST:** Not mandatory for digital/service businesses below the ₹20 Lakh annual turnover threshold (GSTIN is optional during Udyam registration).
-5. **Student Ambassador Referral System:**
+5. **Pricing & Student Ambassador Referral System:**
+   * **Annual Subscription Pricing:** **₹900 / academic year**.
+   * **Ambassador Coupon Mechanics:** Using an Ambassador code gives the student an instant **₹100 discount** (student pays **₹800**) and credits **₹100 commission** to the Student Ambassador's Firestore ledger.
    * **Why NOT Automated Split Payouts (Razorpay Route / Cashfree Easy Split):** Requires every student ambassador to submit full PAN + Bank KYC and triggers strict marketplace compliance.
    * **Adopted Hybrid Model:**
-     1. **100% Automated Discount & Commission Tracking:** Coupon code automatically discounts the student's checkout and credits the ambassador's commission ledger in Firestore upon webhook confirmation.
+     1. **100% Automated Discount & Commission Tracking:** Coupon code automatically discounts the student's checkout (`₹900 -> ₹800`) and credits `+₹100` to the ambassador's commission ledger in Firestore upon webhook confirmation.
      2. **Manual Payouts by Admin:** Founder transfers accumulated payouts via UPI periodically and marks them settled in `/admin`.
      3. **Manual Activation Fallback:** Admin can manually activate an account or issue pre-generated activation codes for offline/cash edge cases.
 

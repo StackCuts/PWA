@@ -55,10 +55,13 @@ export default function PricingPage() {
                 Annual SSC Pass
               </p>
               <p className="text-3xl font-extrabold text-slate-900">
-                ₹199{" "}
+                ₹900{" "}
                 <span className="text-xs font-medium text-slate-500">
                   / academic year
                 </span>
+              </p>
+              <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
+                Pay just ₹800 with ₹100 Ambassador Coupon Discount!
               </p>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-center gap-2">

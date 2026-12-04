@@ -146,7 +146,7 @@ export default function OnboardingPage() {
                 value={referral}
                 onChange={(e) => setReferral(e.target.value.toUpperCase())}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-blue-600 focus:outline-none"
-                placeholder="e.g. DEMO50"
+                placeholder="e.g. DEMO100"
               />
             </div>
 

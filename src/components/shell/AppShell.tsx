@@ -85,8 +85,8 @@ export function AppShell({
                 </div>
               </Link>
             )}
-            <span className="truncate text-sm font-extrabold tracking-tight text-slate-900">
-              {title || t(UI_COPY.brandName)}
+            <span className="truncate text-sm font-extrabold tracking-tight text-slate-900 notranslate" translate="no">
+              {title || "Ganit3D"}
             </span>
           </div>
 
@@ -149,7 +149,8 @@ export function AppShell({
       {!hideBottomNav && (
         <nav
           aria-label="App Navigation"
-          className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.04)] pb-[env(safe-area-inset-bottom)]"
+          translate="no"
+          className="notranslate fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.04)] pb-[env(safe-area-inset-bottom)]"
         >
           <div className="mx-auto grid h-16 max-w-xl grid-cols-4">
             {navItems.map((item) => {
