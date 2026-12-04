@@ -1,0 +1,324 @@
+import type { LocalizedText } from "./i18n";
+
+export type BookId = "algebra" | "geometry";
+
+export interface ChapterMeta {
+  id: string;
+  number: number;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  topicsCount: number;
+  sizeMb: string;
+  isDemoReady?: boolean;
+  href: string;
+  accentBg: string;
+  accentText: string;
+}
+
+export interface BookMeta {
+  id: BookId;
+  partLabel: LocalizedText;
+  title: LocalizedText;
+  shortTitle: string;
+  description: LocalizedText;
+  gradient: string;
+  badgeBg: string;
+  chapters: ChapterMeta[];
+}
+
+export const SSC_BOOKS: BookMeta[] = [
+  {
+    id: "algebra",
+    partLabel: {
+      mr: "गणित भाग - १",
+      semi: "Mathematics Part - I",
+      en: "Mathematics Part - I",
+    },
+    title: {
+      mr: "बीजगणित (Algebra)",
+      semi: "Algebra (बीजगणित)",
+      en: "Algebra",
+    },
+    shortTitle: "Algebra",
+    description: {
+      mr: "आलेख, वर्गसमीकरणे, संभाव्यता आणि सांख्यिकी",
+      semi: "Linear Graphs, Quadratic Equations, Probability & Statistics",
+      en: "Graphs, Equations, Financial Planning, Probability & Statistics",
+    },
+    gradient: "from-indigo-700 via-blue-700 to-sky-600",
+    badgeBg: "bg-indigo-100 text-indigo-800",
+    chapters: [
+      {
+        id: "linear-equations",
+        number: 1,
+        title: {
+          mr: "दोन चलांतील रेषीय समीकरणे",
+          semi: "Linear Equations in Two Variables",
+          en: "Linear Equations in Two Variables",
+        },
+        subtitle: {
+          mr: "आलेख पद्धती व क्रेमरची पद्धत",
+          semi: "Graphical Method & Determinants (Cramer's Rule)",
+          en: "Graphical Method & Determinants",
+        },
+        topicsCount: 4,
+        sizeMb: "1.9 MB",
+        href: "/upgrade",
+        accentBg: "bg-indigo-50",
+        accentText: "text-indigo-700",
+      },
+      {
+        id: "quadratic-equations",
+        number: 2,
+        title: {
+          mr: "वर्गसमीकरणे",
+          semi: "Quadratic Equations (वर्गसमीकरणे)",
+          en: "Quadratic Equations",
+        },
+        subtitle: {
+          mr: "अवयव पद्धत, सूत्र आणि पॅराबोला वक्र",
+          semi: "Factorisation, Formula & 3D Parabola Roots",
+          en: "Roots, Discriminant & Parabola Visuals",
+        },
+        topicsCount: 5,
+        sizeMb: "2.1 MB",
+        href: "/upgrade",
+        accentBg: "bg-blue-50",
+        accentText: "text-blue-700",
+      },
+      {
+        id: "arithmetic-progression",
+        number: 3,
+        title: {
+          mr: "अंकगणिती श्रेढी",
+          semi: "Arithmetic Progression (A.P.)",
+          en: "Arithmetic Progression",
+        },
+        subtitle: {
+          mr: "क्रमिका, tn पद आणि Sn बेरीज",
+          semi: "nth Term (tn) & Sum of n Terms Visual Bars",
+          en: "Sequences, nth Term & Series Sum",
+        },
+        topicsCount: 4,
+        sizeMb: "1.6 MB",
+        href: "/upgrade",
+        accentBg: "bg-sky-50",
+        accentText: "text-sky-700",
+      },
+      {
+        id: "financial-planning",
+        number: 4,
+        title: {
+          mr: "अर्थनियोजन",
+          semi: "Financial Planning (GST & Shares)",
+          en: "Financial Planning",
+        },
+        subtitle: {
+          mr: "GST कर प्रणाली, शेअर्स आणि म्युच्युअल फंड",
+          semi: "GST Chain, Brokerage & Mutual Funds",
+          en: "GST Tax Chain, Shares & Mutual Funds",
+        },
+        topicsCount: 4,
+        sizeMb: "1.5 MB",
+        href: "/upgrade",
+        accentBg: "bg-cyan-50",
+        accentText: "text-cyan-700",
+      },
+      {
+        id: "probability",
+        number: 5,
+        title: {
+          mr: "संभाव्यता",
+          semi: "Probability (संभाव्यता)",
+          en: "Probability",
+        },
+        subtitle: {
+          mr: "नाणे, फासा आणि पत्त्यांचा 3D प्रयोग",
+          semi: "Interactive 3D Dice, Coins & Sample Space",
+          en: "Random Experiments, Sample Space & Events",
+        },
+        topicsCount: 3,
+        sizeMb: "2.4 MB",
+        href: "/upgrade",
+        accentBg: "bg-violet-50",
+        accentText: "text-violet-700",
+      },
+      {
+        id: "statistics",
+        number: 6,
+        title: {
+          mr: "सांख्यिकी",
+          semi: "Statistics (मध्य, मध्यक, बहुलक)",
+          en: "Statistics",
+        },
+        subtitle: {
+          mr: "स्तंभालेख, वारंवारता बहुभुज आणि वृत्तालेख",
+          semi: "Histogram, Frequency Polygon & 3D Pie Diagram",
+          en: "Mean, Median, Mode, Histograms & Pie Charts",
+        },
+        topicsCount: 5,
+        sizeMb: "2.2 MB",
+        href: "/upgrade",
+        accentBg: "bg-teal-50",
+        accentText: "text-teal-700",
+      },
+    ],
+  },
+  {
+    id: "geometry",
+    partLabel: {
+      mr: "गणित भाग - २",
+      semi: "Mathematics Part - II",
+      en: "Mathematics Part - II",
+    },
+    title: {
+      mr: "भूमिती (Geometry)",
+      semi: "Geometry (भूमिती)",
+      en: "Geometry",
+    },
+    shortTitle: "Geometry",
+    description: {
+      mr: "समरूपता, वर्तुळ, त्रिकोणमिती आणि ३D महत्त्वमापन",
+      semi: "Similarity, Circle, Trigonometry & 3D Mensuration",
+      en: "Similarity, Pythagoras, Circle, Trigonometry & Mensuration",
+    },
+    gradient: "from-emerald-700 via-teal-700 to-cyan-600",
+    badgeBg: "bg-emerald-100 text-emerald-800",
+    chapters: [
+      {
+        id: "similarity",
+        number: 1,
+        title: {
+          mr: "समरूपता",
+          semi: "Similarity (समरूपता)",
+          en: "Similarity",
+        },
+        subtitle: {
+          mr: "प्रमाणाचे मूलभूत प्रमेय (BPT) व क्षेत्रफळ गुणोत्तर",
+          semi: "Basic Proportionality Theorem (BPT) & Tests",
+          en: "BPT, Angle Bisector & Similar Triangles",
+        },
+        topicsCount: 4,
+        sizeMb: "2.0 MB",
+        href: "/upgrade",
+        accentBg: "bg-emerald-50",
+        accentText: "text-emerald-700",
+      },
+      {
+        id: "pythagoras",
+        number: 2,
+        title: {
+          mr: "पायथागोरसचे प्रमेय",
+          semi: "Pythagoras Theorem",
+          en: "Pythagoras Theorem",
+        },
+        subtitle: {
+          mr: "भूमिती मध्याचे प्रमेय व अपोलोनियस प्रमेय",
+          semi: "Geometric Mean & Apollonius Theorem Visuals",
+          en: "Right Triangles, Geometric Mean & Apollonius",
+        },
+        topicsCount: 4,
+        sizeMb: "1.8 MB",
+        href: "/upgrade",
+        accentBg: "bg-teal-50",
+        accentText: "text-teal-700",
+      },
+      {
+        id: "circle",
+        number: 3,
+        title: {
+          mr: "वर्तुळ",
+          semi: "Circle (वर्तुळ व स्पर्शिका)",
+          en: "Circle",
+        },
+        subtitle: {
+          mr: "स्पर्शिका-छेदिका प्रमेय व चक्रीय चौकोन",
+          semi: "Tangent-Secant Theorem & Cyclic Quadrilateral",
+          en: "Tangents, Inscribed Angles & Cyclic Quadrilaterals",
+        },
+        topicsCount: 6,
+        sizeMb: "2.5 MB",
+        href: "/upgrade",
+        accentBg: "bg-sky-50",
+        accentText: "text-sky-700",
+      },
+      {
+        id: "constructions",
+        number: 4,
+        title: {
+          mr: "भौमितिक रचना",
+          semi: "Geometric Constructions",
+          en: "Geometric Constructions",
+        },
+        subtitle: {
+          mr: "समरूप त्रिकोण व वर्तुळ स्पर्शिका रचना",
+          semi: "Step-by-Step Animated Compass Constructions",
+          en: "Constructing Similar Triangles & Tangents",
+        },
+        topicsCount: 3,
+        sizeMb: "1.7 MB",
+        href: "/upgrade",
+        accentBg: "bg-amber-50",
+        accentText: "text-amber-700",
+      },
+      {
+        id: "coordinate-geometry",
+        number: 5,
+        title: {
+          mr: "निर्देशक भूमिती",
+          semi: "Co-ordinate Geometry",
+          en: "Co-ordinate Geometry",
+        },
+        subtitle: {
+          mr: "अंतराचे सूत्र, विभाजन सूत्र व रेषेचा चढ",
+          semi: "Distance Formula, Section Formula & Slope",
+          en: "Distance, Section Formula & Slope of Line",
+        },
+        topicsCount: 4,
+        sizeMb: "1.9 MB",
+        href: "/upgrade",
+        accentBg: "bg-indigo-50",
+        accentText: "text-indigo-700",
+      },
+      {
+        id: "trigonometry",
+        number: 6,
+        title: {
+          mr: "त्रिकोणमिती",
+          semi: "Trigonometry (त्रिकोणमिती)",
+          en: "Trigonometry",
+        },
+        subtitle: {
+          mr: "उन्नत व अवनत कोन — ३D इमारत आणि दिवाबत्ती",
+          semi: "Heights & Distances in Interactive 3D",
+          en: "Ratios, Identities & 3D Heights/Distances",
+        },
+        topicsCount: 5,
+        sizeMb: "2.8 MB",
+        href: "/upgrade",
+        accentBg: "bg-purple-50",
+        accentText: "text-purple-700",
+      },
+      {
+        id: "mensuration",
+        number: 7,
+        title: {
+          mr: "महत्त्वमापन",
+          semi: "Mensuration (क्षेत्रफळ व घनफळ)",
+          en: "Mensuration",
+        },
+        subtitle: {
+          mr: "शंकू (Cone) सॅम्पल ३D डेमो उपलब्ध आहे!",
+          semi: "Interactive 3D Cone Sample Demo Ready!",
+          en: "Cone, Cylinder, Frustum & Sphere — 3D Demo Ready!",
+        },
+        topicsCount: 6,
+        sizeMb: "3.2 MB",
+        isDemoReady: true,
+        href: "/learn/demo",
+        accentBg: "bg-orange-50",
+        accentText: "text-orange-700",
+      },
+    ],
+  },
+];

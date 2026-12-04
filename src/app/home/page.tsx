@@ -1,0 +1,622 @@
+"use client";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  Box,
+  CheckCircle2,
+  ChevronRight,
+  Compass,
+  Crown,
+  Download,
+  Lock,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Tag,
+} from "lucide-react";
+import { AppShell } from "@/components/shell/AppShell";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
+import { SSC_BOOKS } from "@/lib/curriculum";
+import { STAGE_LABELS, useDemoState, type UserStage } from "@/lib/demo-state";
+import { useLanguage } from "@/lib/i18n";
+
+const STAGES_ORDER: UserStage[] = [
+  "guest",
+  "trial_new",
+  "trial_active",
+  "trial_expired",
+  "paid_pro",
+];
+
+export default function HomePage() {
+  const { t } = useLanguage();
+  const { isStandalone, promptInstall } = usePwaInstall();
+  const { stage, setStage, profile } = useDemoState();
+
+  const firstName = profile.name.split(" ")[0] || "Student";
+
+  return (
+    <AppShell title="Home">
+      <div className="space-y-5 p-4">
+        {/* Top Greeting & Status Pill */}
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-semibold text-slate-500">
+              {t({
+                mr: "इयत्ता १० वी SSC • २०२६–२७",
+                semi: "Class 10th SSC • 2026–27",
+                en: "Class 10th SSC • 2026–27",
+              })}
+            </p>
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+              {stage === "guest"
+                ? t({
+                    mr: "Ganit3D मध्ये स्वागत! 👋",
+                    semi: "Ganit3D SSC मध्ये स्वागत! 👋",
+                    en: "Welcome to Ganit3D! 👋",
+                  })
+                : t({
+                    mr: `नमस्कार, ${firstName}! 👋`,
+                    semi: `नमस्कार, ${firstName}! 👋`,
+                    en: `Hello, ${firstName}! 👋`,
+                  })}
+            </h1>
+          </div>
+
+          {stage === "guest" && (
+            <Link href="/login">
+              <Badge variant="default" className="px-2.5 py-1">
+                Sign In
+              </Badge>
+            </Link>
+          )}
+          {(stage === "trial_new" || stage === "trial_active") && (
+            <Link href="/upgrade">
+              <Badge variant="warning" className="px-2.5 py-1">
+                <Sparkles className="h-3 w-3" />
+                {stage === "trial_new" ? "7 Days Free" : "4 Days Left"}
+              </Badge>
+            </Link>
+          )}
+          {stage === "trial_expired" && (
+            <Link href="/upgrade">
+              <Badge
+                variant="warning"
+                className="border-rose-200 bg-rose-50 text-rose-700 px-2.5 py-1"
+              >
+                Trial Ended
+              </Badge>
+            </Link>
+          )}
+          {stage === "paid_pro" && (
+            <Badge variant="success" className="px-2.5 py-1">
+              <Crown className="h-3 w-3" />
+              Pro Active
+            </Badge>
+          )}
+        </div>
+
+        {/* STAGE 0: GUEST (Login Required Before Trial) */}
+        {stage === "guest" && (
+          <Card className="overflow-hidden border-0 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-700 text-white shadow-md">
+            <CardContent className="p-5 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-blue-100">
+                    <Sparkles className="h-3 w-3 text-orange-300" />
+                    {t({
+                      mr: "७ दिवस मोफत ट्रायल",
+                      semi: "7-Day Free Trial",
+                      en: "7-Day Free Trial",
+                    })}
+                  </span>
+                  <h2 className="text-lg font-extrabold leading-snug">
+                    {t({
+                      mr: "लॉगिन करा आणि 3D गणित मोफत सुरू करा!",
+                      semi: "1-Click Google Login ने 7-Day Free Trial सुरू करा!",
+                      en: "Sign in with Google to activate your 7-Day Free Trial!",
+                    })}
+                  </h2>
+                  <p className="text-xs text-blue-100/90 leading-relaxed">
+                    {t({
+                      mr: "SMS OTP नाही — फक्त एक क्लिक आणि तुमची प्रगती सुरक्षित सेव्ह होईल.",
+                      semi: "कोणताही पासवर्ड किंवा SMS OTP नाही. सर्व Chapters 7 दिवस मोफत पहा.",
+                      en: "No password or SMS OTP required. Saves your progress securely.",
+                    })}
+                  </p>
+                </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-orange-300">
+                  <Box className="h-6 w-6" />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <Link href="/login" className="flex-1 min-w-[180px]">
+                  <Button size="default" variant="accent" className="w-full">
+                    {t({
+                      mr: "Google ने लॉगिन व ट्रायल सुरू करा",
+                      semi: "Login & Start 7-Day Trial",
+                      en: "Login & Activate Trial",
+                    })}
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link href="/learn/demo">
+                  <Button
+                    size="default"
+                    variant="outline"
+                    className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+                  >
+                    {t({
+                      mr: "मोफत 3D झलक पहा",
+                      semi: "Free 3D Demo",
+                      en: "Free 3D Demo",
+                    })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* STAGE 1A: BRAND NEW STUDENT (Trial Active Day 1 — NO Resume Button!) */}
+        {stage === "trial_new" && (
+          <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 text-white shadow-md">
+            <CardContent className="p-5 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                    <CheckCircle2 className="h-3 w-3" />
+                    {t({
+                      mr: "7-Day Free Trial सुरू आहे (७ दिवस बाकी)",
+                      semi: "7-Day Trial Active (7 Days Left)",
+                      en: "7-Day Trial Active (7 Days Left)",
+                    })}
+                  </span>
+                  <h2 className="text-lg font-extrabold leading-snug">
+                    {t({
+                      mr: "तुमचा पहिला 3D धडा सुरू करा!",
+                      semi: "तुमचा पहिला 3D Lesson सुरू करा!",
+                      en: "Start Your First Interactive 3D Lesson!",
+                    })}
+                  </h2>
+                  <p className="text-xs text-blue-100/90 leading-relaxed">
+                    {t({
+                      mr: "शंकू (Cone) फिरवून पहा, स्लायडरने आकार बदला आणि मराठी/Semi-English मध्ये समजा.",
+                      semi: "Cone 3D फिरवून पहा, Sliders ने Radius/Height बदला आणि Quiz सोडवा.",
+                      en: "Rotate a 3D Cone, slide Radius & Height live, and test your concept.",
+                    })}
+                  </p>
+                </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-orange-300">
+                  <Box className="h-6 w-6" />
+                </div>
+              </div>
+
+              <Link href="/learn/demo" className="block">
+                <Button size="lg" variant="accent" className="w-full">
+                  <Play className="h-4 w-4 fill-current" />
+                  {t({
+                    mr: "पहिला 3D धडा सुरू करा (शंकू)",
+                    semi: "Start First 3D Lesson (Cone)",
+                    en: "Start First 3D Lesson",
+                  })}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* STAGE 1B: TRIAL ACTIVE (Already Studying — Shows Resume Card!) */}
+        {stage === "trial_active" && (
+          <>
+            <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 text-white shadow-md">
+              <CardContent className="p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
+                      {t({
+                        mr: "पुढे अभ्यास करा",
+                        semi: "Continue Studying",
+                        en: "Continue Studying",
+                      })}
+                    </span>
+                    <h2 className="text-lg font-extrabold leading-snug">
+                      {t({
+                        mr: "शंकू (Cone) — क्षेत्रफळ व घनफळ",
+                        semi: "Mensuration: शंकू (Cone) 3D",
+                        en: "Mensuration: 3D Cone Explorer",
+                      })}
+                    </h2>
+                    <p className="text-xs text-blue-100/90">
+                      {t({
+                        mr: "गणित भाग - २ (भूमिती) • प्रकरण ७",
+                        semi: "Maths Part - II (Geometry) • Ch. 7",
+                        en: "Maths Part - II (Geometry) • Chapter 7",
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-orange-300">
+                    <Box className="h-6 w-6" />
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <div className="flex-1">
+                    <div className="flex justify-between text-[11px] text-blue-100">
+                      <span>Progress</span>
+                      <span>25%</span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+                      <div className="h-full w-1/4 rounded-full bg-orange-400" />
+                    </div>
+                  </div>
+
+                  <Link href="/learn/demo" className="shrink-0">
+                    <Button size="sm" variant="accent" className="rounded-xl px-4">
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      {t({ mr: "पुढे वाचा", semi: "Resume", en: "Resume" })}
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Trial Countdown Strip */}
+            <Card className="border-amber-200 bg-amber-50/80">
+              <CardContent className="flex items-center justify-between gap-3 px-4 py-3">
+                <div className="text-xs">
+                  <p className="font-extrabold text-amber-950">
+                    {t({
+                      mr: "ट्रायलचे ४ दिवस बाकी आहेत",
+                      semi: "Free Trial चे 4 दिवस बाकी आहेत",
+                      en: "4 Days Left in Free Trial",
+                    })}
+                  </p>
+                  <p className="text-[11px] text-amber-800">
+                    {t({
+                      mr: "मित्र/अँबेसेडर कोडने ₹१९९ वर डिस्काउंट मिळवा.",
+                      semi: "Ambassador code वर ₹199 मधून त्वरित सूट मिळवा.",
+                      en: "Unlock full year at ₹199 (discount with coupon).",
+                    })}
+                  </p>
+                </div>
+                <Link href="/upgrade" className="shrink-0">
+                  <Button size="sm" variant="outline" className="border-amber-300 bg-white text-amber-900">
+                    Upgrade
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </>
+        )}
+
+        {/* STAGE 2: TRIAL EXPIRED (Payment Needed) */}
+        {stage === "trial_expired" && (
+          <>
+            <Card className="overflow-hidden border-2 border-orange-300 bg-gradient-to-br from-orange-50 via-white to-amber-50 shadow-sm">
+              <CardContent className="p-5 space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <Badge variant="warning" className="bg-orange-500 text-white border-0">
+                      7-Day Trial Ended
+                    </Badge>
+                    <h2 className="text-lg font-extrabold text-slate-900 leading-snug">
+                      {t({
+                        mr: "अभ्यास सुरू ठेवण्यासाठी संपूर्ण कोर्स अनलॉक करा!",
+                        semi: "पुढील सर्व 13 Chapters अनलॉक करा — फक्त ₹199/वर्ष",
+                        en: "Unlock All 13 Chapters — Just ₹199 for Full Year!",
+                      })}
+                    </h2>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {t({
+                        mr: "बोर्ड परीक्षेपर्यंत गणित भाग १ व २ चे सर्व 3D मॉडल्स, ऑडिओ आणि ऑफलाइन डाउनलोड्स मिळवा.",
+                        semi: "Board Exam पर्यंत Algebra + Geometry चे सर्व 3D धडे, ऑडिओ आणि Offline सेव्ह अनलॉक होईल.",
+                        en: "Get full Algebra & Geometry 3D lessons, audio explanations & offline access till Board Exams.",
+                      })}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 py-2 text-xs text-slate-700">
+                  <Tag className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                  <span>
+                    {t({
+                      mr: "अँबेसेडर कूपन कोड असल्यास ₹५० पर्यंत सूट!",
+                      semi: "Ambassador Coupon Code असल्यास ₹50 पर्यंत डिस्काउंट!",
+                      en: "Have an Ambassador Coupon? Save up to ₹50 instantly!",
+                    })}
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <Link href="/upgrade" className="flex-1">
+                    <Button size="lg" variant="accent" className="w-full">
+                      <Crown className="h-4 w-4" />
+                      {t({
+                        mr: "₹१९९ मध्ये अनलॉक करा (UPI / Card)",
+                        semi: "Unlock Full Course Now (₹199)",
+                        en: "Unlock Full Course Now (₹199)",
+                      })}
+                    </Button>
+                  </Link>
+                  <Link href="/learn/demo">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                      {t({
+                        mr: "मोफत सॅम्पल पहा",
+                        semi: "Free Sample",
+                        en: "Free Sample",
+                      })}
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[11px] font-semibold text-slate-600">
+              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span>
+                {t({
+                  mr: "१ वेळ पेमेंट • कोणतेही मासिक शुल्क नाही • सुरक्षित UPI",
+                  semi: "1-Time Annual Payment • कोणतेही लपवलेले शुल्क नाही • Safe UPI",
+                  en: "1-Time Annual Payment • No Auto-Renewal • Safe Razorpay/Cashfree UPI",
+                })}
+              </span>
+            </div>
+          </>
+        )}
+
+        {/* STAGE 3: PAID PRO ACTIVE (Clean Unlocked Learning Dashboard!) */}
+        {stage === "paid_pro" && (
+          <Card className="overflow-hidden border-0 bg-gradient-to-br from-emerald-800 via-teal-800 to-blue-900 text-white shadow-md">
+            <CardContent className="p-5 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                    <Crown className="h-3 w-3" />
+                    Ganit3D Pro Active • Valid till March 2027
+                  </span>
+                  <h2 className="text-lg font-extrabold leading-snug">
+                    {t({
+                      mr: "पुढे अभ्यास करा: शंकू (Cone) 3D",
+                      semi: "Continue Studying: Mensuration 3D",
+                      en: "Continue Studying: Mensuration 3D",
+                    })}
+                  </h2>
+                  <p className="text-xs text-emerald-100/90">
+                    {t({
+                      mr: "एकूण प्रगती: १३ पैकी ३ प्रकरणे पूर्ण (२३%)",
+                      semi: "Overall Syllabus: 3 of 13 Chapters Completed",
+                      en: "Overall Syllabus: 3 of 13 Chapters Completed",
+                    })}
+                  </p>
+                </div>
+                <Link href="/learn/demo" className="shrink-0">
+                  <Button size="sm" variant="accent" className="rounded-xl px-4">
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    Resume
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
+                <div className="h-full w-1/4 rounded-full bg-emerald-300" />
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* INSTALL APP CARD: Only shown when running in Browser (auto-hides once installed!) */}
+        {!isStandalone && (
+          <Card className="border-blue-200/80 bg-blue-50/70">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-blue-950">
+                  {t({
+                    mr: "फोनवर ॲपसारखे इन्स्टॉल करा",
+                    semi: "फोनवर App सारखे Install करा",
+                    en: "Install App on Your Home Screen",
+                  })}
+                </p>
+                <p className="truncate text-[11px] text-blue-800">
+                  {t({
+                    mr: "इन्स्टॉल केल्यावर हे कार्ड आपोआप दिसेनासे होईल व ॲप ऑफलाइन चालेल.",
+                    semi: "Install होताच हे कार्ड निघून जाईल आणि App ऑफलाइन चालेल.",
+                    en: "Auto-hides once installed; works offline without browser bar.",
+                  })}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="default"
+                onClick={() => void promptInstall()}
+                className="shrink-0"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Install
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* YOUR TEXTBOOKS (Adapts Lock/Unlock Badge per Stage) */}
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-extrabold text-slate-900">
+              {t({
+                mr: "तुमची पुस्तके (Textbooks)",
+                semi: "SSC Maths Books",
+                en: "Your SSC Maths Books",
+              })}
+            </h2>
+            <Link
+              href="/books"
+              className="inline-flex items-center gap-0.5 text-xs font-bold text-blue-700 hover:underline"
+            >
+              {t({ mr: "सर्व पहा", semi: "View all", en: "View all" })}
+              <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {SSC_BOOKS.map((book) => (
+              <Link key={book.id} href={`/books/${book.id}`} className="group">
+                <Card className="h-full overflow-hidden border-slate-200/90 transition-all group-hover:-translate-y-0.5 group-hover:shadow-md">
+                  <div
+                    className={`h-2 w-full bg-gradient-to-r ${book.gradient}`}
+                  />
+                  <CardContent className="p-3.5 space-y-2">
+                    <div className="flex items-center justify-between gap-1">
+                      <span
+                        className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold ${book.badgeBg}`}
+                      >
+                        {t(book.partLabel)}
+                      </span>
+                      {stage === "trial_expired" && (
+                        <Lock className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                      )}
+                      {stage === "paid_pro" && (
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                      )}
+                    </div>
+                    <h3 className="text-sm font-extrabold text-slate-900 leading-tight">
+                      {t(book.title)}
+                    </h3>
+                    <p className="text-[11px] text-slate-500">
+                      {stage === "paid_pro"
+                        ? `${book.chapters.length} Chapters • Unlocked`
+                        : stage === "trial_expired"
+                        ? "1 Free Demo • Upgrade for all"
+                        : `${book.chapters.length} Chapters`}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works (Only for Guest / New Student) OR Quick Practice Card */}
+        {stage === "guest" || stage === "trial_new" ? (
+          <Card className="border-slate-200/80 bg-white">
+            <CardContent className="p-4 space-y-2.5">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                {t({
+                  mr: "अभ्यास कसा करायचा? (३ सोप्या पायऱ्या)",
+                  semi: "हे App कसे वापरावे? (3 Easy Steps)",
+                  en: "How It Works (3 Simple Steps)",
+                })}
+              </p>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                {[
+                  {
+                    num: "1",
+                    label: t({
+                      mr: "3D फिरवून पहा",
+                      semi: "3D Rotate करा",
+                      en: "Explore 3D",
+                    }),
+                  },
+                  {
+                    num: "2",
+                    label: t({
+                      mr: "ऑडिओ ऐका",
+                      semi: "Audio ऐका",
+                      en: "Hear Audio",
+                    }),
+                  },
+                  {
+                    num: "3",
+                    label: t({
+                      mr: "Quiz सोडवा",
+                      semi: "Quiz सोडवा",
+                      en: "Solve Quiz",
+                    }),
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.num}
+                    className="rounded-xl bg-slate-50 p-2.5 border border-slate-100"
+                  >
+                    <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-full bg-blue-700 text-[11px] font-bold text-white">
+                      {item.num}
+                    </span>
+                    <p className="mt-1.5 text-[11px] font-bold text-slate-800">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-slate-200/80">
+            <CardContent className="flex items-center justify-between gap-3 p-4">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <Compass className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-bold text-slate-900">
+                    {t({
+                      mr: "बोर्ड पॅटर्न सराव (Practice)",
+                      semi: "Board-Pattern Quiz & Formulas",
+                      en: "Board-Pattern Quiz & Formulas",
+                    })}
+                  </h3>
+                  <p className="truncate text-xs text-slate-500">
+                    {t({
+                      mr: "भाग १ आणि भाग २ चे प्रश्न सोडवा.",
+                      semi: "Algebra व Geometry साठी झटपट सराव.",
+                      en: "Quick revision for Part I & Part II.",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Link href="/practice" className="shrink-0">
+                <Button size="sm" variant="secondary">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* PHASE 0 STAGE PREVIEW BAR (Allows testing all 5 stages instantly!) */}
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-3 space-y-2">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-bold text-slate-700">
+              Preview User Stage (Phase 0 Test Bar):
+            </span>
+            <span className="font-semibold text-blue-700">
+              {STAGE_LABELS[stage].short}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {STAGES_ORDER.map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStage(st)}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  stage === st
+                    ? "bg-slate-900 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                {STAGE_LABELS[st].short}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </AppShell>
+  );
+}
