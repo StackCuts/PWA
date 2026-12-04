@@ -78,7 +78,7 @@ export default function PracticePage() {
                   en: "Try the sample interactive Cone MCQ with visual explanation.",
                 })}
               </p>
-              <Link href="/learn/demo/?from=practice">
+              <Link href="/learn/demo/?from=practice&tab=quiz">
                 <Button size="sm">
                   <ClipboardCheck className="h-4 w-4" />
                   {t({

@@ -114,13 +114,33 @@ export default function UpgradePage() {
               )}
             </div>
 
-            {paidPreview ? (
+            {stage === "guest" ? (
+              <div className="space-y-2.5 pt-1">
+                <p className="text-xs font-medium text-slate-600">
+                  {t({
+                    mr: "पेमेंट आणि तुमचा वार्षिक पास तुमच्या खात्यावर सुरक्षित सेव्ह ठेवण्यासाठी आधी लॉगिन करा.",
+                    semi: "तुमचा Annual Pass खात्यावर सेव्ह राहण्यासाठी आधी Google Login करा.",
+                    en: "Sign in first so your annual pass is safely saved to your account.",
+                  })}
+                </p>
+                <Link href="/login" className="block">
+                  <Button size="lg" variant="accent" className="w-full">
+                    <LockOpen className="h-4 w-4" />
+                    {t({
+                      mr: "लॉगिन करा व ₹" + finalPrice + " भरा",
+                      semi: "Login to Pay ₹" + finalPrice,
+                      en: "Login to Pay ₹" + finalPrice,
+                    })}
+                  </Button>
+                </Link>
+              </div>
+            ) : paidPreview ? (
               <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
                 <p className="text-xs font-bold text-emerald-900">
-                  Pro Unlocked (Demo Mode)!
+                  Pro Unlocked!
                 </p>
                 <p className="text-xs text-emerald-800">
-                  पेमेंट होताच २ सेकंदात तुमचा अकाउंट Stage 3 (Pro) वर ऑटो-अनलॉक होईल.
+                  पेमेंट होताच २ सेकंदात तुमचा अकाउंट Pro वर ऑटो-अनलॉक होईल.
                 </p>
                 <Link href="/home" className="block">
                   <Button size="default" variant="default" className="w-full">
@@ -136,7 +156,7 @@ export default function UpgradePage() {
                 onClick={handleDemoPay}
               >
                 <LockOpen className="h-4 w-4" />
-                Pay ₹{finalPrice} via UPI / Card (Simulate Unlock)
+                Pay ₹{finalPrice} via UPI / Card
               </Button>
             )}
           </CardContent>

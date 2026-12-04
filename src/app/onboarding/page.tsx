@@ -28,7 +28,7 @@ export default function OnboardingPage() {
   const { lang, setLang, t } = useLanguage();
   const { setProfile, setStage } = useDemoState();
   const [name, setName] = useState("");
-  const [district, setDistrict] = useState("Satara");
+  const [district, setDistrict] = useState("");
   const [referral, setReferral] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -89,10 +89,18 @@ export default function OnboardingPage() {
                 })}
               </label>
               <select
+                required
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
               >
+                <option value="" disabled>
+                  {t({
+                    mr: "तुमचा जिल्हा निवडा",
+                    semi: "Select your District",
+                    en: "Select your District",
+                  })}
+                </option>
                 {DISTRICTS.map((d) => (
                   <option key={d} value={d}>
                     {d}

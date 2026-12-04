@@ -36,12 +36,16 @@ export default function DemoWorkspacePage() {
     try {
       const params = new URLSearchParams(window.location.search);
       const from = params.get("from");
+      const tabParam = params.get("tab");
       if (from === "landing") {
         setBackHref("/");
       } else if (from === "home") {
         setBackHref("/home");
       } else if (from === "practice") {
         setBackHref("/practice");
+      }
+      if (tabParam === "quiz" || tabParam === "learn" || tabParam === "play") {
+        setTab(tabParam);
       }
     } catch {
       // Fallback to geometry book
