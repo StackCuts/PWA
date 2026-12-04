@@ -54,7 +54,7 @@ export default function UpgradePage() {
             <div className="flex items-center justify-between">
               <Badge variant="default">Annual SSC Pass</Badge>
               <span className="text-xs font-semibold text-slate-500">
-                Valid till March 2027 Board Exam
+                Valid till March 2028 Board Exam
               </span>
             </div>
 
@@ -120,8 +120,7 @@ export default function UpgradePage() {
                   Pro Unlocked (Demo Mode)!
                 </p>
                 <p className="text-xs text-emerald-800">
-                  Phase 1 मध्ये येथे Razorpay / Cashfree UPI उघडेल आणि पेमेंट होताच
-                  २ सेकंदात अकाउंट Stage 3 (Pro) वर जाईल.
+                  पेमेंट होताच २ सेकंदात तुमचा अकाउंट Stage 3 (Pro) वर ऑटो-अनलॉक होईल.
                 </p>
                 <Link href="/home" className="block">
                   <Button size="default" variant="default" className="w-full">

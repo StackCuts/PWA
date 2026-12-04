@@ -127,9 +127,9 @@ export default function DemoWorkspacePage() {
                 <p className="truncate text-[11px] text-slate-500">
                   {isPlayingAudio
                     ? t({
-                        mr: "ऑडिओ प्ले होत आहे (Phase 1 मध्ये खरा आवाज येईल)",
-                        semi: "Playing preview (Real voice in Phase 1)",
-                        en: "Playing preview (Real voice in Phase 1)",
+                        mr: "“शंकूचा पाया वर्तुळाकार (r) व उंची (h) असते...”",
+                        semi: "“हा Cone आहे — याची Radius r आणि Height h पहा...”",
+                        en: "“Notice how circular base radius r & height h form the cone...”",
                       })
                     : t({
                         mr: "संकल्पना ऐकण्यासाठी Play दाबा",

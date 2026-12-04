@@ -108,11 +108,11 @@ export default function PracticePage() {
                     })}
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Quadratic Formula, A.P. tn/Sn &amp; Probability (Phase 1)
+                    Quadratic Formula, A.P. tn/Sn &amp; Probability
                   </p>
                 </div>
               </div>
-              <Badge variant="outline">Phase 1</Badge>
+              <Badge variant="outline">Coming Soon</Badge>
             </CardContent>
           </Card>
         )}
@@ -133,11 +133,11 @@ export default function PracticePage() {
                     })}
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Trigonometry Table, Circle &amp; Mensuration (Phase 1)
+                    Trigonometry Table, Circle &amp; Mensuration
                   </p>
                 </div>
               </div>
-              <Badge variant="outline">Phase 1</Badge>
+              <Badge variant="outline">Coming Soon</Badge>
             </CardContent>
           </Card>
         )}

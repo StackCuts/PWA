@@ -89,7 +89,11 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             variant="outline"
                             className="px-2 py-0 text-[10px]"
                           >
-                            Phase 1
+                            {t({
+                              mr: "लवकरच",
+                              semi: "Coming Soon",
+                              en: "Coming Soon",
+                            })}
                           </Badge>
                         )}
                         <span className="text-[10px] text-slate-400">

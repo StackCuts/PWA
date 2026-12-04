@@ -33,6 +33,9 @@ export default function ProfilePage() {
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, setStage, profile } = useDemoState();
 
+  const displayName =
+    stage === "guest" ? "Guest Student" : profile.name.trim() || "Student";
+
   return (
     <AppShell title="Profile">
       <div className="space-y-4 p-4">
@@ -45,7 +48,7 @@ export default function ProfilePage() {
               </div>
               <div>
                 <h1 className="text-base font-extrabold text-slate-900">
-                  {stage === "guest" ? "Guest Student" : profile.name}
+                  {displayName}
                 </h1>
                 <p className="flex items-center gap-1 text-xs text-slate-500">
                   <MapPin className="h-3.5 w-3.5" />
@@ -56,7 +59,10 @@ export default function ProfilePage() {
             {stage === "paid_pro" ? (
               <Badge variant="success">Pro Active</Badge>
             ) : stage === "trial_expired" ? (
-              <Badge variant="warning" className="bg-rose-50 text-rose-700 border-rose-200">
+              <Badge
+                variant="warning"
+                className="bg-rose-50 text-rose-700 border-rose-200"
+              >
                 Trial Ended
               </Badge>
             ) : stage === "guest" ? (
@@ -124,15 +130,15 @@ export default function ProfilePage() {
                   })}
                 </span>
               </div>
-              <span className="text-xs text-slate-500">App Shell Cached</span>
+              <span className="text-xs text-slate-500">Ready</span>
             </div>
 
             <div className="flex items-center justify-between p-4">
               <span className="text-xs font-bold text-slate-700">
                 {t({
                   mr: "फोनवर ॲप इन्स्टॉल स्थिती",
-                  semi: "Install PWA App",
-                  en: "Install PWA App",
+                  semi: "Install App",
+                  en: "Install App",
                 })}
               </span>
               {isStandalone ? (
@@ -154,18 +160,14 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        {/* Phase 0 Stage Switcher (Test all Home Screen stages!) */}
+        {/* Internal Preview Mode Switcher (Hidden from Home, accessible here for testing) */}
         <Card className="border-dashed border-slate-300 bg-white">
-          <CardContent className="p-4 space-y-3">
+          <CardContent className="p-4 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
               <Sliders className="h-4 w-4 text-blue-700" />
-              <span>Phase 0 Preview: Test User Stages</span>
+              <span>Preview App Modes (Testing)</span>
             </div>
-            <p className="text-[11px] text-slate-500">
-              Switch stages below and return to <strong>Home</strong> to preview
-              how each student sees the Home Screen:
-            </p>
-            <div className="space-y-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {STAGES.map((st) => {
                 const active = stage === st;
                 return (
@@ -173,25 +175,20 @@ export default function ProfilePage() {
                     key={st}
                     type="button"
                     onClick={() => setStage(st)}
-                    className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                    className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                       active
-                        ? "border-blue-600 bg-blue-50/70"
-                        : "border-slate-200 bg-white hover:bg-slate-50"
+                        ? "bg-blue-700 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900">
-                        {STAGE_LABELS[st].title}
-                      </span>
-                      {active && <Badge variant="default">Active</Badge>}
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
-                      {STAGE_LABELS[st].desc}
-                    </p>
+                    {STAGE_LABELS[st].short}
                   </button>
                 );
               })}
             </div>
+            <p className="text-[11px] text-slate-500">
+              {STAGE_LABELS[stage].desc}
+            </p>
           </CardContent>
         </Card>
 

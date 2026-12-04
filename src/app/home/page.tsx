@@ -22,83 +22,41 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { SSC_BOOKS } from "@/lib/curriculum";
-import { STAGE_LABELS, useDemoState, type UserStage } from "@/lib/demo-state";
+import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-
-const STAGES_ORDER: UserStage[] = [
-  "guest",
-  "trial_new",
-  "trial_active",
-  "trial_expired",
-  "paid_pro",
-];
 
 export default function HomePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
-  const { stage, setStage, profile } = useDemoState();
+  const { stage, profile } = useDemoState();
 
-  const firstName = profile.name.split(" ")[0] || "Student";
+  const firstName = profile.name.trim().split(" ")[0] || "";
 
   return (
     <AppShell title="Home">
       <div className="space-y-5 p-4">
-        {/* Top Greeting & Status Pill */}
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold text-slate-500">
-              {t({
-                mr: "इयत्ता १० वी SSC • २०२६–२७",
-                semi: "Class 10th SSC • 2026–27",
-                en: "Class 10th SSC • 2026–27",
-              })}
-            </p>
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-              {stage === "guest"
-                ? t({
-                    mr: "Ganit3D मध्ये स्वागत! 👋",
-                    semi: "Ganit3D SSC मध्ये स्वागत! 👋",
-                    en: "Welcome to Ganit3D! 👋",
-                  })
-                : t({
-                    mr: `नमस्कार, ${firstName}! 👋`,
-                    semi: `नमस्कार, ${firstName}! 👋`,
-                    en: `Hello, ${firstName}! 👋`,
-                  })}
-            </h1>
-          </div>
-
-          {stage === "guest" && (
-            <Link href="/login">
-              <Badge variant="default" className="px-2.5 py-1">
-                Sign In
-              </Badge>
-            </Link>
-          )}
-          {(stage === "trial_new" || stage === "trial_active") && (
-            <Link href="/upgrade">
-              <Badge variant="warning" className="px-2.5 py-1">
-                <Sparkles className="h-3 w-3" />
-                {stage === "trial_new" ? "7 Days Free" : "4 Days Left"}
-              </Badge>
-            </Link>
-          )}
-          {stage === "trial_expired" && (
-            <Link href="/upgrade">
-              <Badge
-                variant="warning"
-                className="border-rose-200 bg-rose-50 text-rose-700 px-2.5 py-1"
-              >
-                Trial Ended
-              </Badge>
-            </Link>
-          )}
-          {stage === "paid_pro" && (
-            <Badge variant="success" className="px-2.5 py-1">
-              <Crown className="h-3 w-3" />
-              Pro Active
-            </Badge>
-          )}
+        {/* Clean Greeting Header (No duplicate status pill) */}
+        <div>
+          <p className="text-xs font-semibold text-slate-500">
+            {t({
+              mr: "इयत्ता १० वी SSC • २०२७–२८",
+              semi: "Class 10th SSC • 2027–28",
+              en: "Class 10th SSC • 2027–28",
+            })}
+          </p>
+          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+            {stage === "guest" || !firstName
+              ? t({
+                  mr: "Ganit3D मध्ये स्वागत! 👋",
+                  semi: "Ganit3D मध्ये स्वागत! 👋",
+                  en: "Welcome to Ganit3D! 👋",
+                })
+              : t({
+                  mr: `नमस्कार, ${firstName}! 👋`,
+                  semi: `नमस्कार, ${firstName}! 👋`,
+                  en: `Hello, ${firstName}! 👋`,
+                })}
+          </h1>
         </div>
 
         {/* STAGE 0: GUEST (Login Required Before Trial) */}
@@ -118,17 +76,10 @@ export default function HomePage() {
                   <h2 className="text-lg font-extrabold leading-snug">
                     {t({
                       mr: "लॉगिन करा आणि 3D गणित मोफत सुरू करा!",
-                      semi: "1-Click Google Login ने 7-Day Free Trial सुरू करा!",
-                      en: "Sign in with Google to activate your 7-Day Free Trial!",
+                      semi: "Google Login ने 7-Day Free Trial सुरू करा!",
+                      en: "Sign in with Google to start your 7-Day Free Trial!",
                     })}
                   </h2>
-                  <p className="text-xs text-blue-100/90 leading-relaxed">
-                    {t({
-                      mr: "SMS OTP नाही — फक्त एक क्लिक आणि तुमची प्रगती सुरक्षित सेव्ह होईल.",
-                      semi: "कोणताही पासवर्ड किंवा SMS OTP नाही. सर्व Chapters 7 दिवस मोफत पहा.",
-                      en: "No password or SMS OTP required. Saves your progress securely.",
-                    })}
-                  </p>
                 </div>
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-orange-300">
                   <Box className="h-6 w-6" />
@@ -139,9 +90,9 @@ export default function HomePage() {
                 <Link href="/login" className="flex-1 min-w-[180px]">
                   <Button size="default" variant="accent" className="w-full">
                     {t({
-                      mr: "Google ने लॉगिन व ट्रायल सुरू करा",
+                      mr: "लॉगिन व ट्रायल सुरू करा",
                       semi: "Login & Start 7-Day Trial",
-                      en: "Login & Activate Trial",
+                      en: "Login & Start Trial",
                     })}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
@@ -153,7 +104,7 @@ export default function HomePage() {
                     className="border-white/30 bg-white/10 text-white hover:bg-white/20"
                   >
                     {t({
-                      mr: "मोफत 3D झलक पहा",
+                      mr: "मोफत 3D झलक",
                       semi: "Free 3D Demo",
                       en: "Free 3D Demo",
                     })}
@@ -185,13 +136,6 @@ export default function HomePage() {
                       en: "Start Your First Interactive 3D Lesson!",
                     })}
                   </h2>
-                  <p className="text-xs text-blue-100/90 leading-relaxed">
-                    {t({
-                      mr: "शंकू (Cone) फिरवून पहा, स्लायडरने आकार बदला आणि मराठी/Semi-English मध्ये समजा.",
-                      semi: "Cone 3D फिरवून पहा, Sliders ने Radius/Height बदला आणि Quiz सोडवा.",
-                      en: "Rotate a 3D Cone, slide Radius & Height live, and test your concept.",
-                    })}
-                  </p>
                 </div>
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-orange-300">
                   <Box className="h-6 w-6" />
@@ -380,7 +324,7 @@ export default function HomePage() {
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
                     <Crown className="h-3 w-3" />
-                    Ganit3D Pro Active • Valid till March 2027
+                    Ganit3D Pro Active • Valid till March 2028
                   </span>
                   <h2 className="text-lg font-extrabold leading-snug">
                     {t({
@@ -412,23 +356,23 @@ export default function HomePage() {
           </Card>
         )}
 
-        {/* INSTALL APP CARD: Only shown when running in Browser (auto-hides once installed!) */}
+        {/* INSTALL APP CARD: Only shown when running in Browser (User-benefit copy) */}
         {!isStandalone && (
           <Card className="border-blue-200/80 bg-blue-50/70">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
               <div className="min-w-0">
                 <p className="text-xs font-extrabold text-blue-950">
                   {t({
-                    mr: "फोनवर ॲपसारखे इन्स्टॉल करा",
-                    semi: "फोनवर App सारखे Install करा",
-                    en: "Install App on Your Home Screen",
+                    mr: "फोनवर ॲप इन्स्टॉल करा",
+                    semi: "फोनवर App Install करा",
+                    en: "Install App on Your Phone",
                   })}
                 </p>
                 <p className="truncate text-[11px] text-blue-800">
                   {t({
-                    mr: "इन्स्टॉल केल्यावर हे कार्ड आपोआप दिसेनासे होईल व ॲप ऑफलाइन चालेल.",
-                    semi: "Install होताच हे कार्ड निघून जाईल आणि App ऑफलाइन चालेल.",
-                    en: "Auto-hides once installed; works offline without browser bar.",
+                    mr: "होम स्क्रीनवर जोडा आणि इंटरनेटशिवायही वेगाने अभ्यास करा.",
+                    semi: "होम स्क्रीनवर जोडा आणि इंटरनेटशिवायही अभ्यास करा.",
+                    en: "Save to home screen and study smoothly even offline.",
                   })}
                 </p>
               </div>
@@ -445,7 +389,7 @@ export default function HomePage() {
           </Card>
         )}
 
-        {/* YOUR TEXTBOOKS (Adapts Lock/Unlock Badge per Stage) */}
+        {/* YOUR TEXTBOOKS */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-extrabold text-slate-900">
@@ -588,34 +532,6 @@ export default function HomePage() {
             </CardContent>
           </Card>
         )}
-
-        {/* PHASE 0 STAGE PREVIEW BAR (Allows testing all 5 stages instantly!) */}
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-3 space-y-2">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-bold text-slate-700">
-              Preview User Stage (Phase 0 Test Bar):
-            </span>
-            <span className="font-semibold text-blue-700">
-              {STAGE_LABELS[stage].short}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {STAGES_ORDER.map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStage(st)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                  stage === st
-                    ? "bg-slate-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
-              >
-                {STAGE_LABELS[st].short}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </AppShell>
   );

@@ -33,37 +33,37 @@ export const STAGE_LABELS: Record<
   { short: string; title: string; desc: string }
 > = {
   guest: {
-    short: "Stage 0: Guest",
-    title: "Not Logged In (Pre-Trial)",
-    desc: "Shows 1-click Google Sign-In & 7-Day Free Trial activation CTA.",
+    short: "Guest",
+    title: "Guest (Not Logged In)",
+    desc: "Shows Google Sign-In & 7-Day Free Trial activation card.",
   },
   trial_new: {
-    short: "Stage 1A: New",
-    title: "7-Day Trial Active (Day 1 — Fresh Student)",
-    desc: "No Resume button yet — guides student to start their first 3D lesson.",
+    short: "New Trial",
+    title: "7-Day Trial Active (Day 1)",
+    desc: "Guides student to start their first 3D lesson (no Resume button).",
   },
   trial_active: {
-    short: "Stage 1B: Active",
+    short: "Studying",
     title: "7-Day Trial Active (Studying)",
     desc: "Shows Continue Studying (Resume) card + remaining trial days.",
   },
   trial_expired: {
-    short: "Stage 2: Expired",
-    title: "Trial Expired (Payment Needed)",
+    short: "Expired",
+    title: "Trial Expired (Upgrade Needed)",
     desc: "Shows ₹900 Unlock banner (₹800 with ₹100 coupon) & locked books.",
   },
   paid_pro: {
-    short: "Stage 3: Pro",
-    title: "Paid / Pro Active (Unlocked)",
-    desc: "Zero trial/payment prompts — clean Pro dashboard & all 13 chapters unlocked.",
+    short: "Pro Active",
+    title: "Pro Active (Full Access)",
+    desc: "Clean Pro dashboard with all 13 chapters unlocked.",
   },
 };
 
 export function DemoStateProvider({ children }: { children: React.ReactNode }) {
-  const [stage, setStageState] = useState<UserStage>("trial_new");
+  const [stage, setStageState] = useState<UserStage>("guest");
   const [profile, setProfileState] = useState<StudentProfile>({
-    name: "Aarav Patil",
-    district: "Satara",
+    name: "",
+    district: "Maharashtra",
     referral: "",
   });
 
@@ -77,7 +77,7 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
       if (rawProfile) {
         const parsed = JSON.parse(rawProfile) as Partial<StudentProfile>;
         setProfileState((prev) => ({
-          name: parsed.name || prev.name,
+          name: parsed.name ?? prev.name,
           district: parsed.district || prev.district,
           referral: parsed.referral || prev.referral,
         }));

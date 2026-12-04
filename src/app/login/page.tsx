@@ -40,9 +40,9 @@ export default function LoginPage() {
           </h1>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             {t({
-              mr: "पालकांच्या फोनवरील Google अकाउंटने १ क्लिकमध्ये लॉगिन करा. SMS OTP ची गरज नाही.",
-              semi: "फोनमधील Google Account ने 1-Click मध्ये लॉगिन करा. कोणताही SMS OTP नाही.",
-              en: "Sign in with 1 tap using the Google Account on this phone. No SMS OTP needed.",
+              mr: "फोनवरील Google अकाउंटने १ क्लिकमध्ये लॉगिन करा.",
+              semi: "फोनमधील Google Account ने 1-Click मध्ये लॉगिन करा.",
+              en: "Sign in with 1 tap using the Google Account on this phone.",
             })}
           </p>
 
@@ -76,9 +76,9 @@ export default function LoginPage() {
           <p className="mt-3 rounded-xl bg-blue-50 px-3 py-2 text-[11px] font-medium text-blue-800">
             <ShieldCheck className="mr-1 inline h-3.5 w-3.5" />
             {t({
-              mr: "Skeleton डेमो मोड: हे बटण दाबल्यास Onboarding स्क्रीन उघडेल.",
-              semi: "Phase 0 Skeleton Mode: क्लिक केल्यावर Onboarding सेटअप दिसेल.",
-              en: "Phase 0 Skeleton Mode: Clicking proceeds to quick Onboarding.",
+              mr: "सुरक्षित लॉगिन • प्रगती व पेमेंट सुरक्षित सेव्ह राहते",
+              semi: "Secure 1-Tap Login • तुमची प्रगती सुरक्षित राहते",
+              en: "Secure 1-Tap Login • Keeps your progress safely saved",
             })}
           </p>
         </CardContent>

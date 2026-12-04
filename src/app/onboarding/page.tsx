@@ -27,7 +27,7 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { lang, setLang, t } = useLanguage();
   const { setProfile, setStage } = useDemoState();
-  const [name, setName] = useState("Aarav Patil");
+  const [name, setName] = useState("");
   const [district, setDistrict] = useState("Satara");
   const [referral, setReferral] = useState("");
 
@@ -76,7 +76,7 @@ export default function OnboardingPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-                placeholder="e.g. Aarav Patil"
+                placeholder="e.g. Rahul Patil"
               />
             </div>
 
