@@ -186,7 +186,7 @@ export default function LandingPage() {
                     {t(UI_COPY.installApp)}
                   </Button>
                 ) : (
-                  <Link href="/learn/demo?from=landing" className="w-full sm:w-auto">
+                  <Link href="/demo" className="w-full sm:w-auto">
                     <Button size="lg" variant="outline" className="w-full sm:w-auto">
                       {t(UI_COPY.openAppDemo)}
                     </Button>
@@ -294,7 +294,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <Link
-                    href="/learn/demo?from=landing"
+                    href="/demo"
                     className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-100"
                   >
                     {t({

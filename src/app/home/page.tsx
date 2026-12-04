@@ -146,7 +146,7 @@ export default function HomePage() {
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
-                <Link href="/learn/demo?from=home">
+                <Link href="/learn/demo/?from=home">
                   <Button
                     size="default"
                     variant="outline"
@@ -198,7 +198,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <Link href="/learn/demo?from=home" className="block">
+              <Link href="/learn/demo/?from=home" className="block">
                 <Button size="lg" variant="accent" className="w-full">
                   <Play className="h-4 w-4 fill-current" />
                   {t({
@@ -258,7 +258,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <Link href="/learn/demo?from=home" className="shrink-0">
+                  <Link href="/learn/demo/?from=home" className="shrink-0">
                     <Button size="sm" variant="accent" className="rounded-xl px-4">
                       <Play className="h-3.5 w-3.5 fill-current" />
                       {t({ mr: "पुढे वाचा", semi: "Resume", en: "Resume" })}
@@ -346,7 +346,7 @@ export default function HomePage() {
                       })}
                     </Button>
                   </Link>
-                  <Link href="/learn/demo?from=home">
+                  <Link href="/learn/demo/?from=home">
                     <Button size="lg" variant="outline" className="w-full sm:w-auto">
                       {t({
                         mr: "मोफत सॅम्पल पहा",
@@ -397,7 +397,7 @@ export default function HomePage() {
                     })}
                   </p>
                 </div>
-                <Link href="/learn/demo?from=home" className="shrink-0">
+                <Link href="/learn/demo/?from=home" className="shrink-0">
                   <Button size="sm" variant="accent" className="rounded-xl px-4">
                     <Play className="h-3.5 w-3.5 fill-current" />
                     Resume
