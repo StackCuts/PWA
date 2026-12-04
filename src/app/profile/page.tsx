@@ -195,17 +195,22 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        <div className="flex items-center justify-between px-1 pt-1 text-xs text-slate-500">
-          <Link href="/onboarding" className="font-semibold hover:text-blue-700">
-            Edit Profile (Demo)
-          </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-slate-500">
+          <div className="flex items-center gap-3">
+            <Link href="/" className="font-semibold text-blue-700 hover:underline">
+              ← Website Home
+            </Link>
+            <Link href="/onboarding" className="font-semibold hover:text-blue-700">
+              Edit Profile
+            </Link>
+          </div>
           <button
             type="button"
             onClick={() => setStage("guest")}
             className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" />
-            Sign Out (Reset to Guest)
+            Sign Out
           </button>
         </div>
       </div>

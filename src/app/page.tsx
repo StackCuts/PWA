@@ -10,6 +10,7 @@ import {
   Pause,
   Play,
   ShieldCheck,
+  SlidersHorizontal,
   Volume2,
   WifiOff,
 } from "lucide-react";
@@ -25,8 +26,13 @@ import { UI_COPY, useLanguage } from "@/lib/i18n";
 export default function LandingPage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
+  const [radius, setRadius] = useState(3);
+  const [height, setHeight] = useState(4);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [audioProgress, setAudioProgress] = useState(18);
+
+  const slantHeight = Math.sqrt(radius * radius + height * height);
+  const volume = (Math.PI * radius * radius * height) / 3;
 
   useEffect(() => {
     if (!audioPlaying) return;
@@ -41,6 +47,48 @@ export default function LandingPage() {
     }, 350);
     return () => window.clearInterval(id);
   }, [audioPlaying]);
+
+  const howItHelps = [
+    {
+      step: "1",
+      title: t({
+        mr: "डोळ्यांसमोर 3D पहा",
+        semi: "आकृती 3D मध्ये फिरवून पहा",
+        en: "Visualize in 3D",
+      }),
+      desc: t({
+        mr: "पुस्तकातील चपट्या चित्रांऐवजी शंकूची उंची (h) व तिरकस उंची (l) समोर स्पष्ट दिसते.",
+        semi: "पुस्तकातील 2D चित्रांऐवजी Cone ची उंची (h) आणि तिरकस उंची (l) स्वतः फिरवून पहा.",
+        en: "Rotate models to clearly see height (h), radius (r), and slant height (l) instead of flat drawings.",
+      }),
+    },
+    {
+      step: "2",
+      title: t({
+        mr: "स्लायडरने स्वतः प्रयोग करा",
+        semi: "Sliders ने सूत्र स्वतः तपासा",
+        en: "Experiment Live",
+      }),
+      desc: t({
+        mr: "r किंवा h बदलताच आकृती व सूत्राचे उत्तर लगेच बदलते — त्यामुळे सूत्र पाठ करावे लागत नाही!",
+        semi: "r किंवा h बदलल्यावर आकार आणि उत्तर कसे बदलते ते लगेच दिसते — रट्टा मारायची गरज नाही!",
+        en: "Change r or h and watch the shape and formula answer update live — zero rote memorization.",
+      }),
+    },
+    {
+      step: "3",
+      title: t({
+        mr: "ऑडिओ ऐका व सराव करा",
+        semi: "60s Audio ऐका आणि Quiz सोडवा",
+        en: "Listen & Solve MCQs",
+      }),
+      desc: t({
+        mr: "मराठी व Semi-English ऑडिओ ऐकून बोर्ड पॅटर्न प्रश्न सोडवा आणि परीक्षेत आत्मविश्वास मिळवा.",
+        semi: "सोप्या मराठी/Semi-English ऑडिओनंतर लगेच SSC बोर्ड पॅटर्न MCQs सोडवा.",
+        en: "Hear 60-sec Marathi/English audio guides and practice SSC board-pattern MCQs.",
+      }),
+    },
+  ];
 
   const highlights = [
     {
@@ -138,7 +186,7 @@ export default function LandingPage() {
                     {t(UI_COPY.installApp)}
                   </Button>
                 ) : (
-                  <Link href="/learn/demo" className="w-full sm:w-auto">
+                  <Link href="/learn/demo?from=landing" className="w-full sm:w-auto">
                     <Button size="lg" variant="outline" className="w-full sm:w-auto">
                       {t(UI_COPY.openAppDemo)}
                     </Button>
@@ -147,9 +195,62 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Interactive 3D + Audio Sample Preview (Zero Login Needed) */}
+            {/* Interactive 3D + Inline Sliders + Audio Sample (Zero Login Needed) */}
             <div className="min-w-0 w-full space-y-2.5">
-              <SampleConeStageLoader compact radius={3} height={4} />
+              <SampleConeStageLoader compact radius={radius} height={height} />
+
+              {/* Inline Live Sliders Card — Experiment right on Landing Page! */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-blue-700" />
+                    {t({
+                      mr: "स्लायडर हलवून स्वतः पहा:",
+                      semi: "Sliders हलवून बदल पहा:",
+                      en: "Try Live Sliders:",
+                    })}
+                  </span>
+                  <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-800">
+                    l = {slantHeight.toFixed(1)} cm • V = {volume.toFixed(1)} cm³
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <div className="flex justify-between text-[11px] font-bold text-slate-700">
+                      <span>Radius (r)</span>
+                      <span className="text-orange-600">{radius} cm</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={4.5}
+                      step={0.5}
+                      value={radius}
+                      onChange={(e) => setRadius(Number(e.target.value))}
+                      aria-label="Cone Radius"
+                      className="mt-1 h-2 w-full accent-orange-500 cursor-pointer"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-[11px] font-bold text-slate-700">
+                      <span>Height (h)</span>
+                      <span className="text-emerald-600">{height} cm</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={2}
+                      max={6}
+                      step={0.5}
+                      value={height}
+                      onChange={(e) => setHeight(Number(e.target.value))}
+                      aria-label="Cone Height"
+                      className="mt-1 h-2 w-full accent-emerald-600 cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
 
               {/* Sample Bite-Sized Audio Preview Bar */}
               <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
@@ -170,15 +271,13 @@ export default function LandingPage() {
                       )}
                     </button>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p className="truncate text-xs font-extrabold text-slate-900">
-                          {t({
-                            mr: "ऑडिओ उदाहरण ऐका (शंकू • 0:38)",
-                            semi: "Sample Audio पहा (शंकू • 0:38)",
-                            en: "Preview Audio Guide (Cone • 0:38)",
-                          })}
-                        </p>
-                      </div>
+                      <p className="truncate text-xs font-extrabold text-slate-900">
+                        {t({
+                          mr: "ऑडिओ उदाहरण ऐका (शंकू • 0:38)",
+                          semi: "Sample Audio पहा (शंकू • 0:38)",
+                          en: "Preview Audio Guide (Cone • 0:38)",
+                        })}
+                      </p>
                       <p className="truncate text-[11px] text-slate-500">
                         {audioPlaying
                           ? t({
@@ -195,18 +294,17 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <Link
-                    href="/learn/demo"
+                    href="/learn/demo?from=landing"
                     className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-100"
                   >
                     {t({
-                      mr: "स्लायडर्स पहा →",
-                      semi: "Sliders पहा →",
-                      en: "Sliders →",
+                      mr: "पूर्ण धडा पहा →",
+                      semi: "Full Lesson →",
+                      en: "Full Lesson →",
                     })}
                   </Link>
                 </div>
 
-                {/* Live Audio Progress Track */}
                 <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
                     className="h-full rounded-full bg-blue-600 transition-all duration-300"
@@ -214,6 +312,47 @@ export default function LandingPage() {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How 3D Helps You Study (3-Step Clarity Section) */}
+        <section className="mx-auto max-w-5xl px-4 py-4">
+          <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-xs space-y-4">
+            <div className="space-y-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                {t({
+                  mr: "अभ्यासात कशी मदत होईल?",
+                  semi: "यामुळे अभ्यासात कशी मदत होते?",
+                  en: "How This Helps You Score More",
+                })}
+              </p>
+              <h2 className="text-lg font-extrabold text-slate-900">
+                {t({
+                  mr: "३ सोप्या पायऱ्यांत अवघड गणित पक्के करा",
+                  semi: "3 सोप्या पायऱ्यांत कठीण Chapters सोपे करा",
+                  en: "Understand Tough Chapters in 3 Simple Steps",
+                })}
+              </h2>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {howItHelps.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 space-y-1.5"
+                >
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">
+                    {item.step}
+                  </span>
+                  <h3 className="text-sm font-extrabold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

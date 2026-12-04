@@ -74,9 +74,11 @@ export function AppShell({
               <Link
                 href={backHref}
                 aria-label="Go back"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 notranslate"
+                translate="no"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4" />
+                <span>Back</span>
               </Link>
             ) : (
               <Link href="/home" className="flex items-center gap-2 shrink-0">

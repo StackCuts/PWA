@@ -23,16 +23,30 @@ type DrawerTab = "learn" | "play" | "quiz";
 export default function DemoWorkspacePage() {
   const { t } = useLanguage();
   const { markLessonStarted } = useDemoState();
-
-  useEffect(() => {
-    markLessonStarted();
-  }, [markLessonStarted]);
+  const [backHref, setBackHref] = useState("/books/geometry");
   const [tab, setTab] = useState<DrawerTab>("play");
   const [radius, setRadius] = useState(3);
   const [height, setHeight] = useState(4);
   const [step, setStep] = useState(0);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
+
+  useEffect(() => {
+    markLessonStarted();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const from = params.get("from");
+      if (from === "landing") {
+        setBackHref("/");
+      } else if (from === "home") {
+        setBackHref("/home");
+      } else if (from === "practice") {
+        setBackHref("/practice");
+      }
+    } catch {
+      // Fallback to geometry book
+    }
+  }, [markLessonStarted]);
 
   const slantHeight = Math.sqrt(radius * radius + height * height);
   const volume = (Math.PI * radius * radius * height) / 3;
@@ -75,7 +89,7 @@ export default function DemoWorkspacePage() {
   return (
     <AppShell
       hideBottomNav
-      backHref="/books/geometry"
+      backHref={backHref}
       title={t({
         mr: "महत्त्वमापन • शंकू 3D",
         semi: "Mensuration • Cone 3D",
