@@ -94,8 +94,10 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
      * **Stage 0 (Guest / Not Logged In):** 1-Tap Google Sign-In required before starting the 7-Day Free Trial (prevents browser-clear trial abuse; 1 public 3D demo remains open on `/` for trust).
      * **Stage 1A (Trial Active — Fresh Day 1):** No "Resume" button yet; shows Trial Active banner + **"Start Your First 3D Lesson →"** CTA + 3-step "How it Works" guide.
      * **Stage 1B (Trial Active — Studying):** Shows **"Continue Studying"** Resume card + remaining trial days strip.
-     * **Stage 2 (Trial Expired):** Prominent **Unlock Full Course (₹199/yr)** card + Ambassador coupon info + locked book indicators (1 free demo stays accessible).
+     * **Stage 2 (Trial Expired):** Prominent **Unlock Full Course (₹900/yr, ₹800 with ₹100 coupon)** card + Ambassador coupon info + locked book indicators (1 free demo stays accessible).
      * **Stage 3 (Paid Pro Active):** Zero trial/payment banners; clean **Ganit3D Pro Active** badge, overall syllabus progress, Resume card, and 100% unlocked textbooks.
+   * **Frontend-First Build Note:** Currently building & polishing the entire **Stage 0 (Guest / Not Logged In)** experience across all tabs first (`2027–28` academic year), with zero hardcoded dummy names or developer stage-switcher cards in the UI.
+   * **Dedicated Public Demo (`/demo/`):** Separate from `/learn/demo/` so Landing Page visitors trying `"Full Lesson"` always return straight back to `/` via `< Back`.
    * **Install App Card Rule:** Visible on `/home` only while running inside a browser; automatically disappears once installed (`display: standalone`), while status remains accessible in `/profile`.
 4. **`/books`, `/books/algebra`, `/books/geometry` — Textbook-First Curriculum Flow:**
    * `/books` displays two official-style Maharashtra SSC Textbook Cards: **Mathematics Part - I (Algebra)** (6 chapters) and **Mathematics Part - II (Geometry)** (7 chapters).

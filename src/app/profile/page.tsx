@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import {
+  ArrowRight,
   CheckCircle2,
   Crown,
   Download,
   HardDrive,
   LogOut,
   MapPin,
-  Sliders,
   UserCircle2,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -17,63 +17,91 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
-import { STAGE_LABELS, useDemoState, type UserStage } from "@/lib/demo-state";
+import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-
-const STAGES: UserStage[] = [
-  "guest",
-  "trial_new",
-  "trial_active",
-  "trial_expired",
-  "paid_pro",
-];
 
 export default function ProfilePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, setStage, profile } = useDemoState();
 
-  const displayName =
-    stage === "guest" ? "Guest Student" : profile.name.trim() || "Student";
+  const isGuest = stage === "guest";
+  const displayName = isGuest ? "Guest" : profile.name.trim() || "Student";
 
   return (
     <AppShell title="Profile">
       <div className="space-y-4 p-4">
-        {/* Student Identity Card */}
-        <Card>
-          <CardContent className="flex items-center justify-between gap-3 p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                <UserCircle2 className="h-7 w-7" />
+        {/* Identity / Guest Sign-In Card */}
+        {isGuest ? (
+          <Card className="border-blue-200 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
+            <CardContent className="p-5 space-y-3.5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
+                  <UserCircle2 className="h-7 w-7" />
+                </div>
+                <div>
+                  <h1 className="text-base font-extrabold">
+                    {t({
+                      mr: "तुमचे खाते लॉगिन करा",
+                      semi: "Sign in to Save Progress",
+                      en: "Sign in to Save Progress",
+                    })}
+                  </h1>
+                  <p className="text-xs text-blue-100">
+                    {t({
+                      mr: "७ दिवस मोफत ट्रायल सुरू करा व प्रगती सेव्ह करा.",
+                      semi: "7-Day Free Trial सुरू करा आणि अभ्यास सेव्ह ठेवा.",
+                      en: "Start your 7-Day Free Trial and sync your progress.",
+                    })}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-base font-extrabold text-slate-900">
-                  {displayName}
-                </h1>
-                <p className="flex items-center gap-1 text-xs text-slate-500">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {profile.district} • Class 10th SSC
-                </p>
+              <Link href="/login" className="block">
+                <Button size="default" variant="accent" className="w-full">
+                  {t({
+                    mr: "Google ने लॉगिन करा",
+                    semi: "Login with Google",
+                    en: "Login with Google",
+                  })}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardContent className="flex items-center justify-between gap-3 p-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                  <UserCircle2 className="h-7 w-7" />
+                </div>
+                <div>
+                  <h1 className="text-base font-extrabold text-slate-900">
+                    {displayName}
+                  </h1>
+                  <p className="flex items-center gap-1 text-xs text-slate-500">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {profile.district} • Class 10th SSC
+                  </p>
+                </div>
               </div>
-            </div>
-            {stage === "paid_pro" ? (
-              <Badge variant="success">Pro Active</Badge>
-            ) : stage === "trial_expired" ? (
-              <Badge
-                variant="warning"
-                className="bg-rose-50 text-rose-700 border-rose-200"
-              >
-                Trial Ended
-              </Badge>
-            ) : stage === "guest" ? (
-              <Badge variant="outline">Guest</Badge>
-            ) : (
-              <Badge variant="warning">7-Day Trial</Badge>
-            )}
-          </CardContent>
-        </Card>
+              {stage === "paid_pro" ? (
+                <Badge variant="success">Pro Active</Badge>
+              ) : stage === "trial_expired" ? (
+                <Badge
+                  variant="warning"
+                  className="bg-rose-50 text-rose-700 border-rose-200"
+                >
+                  Trial Ended
+                </Badge>
+              ) : (
+                <Badge variant="warning">7-Day Trial</Badge>
+              )}
+            </CardContent>
+          </Card>
+        )}
 
-        {/* Upgrade Banner (Hidden once Pro is Active) */}
+        {/* Upgrade Banner (Hidden for Pro Active) */}
         {stage !== "paid_pro" && (
           <Card className="border-orange-200 bg-orange-50/70">
             <CardContent className="flex items-center justify-between gap-3 p-4">
@@ -105,7 +133,7 @@ export default function ProfilePage() {
           </Card>
         )}
 
-        {/* Settings */}
+        {/* App Settings */}
         <Card>
           <CardContent className="divide-y divide-slate-100 p-0">
             <div className="flex items-center justify-between p-4">
@@ -160,55 +188,31 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        {/* Internal Preview Mode Switcher (Hidden from Home, accessible here for testing) */}
-        <Card className="border-dashed border-slate-300 bg-white">
-          <CardContent className="p-4 space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
-              <Sliders className="h-4 w-4 text-blue-700" />
-              <span>Preview App Modes (Testing)</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {STAGES.map((st) => {
-                const active = stage === st;
-                return (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setStage(st)}
-                    className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
-                      active
-                        ? "bg-blue-700 text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                    }`}
-                  >
-                    {STAGE_LABELS[st].short}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="text-[11px] text-slate-500">
-              {STAGE_LABELS[stage].desc}
-            </p>
-          </CardContent>
-        </Card>
-
+        {/* Footer Links */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-slate-500">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link href="/" className="font-semibold text-blue-700 hover:underline">
               ← Website Home
             </Link>
-            <Link href="/onboarding" className="font-semibold hover:text-blue-700">
-              Edit Profile
+            <Link href="/about" className="font-semibold hover:text-blue-700">
+              About &amp; Support
             </Link>
+            {!isGuest && (
+              <Link href="/onboarding" className="font-semibold hover:text-blue-700">
+                Edit Profile
+              </Link>
+            )}
           </div>
-          <button
-            type="button"
-            onClick={() => setStage("guest")}
-            className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            Sign Out
-          </button>
+          {!isGuest && (
+            <button
+              type="button"
+              onClick={() => setStage("guest")}
+              className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
+          )}
         </div>
       </div>
     </AppShell>

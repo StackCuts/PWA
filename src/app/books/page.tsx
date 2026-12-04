@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
@@ -20,16 +19,16 @@ export default function BooksPage() {
           </p>
           <h1 className="text-xl font-extrabold text-slate-900">
             {t({
-              mr: "तुमचे पुस्तक निवडा",
-              semi: "इयत्ता १० वी गणित पुस्तके (Select Book)",
-              en: "Select Your Class 10th Textbook",
+              mr: "इयत्ता १० वी गणित पुस्तके",
+              semi: "इयत्ता १० वी गणित पुस्तके",
+              en: "Class 10th Maths Textbooks",
             })}
           </h1>
           <p className="text-xs text-slate-500">
             {t({
-              mr: "गणित भाग १ (बीजगणित) किंवा भाग २ (भूमिती) उघडून प्रकरणे पहा.",
-              semi: "Part I (Algebra) किंवा Part II (Geometry) निवडून Chapters पहा.",
-              en: "Choose Mathematics Part I or Part II to explore 3D chapters.",
+              mr: "गणित भाग १ (बीजगणित) किंवा भाग २ (भूमिती) निवडा.",
+              semi: "Part I (Algebra) किंवा Part II (Geometry) निवडून प्रकरणे पहा.",
+              en: "Choose Mathematics Part I or Part II to explore chapters.",
             })}
           </p>
         </div>
@@ -78,10 +77,18 @@ export default function BooksPage() {
                             en: "Chapters",
                           })}
                         </span>
-                        {hasDemo && (
+                        {hasDemo ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold text-white">
                             <Sparkles className="h-3 w-3" />
                             3D Demo Live
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">
+                            {t({
+                              mr: "लवकरच येत आहे",
+                              semi: "Coming Soon",
+                              en: "Coming Soon",
+                            })}
                           </span>
                         )}
                       </div>
@@ -101,23 +108,23 @@ export default function BooksPage() {
           })}
         </div>
 
-        {/* Helpful Info Card */}
+        {/* Helpful Syllabus & Offline Info Card */}
         <Card className="border-slate-200/80 bg-white">
           <CardContent className="flex items-start gap-3 p-4">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             <div className="space-y-1">
               <p className="text-xs font-bold text-slate-900">
                 {t({
-                  mr: "महाराष्ट्र बोर्ड नवीन अभ्यासक्रम",
-                  semi: "100% Maharashtra SSC Syllabus Aligned",
-                  en: "100% Maharashtra SSC Syllabus Aligned",
+                  mr: "महाराष्ट्र बोर्ड अभ्यासक्रम आणि ऑफलाइन सुविधा",
+                  semi: "Maharashtra SSC Syllabus & Offline Support",
+                  en: "Maharashtra SSC Syllabus & Offline Support",
                 })}
               </p>
               <p className="text-[11px] leading-relaxed text-slate-500">
                 {t({
-                  mr: "कोणतेही प्रकरण ऑफलाइन सेव्ह केल्यास संध्याकाळी इंटरनेटशिवायही 3D मॉडेल्स आणि ऑडिओ चालतात.",
-                  semi: "कोणत्याही chapter वर 'Save Offline' दाबल्यास इंटरनेटशिवायही 3D आणि ऑडिओ चालतो.",
-                  en: "Save individual chapters offline to study with zero internet in the evening.",
+                  mr: "तयार असलेल्या ३D धड्यांवर डाउनलोड (↓) आयकॉन वापरून ते इंटरनेटशिवाय अभ्यासण्यासाठी सेव्ह करता येतात.",
+                  semi: "लाइव्ह असलेल्या 3D धड्यांवरील Download (↓) आयकॉन दाबून तुम्ही ते ऑफलाइन सेव्ह करू शकता.",
+                  en: "Tap the Download (↓) icon on available 3D chapters to save them for offline study.",
                 })}
               </p>
             </div>

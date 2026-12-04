@@ -315,7 +315,7 @@ export const SSC_BOOKS: BookMeta[] = [
         topicsCount: 6,
         sizeMb: "3.2 MB",
         isDemoReady: true,
-        href: "/learn/demo",
+        href: "/learn/demo/",
         accentBg: "bg-orange-50",
         accentText: "text-orange-700",
       },
