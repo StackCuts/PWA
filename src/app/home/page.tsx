@@ -218,9 +218,9 @@ export default function HomePage() {
                 <div className="text-xs">
                   <p className="font-extrabold text-amber-950">
                     {t({
-                      mr: "ट्रायलचे ४ दिवस बाकी आहेत",
-                      semi: "Free Trial चे 4 दिवस बाकी आहेत",
-                      en: "4 Days Left in Free Trial",
+                      mr: "ट्रायलचे ७ दिवस बाकी आहेत",
+                      semi: "Free Trial चे 7 दिवस बाकी आहेत",
+                      en: "7 Days Left in Free Trial",
                     })}
                   </p>
                   <p className="text-[11px] text-amber-800">

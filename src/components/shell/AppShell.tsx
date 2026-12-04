@@ -125,11 +125,7 @@ export function AppShell({
               >
                 <Crown className="h-3.5 w-3.5 text-orange-500 shrink-0" />
                 <span>
-                  {stage === "trial_expired"
-                    ? "Unlock"
-                    : stage === "trial_active"
-                    ? "4d"
-                    : "7d"}
+                  {stage === "trial_expired" ? "Unlock" : "7d"}
                 </span>
               </Link>
             )}

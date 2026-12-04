@@ -25,8 +25,8 @@ interface DemoStateContextValue {
 
 const DemoStateContext = createContext<DemoStateContextValue | null>(null);
 
-const STAGE_KEY = "ganit3d_demo_stage";
-const PROFILE_KEY = "ganit3d_demo_profile";
+const STAGE_KEY = "ganit3d_demo_stage_v2";
+const PROFILE_KEY = "ganit3d_demo_profile_v2";
 
 export const STAGE_LABELS: Record<
   UserStage,
@@ -69,6 +69,10 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      // Clear legacy v1 keys so old cached "trial_active" / sample profiles reset cleanly
+      window.localStorage.removeItem("ganit3d_demo_stage");
+      window.localStorage.removeItem("ganit3d_demo_profile");
+
       const savedStage = window.localStorage.getItem(STAGE_KEY) as UserStage | null;
       if (savedStage && savedStage in STAGE_LABELS) {
         setStageState(savedStage);

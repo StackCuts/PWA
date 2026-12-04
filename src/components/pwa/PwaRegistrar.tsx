@@ -50,9 +50,12 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("appinstalled", onInstalled);
 
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Silent in dev/preview if sw.js is absent
-      });
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {
+          // Silent in dev/preview if sw.js is absent
+        });
     }
 
     return () => {
