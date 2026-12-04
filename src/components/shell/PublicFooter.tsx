@@ -14,9 +14,9 @@ export function PublicFooter() {
             <p className="font-bold text-slate-900">Ganit3D SSC</p>
             <p className="mt-1 text-xs text-slate-500">
               {t({
-                mr: "महाराष्ट्र राज्य माध्यमिक परीक्षा (SSC) इयत्ता १० वी गणित 3D लर्निंग प्लॅटफॉर्म.",
-                semi: "Maharashtra SSC Class 10th साठी Interactive 3D Maths PWA.",
-                en: "Interactive 3D Maths Learning PWA for Maharashtra Class 10th SSC.",
+                mr: "महाराष्ट्र राज्य माध्यमिक परीक्षा (SSC) इयत्ता १० वी गणित 3D लर्निंग अ‍ॅप.",
+                semi: "Maharashtra SSC Class 10th साठी Interactive 3D Maths Learning App.",
+                en: "Interactive 3D Maths Learning App for Maharashtra Class 10th SSC.",
               })}
             </p>
           </div>

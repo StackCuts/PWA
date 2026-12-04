@@ -1,13 +1,16 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Download,
-  Languages,
+  Pause,
+  Play,
   ShieldCheck,
-  Smartphone,
+  Volume2,
   WifiOff,
 } from "lucide-react";
 import { PublicHeader } from "@/components/shell/PublicHeader";
@@ -22,58 +25,74 @@ import { UI_COPY, useLanguage } from "@/lib/i18n";
 export default function LandingPage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audioProgress, setAudioProgress] = useState(18);
+
+  useEffect(() => {
+    if (!audioPlaying) return;
+    const id = window.setInterval(() => {
+      setAudioProgress((prev) => {
+        if (prev >= 100) {
+          setAudioPlaying(false);
+          return 0;
+        }
+        return prev + 4;
+      });
+    }, 350);
+    return () => window.clearInterval(id);
+  }, [audioPlaying]);
 
   const highlights = [
     {
+      icon: BookOpen,
+      title: t({
+        mr: "Algebra + Geometry पूर्ण अभ्यास",
+        semi: "Algebra + Geometry (दोन्ही पुस्तके)",
+        en: "Complete Algebra & Geometry",
+      }),
+      desc: t({
+        mr: "इयत्ता १० वी SSC बोर्डाच्या दोन्ही पुस्तकांतील कठीण संकल्पना 3D मध्ये पहा.",
+        semi: "10th SSC बोर्डाच्या दोन्ही पुस्तकांतील कठीण Chapters 3D मध्ये पहा.",
+        en: "Interactive 3D lessons aligned with both Maharashtra SSC Maths books.",
+      }),
+    },
+    {
+      icon: Volume2,
+      title: t({
+        mr: "सोपा मराठी व Semi-English ऑडिओ",
+        semi: "60-सेकंद मराठी / Semi-English Audio",
+        en: "Bite-Sized Marathi & English Audio",
+      }),
+      desc: t({
+        mr: "लांब कंटाळवाण्या व्हिडिओऐवजी प्रत्येक आकृतीसोबत छोटे व स्पष्ट ऑडिओ स्पष्टीकरण.",
+        semi: "प्रत्येक 3D स्टेपसोबत मराठी, Semi-English किंवा English मध्ये सोपे स्पष्टीकरण.",
+        en: "Clear 30–60 second audio guides paired directly with each 3D model.",
+      }),
+    },
+    {
       icon: WifiOff,
       title: t({
-        mr: "ऑफलाइन चालते",
-        semi: "Offline चालते",
-        en: "Works Offline",
+        mr: "इंटरनेटशिवायही अभ्यास (Offline)",
+        semi: "Offline चालते — इंटरनेटची चिंता नाही",
+        en: "Works Without Internet",
       }),
       desc: t({
-        mr: "एकदा चॅप्टर सेव्ह केल्यावर इंटरनेटशिवाय संध्याकाळी अभ्यास करा.",
-        semi: "एकदा Chapter डाउनलोड केला की इंटरनेटशिवाय अभ्यास करा.",
-        en: "Download chapters once and study anytime without internet.",
-      }),
-    },
-    {
-      icon: Languages,
-      title: t({
-        mr: "मराठी + Semi-English",
-        semi: "मराठी + Semi-English + EN",
-        en: "Marathi + Semi-English + EN",
-      }),
-      desc: t({
-        mr: "एका क्लिकमध्ये भाषा बदला — सोप्या मराठीत गणितीय संकल्पना समजा.",
-        semi: "एका क्लिकमध्ये भाषा बदला — English terms सोबत मराठीत स्पष्टीकरण.",
-        en: "1-tap toggle tailored for Maharashtra Marathi & Semi-English medium.",
-      }),
-    },
-    {
-      icon: Smartphone,
-      title: t({
-        mr: "हलके ॲप (PWA)",
-        semi: "असली App सारखे PWA",
-        en: "App-Like PWA",
-      }),
-      desc: t({
-        mr: "Play Store शिवाय थेट ब्राउझरमधून होम स्क्रीनवर इन्स्टॉल करा.",
-        semi: "Play Store शिवाय थेट Chrome मधून फोनवर इन्स्टॉल करा.",
-        en: "Install straight from Chrome to your home screen in seconds.",
+        mr: "एकदा चॅप्टर सेव्ह केल्यावर संध्याकाळी नेटवर्क नसतानाही अखंड अभ्यास करा.",
+        semi: "एकदा Chapter सेव्ह केला की गावात किंवा संध्याकाळी नेटवर्कशिवायही शिका.",
+        en: "Save chapters once and study smoothly anytime with zero internet.",
       }),
     },
     {
       icon: ShieldCheck,
       title: t({
-        mr: "पालकांचा विश्वास",
+        mr: "जाहिरातमुक्त व थेट फोनवर इन्स्टॉल",
         semi: "100% सुरक्षित व जाहिरातमुक्त",
-        en: "Ad-Free & Parent Safe",
+        en: "Ad-Free & Instant Phone Install",
       }),
       desc: t({
-        mr: "कोणत्याही जाहिराती नाहीत; फक्त इयत्ता १० वी SSC गणितावर लक्ष.",
-        semi: "कोणत्याही जाहिराती नाहीत — फक्त 10th SSC Maths अभ्यासासाठी.",
-        en: "Zero ads or distractions, focused purely on Class 10th SSC Maths.",
+        mr: "कोणत्याही जाहिराती नाहीत; थेट Chrome मधून होम स्क्रीनवर सुरक्षित ॲप जोडा.",
+        semi: "कोणत्याही जाहिराती नाहीत — फक्त अभ्यासावर लक्ष, थेट Chrome मधून Install.",
+        en: "Zero ads or distractions; installs directly on your home screen.",
       }),
     },
   ];
@@ -84,9 +103,9 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="mx-auto max-w-5xl px-4 pt-6 pb-10 sm:pt-10">
+        <section className="mx-auto max-w-5xl px-4 pt-5 pb-8 sm:pt-10">
           <div className="grid min-w-0 items-center gap-6 lg:grid-cols-2">
-            <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-3.5">
               <Badge variant="default" className="px-3 py-1 text-xs">
                 {t(UI_COPY.heroBadge)}
               </Badge>
@@ -99,6 +118,7 @@ export default function LandingPage() {
                 {t(UI_COPY.heroSubtitle)}
               </p>
 
+              {/* Clean 2-Button Hero CTA Row */}
               <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
                 <Link href="/login" className="w-full sm:w-auto">
                   <Button size="lg" variant="accent" className="w-full sm:w-auto">
@@ -107,36 +127,93 @@ export default function LandingPage() {
                   </Button>
                 </Link>
 
-                <Link href="/home" className="w-full sm:w-auto">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                    {t(UI_COPY.openAppDemo)}
-                  </Button>
-                </Link>
-
-                {!isStandalone && (
+                {!isStandalone ? (
                   <Button
                     size="lg"
-                    variant="secondary"
+                    variant="outline"
                     onClick={() => void promptInstall()}
                     className="w-full sm:w-auto"
                   >
                     <Download className="h-4 w-4" />
                     {t(UI_COPY.installApp)}
                   </Button>
+                ) : (
+                  <Link href="/learn/demo" className="w-full sm:w-auto">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                      {t(UI_COPY.openAppDemo)}
+                    </Button>
+                  </Link>
                 )}
               </div>
             </div>
 
-            {/* Interactive 3D Hero Preview */}
-            <div className="min-w-0 w-full space-y-2">
+            {/* Interactive 3D + Audio Sample Preview (Zero Login Needed) */}
+            <div className="min-w-0 w-full space-y-2.5">
               <SampleConeStageLoader compact radius={3} height={4} />
-              <p className="text-center text-xs font-medium text-slate-500">
-                {t({
-                  mr: "वरचा 3D शंकू फिरवून पहा व Real-Life बटण दाबून तपासा!",
-                  semi: "वरचा 3D Cone फिरवून पहा आणि Real-Life बटण वापरून पहा!",
-                  en: "Live interactive preview — drag to rotate & toggle Real-Life mode!",
-                })}
-              </p>
+
+              {/* Sample Bite-Sized Audio Preview Bar */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setAudioPlaying((v) => !v)}
+                      aria-label={
+                        audioPlaying ? "Pause sample audio" : "Play sample audio"
+                      }
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white shadow-xs transition active:scale-95 cursor-pointer"
+                    >
+                      {audioPlaying ? (
+                        <Pause className="h-4 w-4" />
+                      ) : (
+                        <Play className="h-4 w-4 fill-current ml-0.5" />
+                      )}
+                    </button>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <p className="truncate text-xs font-extrabold text-slate-900">
+                          {t({
+                            mr: "ऑडिओ उदाहरण ऐका (शंकू • 0:38)",
+                            semi: "Sample Audio पहा (शंकू • 0:38)",
+                            en: "Preview Audio Guide (Cone • 0:38)",
+                          })}
+                        </p>
+                      </div>
+                      <p className="truncate text-[11px] text-slate-500">
+                        {audioPlaying
+                          ? t({
+                              mr: "“शंकूचा पाया वर्तुळाकार (r) व उंची (h) असते...”",
+                              semi: "“हा Cone आहे — याची Radius r आणि Height h पहा...”",
+                              en: "“Notice how circular base radius r & height h form the cone...”",
+                            })
+                          : t({
+                              mr: "लॉगिनशिवाय Play दाबून ऑडिओ कसा दिसेल ते पहा",
+                              semi: "प्रत्येक 3D आकृतीसोबत असे Audio स्पष्टीकरण मिळेल",
+                              en: "Tap Play to preview how audio guides look inside lessons",
+                            })}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/learn/demo"
+                    className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-100"
+                  >
+                    {t({
+                      mr: "स्लायडर्स पहा →",
+                      semi: "Sliders पहा →",
+                      en: "Sliders →",
+                    })}
+                  </Link>
+                </div>
+
+                {/* Live Audio Progress Track */}
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                    style={{ width: `${audioProgress}%` }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -204,17 +281,14 @@ export default function LandingPage() {
                 </ul>
               </div>
               <div className="flex shrink-0 flex-col gap-2">
-                <Link href="/learn/demo">
+                <Link href="/login">
                   <Button
                     size="lg"
                     variant="accent"
                     className="w-full sm:w-auto"
                   >
-                    {t({
-                      mr: "सॅम्पल 3D धडा पहा",
-                      semi: "Sample 3D Lesson पहा",
-                      en: "Try Sample 3D Lesson",
-                    })}
+                    {t(UI_COPY.startFreeTrial)}
+                    <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link

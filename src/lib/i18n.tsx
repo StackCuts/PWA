@@ -72,14 +72,14 @@ export const UI_COPY = {
     en: "Maharashtra Board Class 10th (SSC)",
   },
   heroTitle: {
-    mr: "दहावीचे गणित आता रट्टा नाही — 3D मध्ये फिरवून पहा व समजा!",
-    semi: "10th SSC Maths आता रट्टा नाही — 3D मध्ये फिरवून पहा आणि समजा!",
-    en: "Master 10th SSC Maths Visually — Rotate, Slide & Understand in 3D!",
+    mr: "इयत्ता १० वी गणित आता 3D मध्ये पहा, अनुभवा आणि पक्के समजा!",
+    semi: "10th SSC Maths आता 3D मध्ये पहा आणि सहज समजा!",
+    en: "See, Rotate & Master 10th SSC Maths in Interactive 3D",
   },
   heroSubtitle: {
-    mr: "इंटरनेट नसतानाही चालणारे अतिशय हलके 3D ॲप. मराठी, Semi-English आणि English मध्ये उपलब्ध.",
-    semi: "ऑफलाइन चालणारे ultra-lightweight 3D PWA App. Marathi, Semi-English आणि English मध्ये सोपे स्पष्टीकरण.",
-    en: "Ultra-lightweight offline-ready 3D learning PWA built for Maharashtra Class 10th students.",
+    mr: "महाराष्ट्र बोर्ड (Algebra व Geometry) चे अवघड प्रश्न आणि सूत्रे सोप्या मराठी ऑडिओसह — इंटरनेटशिवायही अभ्यास करा.",
+    semi: "Algebra आणि Geometry चे कठीण concepts आता 3D मॉडेल्स आणि 60-सेकंद Audio सह — ऑफलाइनही चालते.",
+    en: "Master Maharashtra SSC Algebra & Geometry with interactive 3D models and 60-sec audio — works even offline.",
   },
   startFreeTrial: {
     mr: "७ दिवस मोफत सुरू करा",
@@ -87,9 +87,9 @@ export const UI_COPY = {
     en: "Start 7-Day Free Trial",
   },
   openAppDemo: {
-    mr: "ॲप लेआउट पहा",
-    semi: "App Layout पहा",
-    en: "Preview App Layout",
+    mr: "संपूर्ण 3D डेमो पहा",
+    semi: "Full 3D Demo पहा",
+    en: "Try Full 3D Demo",
   },
   installApp: {
     mr: "फोनवर ॲप इन्स्टॉल करा",
