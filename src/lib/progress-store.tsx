@@ -16,6 +16,10 @@ export type LiveModuleId =
   | "sim-m2"
   | "sim-m3"
   | "sim-m4"
+  | "pyth-m1"
+  | "pyth-m2"
+  | "pyth-m3"
+  | "pyth-m4"
   | "trig-m1"
   | "trig-m2"
   | "trig-m3"
@@ -25,15 +29,20 @@ export type LiveModuleId =
   | "mens-m3"
   | "mens-m4";
 
-export type LiveChapterId = "similarity" | "trigonometry" | "mensuration";
+export type LiveChapterId =
+  | "similarity"
+  | "pythagoras"
+  | "trigonometry"
+  | "mensuration";
 
 const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
+  pythagoras: ["pyth-m1", "pyth-m2", "pyth-m3", "pyth-m4"],
   trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 12;
+export const LIVE_MODULES_TOTAL = 16;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -79,6 +88,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
   quizResults: {},
   savedOffline: {
     similarity: true,
+    pythagoras: true,
     trigonometry: true,
     mensuration: true,
   },
@@ -165,6 +175,7 @@ function readStoredSnapshot(): ProgressSnapshot {
       quizResults: parsed.quizResults ?? {},
       savedOffline: {
         similarity: true,
+        pythagoras: true,
         trigonometry: true,
         mensuration: true,
         ...(parsed.savedOffline ?? {}),
@@ -400,6 +411,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const simCompleted = CHAPTER_MODULES_MAP.similarity.filter(
       (id) => state.completedModules[id]
     ).length;
+    const pythCompleted = CHAPTER_MODULES_MAP.pythagoras.filter(
+      (id) => state.completedModules[id]
+    ).length;
     const trigCompleted = CHAPTER_MODULES_MAP.trigonometry.filter(
       (id) => state.completedModules[id]
     ).length;
@@ -407,6 +421,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       (id) => state.completedModules[id]
     ).length;
     const simStats = state.chapterGameStats.similarity;
+    const pythStats = state.chapterGameStats.pythagoras;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
     const bestCombo = Math.max(
@@ -463,6 +478,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Ch. 1 modules or score 80+ in Sprint",
         },
         unlocked: simCompleted === 4 || (simStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "pyth-master",
+        emoji: "📏",
+        title: {
+          mr: "पायथागोरस मास्टर",
+          semi: "Pythagoras Master",
+          en: "Pythagoras Master",
+        },
+        desc: {
+          mr: "Ch. 2 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Ch. 2 modules or score 80+ pts",
+          en: "Complete all 4 Ch. 2 modules or score 80+ in Sprint",
+        },
+        unlocked: pythCompleted === 4 || (pythStats?.bestScore ?? 0) >= 80,
       },
       {
         id: "trig-master",

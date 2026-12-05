@@ -43,9 +43,11 @@ export default function HomePage() {
     chapterGameStats,
   } = useProgress();
   const ch1Sum = getChapterSummary("similarity");
+  const ch2Sum = getChapterSummary("pythagoras");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
+  const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
   const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
@@ -450,6 +452,47 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
+
+        {/* LIVE CHAPTER 2 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/pythagoras/" className="block">
+          <Card className="border-2 border-teal-500/35 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-800 font-extrabold text-sm">
+                  02
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण २: पायथागोरस (नवीन!)",
+                        semi: "Ch. 2: Pythagoras (NEW)",
+                        en: "Ch. 2: Pythagoras (NEW)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch2Best > 0
+                        ? `Best: ${ch2Best} pts`
+                        : ch2Sum.completedCount > 0
+                          ? `${ch2Sum.completedCount}/4 Done (${ch2Sum.percent}%)`
+                          : "1 Module + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D त्रिकुट चौरस, 30-60-90, सरावसंच 2.1 व चॅलेंज",
+                      semi: "3D Squares Proof, Triplets, Special ∠s & Challenge",
+                      en: "3D Squares Proof, Triplets, Set 2.1 & Game Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 2 Pythagoras">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 1 HIGHLIGHT CARD */}
         <Link href="/books/geometry/similarity/" className="block">

@@ -19,6 +19,7 @@ export default function PracticePage() {
   const trigGame = chapterGameStats.trigonometry;
   const mensGame = chapterGameStats.mensuration;
   const simGame = chapterGameStats.similarity;
+  const pythGame = chapterGameStats.pythagoras;
 
   return (
     <AppShell title="Practice">
@@ -63,6 +64,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "geometry") && (
+          <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-teal-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 2 Pythagoras
+                  </span>
+                </div>
+                <Badge variant="success">1 Module + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "त्रिकुटे, 30°-60°-90°, 45°-45°-90°, सरावसंच 2.1 व प्रकरण २ गेम.",
+                  semi: "Triplets, 30-60-90, 45-45-90, Set 2.1 + Ch. 2 Game.",
+                  en: "Pythagorean Triplets, Special Triangles (2.1) + Ch. 2 Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/pythagoras/triplets-special/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 2.1",
+                      semi: "Set 2.1 (M1)",
+                      en: "Set 2.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/pythagoras/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-teal-700" />
+                    {pythGame?.bestScore
+                      ? `Game (${pythGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-white shadow-xs">
