@@ -475,14 +475,14 @@ export default function HomePage() {
                         ? `Best: ${ch2Best} pts`
                         : ch2Sum.completedCount > 0
                           ? `${ch2Sum.completedCount}/4 Done (${ch2Sum.percent}%)`
-                          : "1 Module + Game"}
+                          : "2 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "३D त्रिकुट चौरस, 30-60-90, सरावसंच 2.1 व चॅलेंज",
-                      semi: "3D Squares Proof, Triplets, Special ∠s & Challenge",
-                      en: "3D Squares Proof, Triplets, Set 2.1 & Game Arena",
+                      mr: "३D त्रिकुट चौरस, भूमितीमध्य व पायथागोरस सिद्धता",
+                      semi: "Triplets, Geometric Mean, Pythagoras Proofs & 2.1",
+                      en: "3D Squares, Geometric Mean, Proofs & Set 2.1",
                     })}
                   </p>
                 </div>

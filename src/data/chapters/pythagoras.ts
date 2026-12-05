@@ -120,8 +120,8 @@ export const PYTHAGORAS_MODULES: PythagorasModuleMeta[] = [
       en: "Right-Triangle Similarity, Geometric Mean & Proofs",
     },
     pagesRef: "Pages 33–39",
-    isReady: false,
-    href: "/books/geometry/pythagoras/",
+    isReady: true,
+    href: "/books/geometry/pythagoras/geometric-mean/",
   },
   {
     id: "apollonius",

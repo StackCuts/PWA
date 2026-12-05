@@ -75,13 +75,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 2 Pythagoras
                   </span>
                 </div>
-                <Badge variant="success">1 Module + Game</Badge>
+                <Badge variant="success">2 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "त्रिकुटे, 30°-60°-90°, 45°-45°-90°, सरावसंच 2.1 व प्रकरण २ गेम.",
-                  semi: "Triplets, 30-60-90, 45-45-90, Set 2.1 + Ch. 2 Game.",
-                  en: "Pythagorean Triplets, Special Triangles (2.1) + Ch. 2 Game.",
+                  mr: "त्रिकुटे, 30°-60°-90°, भूमितीमध्य, सिद्धता व सरावसंच 2.1 पूर्ण + गेम.",
+                  semi: "Triplets, Special ∠s, Geometric Mean, Proofs (Set 2.1) + Ch. 2 Game.",
+                  en: "Complete Practice Set 2.1 (Triplets, Geometric Mean & Proofs) + Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -92,6 +92,15 @@ export default function PracticePage() {
                       mr: "सरावसंच 2.1",
                       semi: "Set 2.1 (M1)",
                       en: "Set 2.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/pythagoras/geometric-mean/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "भूमितीमध्य व सिद्धता",
+                      semi: "Geom. Mean (M2)",
+                      en: "Geom. Mean (M2)",
                     })}
                   </Button>
                 </Link>

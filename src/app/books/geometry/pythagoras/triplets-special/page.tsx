@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -12,7 +13,6 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -731,14 +731,14 @@ export default function PythagorasTripletsSpecialPage() {
               {t({ mr: "प्रकरण २ हब", semi: "Ch. 2 Hub", en: "Ch. 2 Hub" })}
             </Button>
           </Link>
-          <Link href="/books/geometry/pythagoras/#challenge">
+          <Link href="/books/geometry/pythagoras/geometric-mean/">
             <Button className="w-full bg-teal-700 hover:bg-teal-800 text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
               {t({
-                mr: "प्रकरण २ गेम चॅलेंज",
-                semi: "Play Ch. 2 Game",
-                en: "Play Ch. 2 Game",
+                mr: "पुढे: मॉड्यूल २ →",
+                semi: "Next: Module 2 →",
+                en: "Next: Module 2 →",
               })}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
         </div>
