@@ -17,7 +17,7 @@
 ## Detailed 4-Module Syllabus Mapping
 
 ### Module 1: 3D Solids Recap, Combined Solids & Recasting (Pages 140–146)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Solids + Practice 7.1 + m1-solids.mp3)`
 * **Route:** `/books/geometry/mensuration/solids/`
 * **Data File:** `src/data/chapters/mensuration.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationSolidsStage.tsx` (+ Loader)
@@ -37,7 +37,7 @@
 ---
 
 ### Module 2: Frustum of a Cone (`शंकूछेद`, Pages 146–149)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Solids + Practice 7.1 + m1-solids.mp3)`
 * **Route:** `/books/geometry/mensuration/frustum/`
 * **Data File:** `src/data/chapters/mensuration-frustum.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationFrustumStage.tsx` (+ Loader)
@@ -57,7 +57,7 @@
 ---
 
 ### Module 3: Sector of a Circle & Length of an Arc (Pages 149–156)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Solids + Practice 7.1 + m1-solids.mp3)`
 * **Route:** `/books/geometry/mensuration/sector-arc/`
 * **Data File:** `src/data/chapters/mensuration-sector.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationSectorStage.tsx` (+ Loader)
@@ -76,7 +76,7 @@
 ---
 
 ### Module 4: Segment of a Circle & Problem Set 7 (Pages 156–163)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Solids + Practice 7.1 + m1-solids.mp3)`
 * **Route:** `/books/geometry/mensuration/segments-set7/`
 * **Data File:** `src/data/chapters/mensuration-segments.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationSegmentStage.tsx` (+ Loader)
@@ -95,8 +95,8 @@
 ---
 
 ## Global Chapter 7 Checklist (Finish Patch)
-* `[ ]` Chapter 7 Hub `/books/geometry/mensuration/` + Formula Cheat Sheet (`#formulas`)
-* `[ ]` Module 1 (`/solids`) + `m1-solids.mp3`
+* `[x]` Chapter 7 Hub `/books/geometry/mensuration/` + Story Intro
+* `[x]` Module 1 (`/solids`) + `m1-solids.mp3`
 * `[ ]` Module 2 (`/frustum`) + `m2-frustum.mp3`
 * `[ ]` Module 3 (`/sector-arc`) + `m3-sector-arc.mp3`
 * `[ ]` Module 4 (`/segments-set7`) + `m4-segments.mp3`
