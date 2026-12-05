@@ -430,6 +430,39 @@ export const SIMILARITY_P13_PROBLEMS: TestsProblem[] = [
     answerLatex: "\\text{Yes, } \\triangle XYZ \\sim \\triangle LMN \\text{ (AA test)}",
   },
   {
+    id: "ex-13-2",
+    code: "Ex. 2 (SAS)",
+    category: "examples",
+    marks: 2,
+    presetMode: "sas",
+    presetScale: 2.0,
+    prompt: {
+      mr: "उदा. (2) पान 19 (Fig. 1.51): △PMN व △UVW मध्ये PM=6, MN=10, UV=3, VW=5 आणि ∠M ≅ ∠V तर हे त्रिकोण कोणत्या कसोटीने समरूप आहेत?",
+      semi: "Solved Ex. 2 (Page 19): PM=6, MN=10, UV=3, VW=5, ∠M≅∠V → Which test proves similarity?",
+      en: "Are triangles in Fig. 1.51 similar (PM=6, MN=10, UV=3, VW=5, ∠M ≅ ∠V)? If yes, by which test?",
+    },
+    statementLatex: "\\frac{PM}{UV} = \\frac{6}{3} = 2,\\; \\frac{MN}{VW} = \\frac{10}{5} = 2,\\; \\angle M \\cong \\angle V",
+    steps: [
+      {
+        hint: {
+          mr: "पायरी १: संगत बाजूंचे गुणोत्तर समान (2/1) आहे आणि त्या दोन बाजूंनी समाविष्ट केलेला कोन ∠M ≅ ∠V आहे.",
+          semi: "Step 1: Two side pairs share ratio 2:1 AND included angle ∠M ≅ ∠V!",
+          en: "Two pairs of sides have ratio 2:1 and included angles ∠M ≅ ∠V.",
+        },
+        latex: "\\frac{PM}{UV} = \\frac{MN}{VW} = \\frac{2}{1} \\;\\text{ and }\\; \\angle M \\cong \\angle V",
+      },
+      {
+        hint: {
+          mr: "पायरी २: बाकोबा (SAS) कसोटीनुसार △PMN ~ △UVW!",
+          semi: "Step 2: By SAS Test of similarity, △PMN ~ △UVW!",
+          en: "By SAS test of similarity, △PMN ~ △UVW.",
+        },
+        latex: "\\triangle PMN \\sim \\triangle UVW \\;(\\text{SAS test})",
+      },
+    ],
+    answerLatex: "\\triangle PMN \\sim \\triangle UVW \\;\\text{(SAS Test)}",
+  },
+  {
     id: "ex-13-3",
     code: "Ex. 3 (Trap!)",
     category: "examples",

@@ -146,7 +146,7 @@ export default function SimilarityHubPage() {
         </section>
 
         {/* Chapter 1 Gamification Arena (Built-in from Day 1!) */}
-        <ChapterGameArena deck={CH1_GAME_DECK} accent="purple" />
+        <ChapterGameArena deck={CH1_GAME_DECK} accent="emerald" />
 
         {/* One-Page Board Revision Formula Cheat Sheet */}
         <section id="formulas" className="space-y-2">

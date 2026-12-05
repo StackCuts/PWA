@@ -44,7 +44,7 @@ function LabelSprite({
       ctx.font = "bold 24px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(text, 112, 35);
+      ctx.fillText(text, 112, 35, 196);
     }
     const tex = new THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;

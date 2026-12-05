@@ -41,7 +41,7 @@ function LabelSprite({
       ctx.font = "bold 24px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(text, 108, 35);
+      ctx.fillText(text, 108, 35, 190);
     }
     const tex = new THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;
@@ -144,7 +144,7 @@ function TestsScene({
           <LabelSprite
             text="Base △ (1×)"
             bgColor="#047857"
-            position={[w1 / 2, h1 + 0.22, 0.1]}
+            position={[w1 / 2, -0.19, 0.1]}
           />
         </group>
 
@@ -179,7 +179,7 @@ function TestsScene({
                 : `Scaled (${k.toFixed(1)}×)`
             }
             bgColor={mode === "trap" ? "#be123c" : "#0369a1"}
-            position={[w2 / 2, (mode === "trap" ? h2 * 0.72 : h2) + 0.22, 0.1]}
+            position={[w2 / 2, -0.19, 0.1]}
           />
         </group>
       </group>
@@ -187,7 +187,7 @@ function TestsScene({
       <OrbitControls
         ref={controlsRef}
         makeDefault
-        target={[0, 0.55, 0]}
+        target={[0, 0.62, 0]}
         enableDamping
         dampingFactor={0.08}
         minDistance={2.4}
@@ -216,7 +216,7 @@ export function SimilarityTestsStage({
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
-        camera={{ position: [0, 0.95, 4.15], fov: 44 }}
+        camera={{ position: [0, 0.9, 4.35], fov: 44 }}
       >
         <TestsScene mode={mode} scale={scale} controlsRef={controlsRef} />
       </Canvas>

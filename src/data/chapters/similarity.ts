@@ -554,6 +554,42 @@ export const SIMILARITY_P11_PROBLEMS: SimilarityAreaProblem[] = [
     answerLatex: "\\frac{3}{5} \\;\\text{ and }\\; \\frac{3}{2}",
   },
   {
+    id: "ex-11-3",
+    code: "Ex. 3 (∥ Pairs)",
+    category: "examples",
+    marks: 3,
+    presetMode: "parallel-equal",
+    presetB1: 8,
+    presetH1: 5,
+    presetB2: 8,
+    presetH2: 5,
+    prompt: {
+      mr: "उदा. (3) पान 4 (Fig. 1.11): □ABCD समांतरभुज चौकोन असून P हा BC वरील बिंदू आहे. समान क्षेत्रफळ असलेल्या त्रिकोणांच्या दोन जोड्या लिहा.",
+      semi: "Solved Ex. 3 (Page 4): Parallelogram ABCD, P on BC → Find 2 pairs of equal-area triangles.",
+      en: "□ABCD is a parallelogram; P is any point on BC. Find two pairs of triangles with equal areas.",
+    },
+    statementLatex: "\\square ABCD \\text{ is parallelogram } \\implies AD \\parallel BC,\\; AB \\parallel DC",
+    steps: [
+      {
+        hint: {
+          mr: "पायरी १: △ABC व △BDC हे BC || AD या दोन समांतर रेषांमधील असून त्यांचा पाया BC समान आहे ⇒ A(△ABC) = A(△BDC).",
+          semi: "Step 1: △ABC व △BDC चा Common base BC असून समांतर रेषांमुळे उंची समान ⇒ A(△ABC) = A(△BDC).",
+          en: "In △ABC & △BDC between AD || BC: common base BC & equal height ⇒ A(△ABC) = A(△BDC).",
+        },
+        latex: "A(\\triangle ABC) = A(\\triangle BDC) \\;(\\text{Common base } BC,\\; AD \\parallel BC)",
+      },
+      {
+        hint: {
+          mr: "पायरी २: तसेच △ABC व △ABD यांचा पाया AB समान व AB || DC मध्ये उंची समान ⇒ A(△ABC) = A(△ABD)!",
+          semi: "Step 2: Common base AB व AB || DC मध्ये ⇒ A(△ABC) = A(△ABD)!",
+          en: "Similarly, △ABC & △ABD share base AB between AB || DC ⇒ A(△ABC) = A(△ABD).",
+        },
+        latex: "A(\\triangle ABC) = A(\\triangle ABD) \\;(\\text{Common base } AB,\\; AB \\parallel DC)",
+      },
+    ],
+    answerLatex: "A(\\triangle ABC)=A(\\triangle BDC) \\;\\&\\; A(\\triangle ABC)=A(\\triangle ABD)",
+  },
+  {
     id: "ex-11-4",
     code: "Ex. 4 (AC=16)",
     category: "examples",

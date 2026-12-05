@@ -107,7 +107,7 @@ export function ChapterGameArena({
   accent = "purple",
 }: {
   deck: ChapterGameDeck;
-  accent?: "purple" | "orange";
+  accent?: "purple" | "orange" | "emerald";
 }) {
   const { t } = useLanguage();
   const { chapterGameStats, recordChapterGameResult } = useProgress();
@@ -283,12 +283,16 @@ export function ChapterGameArena({
   const accentCardClass =
     accent === "orange"
       ? "border-orange-300/80 bg-gradient-to-br from-orange-50 via-white to-amber-50/70"
-      : "border-purple-300/80 bg-gradient-to-br from-purple-50 via-white to-indigo-50/70";
+      : accent === "emerald"
+        ? "border-emerald-300/80 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70"
+        : "border-purple-300/80 bg-gradient-to-br from-purple-50 via-white to-indigo-50/70";
 
   const accentBadgeBg =
     accent === "orange"
       ? "bg-orange-100 text-orange-800"
-      : "bg-purple-100 text-purple-800";
+      : accent === "emerald"
+        ? "bg-emerald-100 text-emerald-800"
+        : "bg-purple-100 text-purple-800";
 
   const currentCard = sprintCardsOrder[cardIdx];
   const comboMultiplier = combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
