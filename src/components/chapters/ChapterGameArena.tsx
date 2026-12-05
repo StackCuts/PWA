@@ -654,7 +654,7 @@ export function ChapterGameArena({
                         disabled={isMatched}
                         onClick={() => setSelectedLeftId(pair.id)}
                         className={cn(
-                          "flex min-h-12 w-full items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold transition cursor-pointer text-center",
+                          "flex min-h-12 w-full items-center justify-center overflow-x-auto max-w-full rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer text-center",
                           isMatched &&
                             "border-emerald-400 bg-emerald-50 text-emerald-800 opacity-75",
                           !isMatched &&
@@ -687,7 +687,7 @@ export function ChapterGameArena({
                         disabled={isMatched}
                         onClick={() => handleMatchRightTap(pair.id)}
                         className={cn(
-                          "flex min-h-12 w-full items-center justify-center rounded-xl border px-2 py-1.5 text-xs font-bold transition cursor-pointer text-center",
+                          "flex min-h-12 w-full items-center justify-center overflow-x-auto max-w-full rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer text-center",
                           isMatched &&
                             "border-emerald-400 bg-emerald-50 text-emerald-800 opacity-75",
                           !isMatched &&

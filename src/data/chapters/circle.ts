@@ -20,14 +20,14 @@ export const CIRCLE_STORY_SLIDES: {
   {
     id: "wheel-tangent",
     badge: {
-      mr: "पान ५० • स्पर्शिका-त्रिज्या",
-      semi: "Story 1 • Tangent = 90°",
-      en: "Story 1 • Real-Life Tangents",
+      mr: "पान ५० • स्पर्शिका ⊥ त्रिज्या = 90°",
+      semi: "Story 1 • Tangent ⊥ Radius = 90°",
+      en: "Story 1 • Tangent ⊥ Radius = 90°",
     },
     title: {
-      mr: "पावसाळ्यातील चाकाचे पाणी स्पर्शिकेप्रमाणे का उडते?",
-      semi: "Why Water Splashes Off a Wheel Along a Tangent!",
-      en: "Motorbike Wheel Splashes & Fireworks Sparks!",
+      mr: "पावसाळ्यातील चाकाचे पाणी व ठिणग्या स्पर्शिकेप्रमाणे का उडतात?",
+      semi: "Wheel Water Splashes & Fireworks Along a Tangent!",
+      en: "Motorbike Wheel Splashes & Fireworks Along Tangents!",
     },
     body: {
       mr: "वर्तुळाच्या कोणत्याही बिंदूवर जाणारी स्पर्शिका (Tangent) त्रिज्येला नेहमी 90° लंब असते! तसेच बाहेरील बिंदूपासून काढलेले दोन्ही स्पर्शिकाखंड DP = DQ समान असतात.",
@@ -43,14 +43,14 @@ export const CIRCLE_STORY_SLIDES: {
       en: "Story 2 • Touching Circles",
     },
     title: {
-      mr: "घड्याळाची दोन चाके — बाह्यस्पर्शी (R+r) व अंतर्स्पर्शी (R−r)",
+      mr: "दोन स्पर्शवर्तुळे — बाह्यस्पर्शी (R+r) व अंतर्स्पर्शी (|R−r|)",
       semi: "External Touch (R + r) vs Internal Touch (|R − r|)",
-      en: "Touching Circles: Centres & Contact Point Collinear",
+      en: "Touching Circles: External (R + r) & Internal (|R − r|)",
     },
     body: {
-      mr: "परस्परांना स्पर्श करणाऱ्या दोन वर्तुळांचा स्पर्शबिंदू केंद्रबिंदू जोडणाऱ्या रेषेवर असतो! बाह्यस्पर्शी अंतर = R + r, तर अंतर्स्पर्शी अंतर = |R − r|.",
-      semi: "स्पर्शबिंदू नेहमी दोन्ही केंद्रे जोडणाऱ्या रेषेवर असतो! बाह्यस्पर्शी वर्तुळांमध्ये d = R + r (जास्तीत जास्त ३ स्पर्शिका) आणि अंतर्स्पर्शी मध्ये d = R − r (१ स्पर्शिका).",
-      en: "The point of contact always lies on the line joining centres! Distance between centres is R + r (external touch) or |R − r| (internal touch).",
+      mr: "परस्परांना स्पर्श करणाऱ्या दोन वर्तुळांचा स्पर्शबिंदू केंद्रबिंदू जोडणाऱ्या रेषेवर असतो! बाह्यस्पर्शी अंतर = R + r (३ सामाईक स्पर्शिका), तर अंतर्स्पर्शी अंतर = |R − r| (१ सामाईक स्पर्शिका).",
+      semi: "स्पर्शबिंदू नेहमी दोन्ही केंद्रे जोडणाऱ्या रेषेवर असतो! बाह्यस्पर्शी मध्ये d = R + r (३ सामाईक स्पर्शिका) आणि अंतर्स्पर्शी मध्ये d = |R − r| (१ सामाईक स्पर्शिका).",
+      en: "The point of contact always lies on the line joining centres! Distance = R + r externally (3 common tangents) or |R − r| internally (1 common tangent).",
     },
   },
   {
@@ -66,7 +66,7 @@ export const CIRCLE_STORY_SLIDES: {
       en: "Inscribed Angle = ½ Arc, Cyclic Quad 180° & ET² = EA·EB",
     },
     body: {
-      mr: "अंतर्लिखित कोन हा अंतर्खंडित कंसाच्या निम्मा असतो, चक्रीय चौकोनाचे संमुख कोन 180° असतात आणि छेदणाऱ्या जीवांचा नियम AE × EB = CE × ED सर्वत्र लागू पडतो!",
+      mr: "अंतर्लिखित कोन हा अंतर्खंडित कंसाच्या निम्मा असतो (अर्धवर्तुळ कोन = 90°), चक्रीय चौकोनाचे संमुख कोन 180° असतात आणि जीवांसाठी AE·EB = CE·ED व स्पर्शिका-छेदिकेसाठी ET² = EA·EB लागू पडते!",
       semi: "अर्धवर्तुळातील कोन 90°, चक्रीय चौकोनाचे संमुख कोन 180°, आणि वर्तुळात जीवा छेदल्यास AE·EB = CE·ED (आणि स्पर्शिका-छेदिकेसाठी ET² = EA·EB)!",
       en: "An inscribed angle is ½ its intercepted arc, cyclic opposite angles sum to 180°, intersecting chords satisfy AE·EB = CE·ED, and tangent-secant satisfies ET² = EA·EB.",
     },
@@ -95,7 +95,7 @@ export const CIRCLE_MODULES: CircleModuleMeta[] = [
     id: "arcs-inscribed",
     number: 2,
     title: {
-      mr: "२. कंस, अंतर्लिखित कोन व चक्रीय चौकोन",
+      mr: "२. कंस, अंतर्लिखित कोन व चक्रीय चौकोन (3.3–3.4)",
       semi: "2. Arcs, Inscribed Angles & Cyclic (3.3–3.4)",
       en: "2. Arcs, Inscribed Angles & Cyclic Quad (Sets 3.3–3.4)",
     },
@@ -169,21 +169,40 @@ export const CIRCLE_M1_CONCEPTS: (ConceptStep & {
   linkedMode?: CircleM1Mode;
 })[] = [
   {
-    id: "tangent-radius-90",
+    id: "points-circles-rule",
     linkedMode: "tangent-90",
     title: {
-      mr: "१. स्पर्शिका-त्रिज्या प्रमेय (Tangent Theorem — पान ५१–५२)",
-      semi: "1. Tangent Theorem & Converse (90° at Point of Contact)",
-      en: "1. Tangent Theorem & Converse (Secant vs Tangent)",
+      mr: "१. एका, दोन व तीन बिंदूंतून जाणारी वर्तुळे (पान ४९)",
+      semi: "1. Circles Through 1, 2 & 3 Points (Page 49)",
+      en: "1. Circles Passing Through 1, 2 & 3 Points (Page 49)",
     },
     body: {
-      mr: "वर्तुळाच्या कोणत्याही बिंदूतून जाणारी स्पर्शिका तो बिंदू केंद्राशी जोडणाऱ्या त्रिज्येला नेहमी लंब (90°) असते! तसेच १ बिंदूतून असंख्य, २ भिन्न बिंदूंतून असंख्य, ३ नैकरेषीय बिंदूंतून १ व एकच, आणि ३ एकरेषीय बिंदूंतून ० वर्तुळे जातात.",
-      semi: "Tangent वर्तुळाला फक्त एकाच बिंदूत (Point of contact) स्पर्श करते व त्रिज्येला 90° असते (OA ⊥ line l). व्यत्यासानुसार, त्रिज्येच्या बाह्यटोकाशी लंब रेषा हीच स्पर्शिका असते.",
-      en: "A line touching a circle at 1 point is a tangent (2 points = secant). A tangent is always perpendicular (90°) to the radius at contact point. Points rule: 1 pt → ∞ circles, 2 pts → ∞, 3 non-collinear → unique 1, 3 collinear → 0.",
+      mr: "१ बिंदूतून असंख्य वर्तुळे, २ भिन्न बिंदूंतून असंख्य वर्तुळे (केंद्रे लंबदुभाजकावर), ३ नैकरेषीय बिंदूंतून १ व एकच वर्तुळ (परिवर्तुळ), आणि ३ एकरेषीय बिंदूंतून एकही (०) वर्तुळ जात नाही!",
+      semi: "नियम पाठ ठेवा: १ बिंदू ⇒ असंख्य, २ भिन्न बिंदू ⇒ असंख्य, ३ नैकरेषीय (non-collinear) बिंदू ⇒ एक आणि एकच (Unique 1), तर ३ एकरेषीय (collinear) बिंदू ⇒ शून्य (0) वर्तुळे!",
+      en: "Remember (Page 49): 1 point → Infinite circles; 2 distinct points → Infinite circles (centres on perpendicular bisector); 3 non-collinear points → Unique 1 circle; 3 collinear points → 0 circles.",
     },
     formulas: [
       {
-        latex: "\\text{Line } l \\text{ tangent at } A \\implies \\text{line } l \\perp \\text{radius } OA\\;(\\angle = 90^\\circ)",
+        latex: "1\\text{ pt}\\to\\infty,\\; 2\\text{ pts}\\to\\infty,\\; 3\\text{ non-collinear}\\to 1\\text{ unique},\\; 3\\text{ collinear}\\to 0",
+      },
+    ],
+  },
+  {
+    id: "tangent-radius-90",
+    linkedMode: "tangent-90",
+    title: {
+      mr: "२. वृत्तछेदिका, स्पर्शिका व स्पर्शिका-त्रिज्या प्रमेय (पान ५०–५२)",
+      semi: "2. Secant vs Tangent, Tangent Theorem & Converse (90°)",
+      en: "2. Secant, Tangent Theorem (90°) & Converse (pp. 50–52)",
+    },
+    body: {
+      mr: "वर्तुळास २ बिंदूंत छेदणारी रेषा = वृत्तछेदिका (Secant); १ बिंदूत स्पर्श करणारी = स्पर्शिका (Tangent). स्पर्शिका त्रिज्येला नेहमी 90° लंब असते (l ⊥ OA). व्यत्यास: त्रिज्येच्या बाह्यटोकाशी लंब रेषा हीच स्पर्शिका असते.",
+      semi: "२ बिंदूंत छेदते ती Secant, १ बिंदूत स्पर्श करते ती Tangent! वर्तुळावरील बिंदूतून फक्त एकच (1) स्पर्शिका निघते व ती त्रिज्येला 90° असते (OA ⊥ line l). व्यत्यास (Converse): त्रिज्येला बाह्यटोकाशी लंब असणारी रेषा स्पर्शिका असते.",
+      en: "A secant cuts a circle in 2 points; a tangent touches at 1 point (only 1 tangent exists through a point ON the circle). Tangent Theorem: tangent ⊥ radius (90°). Converse: a line ⊥ to a radius at its outer endpoint is a tangent.",
+    },
+    formulas: [
+      {
+        latex: "\\text{Line } l \\text{ tangent at } A \\iff \\text{line } l \\perp \\text{radius } OA\\;(\\angle = 90^\\circ)",
       },
       {
         latex: "\\text{Right } \\triangle OAP:\\; OP^2 = r^2 + AP^2",
@@ -194,45 +213,45 @@ export const CIRCLE_M1_CONCEPTS: (ConceptStep & {
     id: "tangent-segments-eq",
     linkedMode: "tangent-segments",
     title: {
-      mr: "२. स्पर्शिकाखंडाचे प्रमेय (Tangent Segment Theorem — पान ५३)",
-      semi: "2. Tangent Segment Theorem (DP = DQ)",
-      en: "2. Tangent Segment Theorem (External Point)",
+      mr: "३. स्पर्शिकाखंडाचे प्रमेय (Tangent Segment Theorem — पान ५३)",
+      semi: "3. Tangent Segment Theorem (DP = DQ)",
+      en: "3. Tangent Segment Theorem (External Point)",
     },
     body: {
-      mr: "वर्तुळाच्या बाह्यभागातील बिंदूपासून त्या वर्तुळाला काढलेले दोन्ही स्पर्शिकाखंड एकरूप (समान लांबीचे) असतात! कर्णभुजा कसोटीने △PAD ≅ △QAD ⇒ DP = DQ.",
-      semi: "बाहेरील बिंदू D पासून दोन स्पर्शिका DP व DQ काढल्यास दोन्ही समान (DP = DQ = √(AD² − r²)) असतात! तसेच अंतर्भागातील बिंदूतून एकही (0) स्पर्शिका काढता येत नाही.",
-      en: "Tangent segments drawn from an external point D to a circle are congruent (DP ≅ DQ, proved via Hypotenuse-Side congruence). Zero tangents can be drawn from an interior point.",
+      mr: "अंतर्भागातील बिंदूतून 0, वर्तुळावरील बिंदूतून 1, तर बाह्यभागातील बिंदू D पासून वर्तुळाला २ स्पर्शिकाखंड काढता येतात व ते दोन्ही एकरूप (DP = DQ) असतात!",
+      semi: "अंतर्भागातील बिंदूतून 0, वर्तुळावर 1, तर बाहेरील बिंदू D पासून २ स्पर्शिकाखंड निघतात व ते एकरूप असतात (DP = DQ = √(AD² − r²))!",
+      en: "Tangents from a point: Interior → 0, On circle → 1, Exterior → 2 congruent tangent segments (DP ≅ DQ, length √(AD² − r²)).",
     },
     formulas: [
       {
         latex: "\\triangle PAD \\cong \\triangle QAD \\;(\\text{Hyp-Side}) \\implies DP = DQ = \\sqrt{AD^2 - r^2}",
       },
       {
-        latex: "\\angle P + \\angle Q = 180^\\circ \\implies \\angle PDQ + \\angle PAQ = 180^\\circ",
+        latex: "\\angle P = \\angle Q = 90^\\circ \\implies \\angle PDQ + \\angle PAQ = 180^\\circ",
       },
     ],
     note: {
-      mr: "रिकाम्या जागा (Activity Proof): PA ≅ QA (त्रिज्या), AD ≅ AD (सामाईक बाजू), ∠APD = ∠AQD = 90° ⇒ Hypotenuse-Side Test ⇒ DP ≅ DQ!",
-      semi: "Board Proof Activity (p. 53): side PA ≅ side QA (same circle radii), seg AD ≅ seg AD (common), △PAD ≅ △QAD (Hypotenuse-Side Test) ⇒ seg DP ≅ seg DQ!",
-      en: "Textbook Activity p. 53 blanks: side QA (radii), common side, Hypotenuse-Side test, hence DP ≅ DQ.",
+      mr: "पान ५३ कृती (४ रिकाम्या जागा): (1) बाजू PA ≅ बाजू QA (त्रिज्या), (2) AD ≅ AD (सामाईक बाजू), (3) कर्णभुजा कसोटी (△PAD ≅ △QAD), (4) एकरूप त्रिकोणांच्या संगत बाजू (DP ≅ DQ)!",
+      semi: "Board Proof Blanks (p. 53): (1) seg QA (radii), (2) common side (AD), (3) Hypotenuse-Side test (△PAD ≅ △QAD), (4) c.s.c.t. ⇒ seg DP ≅ seg DQ!",
+      en: "Textbook Activity p. 53 (all 4 blanks): (1) seg QA (same circle radii), (2) common side, (3) hypotenuse-side test, (4) c.s.c.t. (seg DP ≅ seg DQ).",
     },
   },
   {
     id: "touching-external",
     linkedMode: "external-touch",
     title: {
-      mr: "३. बाह्यस्पर्शी वर्तुळे (Externally Touching Circles — पान ५७)",
-      semi: "3. Externally Touching Circles (d = R + r)",
-      en: "3. Externally Touching Circles (d = R + r)",
+      mr: "४. बाह्यस्पर्शी वर्तुळे (Externally Touching Circles — पान ५७)",
+      semi: "4. Externally Touching Circles (d = R + r)",
+      en: "4. Externally Touching Circles (d = R + r)",
     },
     body: {
-      mr: "परस्परांना स्पर्श करणाऱ्या वर्तुळांचा स्पर्शबिंदू केंद्रबिंदू जोडणाऱ्या रेषेवर असतो! जेव्हा ती एकमेकांना बाहेरून स्पर्श करतात, तेव्हा केंद्रांतील अंतर त्यांच्या त्रिज्यांच्या बेरजेएवढे (R + r) असते व जास्तीत जास्त ३ सामाईक स्पर्शिका असतात.",
-      semi: "स्पर्शवर्तुळांचे प्रमेय: C हा A–B रेषेवर असतो! बाह्यस्पर्शी (Externally touching) वर्तुळांसाठी अंतर d(A,B) = R + r आणि ३ Common Tangents असतात.",
-      en: "Point of contact lies on the line joining their centres (Theorem of Touching Circles). For externally touching circles, distance between centres = R + r (max 3 common tangents).",
+      mr: "परस्परांना स्पर्श करणाऱ्या वर्तुळांचा स्पर्शबिंदू केंद्रबिंदू जोडणाऱ्या रेषेवर असतो! बाह्यस्पर्शी वर्तुळांमध्ये केंद्रांतील अंतर = R + r असते व बरोबर ३ सामाईक स्पर्शिका काढता येतात.",
+      semi: "स्पर्शवर्तुळांचे प्रमेय: C हा A–B रेषेवर असतो! बाह्यस्पर्शी वर्तुळांमध्ये d(A,B) = R + r आणि एकूण ३ Common Tangents असतात.",
+      en: "Point of contact lies on the line joining their centres (Theorem of Touching Circles). For externally touching circles, d = R + r and exactly 3 common tangents exist.",
     },
     formulas: [
       {
-        latex: "d(A, B) = R + r \\qquad\\text{(C lies between A and B: } A\\text{-}C\\text{-}B\\text{)}",
+        latex: "d(A, B) = R + r \\qquad\\text{(A-C-B collinear)}",
       },
     ],
   },
@@ -240,21 +259,21 @@ export const CIRCLE_M1_CONCEPTS: (ConceptStep & {
     id: "touching-internal",
     linkedMode: "internal-touch",
     title: {
-      mr: "४. अंतर्स्पर्शी वर्तुळे (Internally Touching Circles — पान ५७–५८)",
-      semi: "4. Internally Touching Circles (d = |R − r|)",
-      en: "4. Internally Touching Circles (d = |R − r|)",
+      mr: "५. अंतर्स्पर्शी वर्तुळे (Internally Touching Circles — पान ५७–५८)",
+      semi: "5. Internally Touching Circles (d = |R − r|)",
+      en: "5. Internally Touching Circles (d = |R − r|)",
     },
     body: {
-      mr: "दोन वर्तुळे आतून स्पर्श करतात तेव्हा त्यांच्या केंद्रांतील अंतर त्रिज्यांतील फरकाएवढे (R − r) असते व फक्त १ सामाईक स्पर्शिका असते! सामाईक स्पर्शिका लांबी (Q5★): CD = √((R+r)² − (R−r)²) = 2√(Rr).",
-      semi: "अंतर्स्पर्शी वर्तुळांमध्ये d(A,B) = R − r (मोठी त्रिज्या − लहान त्रिज्या) व फक्त १ सामाईक स्पर्शिका! तसेच बाह्यस्पर्शी सामाईक स्पर्शिका सूत्र (3.2 Q5★): CD = √((R+r)² − (R−r)²).",
-      en: "For internally touching circles, distance between centres = R − r (for R > r; max 1 common tangent). Bonus for 3.2 Q5★: common tangent CD = √((R+r)² − (R−r)²).",
+      mr: "दोन वर्तुळे आतून स्पर्श करतात तेव्हा केंद्रांतील अंतर = R − r (मोठी − लहान त्रिज्या) व बरोबर १ सामाईक स्पर्शिका असते! बाह्यस्पर्शी सामाईक स्पर्शिका सूत्र (3.2 Q5★): CD = √((R+r)² − (R−r)²) = 2√(Rr).",
+      semi: "अंतर्स्पर्शी वर्तुळांमध्ये d(A,B) = R − r (R > r) व १ Common Tangent असते! तसेच 3.2 Q5★ सामाईक स्पर्शिका: CD = √((R+r)² − (R−r)²).",
+      en: "For internally touching circles (R > r), distance = R − r and exactly 1 common tangent exists. Bonus for 3.2 Q5★: direct common tangent CD = √((R+r)² − (R−r)²).",
     },
     formulas: [
       {
         latex: "d(A, B) = |R - r| = R - r \\quad(R > r)",
       },
       {
-        latex: "\\text{Common Tangent (3.2 Q5★): } CD = \\sqrt{(R+r)^2 - (R-r)^2} = 2\\sqrt{Rr}",
+        latex: "\\text{Direct Common Tangent (3.2 Q5}\\star\\text{): } CD = \\sqrt{(R+r)^2 - (R-r)^2} = 2\\sqrt{Rr}",
       },
     ],
   },
@@ -323,9 +342,9 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १ [(1)]: काटकोन △OMR मध्ये ∠OMR = 90° (स्पर्शिका प्रमेय). RM² = OR² − OM² = 10² − 5² = 75 ⇒ RM = RN = 5√3 सेमी!",
-          semi: "Step 1 (1): In right △OMR: RM = √(10² − 5²) = √75 = 5√3 cm (and RN = RM = 5√3 cm).",
-          en: "(1) By Tangent theorem, ∠OMR = 90°. RM² = 10² − 5² = 75 ⇒ RM = RN = 5√3 cm.",
+          mr: "पायरी १ [(1)]: काटकोन △OMR मध्ये ∠OMR = 90° (स्पर्शिका प्रमेय). RM² = OR² − OM² = 10² − 5² = 75 ⇒ RM = 5√3 सेमी; आणि स्पर्शिकाखंडांच्या प्रमेयाने RN = RM = 5√3 सेमी!",
+          semi: "Step 1 (1): Right △OMR ⇒ RM = √(10² − 5²) = 5√3 cm; and by Tangent Segment Theorem, RN = RM = 5√3 cm!",
+          en: "(1) Tangent theorem ⇒ ∠OMR = 90°, so RM = 5√3 cm. By Tangent Segment Theorem, RN = RM = 5√3 cm.",
         },
         latex: "RM = RN = \\sqrt{10^2 - 5^2} = \\sqrt{75} = 5\\sqrt{3}\\text{ cm}",
       },
@@ -430,11 +449,19 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १: अंतर्स्पर्शी वर्तुळांच्या केंद्रांतील अंतर त्यांच्या त्रिज्यांतील फरकाएवढे असते = 4.8 − 3.5 = 1.3 सेमी!",
-          semi: "Step 1: Internal touch ⇒ Distance = R − r = 4.8 − 3.5 = 1.3 cm!",
-          en: "Distance between centres of internally touching circles = R − r = 4.8 − 3.5 = 1.3 cm.",
+          mr: "पायरी १: स्पर्शवर्तुळांच्या प्रमेयाने दोन अंतर्स्पर्शी वर्तुळांच्या केंद्रांतील अंतर त्यांच्या त्रिज्यांतील फरकाएवढे (R − r) असते.",
+          semi: "Step 1: Distance between centres of internally touching circles = difference of radii (R − r).",
+          en: "By theorem of touching circles, distance between centres of internally touching circles equals |R − r|.",
         },
-        latex: "d = R - r = 4.8 - 3.5 = 1.3\\text{ cm}",
+        latex: "d = R - r",
+      },
+      {
+        hint: {
+          mr: "पायरी २: d = 4.8 − 3.5 = 1.3 सेमी!",
+          semi: "Step 2: d = 4.8 − 3.5 = 1.3 cm!",
+          en: "Substitute R = 4.8 cm and r = 3.5 cm: d = 4.8 − 3.5 = 1.3 cm.",
+        },
+        latex: "d = 4.8 - 3.5 = 1.3\\text{ cm}",
       },
     ],
     answerLatex: "\\text{Distance} = 1.3\\text{ cm}",
@@ -457,11 +484,19 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १: बाह्यस्पर्शी वर्तुळांच्या केंद्रांतील अंतर त्रिज्यांच्या बेरजेएवढे असते = 5.5 + 4.2 = 9.7 सेमी!",
-          semi: "Step 1: External touch ⇒ Distance = R + r = 5.5 + 4.2 = 9.7 cm!",
-          en: "Distance between centres of externally touching circles = R + r = 5.5 + 4.2 = 9.7 cm.",
+          mr: "पायरी १: बाह्यस्पर्शी वर्तुळांच्या केंद्रांतील अंतर त्यांच्या त्रिज्यांच्या बेरजेएवढे (R + r) असते.",
+          semi: "Step 1: Distance between centres of externally touching circles = sum of radii (R + r).",
+          en: "Distance between centres of externally touching circles equals sum of their radii (R + r).",
         },
-        latex: "d = R + r = 5.5 + 4.2 = 9.7\\text{ cm}",
+        latex: "d = R + r",
+      },
+      {
+        hint: {
+          mr: "पायरी २: d = 5.5 + 4.2 = 9.7 सेमी!",
+          semi: "Step 2: d = 5.5 + 4.2 = 9.7 cm!",
+          en: "Substitute R = 5.5 cm, r = 4.2 cm: d = 5.5 + 4.2 = 9.7 cm.",
+        },
+        latex: "d = 5.5 + 4.2 = 9.7\\text{ cm}",
       },
     ],
     answerLatex: "\\text{Distance} = 9.7\\text{ cm}",
@@ -554,9 +589,9 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १: A पासून रेख BD वर AM ⊥ BD काढा. ∠C = ∠D = 90° (स्पर्शिका प्रमेय) व ∠AMB = 90° ⇒ □AMDC आयत होतो ⇒ MD = AC = 4 सेमी व BM = 6 − 4 = 2 सेमी!",
-          semi: "Step 1: Draw seg AM ⊥ seg BD. Since ∠C = ∠D = 90°, □AMDC is a rectangle ⇒ MD = 4, BM = 6 − 4 = 2 cm & CD = AM!",
-          en: "Draw seg AM ⊥ seg BD. ∠ACD = ∠BDC = 90° (Tangent theorem) ⇒ □AMDC is a rectangle ⇒ BM = 6 − 4 = 2 cm & CD = AM.",
+          mr: "पायरी १: A पासून रेख BD वर AM ⊥ BD काढा. ∠C = ∠D = 90° (स्पर्शिका प्रमेय) व ∠AMD = 90° ⇒ □AMDC आयत होतो ⇒ MD = AC = 4 सेमी व BM = 6 − 4 = 2 सेमी!",
+          semi: "Step 1: Draw seg AM ⊥ seg BD. Since ∠C = ∠D = ∠AMD = 90°, □AMDC is a rectangle ⇒ MD = 4, BM = 6 − 4 = 2 cm & CD = AM!",
+          en: "Draw seg AM ⊥ seg BD. ∠ACD = ∠BDC = ∠AMD = 90° ⇒ □AMDC is a rectangle ⇒ BM = 6 − 4 = 2 cm & CD = AM.",
         },
         latex: "AB = 4+6=10,\\qquad BM = 6-4=2\\text{ cm}",
       },
@@ -579,21 +614,29 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     category: "examples",
     marks: 2,
     presetMode: "tangent-90",
-    presetR1: 10,
+    presetR1: 6,
     presetR2: 4,
     presetDist: 8,
     prompt: {
       mr: "पान 47 कृती I (Fig. 3.1): केंद्र C वर्तुळ, जीवा DE = 16 सेमी, व्यास = 20 सेमी व CF ⊥ DE तर CF काढा.",
-      semi: "p.47 Activity I: Chord DE = 16 cm, diameter = 20 cm, CF ⊥ DE → Find CF.",
-      en: "p.47 Activity I: Centre C, diameter = 20 cm, chord DE = 16 cm, seg CF ⊥ DE. Find CF.",
+      semi: "p.47 Activity I (Fig. 3.1): Chord DE = 16 cm, diameter = 20 cm, CF ⊥ DE → Find CF.",
+      en: "p.47 Activity I (Fig. 3.1): Centre C, diameter = 20 cm, chord DE = 16 cm, seg CF ⊥ DE. Find CF.",
     },
-    statementLatex: "\\text{Radius } CD = \\frac{20}{2} = 10,\\; DF = \\frac{16}{2} = 8",
+    statementLatex: "\\text{Radius } CD = \\frac{20}{2} = 10\\text{ cm},\\;\\; \\text{DF} = \\frac{16}{2} = 8\\text{ cm}",
     steps: [
       {
         hint: {
-          mr: "पायरी १: वर्तुळकेंद्रातून जीवेवर काढलेला लंब जीवेस दुभागतो ⇒ DF = 8 सेमी ⇒ CF = √(10² − 8²) = √36 = 6 सेमी!",
-          semi: "Step 1: ⊥ from centre bisects chord ⇒ DF = 8 cm ⇒ CF = √(100 − 64) = 6 cm!",
-          en: "Perpendicular from centre bisects chord ⇒ DF = 8 cm. By Pythagoras, CF = √(10² − 8²) = 6 cm.",
+          mr: "पायरी १: वर्तुळकेंद्रातून जीवेवर काढलेला लंब जीवेस दुभागतो ⇒ DF = ½(16) = 8 सेमी व त्रिज्या CD = 10 सेमी.",
+          semi: "Step 1: Perpendicular from centre to chord bisects chord ⇒ DF = 8 cm, radius CD = 10 cm.",
+          en: "Perpendicular drawn from centre to a chord bisects the chord ⇒ DF = 8 cm and radius CD = 10 cm.",
+        },
+        latex: "CF^2 + DF^2 = CD^2 \\quad(\\text{Pythagoras Theorem})",
+      },
+      {
+        hint: {
+          mr: "पायरी २: CF = √(10² − 8²) = √36 = 6 सेमी!",
+          semi: "Step 2: CF = √(100 − 64) = √36 = 6 cm!",
+          en: "CF = √(10² − 8²) = √(100 − 64) = √36 = 6 cm.",
         },
         latex: "CF = \\sqrt{10^2 - 8^2} = 6\\text{ cm}",
       },
@@ -606,26 +649,69 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     category: "examples",
     marks: 2,
     presetMode: "tangent-90",
-    presetR1: 15.6,
+    presetR1: 10,
     presetR2: 4,
-    presetDist: 10,
+    presetDist: 12,
     prompt: {
       mr: "पान 48 कृती II (Fig. 3.2): केंद्र O, जीवा QR = 24, मध्यबिंदू P आणि OP = 10 तर वर्तुळाची त्रिज्या काढा.",
-      semi: "p.48 Activity II: Chord QR = 24, P midpoint of QR, OP = 10 → Radius?",
-      en: "p.48 Activity II: Chord QR = 24, P is midpoint of QR, OP = 10. Find radius of the circle.",
+      semi: "p.48 Activity II (Fig. 3.2): Chord QR = 24, P midpoint of QR, OP = 10 → Radius?",
+      en: "p.48 Activity II (Fig. 3.2): Chord QR = 24, P is midpoint of QR, OP = 10. Find radius of the circle.",
     },
     statementLatex: "OP \\perp QR,\\; PQ = \\frac{24}{2} = 12,\\; OP = 10",
     steps: [
       {
         hint: {
-          mr: "पायरी १: केंद्र व मध्यबिंदू जोडणारा रेख जीवेस लंब असतो (OP ⊥ QR). म्हणून त्रिज्या OQ = √(10² + 12²) = √244 = 2√61!",
-          semi: "Step 1: Segment from centre to midpoint ⊥ chord ⇒ OQ = √(10² + 12²) = √244 = 2√61!",
-          en: "OP ⊥ QR (centre-midpoint property). Radius OQ = √(10² + 12²) = √244 = 2√61 units.",
+          mr: "पायरी १: केंद्र व जीवेचा मध्यबिंदू यांना जोडणारा रेषाखंड जीवेला लंब असतो (OP ⊥ QR). म्हणून ∠OPQ = 90° व PQ = 24/2 = 12.",
+          semi: "Step 1: Segment joining centre and midpoint of chord is ⊥ to chord ⇒ ∠OPQ = 90° & PQ = 12.",
+          en: "Segment joining centre and midpoint of a chord is perpendicular to chord (OP ⊥ QR) with PQ = 12.",
         },
-        latex: "OQ = \\sqrt{10^2 + 12^2} = \\sqrt{244} = 2\\sqrt{61}",
+        latex: "OQ^2 = OP^2 + PQ^2 = 10^2 + 12^2",
+      },
+      {
+        hint: {
+          mr: "पायरी २: त्रिज्या OQ = √(100 + 144) = √244 = 2√61!",
+          semi: "Step 2: OQ = √244 = 2√61!",
+          en: "OQ = √(100 + 144) = √244 = √(4 × 61) = 2√61.",
+        },
+        latex: "OQ = \\sqrt{244} = 2\\sqrt{61}",
       },
     ],
     answerLatex: "\\text{Radius} = 2\\sqrt{61}",
+  },
+  {
+    id: "m1-recall-3",
+    code: "p.48 Act III",
+    category: "examples",
+    marks: 3,
+    presetMode: "tangent-90",
+    presetR1: 6,
+    presetR2: 4,
+    presetDist: 6,
+    prompt: {
+      mr: "पान 48 कृती III (Fig. 3.3): वर्तुळकेंद्र M, रेख AB व्यास, MS ⊥ जीवा AD, MT ⊥ जीवा AC व ∠DAB ≅ ∠CAB तर सिद्ध करा जीवा AD ≅ जीवा AC.",
+      semi: "p.48 Activity III (Fig. 3.3): Diameter AB, MS ⊥ chord AD, MT ⊥ chord AC, ∠DAB ≅ ∠CAB → Prove chord AD ≅ chord AC.",
+      en: "p.48 Activity III (Fig. 3.3): Centre M, diameter AB, MS ⊥ AD, MT ⊥ AC, ∠DAB ≅ ∠CAB. Prove chord AD ≅ chord AC.",
+    },
+    statementLatex: "MS \\perp AD,\\; MT \\perp AC,\\; \\angle SAM \\cong \\angle TAM",
+    steps: [
+      {
+        hint: {
+          mr: "पायरी १: △AMS आणि △AMT मध्ये ∠ASM = ∠ATM = 90°, ∠MAS ≅ ∠MAT (पक्ष), कर्ण AM ≅ कर्ण AM (सामाईक) ⇒ कोकोबा कसोटीने (AAS test) △AMS ≅ △AMT!",
+          semi: "Step 1: In △AMS & △AMT: ∠ASM=∠ATM=90°, ∠SAM≅∠TAM (given), AM≅AM (common) ⇒ AAS test ⇒ △AMS ≅ △AMT!",
+          en: "In △AMS & △AMT: ∠ASM = ∠ATM = 90°, ∠MAS ≅ ∠MAT, side AM ≅ side AM ⇒ △AMS ≅ △AMT (AAS test).",
+        },
+        latex: "\\triangle AMS \\cong \\triangle AMT \\;(\\text{AAS Test}) \\implies MS = MT",
+      },
+      {
+        hint: {
+          mr: "पायरी २: केंद्रापासून समदूर असणाऱ्या वर्तुळाच्या जीवा समान लांबीच्या असतात ⇒ जीवा AD ≅ जीवा AC सिद्ध!",
+          semi: "Step 2: Chords equidistant from centre are equal in length ⇒ chord AD ≅ chord AC!",
+          en: "Chords equidistant from the centre are congruent ⇒ chord AD ≅ chord AC.",
+        },
+        latex: "MS = MT \\implies \\text{chord } AD \\cong \\text{chord } AC",
+      },
+    ],
+    answerLatex: "\\text{Proved: chord } AD \\cong \\text{chord } AC",
   },
   {
     id: "ex-31-1",
@@ -638,16 +724,24 @@ export const CIRCLE_M1_PROBLEMS: CircleM1Problem[] = [
     presetDist: 11,
     prompt: {
       mr: "सोडवलेले उदा. (1) (पान 53, Fig. 3.17): केंद्र D असलेले वर्तुळ ∠ACB च्या बाजूंना A व B मध्ये स्पर्श करते. जर ∠ACB = 52° तर ∠ADB काढा.",
-      semi: "Solved Ex. 1 (p. 53): Circle (centre D) touches sides of ∠ACB at A & B. If ∠ACB = 52°, find ∠ADB.",
-      en: "Solved Ex. 1 (p. 53): Circle with centre D touches sides of ∠ACB at A and B. If ∠ACB = 52°, find ∠ADB.",
+      semi: "Solved Ex. 1 (p. 53, Fig. 3.17): Circle (centre D) touches sides of ∠ACB at A & B. If ∠ACB = 52°, find ∠ADB.",
+      en: "Solved Ex. 1 (p. 53, Fig. 3.17): Circle with centre D touches sides of ∠ACB at A and B. If ∠ACB = 52°, find ∠ADB.",
     },
     statementLatex: "\\angle CAD = \\angle CBD = 90^\\circ,\\; \\angle ACB = 52^\\circ",
     steps: [
       {
         hint: {
-          mr: "पायरी १: चौकोन CADB च्या चारही कोनांची बेरीज 360° व स्पर्शिका-त्रिज्या प्रमेयाने ∠A = ∠B = 90° ⇒ ∠ADB = 360° − (52° + 90° + 90°) = 128°!",
-          semi: "Step 1: Quad angle sum = 360° ⇒ 52° + 90° + 90° + ∠ADB = 360° ⇒ ∠ADB = 128°!",
-          en: "52° + 90° + 90° + ∠ADB = 360° (Tangent theorem + Quad sum) ⇒ ∠ADB = 128°.",
+          mr: "पायरी १: स्पर्शिका-त्रिज्या प्रमेयाने ∠CAD = ∠CBD = 90° आणि चौकोन CADB च्या कोनांची बेरीज = 360°.",
+          semi: "Step 1: Tangent theorem ⇒ ∠CAD = ∠CBD = 90°; angle sum of quad CADB = 360°.",
+          en: "Tangent theorem gives ∠CAD = ∠CBD = 90°; sum of angles of quadrilateral CADB = 360°.",
+        },
+        latex: "52^\\circ + 90^\\circ + 90^\\circ + \\angle ADB = 360^\\circ",
+      },
+      {
+        hint: {
+          mr: "पायरी २: ∠ADB = 360° − 232° = 128°!",
+          semi: "Step 2: ∠ADB = 360° − 232° = 128°!",
+          en: "∠ADB + 232° = 360° ⇒ ∠ADB = 128°.",
         },
         latex: "\\angle ADB = 360^\\circ - 232^\\circ = 128^\\circ",
       },
@@ -741,10 +835,10 @@ export const CIRCLE_M1_QUIZ: TrigQuizQuestion[] = [
       en: "PS 3 Q1(5): If two circles touch externally, how many common tangents can be drawn?",
     },
     options: [
-      { label: "One (1)", correct: false },
-      { label: "Two (2)", correct: false },
-      { label: "Three (3)", correct: true },
-      { label: "Four (4)", correct: false },
+      { label: "१ (One)", correct: false },
+      { label: "२ (Two)", correct: false },
+      { label: "३ (Three)", correct: true },
+      { label: "४ (Four)", correct: false },
     ],
     explanation: {
       mr: "२ बाह्य सामाईक स्पर्शिका + स्पर्शबिंदूतून १ सामाईक स्पर्शिका = एकूण ३ (Three) सामाईक स्पर्शिका!",
@@ -764,7 +858,7 @@ export const CIRCLE_M1_QUIZ: TrigQuizQuestion[] = [
       { label: "6 cm", correct: false },
       { label: "12 cm", correct: true },
       { label: "24 cm", correct: false },
-      { label: "Can't say", correct: false },
+      { label: "Can't say (सांगता येणार नाही)", correct: false },
     ],
     explanation: {
       mr: "दोन्ही केंद्रे एकमेकांच्या वर्तुळावर असल्याने केंद्रांतील अंतरच त्यांची त्रिज्या असते = 12 सेमी!",
@@ -803,8 +897,8 @@ export const CIRCLE_M1_QUIZ: TrigQuizQuestion[] = [
     options: [
       { label: "Rectangle (आयत)", correct: false },
       { label: "Rhombus (समभुज चौकोन)", correct: true },
-      { label: "Trapezium", correct: false },
-      { label: "Kite", correct: false },
+      { label: "Trapezium (समलंब)", correct: false },
+      { label: "Kite (पतंग)", correct: false },
     ],
     explanation: {
       mr: "स्पर्शिकाखंडांच्या प्रमेयाने AB + CD = BC + DA; समांतरभुज चौकोनात AB=CD व BC=DA ⇒ AB = BC ⇒ समभुज चौकोन (Rhombus)!",

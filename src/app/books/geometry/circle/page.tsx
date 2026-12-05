@@ -30,7 +30,7 @@ export default function CircleHubPage() {
 
   return (
     <AppShell
-      backHref="/books/geometry"
+      backHref="/books/geometry/"
       title={t({
         mr: "३. वर्तुळ (Circle)",
         semi: "3. Circle (वर्तुळ)",
@@ -192,7 +192,11 @@ export default function CircleHubPage() {
                       1. Tangents &amp; Touching Circles
                     </p>
                     <MathFormula
-                      latex={"\\text{Tangent} \\perp \\text{Radius}\\;(90^\\circ) \\;\\mid\\; DP=DQ \\;\\mid\\; d_{\\text{ext}}=R+r,\\; d_{\\text{int}}=|R-r|"}
+                      latex={"\\text{Tangent} \\perp \\text{Radius}\\;(90^\\circ),\\qquad DP = DQ"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"d_{\\text{ext}} = R + r,\\qquad d_{\\text{int}} = |R - r|"}
                       display
                     />
                   </div>
@@ -201,7 +205,11 @@ export default function CircleHubPage() {
                       2. Inscribed Angles &amp; Cyclic Quadrilateral
                     </p>
                     <MathFormula
-                      latex={"\\angle_{\\text{inscribed}} = \\tfrac{1}{2}\\,m(\\text{arc}) \\;\\mid\\; \\text{Semicircle}=90^\\circ \\;\\mid\\; \\angle A+\\angle C=180^\\circ"}
+                      latex={"\\angle_{\\text{inscribed}} = \\tfrac{1}{2}\\,m(\\text{arc}),\\qquad \\text{Semicircle} = 90^\\circ"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"\\text{Cyclic } \\square ABCD:\\; \\angle A + \\angle C = 180^\\circ"}
                       display
                     />
                   </div>

@@ -95,6 +95,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
   savedOffline: {
     similarity: true,
     pythagoras: true,
+    circle: true,
     trigonometry: true,
     mensuration: true,
   },
@@ -182,6 +183,7 @@ function readStoredSnapshot(): ProgressSnapshot {
       savedOffline: {
         similarity: true,
         pythagoras: true,
+        circle: true,
         trigonometry: true,
         mensuration: true,
         ...(parsed.savedOffline ?? {}),

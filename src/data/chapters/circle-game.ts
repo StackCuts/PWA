@@ -4,8 +4,8 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
   chapterId: "circle",
   chapterTitle: {
     mr: "प्रकरण ३: वर्तुळ • ६०s स्प्रिंट व सूत्र जोड्या",
-    semi: "Ch. 3 Circle • Tangents, Touching Circles & Chords",
-    en: "Ch. 3 Circle • Tangents, Inscribed Angles & Chords",
+    semi: "Ch. 3 Circle • Tangents, Touching Circles, Cyclic & Chords",
+    en: "Ch. 3 Circle • Tangents, Touching Circles, Cyclic & Chords",
   },
   sprintSubtitle: {
     mr: "स्पर्शिका, स्पर्शवर्तुळे, चक्रीय चौकोन व जीवा प्रमेये स्प्रिंट",
@@ -21,9 +21,9 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "c-sp-1",
       prompt: {
-        mr: "केंद्रापासून 12.5 सेमी अंतरावरील बिंदूतून काढलेला स्पर्शिकाखंड 12 सेमी असल्यास वर्तुळाचा व्यास किती?",
+        mr: "केंद्रापासून 12.5 सेमी अंतरावरील बिंदूतून काढलेला स्पर्शिकाखंड 12 सेमी असल्यास वर्तुळाचा व्यास किती? (संकीर्ण 3)",
         semi: "PS3 Q1(4): Point 12.5 cm away, tangent = 12 cm → Diameter?",
-        en: "Tangent from point 12.5 cm from centre is 12 cm long. Diameter:",
+        en: "PS3 Q1(4): Tangent from point 12.5 cm from centre is 12 cm long. Diameter:",
       },
       promptLatex: "r = \\sqrt{12.5^2 - 12^2} \\implies d = \\;?",
       options: [
@@ -181,9 +181,9 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "c-sp-9",
       prompt: {
-        mr: "चक्रीय चौकोनाच्या संमुख कोनांच्या मापांची बेरीज किती असते?",
-        semi: "Sum of opposite angles of a cyclic quadrilateral =",
-        en: "Opposite angles of a cyclic quadrilateral are supplementary, summing to:",
+        mr: "चक्रीय चौकोन □ABCD च्या संमुख कोनांच्या मापांची बेरीज किती असते?",
+        semi: "In cyclic □ABCD, sum of opposite angles =",
+        en: "Opposite angles of a cyclic □ABCD are supplementary, summing to:",
       },
       promptLatex: "\\angle B + \\angle D = \\;?",
       options: [
@@ -201,9 +201,9 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "c-sp-10",
       prompt: {
-        mr: "रेख PS स्पर्शिकाखंड व PR वृत्तछेदिका: PQ = 3.6, QR = 6.4 तर PS किती? (पान ८०)",
+        mr: "रेख PS स्पर्शिकाखंड व रेषा P-Q-R वृत्तछेदिका: PQ = 3.6, QR = 6.4 तर PS किती? (पान ८०)",
         semi: "Solved Ex. p.80: Tangent PS, secant P-Q-R with PQ=3.6, QR=6.4 → PS?",
-        en: "PS is tangent segment, PR is secant with PQ=3.6, QR=6.4. Find PS:",
+        en: "Solved Ex. p.80: PS is tangent segment, secant P-Q-R has PQ=3.6, QR=6.4. Find PS:",
       },
       promptLatex: "PS^2 = PQ \\times (PQ + QR) = 3.6 \\times 10",
       options: [
@@ -221,9 +221,9 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "c-sp-11",
       prompt: {
-        mr: "बाह्यस्पर्शी वर्तुळे (त्रिज्या 4 व 6 सेमी) वर सामाईक स्पर्शिका CD ची लांबी किती? (Set 3.2 Q5★)",
-        semi: "Set 3.2 Q5★: External radii 4 & 6 cm → Common tangent CD =",
-        en: "Two externally touching circles (radii 4 cm, 6 cm). Length of common tangent CD:",
+        mr: "बाह्यस्पर्शी वर्तुळे (त्रिज्या 4 व 6 सेमी) यांना C व D मध्ये स्पर्श करणाऱ्या थेट सामाईक स्पर्शिकाखंड CD ची लांबी किती? (3.2 Q5★)",
+        semi: "Set 3.2 Q5★: External radii 4 & 6 cm → Direct common tangent CD =",
+        en: "Set 3.2 Q5★: Externally touching circles (radii 4 cm, 6 cm). Length of direct common tangent CD:",
       },
       promptLatex: "CD = \\sqrt{10^2 - (6-4)^2} = \\;?",
       options: [
@@ -296,10 +296,10 @@ export const CH3_GAME_DECK: ChapterGameDeck = {
         en: "Round 3: Intersecting Chords & Secants",
       },
       pairs: [
-        { id: "cr3-a", left: "Chord Division (Int/Ext)", rightLatex: "AE \\times EB = CE \\times ED" },
-        { id: "cr3-b", left: "Tangent-Secant Segment", rightLatex: "ET^2 = EA \\times EB" },
-        { id: "cr3-c", left: "Chords Int. Angle", rightLatex: "\\frac{1}{2}[m(\\text{arc}_1)+m(\\text{arc}_2)]" },
-        { id: "cr3-d", left: "Secants Ext. Angle", rightLatex: "\\frac{1}{2}[m(\\text{arc}_1)-m(\\text{arc}_2)]" },
+        { id: "cr3-a", left: "Chord Division (Int/Ext)", rightLatex: "AE\\cdot EB = CE\\cdot ED" },
+        { id: "cr3-b", left: "Tangent-Secant Segment", rightLatex: "ET^2 = EA\\cdot EB" },
+        { id: "cr3-c", left: "Chords Int. Angle", rightLatex: "\\tfrac{1}{2}(a_1 + a_2)" },
+        { id: "cr3-d", left: "Secants Ext. Angle", rightLatex: "\\tfrac{1}{2}(a_1 - a_2)" },
       ],
     },
   ],

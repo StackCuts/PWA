@@ -438,18 +438,18 @@ export default function HomePage() {
               <p className="text-[10px] text-slate-500 flex items-center gap-1 truncate">
                 <Flame className="h-3 w-3 text-orange-500 shrink-0" />
                 {streakCount > 0
-                  ? `${streakCount}-Day Streak • Ready for Ch. 6 & 7 Challenge`
+                  ? `${streakCount}-Day Streak • Ready for Chapter Challenge Arena`
                   : t({
                       mr: "६० सेकंदांचे चॅलेंज गेम खेळा आणि XP मिळवा!",
                       semi: "Play Chapter Games to unlock Badges & Streak!",
-                      en: "Play Ch. 6 & 7 Speed Sprints to earn Badges!",
+                      en: "Play Chapter Speed Sprints to earn Badges!",
                     })}
               </p>
             </div>
           </div>
-          <Link href="/books/geometry/trigonometry/#challenge" className="shrink-0">
+          <Link href="/books/geometry/circle/#challenge" className="shrink-0">
             <Button size="sm" variant="outline" className="h-8 text-[11px] px-2.5">
-              <Gamepad2 className="h-3.5 w-3.5 text-purple-700" />
+              <Gamepad2 className="h-3.5 w-3.5 text-sky-700" />
               Play
             </Button>
           </Link>

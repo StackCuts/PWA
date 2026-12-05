@@ -84,6 +84,21 @@ export default function CircleTangentsTouchingPage() {
     }
   };
 
+  const handleModeChange = (nextMode: CircleM1Mode) => {
+    setMode(nextMode);
+    if (nextMode === "external-touch" || nextMode === "internal-touch") {
+      setR1((prev) => Math.max(2, Math.min(9, prev)));
+      setR2((prev) => Math.max(1, Math.min(7, prev)));
+    } else if (nextMode === "tangent-segments") {
+      const clampedR = Math.max(2, Math.min(10, r1));
+      setR1(clampedR);
+      setDist((prev) => Math.max(clampedR + 1, Math.min(16, prev)));
+    } else {
+      setR1((prev) => Math.max(2, Math.min(10, prev)));
+      setDist((prev) => Math.max(2, Math.min(16, prev)));
+    }
+  };
+
   const handleSelectProblem = (id: string) => {
     const found = CIRCLE_M1_PROBLEMS.find((p) => p.id === id);
     setSelectedProblemId(id);
@@ -99,7 +114,7 @@ export default function CircleTangentsTouchingPage() {
   return (
     <AppShell
       hideBottomNav
-      backHref="/books/geometry/circle"
+      backHref="/books/geometry/circle/"
       title={t({
         mr: "१. स्पर्शिका व स्पर्शवर्तुळे (3.1–3.2)",
         semi: "Module 1: Tangents & Touching Circles",
@@ -116,6 +131,7 @@ export default function CircleTangentsTouchingPage() {
           r1={r1}
           r2={r2}
           dist={dist}
+          highlightDirectTangent={tab === "sets" && activeProblem?.id === "ps32-q5"}
         />
 
         {/* Compact Mode Switcher + Collapsible Sliders */}
@@ -144,7 +160,7 @@ export default function CircleTangentsTouchingPage() {
               <button
                 key={m.id}
                 type="button"
-                onClick={() => setMode(m.id)}
+                onClick={() => handleModeChange(m.id)}
                 className={cn(
                   "rounded-xl py-1.5 px-2 text-[11px] font-bold transition cursor-pointer truncate",
                   mode === m.id
@@ -160,12 +176,12 @@ export default function CircleTangentsTouchingPage() {
           <div className="flex items-center justify-between gap-2 pt-0.5">
             <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-extrabold text-sky-800">
               {mode === "tangent-90"
-                ? `r=${r1}, AB=${dist}`
+                ? `r=${Math.max(2, Math.min(10, r1))}, AB=${Math.max(2, Math.min(16, dist))}`
                 : mode === "tangent-segments"
-                  ? `r=${r1}, OD=${Math.max(r1 + 1, dist)}`
+                  ? `r=${Math.max(2, Math.min(10, r1))}, OD=${Math.max(Math.max(2, Math.min(10, r1)) + 1, Math.min(16, dist))}`
                   : mode === "external-touch"
-                    ? `R=${r1}, r=${r2} ⇒ d=${(r1 + r2).toFixed(1)}`
-                    : `R=${r1}, r=${r2} ⇒ d=${Math.abs(r1 - r2).toFixed(1)}`}
+                    ? `R=${Math.max(2, Math.min(9, r1))}, r=${Math.max(1, Math.min(7, r2))} ⇒ d=${(Math.max(2, Math.min(9, r1)) + Math.max(1, Math.min(7, r2))).toFixed(1)}`
+                    : `R=${Math.max(2, Math.min(9, r1))}, r=${Math.max(1, Math.min(7, r2))} ⇒ d=${Math.abs(Math.max(2, Math.min(9, r1)) - Math.max(1, Math.min(7, r2))).toFixed(1)}`}
             </span>
             <button
               type="button"
@@ -189,7 +205,7 @@ export default function CircleTangentsTouchingPage() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <div className="flex justify-between">
-                      <span>Radius r = {r1}</span>
+                      <span>Radius r = {Math.max(2, Math.min(10, r1))}</span>
                     </div>
                     <input
                       type="range"
@@ -197,7 +213,13 @@ export default function CircleTangentsTouchingPage() {
                       max={10}
                       step={0.5}
                       value={Math.max(2, Math.min(10, r1))}
-                      onChange={(e) => setR1(Number(e.target.value))}
+                      onChange={(e) => {
+                        const nextR = Number(e.target.value);
+                        setR1(nextR);
+                        if (mode === "tangent-segments" && dist < nextR + 1) {
+                          setDist(nextR + 1);
+                        }
+                      }}
                       aria-label="Circle radius r slider"
                       className="h-2 w-full accent-sky-600 cursor-pointer"
                     />
@@ -205,15 +227,17 @@ export default function CircleTangentsTouchingPage() {
                   <div>
                     <div className="flex justify-between">
                       <span>
-                        {mode === "tangent-90" ? `AB = ${dist}` : `OD = ${Math.max(r1 + 1, dist)}`}
+                        {mode === "tangent-90"
+                          ? `AB = ${Math.max(2, Math.min(16, dist))}`
+                          : `OD = ${Math.max(Math.max(2, Math.min(10, r1)) + 1, Math.min(16, dist))}`}
                       </span>
                     </div>
                     <input
                       type="range"
-                      min={mode === "tangent-90" ? 2 : r1 + 1}
+                      min={mode === "tangent-90" ? 2 : Math.max(2, Math.min(10, r1)) + 1}
                       max={16}
                       step={0.5}
-                      value={Math.max(mode === "tangent-90" ? 2 : r1 + 1, Math.min(16, dist))}
+                      value={Math.max(mode === "tangent-90" ? 2 : Math.max(2, Math.min(10, r1)) + 1, Math.min(16, dist))}
                       onChange={(e) => setDist(Number(e.target.value))}
                       aria-label="Distance slider"
                       className="h-2 w-full accent-teal-600 cursor-pointer"
@@ -224,7 +248,7 @@ export default function CircleTangentsTouchingPage() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <div className="flex justify-between">
-                      <span>Radius R = {r1}</span>
+                      <span>Radius R = {Math.max(2, Math.min(9, r1))}</span>
                     </div>
                     <input
                       type="range"
@@ -239,7 +263,7 @@ export default function CircleTangentsTouchingPage() {
                   </div>
                   <div>
                     <div className="flex justify-between">
-                      <span>Radius r = {r2}</span>
+                      <span>Radius r = {Math.max(1, Math.min(7, r2))}</span>
                     </div>
                     <input
                       type="range"
@@ -313,7 +337,7 @@ export default function CircleTangentsTouchingPage() {
               {
                 id: "concepts" as DrawerTab,
                 icon: BookOpen,
-                label: t({ mr: "प्रमेये (4)", semi: "Theorems", en: "Theorems" }),
+                label: t({ mr: "प्रमेये (5)", semi: "Theorems", en: "Theorems" }),
               },
               {
                 id: "sets" as DrawerTab,
@@ -607,9 +631,12 @@ export default function CircleTangentsTouchingPage() {
                       <button
                         key={idx}
                         type="button"
+                        disabled={showResult}
                         onClick={() => setSelectedOption(idx)}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition cursor-pointer",
+                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition",
+                          !showResult && "cursor-pointer",
+                          showResult && "cursor-default",
                           !showResult &&
                             "border-slate-200 bg-white text-slate-800 hover:border-sky-300 hover:bg-sky-50/40",
                           showResult &&

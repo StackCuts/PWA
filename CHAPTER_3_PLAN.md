@@ -9,16 +9,16 @@
 ## Chapter 3 Architecture (Hub + 4 Interactive Modules + Game)
 
 - **Chapter Hub & Gamification (`/books/geometry/circle/`)**:
-  - `CircleStoryIntro.tsx`: 3 animated SVG story cards (Wheel Water-Splash Tangents, Two Gears Touching `R+r` / `|R−r|`, Inscribed Angle `2θ : θ` & Cyclic Quad `180°`).
+  - `CircleStoryIntro.tsx`: 3 animated SVG story cards (Wheel Water-Splash Tangents, Touching Circles `R+r` / `|R−r|`, Inscribed Angle `2θ : θ` & Chords `AE·EB`).
   - `ChapterGameArena` (`CH3_GAME_DECK`, Sky accent): 60s Sprint (`12` rapid MCQ cards across Sets 3.1–3.5 & PS 3) + 3 Formula Match Rounds.
   - One-Page Formula & Theorem Cheat Sheet (`Tangent 90°`, `DP = DQ`, `R ± r`, `Inscribed ½ arc`, `Cyclic 180°`, `AE·EB = CE·ED = ET²`).
 
 ### Module Breakdown (100% Textbook Coverage)
 
 - [x] **Module 1: Tangents & Touching Circles (`tangents-touching`, Pages 47–58)** — Route `/books/geometry/circle/tangents-touching/`
-  - **Concepts:** 1/2/3 Point Circles, Tangent Theorem (`⊥ radius`), Converse, Tangent Segment Theorem (`DP = DQ`), Touching Circles Theorem (`R+r` externally, `|R−r|` internally).
-  - **Interactive 3D Stage:** `CircleTangentStage.tsx` (`tangent-90`, `tangent-segments` with live slider for external distance `d`, `external-touch` `R+r` slider, `internal-touch` `|R−r|` slider).
-  - **Problems:** Recall Activities I & II (pp. 47–48) + Solved Ex. 1–2 (pp. 53–54) + **ALL Practice Set 3.1 (Q1–Q4)** + **ALL Practice Set 3.2 (Q1–Q5★)** (incl. common tangent `4√6 cm` HOTS).
+  - **Concepts (5):** 1/2/3 Point Circles (p. 49), Secant vs Tangent Theorem (`⊥ radius`) & Converse (pp. 50–52), Tangent Segment Theorem (`DP = DQ` + complete 4-blank activity), Externally Touching (`d = R+r`, 3 common tangents), Internally Touching (`d = |R−r|`, 1 common tangent).
+  - **Interactive 3D Stage:** `CircleTangentStage.tsx` (`tangent-90`, `tangent-segments` with live `OD` & `r` sliders, `external-touch` + `Q5★` direct common tangent `CD` overlay, `internal-touch` with coincident `R=r` guard).
+  - **Problems:** Recall Activities I, II & III (pp. 47–48) + Solved Ex. 1–2 (pp. 53–54) + **ALL Practice Set 3.1 (Q1–Q4)** + **ALL Practice Set 3.2 (Q1–Q5★)** (all 2+ steps so zero auto-solve spoiler).
   - **Quiz:** 6 Official Board MCQs (`Problem Set 3` & Set 3.1/3.2).
   - **Marathi Audio:** `public/audio/circle/m1-tangents-touching.mp3`.
 

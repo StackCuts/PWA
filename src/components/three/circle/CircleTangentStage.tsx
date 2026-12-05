@@ -14,6 +14,7 @@ export interface CircleTangentStageProps {
   r1: number;
   r2: number;
   dist: number; // for tangent-90: leg AB; for tangent-segments: centre distance d
+  highlightDirectTangent?: boolean; // Set 3.2 Q5* direct common tangent CD visual
 }
 
 function LabelSprite({
@@ -82,18 +83,16 @@ const fmt = (v: number) => {
 function Tangent90View({
   r1,
   dist,
-  controlsRef,
 }: {
   r1: number;
   dist: number;
-  controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
   const R = 0.68;
-  const cx = -0.35;
-  const cy = R + 0.08;
+  const cx = -0.45;
+  const cy = R + 0.26; // keep tangent line + labels safely above grid y = -0.06
   const ax = cx;
   const ay = cy - R;
-  const abScale = Math.max(0.55, Math.min(1.45, (dist / Math.max(1, r1)) * R));
+  const abScale = Math.max(0.95, Math.min(1.55, (dist / Math.max(1, r1)) * R));
   const bx = ax + abScale;
   const by = ay;
 
@@ -130,7 +129,7 @@ function Tangent90View({
         <Line points={rim} color="#bae6fd" lineWidth={2.2} />
 
         {/* Tangent Line through A and B */}
-        <Line points={[[ax - 0.75, ay, 0.09], [bx + 0.45, ay, 0.09]]} color="#ffffff" lineWidth={2.8} />
+        <Line points={[[ax - 0.72, ay, 0.09], [bx + 0.45, ay, 0.09]]} color="#ffffff" lineWidth={2.8} />
         {/* Radius CA */}
         <Line points={[[cx, cy, 0.1], [ax, ay, 0.1]]} color="#34d399" lineWidth={3} />
         {/* Hypotenuse CB */}
@@ -139,14 +138,12 @@ function Tangent90View({
         <Line points={[[ax, ay + 0.14, 0.11], [ax + 0.14, ay + 0.14, 0.11], [ax + 0.14, ay, 0.11]]} color="#fde047" lineWidth={2.2} />
 
         <LabelSprite text="C" position={[cx - 0.15, cy + 0.08, 0.13]} bgColor="#0f172a" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="A (90°)" position={[ax - 0.18, ay - 0.15, 0.13]} bgColor="#047857" scale={[0.62, 0.2, 1]} />
-        <LabelSprite text="B" position={[bx + 0.14, by - 0.15, 0.13]} bgColor="#b45309" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text={`r=${fmt(r1)}`} position={[cx - 0.3, (cy + ay) / 2, 0.13]} bgColor="#047857" scale={[0.56, 0.2, 1]} />
-        <LabelSprite text={`AB=${fmt(dist)}`} position={[(ax + bx) / 2 + 0.08, ay - 0.16, 0.13]} bgColor="#0369a1" scale={[0.68, 0.2, 1]} />
+        <LabelSprite text="A (90°)" position={[ax - 0.3, ay - 0.15, 0.13]} bgColor="#047857" scale={[0.56, 0.2, 1]} />
+        <LabelSprite text="B" position={[bx + 0.2, by - 0.15, 0.13]} bgColor="#b45309" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={`r=${fmt(r1)}`} position={[cx - 0.34, (cy + ay) / 2, 0.13]} bgColor="#047857" scale={[0.56, 0.2, 1]} />
+        <LabelSprite text={`AB=${fmt(dist)}`} position={[(ax + bx) / 2, ay - 0.16, 0.13]} bgColor="#0369a1" scale={[0.64, 0.2, 1]} />
         <LabelSprite text={`BC=${hypVal.toFixed(1)}`} position={[(cx + bx) / 2 + 0.28, (cy + by) / 2 + 0.12, 0.13]} bgColor="#b45309" scale={[0.72, 0.2, 1]} />
       </group>
-
-      <OrbitControls ref={controlsRef} makeDefault target={[0.05, 0.68, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -154,16 +151,14 @@ function Tangent90View({
 function TangentSegmentsView({
   r1,
   dist,
-  controlsRef,
 }: {
   r1: number;
   dist: number;
-  controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
   const safeDist = Math.max(r1 + 1, dist);
   const R = 0.66;
   const cx = -0.62;
-  const cy = 0.76;
+  const cy = 0.82;
   const dVis = Math.max(1.05, Math.min(2.15, (safeDist / Math.max(1, r1)) * R));
   const dx = cx + dVis;
   const dy = cy;
@@ -228,8 +223,6 @@ function TangentSegmentsView({
         <LabelSprite text={`DP = ${segLen.toFixed(1)}`} position={[(px + dx) / 2 + 0.08, (py + dy) / 2 + 0.18, 0.13]} bgColor="#0369a1" scale={[0.84, 0.2, 1]} />
         <LabelSprite text={`DQ = ${segLen.toFixed(1)}`} position={[(qx + dx) / 2 + 0.08, (qy + dy) / 2 - 0.18, 0.13]} bgColor="#047857" scale={[0.84, 0.2, 1]} />
       </group>
-
-      <OrbitControls ref={controlsRef} makeDefault target={[0.1, 0.72, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -237,11 +230,11 @@ function TangentSegmentsView({
 function ExternalTouchView({
   r1,
   r2,
-  controlsRef,
+  highlightDirectTangent = false,
 }: {
   r1: number;
   r2: number;
-  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+  highlightDirectTangent?: boolean;
 }) {
   const maxSpan = 2.65;
   const sc = maxSpan / Math.max(4, 2 * (r1 + r2));
@@ -251,7 +244,19 @@ function ExternalTouchView({
   const ax = startX + visR1;
   const cx = ax + visR1;
   const bx = cx + visR2;
-  const cy = Math.max(visR1, visR2) + 0.14;
+  const cy = Math.max(visR1, visR2) + 0.28; // keep bottom labels safely above grid
+  const tanHalfH = Math.min(0.95, Math.max(visR1, visR2) + 0.2);
+
+  // Exact direct common tangent geometry for Q5* (C on circle A, D on circle B)
+  const sinTh = (visR1 - visR2) / (visR1 + visR2);
+  const cosTh = Math.sqrt(Math.max(0.01, 1 - sinTh * sinTh));
+  const cTopX = ax + visR1 * sinTh;
+  const cTopY = cy + visR1 * cosTh;
+  const dTopX = bx + visR2 * sinTh;
+  const dTopY = cy + visR2 * cosTh;
+  // M on BD (perpendicular from A to BD): B + (visR2 - visR1)*(sinTh, cosTh)? Wait: AM // CD
+  const mx = bx + visR1 * sinTh;
+  const my = cy + visR1 * cosTh;
 
   const { geo1, geo2 } = useMemo(
     () => ({
@@ -287,18 +292,28 @@ function ExternalTouchView({
         <Line points={rim1} color="#7dd3fc" lineWidth={2.5} />
         <Line points={rim2} color="#5eead4" lineWidth={2.5} />
 
-        {/* Line joining centres A-C-B & Common Tangent at C */}
+        {/* Line joining centres A-E-B & Transverse Common Tangent */}
         <Line points={[[ax, cy, 0.11], [bx, cy, 0.11]]} color="#fbbf24" lineWidth={3} />
-        <Line points={[[cx, cy - 0.95, 0.1], [cx, cy + 0.95, 0.1]]} color="#fb7185" lineWidth={2.2} dashed dashSize={0.07} gapSize={0.04} />
+        <Line points={[[cx, cy - tanHalfH, 0.1], [cx, cy + tanHalfH, 0.1]]} color="#fb7185" lineWidth={2.2} dashed dashSize={0.07} gapSize={0.04} />
 
-        <LabelSprite text="A" position={[ax - 0.02, cy + 0.16, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="B" position={[bx + 0.02, cy + 0.16, 0.13]} bgColor="#047857" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="C" position={[cx, cy - 0.2, 0.13]} bgColor="#be123c" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text={`R=${fmt(r1)}`} position={[(ax + cx) / 2, cy - visR1 - 0.16, 0.13]} bgColor="#0369a1" scale={[0.62, 0.2, 1]} />
-        <LabelSprite text={`r=${fmt(r2)}`} position={[(cx + bx) / 2, cy - visR2 - 0.16, 0.13]} bgColor="#047857" scale={[0.62, 0.2, 1]} />
+        {highlightDirectTangent && (
+          <>
+            {/* Direct common tangent CD + perpendicular radii AC, BD + construction AM */}
+            <Line points={[[cTopX - 0.25 * cosTh, cTopY + 0.25 * sinTh, 0.12], [dTopX + 0.25 * cosTh, dTopY - 0.25 * sinTh, 0.12]]} color="#38bdf8" lineWidth={3} />
+            <Line points={[[ax, cy, 0.11], [cTopX, cTopY, 0.11]]} color="#bae6fd" lineWidth={2} />
+            <Line points={[[bx, cy, 0.11], [dTopX, dTopY, 0.11]]} color="#99f6e4" lineWidth={2} />
+            <Line points={[[ax, cy, 0.11], [mx, my, 0.11]]} color="#34d399" lineWidth={2.4} dashed dashSize={0.06} gapSize={0.04} />
+            <LabelSprite text="C" position={[cTopX - 0.1, cTopY + 0.16, 0.13]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
+            <LabelSprite text="D" position={[dTopX + 0.1, dTopY + 0.16, 0.13]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
+          </>
+        )}
+
+        <LabelSprite text="A" position={[ax - 0.04, cy + 0.15, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text="B" position={[bx + 0.04, cy + 0.15, 0.13]} bgColor="#047857" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={highlightDirectTangent ? "E" : "C"} position={[cx, cy - 0.19, 0.13]} bgColor="#be123c" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={`R=${fmt(r1)}`} position={[(ax + cx) / 2, cy - visR1 - 0.15, 0.13]} bgColor="#0369a1" scale={[0.62, 0.2, 1]} />
+        <LabelSprite text={`r=${fmt(r2)}`} position={[(cx + bx) / 2, cy - visR2 - 0.15, 0.13]} bgColor="#047857" scale={[0.62, 0.2, 1]} />
       </group>
-
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.72, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -306,20 +321,21 @@ function ExternalTouchView({
 function InternalTouchView({
   r1,
   r2,
-  controlsRef,
 }: {
   r1: number;
   r2: number;
-  controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
+  const isEqual = Math.abs(r1 - r2) < 0.05;
   const rBig = Math.max(r1, r2);
   const rSmall = Math.min(r1, r2);
   const visBig = 0.92;
-  const visSmall = Math.max(0.24, Math.min(0.86, (rSmall / Math.max(0.5, rBig)) * visBig));
+  const visSmall = isEqual
+    ? visBig
+    : Math.max(0.24, Math.min(0.86, (rSmall / Math.max(0.5, rBig)) * visBig));
   const ax = 0;
-  const cy = visBig + 0.08;
+  const cy = visBig + 0.18;
   const cx = visBig; // right extreme contact point
-  const bx = cx - visSmall;
+  const bx = isEqual ? ax : cx - visSmall;
 
   const { geoBig, geoSmall } = useMemo(
     () => ({
@@ -359,18 +375,27 @@ function InternalTouchView({
         <Line points={[[ax, cy, 0.12], [cx, cy, 0.12]]} color="#fde047" lineWidth={3} />
         <Line points={[[cx, cy - 0.95, 0.12], [cx, cy + 0.95, 0.12]]} color="#fb7185" lineWidth={2.2} dashed dashSize={0.07} gapSize={0.04} />
 
-        <LabelSprite text="A" position={[ax - 0.14, cy + 0.14, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="B" position={[bx, cy + 0.18, 0.13]} bgColor="#b45309" scale={[0.28, 0.2, 1]} />
+        {isEqual ? (
+          <LabelSprite text="A = B (d=0)" position={[ax - 0.04, cy + 0.18, 0.13]} bgColor="#0369a1" scale={[0.82, 0.21, 1]} />
+        ) : (
+          <>
+            <LabelSprite text="A" position={[ax - 0.16, cy + 0.14, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+            <LabelSprite
+              text="B"
+              position={[bx + (bx - ax < 0.22 ? 0.12 : 0), cy + (bx - ax < 0.22 ? 0.26 : 0.16), 0.13]}
+              bgColor="#b45309"
+              scale={[0.28, 0.2, 1]}
+            />
+          </>
+        )}
         <LabelSprite text="C" position={[cx + 0.16, cy, 0.13]} bgColor="#be123c" scale={[0.28, 0.2, 1]} />
         <LabelSprite
           text={`d(A,B) = ${fmt(Math.abs(rBig - rSmall))}`}
-          position={[(ax + bx) / 2, cy - 0.24, 0.13]}
+          position={[(ax + bx) / 2, cy - 0.28, 0.13]}
           bgColor="#0f172a"
           scale={[0.98, 0.21, 1]}
         />
       </group>
-
-      <OrbitControls ref={controlsRef} makeDefault target={[0.1, 0.92, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -380,25 +405,55 @@ function CircleScene({
   r1,
   r2,
   dist,
+  highlightDirectTangent,
   controlsRef,
 }: CircleTangentStageProps & {
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
-  const { invalidate } = useThree();
+  const { camera, invalidate } = useThree();
+
+  useEffect(() => {
+    camera.position.set(0.05, 0.92, 4.25);
+    controlsRef.current?.target.set(
+      mode === "internal-touch" ? 0.1 : mode === "tangent-segments" ? 0.1 : 0,
+      mode === "internal-touch" ? 0.96 : 0.72,
+      0
+    );
+    controlsRef.current?.update();
+    controlsRef.current?.saveState();
+    invalidate();
+  }, [mode, camera, controlsRef, invalidate]);
+
   useEffect(() => {
     invalidate();
-  }, [mode, r1, r2, dist, invalidate]);
+  }, [r1, r2, dist, highlightDirectTangent, invalidate]);
 
-  if (mode === "tangent-segments") {
-    return <TangentSegmentsView r1={r1} dist={dist} controlsRef={controlsRef} />;
-  }
-  if (mode === "external-touch") {
-    return <ExternalTouchView r1={r1} r2={r2} controlsRef={controlsRef} />;
-  }
-  if (mode === "internal-touch") {
-    return <InternalTouchView r1={r1} r2={r2} controlsRef={controlsRef} />;
-  }
-  return <Tangent90View r1={r1} dist={dist} controlsRef={controlsRef} />;
+  return (
+    <>
+      {mode === "tangent-segments" ? (
+        <TangentSegmentsView r1={r1} dist={dist} />
+      ) : mode === "external-touch" ? (
+        <ExternalTouchView
+          r1={r1}
+          r2={r2}
+          highlightDirectTangent={highlightDirectTangent}
+        />
+      ) : mode === "internal-touch" ? (
+        <InternalTouchView r1={r1} r2={r2} />
+      ) : (
+        <Tangent90View r1={r1} dist={dist} />
+      )}
+      <OrbitControls
+        ref={controlsRef}
+        makeDefault
+        target={[0, 0.72, 0]}
+        enablePan={false}
+        minDistance={2.5}
+        maxDistance={6.2}
+        maxPolarAngle={Math.PI * 0.49}
+      />
+    </>
+  );
 }
 
 export function CircleTangentStage({
@@ -406,6 +461,7 @@ export function CircleTangentStage({
   r1,
   r2,
   dist,
+  highlightDirectTangent = false,
 }: CircleTangentStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -431,6 +487,7 @@ export function CircleTangentStage({
           r1={r1}
           r2={r2}
           dist={dist}
+          highlightDirectTangent={highlightDirectTangent}
           controlsRef={controlsRef}
         />
       </Canvas>

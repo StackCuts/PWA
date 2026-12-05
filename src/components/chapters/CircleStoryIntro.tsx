@@ -53,7 +53,7 @@ export function CircleStoryIntro() {
                 <circle cx="175" cy="46" r="3" fill="#ffffff" />
                 <circle cx="175" cy="142" r="3" fill="#ffffff" />
                 <text x="172" y="38" fill="#ffffff" fontSize="10" fontWeight="bold">P (90°)</text>
-                <text x="172" y="154" fill="#ffffff" fontSize="10" fontWeight="bold">Q (90°)</text>
+                <text x="172" y="152" fill="#ffffff" fontSize="10" fontWeight="bold">Q (90°)</text>
                 <text x="242" y="59" fill="#7dd3fc" fontSize="11" fontWeight="bold">DP = DQ</text>
               </g>
             )}
