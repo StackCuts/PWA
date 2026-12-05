@@ -27,7 +27,7 @@ import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { useProgress } from "@/lib/progress-store";
+import { LIVE_MODULES_TOTAL, useProgress } from "@/lib/progress-store";
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -42,8 +42,10 @@ export default function HomePage() {
     rank,
     chapterGameStats,
   } = useProgress();
+  const ch1Sum = getChapterSummary("similarity");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
+  const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
   const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
@@ -354,14 +356,14 @@ export default function HomePage() {
                   </h2>
                   <p className="text-xs text-emerald-100/90">
                     {t({
-                      mr: `लाइव्ह मॉड्यूल्स पूर्ण: ८ पैकी ${completedTotal} (${Math.round((completedTotal / 8) * 100)}%)`,
-                      semi: `Live Progress: ${completedTotal} of 8 Modules Completed`,
-                      en: `Live Progress: ${completedTotal} of 8 Modules Completed`,
+                      mr: `लाइव्ह मॉड्यूल्स पूर्ण: ${LIVE_MODULES_TOTAL} पैकी ${completedTotal} (${Math.round((completedTotal / LIVE_MODULES_TOTAL) * 100)}%)`,
+                      semi: `Live Progress: ${completedTotal} of ${LIVE_MODULES_TOTAL} Modules Completed`,
+                      en: `Live Progress: ${completedTotal} of ${LIVE_MODULES_TOTAL} Modules Completed`,
                     })}
                   </p>
                 </div>
                 <Link
-                  href={lastVisited?.href ?? "/books/geometry/mensuration/"}
+                  href={lastVisited?.href ?? "/books/geometry/similarity/"}
                   className="shrink-0"
                 >
                   <Button size="sm" variant="accent" className="rounded-xl px-4">
@@ -374,7 +376,7 @@ export default function HomePage() {
               <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
                 <div
                   className="h-full rounded-full bg-emerald-300 transition-all"
-                  style={{ width: `${Math.max(8, Math.round((completedTotal / 8) * 100))}%` }}
+                  style={{ width: `${Math.max(8, Math.round((completedTotal / LIVE_MODULES_TOTAL) * 100))}%` }}
                 />
               </div>
             </CardContent>
@@ -448,6 +450,47 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
+
+        {/* LIVE CHAPTER 1 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/similarity/" className="block">
+          <Card className="border-2 border-emerald-500/35 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm">
+                  01
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण १: समरूपता (नवीन!)",
+                        semi: "Ch. 1: Similarity (NEW)",
+                        en: "Ch. 1: Similarity (NEW)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch1Best > 0
+                        ? `Best: ${ch1Best} pts`
+                        : ch1Sum.completedCount > 0
+                          ? `${ch1Sum.completedCount}/4 Done (${ch1Sum.percent}%)`
+                          : "M1 + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D क्षेत्रफळ गुणोत्तर, सरावसंच 1.1 व ६०s स्प्रिंट गेम",
+                      semi: "3D Area Ratios, Set 1.1, Marathi Audio & Challenge",
+                      en: "3D Area Ratios, Practice Set 1.1 & Game Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 1 Similarity">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 7 HIGHLIGHT CARD */}
         <Link href="/books/geometry/mensuration/" className="block">

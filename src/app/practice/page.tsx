@@ -18,6 +18,7 @@ export default function PracticePage() {
   const [filter, setFilter] = useState<SubjectFilter>("all");
   const trigGame = chapterGameStats.trigonometry;
   const mensGame = chapterGameStats.mensuration;
+  const simGame = chapterGameStats.similarity;
 
   return (
     <AppShell title="Practice">
@@ -62,6 +63,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "geometry") && (
+          <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-emerald-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 1 Similarity
+                  </span>
+                </div>
+                <Badge variant="success">Module 1 + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "त्रिकोणांच्या क्षेत्रफळांचे गुणोत्तर (1.1), कृती व प्रकरण १ चॅलेंज गेम.",
+                  semi: "Ratio of Areas (Set 1.1), 3D Lab + Ch. 1 Speed Sprint Game.",
+                  en: "Ratio of Areas (Set 1.1), Examples & Ch. 1 Speed Sprint Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/similarity/areas-ratio/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 1.1",
+                      semi: "Set 1.1 Solver",
+                      en: "Set 1.1 Solver",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/similarity/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-emerald-700" />
+                    {simGame?.bestScore
+                      ? `Game (${simGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-white shadow-xs">

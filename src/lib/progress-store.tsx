@@ -11,6 +11,10 @@ import React, {
 import type { LocalizedText } from "@/lib/i18n";
 
 export type LiveModuleId =
+  | "sim-m1"
+  | "sim-m2"
+  | "sim-m3"
+  | "sim-m4"
   | "trig-m1"
   | "trig-m2"
   | "trig-m3"
@@ -19,6 +23,16 @@ export type LiveModuleId =
   | "mens-m2"
   | "mens-m3"
   | "mens-m4";
+
+export type LiveChapterId = "similarity" | "trigonometry" | "mensuration";
+
+const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
+  similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
+  trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
+  mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
+};
+
+export const LIVE_MODULES_TOTAL = 12;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -63,6 +77,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
   solvedProblems: {},
   quizResults: {},
   savedOffline: {
+    similarity: true,
     trigonometry: true,
     mensuration: true,
   },
@@ -73,8 +88,12 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
   chapterGameStats: {},
 };
 
-const TRIG_IDS: LiveModuleId[] = ["trig-m1", "trig-m2", "trig-m3", "trig-m4"];
-const MENS_IDS: LiveModuleId[] = ["mens-m1", "mens-m2", "mens-m3", "mens-m4"];
+interface ChapterSummary {
+  completedCount: number;
+  visitedCount: number;
+  totalModules: number;
+  percent: number;
+}
 
 function getLocalDateKey(offsetDays = 0): string {
   const d = new Date();
@@ -102,13 +121,6 @@ function applyDailyStreak(
   return { streakCount: 1, lastStudyDate: today };
 }
 
-interface ChapterSummary {
-  completedCount: number;
-  visitedCount: number;
-  totalModules: number;
-  percent: number;
-}
-
 interface ProgressContextValue extends ProgressSnapshot {
   totalXP: number;
   completedTotal: number;
@@ -133,7 +145,7 @@ interface ProgressContextValue extends ProgressSnapshot {
     maxCombo?: number;
   }) => void;
   toggleChapterOffline: (chapterId: string) => void;
-  getChapterSummary: (chapterId: "trigonometry" | "mensuration") => ChapterSummary;
+  getChapterSummary: (chapterId: LiveChapterId) => ChapterSummary;
   resetProgress: () => void;
 }
 
@@ -307,8 +319,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, [persist]);
 
   const getChapterSummary = useCallback(
-    (chapterId: "trigonometry" | "mensuration"): ChapterSummary => {
-      const ids = chapterId === "trigonometry" ? TRIG_IDS : MENS_IDS;
+    (chapterId: LiveChapterId): ChapterSummary => {
+      const ids = CHAPTER_MODULES_MAP[chapterId];
       const completedCount = ids.filter((id) => state.completedModules[id]).length;
       const visitedCount = ids.filter((id) => state.visitedModules[id]).length;
       const rawScore = completedCount * 25 + (visitedCount - completedCount) * 8;
@@ -371,8 +383,16 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
                 },
               };
 
-    const trigCompleted = TRIG_IDS.filter((id) => state.completedModules[id]).length;
-    const mensCompleted = MENS_IDS.filter((id) => state.completedModules[id]).length;
+    const simCompleted = CHAPTER_MODULES_MAP.similarity.filter(
+      (id) => state.completedModules[id]
+    ).length;
+    const trigCompleted = CHAPTER_MODULES_MAP.trigonometry.filter(
+      (id) => state.completedModules[id]
+    ).length;
+    const mensCompleted = CHAPTER_MODULES_MAP.mensuration.filter(
+      (id) => state.completedModules[id]
+    ).length;
+    const simStats = state.chapterGameStats.similarity;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
     const bestCombo = Math.max(
@@ -414,6 +434,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Answer 5+ in a row during a sprint",
         },
         unlocked: bestCombo >= 5,
+      },
+      {
+        id: "sim-master",
+        emoji: "🔺",
+        title: {
+          mr: "समरूपता मास्टर",
+          semi: "Similarity Master",
+          en: "Similarity Master",
+        },
+        desc: {
+          mr: "Ch. 1 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Ch. 1 modules or score 80+ pts",
+          en: "Complete all 4 Ch. 1 modules or score 80+ in Sprint",
+        },
+        unlocked: simCompleted === 4 || (simStats?.bestScore ?? 0) >= 80,
       },
       {
         id: "trig-master",

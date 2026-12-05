@@ -21,7 +21,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { useProgress } from "@/lib/progress-store";
+import { LIVE_MODULES_TOTAL, useProgress } from "@/lib/progress-store";
 
 export default function ProfilePage() {
   const { t } = useLanguage();
@@ -148,7 +148,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-blue-50/70 p-2.5 border border-blue-100">
                 <div className="text-base font-extrabold text-blue-800 tabular-nums">
-                  {completedTotal}/8
+                  {completedTotal}/{LIVE_MODULES_TOTAL}
                 </div>
                 <div className="text-[10px] font-semibold text-slate-600">
                   {t({ mr: "पूर्ण भाग", semi: "Modules Done", en: "Modules" })}
@@ -211,9 +211,15 @@ export default function ProfilePage() {
                   </div>
                 ))}
               </div>
-              {(chapterGameStats.trigonometry?.bestScore ||
+              {(chapterGameStats.similarity?.bestScore ||
+                chapterGameStats.trigonometry?.bestScore ||
                 chapterGameStats.mensuration?.bestScore) && (
                 <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
+                  {chapterGameStats.similarity?.bestScore ? (
+                    <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 border border-emerald-200">
+                      Ch.1 Sprint Best: {chapterGameStats.similarity.bestScore}
+                    </span>
+                  ) : null}
                   {chapterGameStats.trigonometry?.bestScore ? (
                     <span className="rounded-lg bg-purple-50 px-2 py-0.5 text-purple-800 border border-purple-200">
                       Ch.6 Sprint Best: {chapterGameStats.trigonometry.bestScore}
