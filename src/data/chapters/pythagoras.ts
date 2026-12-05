@@ -154,8 +154,8 @@ export const PYTHAGORAS_MODULES: PythagorasModuleMeta[] = [
       en: "Complete Board Revision: Problem Set 2 Q1 to Q18★",
     },
     pagesRef: "Pages 43–46",
-    isReady: false,
-    href: "/books/geometry/pythagoras/",
+    isReady: true,
+    href: "/books/geometry/pythagoras/problem-set-2/",
   },
 ];
 
