@@ -171,7 +171,18 @@ export function ChapterGameArena({
   }, [mode, timeLeft, score, correctCount, answeredCount, maxCombo, finishSprint]);
 
   const startSprint = () => {
-    const shuffled = [...deck.sprintCards].sort(() => Math.random() - 0.5);
+    const shuffle = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+    const shuffled = shuffle(deck.sprintCards).map((card) => ({
+      ...card,
+      options: shuffle(card.options),
+    }));
     setSprintCardsOrder(shuffled);
     setTimeLeft(SPRINT_DURATION);
     setCardIdx(0);
@@ -222,13 +233,18 @@ export function ChapterGameArena({
   // Formula Match helpers
   const activeRound = deck.matchRounds[roundIdx] ?? deck.matchRounds[0];
   const shuffledRights = useMemo(() => {
-    const list = [...activeRound.pairs];
-    // Deterministic permutation per round index so SSR/hydration stays clean
-    return list.sort((a, b) => {
-      const ha = (a.id.charCodeAt(a.id.length - 1) * 31 + roundIdx) % 17;
-      const hb = (b.id.charCodeAt(b.id.length - 1) * 31 + roundIdx) % 17;
-      return ha - hb;
-    });
+    const list = activeRound.pairs;
+    if (list.length === 4) {
+      // Explicit derangements so no right-side item sits directly opposite its prompt
+      const maps = [
+        [2, 0, 3, 1],
+        [1, 3, 0, 2],
+        [3, 2, 1, 0],
+      ];
+      const order = maps[roundIdx % maps.length];
+      return order.map((idx) => list[idx]);
+    }
+    return [...list].reverse();
   }, [activeRound, roundIdx]);
 
   const startMatch = (targetRound = 0) => {
