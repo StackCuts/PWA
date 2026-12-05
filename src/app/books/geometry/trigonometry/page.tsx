@@ -97,7 +97,11 @@ export default function TrigonometryHubPage() {
 
                   {mod.isReady ? (
                     <Link href={mod.href} className="shrink-0">
-                      <Button size="icon" variant="default" aria-label="Start Module 1">
+                      <Button
+                        size="icon"
+                        variant="default"
+                        aria-label={`Start Module ${mod.number}`}
+                      >
                         <Play className="h-4 w-4 fill-current" />
                       </Button>
                     </Link>

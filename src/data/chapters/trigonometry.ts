@@ -127,8 +127,8 @@ export const TRIG_MODULES: TrigModuleMeta[] = [
       en: "3 Fundamental Identities + Guided Practice Set 6.1",
     },
     pagesRef: "Pages 127–132",
-    isReady: false,
-    href: "/books/geometry/trigonometry/",
+    isReady: true,
+    href: "/books/geometry/trigonometry/identities/",
   },
   {
     id: "elevation-depression",
