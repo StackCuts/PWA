@@ -37,8 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mr" className="h-full antialiased">
-      <body className="min-h-full bg-slate-50 text-slate-900 font-sans">
+    <html lang="mr" className="h-full antialiased" suppressHydrationWarning>
+      <body
+        className="min-h-full bg-slate-50 text-slate-900 font-sans"
+        suppressHydrationWarning
+      >
         <LanguageProvider>
           <DemoStateProvider>
             <PwaProvider>{children}</PwaProvider>
