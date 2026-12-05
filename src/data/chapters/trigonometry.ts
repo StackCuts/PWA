@@ -144,8 +144,8 @@ export const TRIG_MODULES: TrigModuleMeta[] = [
       en: "Line of Vision, Horizontal Line & Alternate Angles",
     },
     pagesRef: "Pages 132–134",
-    isReady: false,
-    href: "/books/geometry/trigonometry/",
+    isReady: true,
+    href: "/books/geometry/trigonometry/elevation-depression/",
   },
   {
     id: "applications",
