@@ -185,3 +185,18 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
 5. **Interactive Learning:** Opens chapter -> rotates 3D model, toggles `[Real-Life ↔ Math]`, plays 30–60s audio, adjusts sliders to see live shape & formula updates.
 6. **Practice:** Completes 3D mini-challenge & board-pattern MCQs in the Quiz tab.
 7. **Trial & Upgrade:** After 7-day trial, opens `/upgrade`, applies ambassador coupon code for instant discount, pays via UPI/Razorpay/Cashfree -> webhook auto-unlocks full access in 1–2 seconds and credits ambassador commission.
+
+---
+
+## 10. Current Build Status & Resume Handover (Live Checkpoints)
+
+> **Important Note for Session/Account Continuity:** Keep this section and `CHAPTER_7_PLAN.md` updated after each milestone so work can resume seamlessly across sessions without losing context.
+
+* **Stage 0 App Skeleton (Guest Default, All Tabs, Legal/KYC Pages):** Complete and verified cleanly (`2027–28` academic year, `₹900/yr` or `₹800` with Ambassador coupon).
+* **Geometry Chapter 6 — Trigonometry (`Pages 124–139`):** **100% Complete (`1f684e6`)**
+  * Routes: `/books/geometry/trigonometry/` (Hub + Story Intro + `#formulas` Cheat Sheet), `/ratios/` (`M1`), `/identities/` (`M2` + Practice 6.1 all 17 + Ex. 6), `/elevation-depression/` (`M3` + Ex. 1–4), `/applications/` (`M4` + Ex. 5 + Practice 6.2 + Problem Set 6).
+  * Offline Audio (`edge-tts`, `mr-IN-AarohiNeural`, `--rate="+4%"`, `.mp3` precached via `serwist.config.js`): `public/audio/trigonometry/m1-ratios.mp3` through `m4-applications.mp3`.
+  * Integrated into `Home`, `Books`, and `Practice` tabs.
+* **Geometry Chapter 7 — Mensuration (`Pages 140–163`):** **Plan Ready (`CHAPTER_7_PLAN.md`), Ready to Start Module 1 (`Solids + 7.1`)**
+  * See `C:\PWA\CHAPTER_7_PLAN.md` for full 4-module breakdown (`M1: Solids/7.1`, `M2: Frustum/7.2`, `M3: Sector & Arc/7.3`, `M4: Segment & Problem Set 7`) and `[ ]` / `[x]` progress tracker.
+* **Deployment Reminder:** Sandbox terminal SSL blocks `git push`; changes are committed locally on `main` after every verified module, and the user runs `git push origin main` from their Windows terminal.
