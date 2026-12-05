@@ -389,6 +389,43 @@ export default function HomePage() {
           </Card>
         )}
 
+        {/* LIVE CHAPTER 6 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/trigonometry/" className="block">
+          <Card className="border-2 border-purple-500/35 bg-gradient-to-br from-purple-50 via-white to-indigo-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-purple-800 font-extrabold text-sm">
+                  06
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ६: त्रिकोणमिती",
+                        semi: "Ch. 6: Trigonometry",
+                        en: "Ch. 6: Trigonometry",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      4 Modules + Audio
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D मॉडेल्स, मराठी ऑडिओ, सरावसंच 6.1 व 6.2",
+                      semi: "Interactive 3D, Audio Guides, Sets 6.1 & 6.2",
+                      en: "Interactive 3D, Audio Guides & Complete Exercises",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 6 Trigonometry">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
         {/* YOUR TEXTBOOKS */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">

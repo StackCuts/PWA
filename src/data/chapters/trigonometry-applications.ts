@@ -124,7 +124,49 @@ export const MODULE4_CONCEPTS: (ConceptStep & {
 ];
 
 export const MODULE4_PROBLEMS: Module4Problem[] = [
-  // ============== PRACTICE SET 6.2 (Q1 - Q6) ==============
+  // ============== SOLVED EX 5 + PRACTICE SET 6.2 (Q1 - Q6) ==============
+  {
+    id: "ex5-broken-tree",
+    code: "Ex. 5 (Broken Tree)",
+    category: "ps62",
+    marks: 4,
+    scene: "broken-tree",
+    prompt: {
+      mr: "सोडवलेले उदा. (५) पेज 136: वादळामुळे मोडलेल्या झाडाचा शेंडा बुंध्यापासून 10 मी अंतरावर जमिनीशी 30° चा कोन करतो, तर झाडाची उंची किती?",
+      semi: "Solved Ex. (5) Page 136: मोडलेल्या झाडाचा शेंडा 10 m वर 30° कोन करतो. झाडाची उंची काढा.",
+      en: "Solved Ex. (5) Page 136: A broken tree's top touches ground 10 m from base at 30°. Find tree height.",
+    },
+    statementLatex: "BD = 10\\text{ m} \\;,\\quad \\theta = 30^\\circ \\implies \\text{Height } (x + y) = ?",
+    steps: [
+      {
+        hint: {
+          mr: "उभा भाग BC = x, मोडलेला कर्ण CD = CA = y मानून tan 30° ने x काढा:",
+          semi: "△CDB मध्ये tan 30° = x / 10 लावा:",
+          en: "In △CDB, let BC = x and CA = CD = y. Find x using tan 30°:",
+        },
+        latex:
+          "\\tan 30^\\circ = \\frac{x}{10} \\implies \\frac{1}{\\sqrt{3}} = \\frac{x}{10} \\implies x = \\frac{10}{\\sqrt{3}}\\text{ m}",
+      },
+      {
+        hint: {
+          mr: "आता cos 30° = 10 / y (किंवा 30°-60°-90° नुसार कर्ण = 2x) वापरून y काढा:",
+          semi: "कर्ण y = 20 / √3 मिळवा:",
+          en: "Using 30°-60°-90° (or sin 30° = x / y), hypotenuse y = 2x:",
+        },
+        latex: "y = \\frac{20}{\\sqrt{3}}\\text{ m}",
+      },
+      {
+        hint: {
+          mr: "झाडाची मूळ उंची = x + y:",
+          semi: "बेरीज करून छेदाचे परिमेयीकरण करा:",
+          en: "Add x + y and rationalize:",
+        },
+        latex:
+          "x + y = \\frac{10}{\\sqrt{3}} + \\frac{20}{\\sqrt{3}} = \\frac{30}{\\sqrt{3}} = 10\\sqrt{3}\\text{ m}",
+      },
+    ],
+    answerLatex: "\\text{Tree Height } = 10\\sqrt{3}\\text{ m}",
+  },
   {
     id: "ps62-q1",
     code: "6.2 • Q1",

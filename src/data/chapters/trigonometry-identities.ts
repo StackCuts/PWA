@@ -464,6 +464,48 @@ export const PRACTICE_6_1_ITEMS: Practice61Problem[] = [
     ],
     answerLatex: "\\frac{1}{2}",
   },
+  {
+    id: "ex6-eliminate",
+    code: "Ex. 6 (Eliminate θ)",
+    category: "numerical",
+    marks: 4,
+    identity: "cosec-cot",
+    prompt: {
+      mr: "सोडवलेले उदा. (६) पेज 131: x = a cot θ − b cosec θ व y = a cot θ + b cosec θ मधून θ चे निरसन करा.",
+      semi: "Solved Ex. (6) Page 131: x = a cot θ − b cosec θ आणि y = a cot θ + b cosec θ मधून θ eliminate करा.",
+      en: "Solved Ex. (6) Page 131: Eliminate θ from x = a cot θ − b cosec θ and y = a cot θ + b cosec θ.",
+    },
+    statementLatex:
+      "x = a\\cot\\theta - b\\operatorname{cosec}\\theta \\;,\\quad y = a\\cot\\theta + b\\operatorname{cosec}\\theta",
+    steps: [
+      {
+        hint: {
+          mr: "समीकरण (I) व (II) ची बेरीज करून cot θ वेगळा करा:",
+          semi: "(I) + (II) केल्यास b cosec θ रद्द होतो आणि cot θ मिळतो:",
+          en: "Add equations (I) and (II) to isolate cot θ:",
+        },
+        latex: "x + y = 2a\\cot\\theta \\implies \\cot\\theta = \\frac{x + y}{2a}",
+      },
+      {
+        hint: {
+          mr: "समीकरण (II) मधून (I) वजा करून cosec θ काढा:",
+          semi: "(II) − (I) करून cosec θ काढा:",
+          en: "Subtract equation (I) from (II) to isolate cosec θ:",
+        },
+        latex: "y - x = 2b\\operatorname{cosec}\\theta \\implies \\operatorname{cosec}\\theta = \\frac{y - x}{2b}",
+      },
+      {
+        hint: {
+          mr: "आता नित्यसमानता cosec²θ − cot²θ = 1 मध्ये दोन्ही किमती ठेवा:",
+          semi: "cosec²θ − cot²θ = 1 मध्ये दोन्ही values ठेवून θ काढून टाका:",
+          en: "Substitute both into identity cosec²θ − cot²θ = 1:",
+        },
+        latex:
+          "\\left(\\frac{y - x}{2b}\\right)^2 - \\left(\\frac{y + x}{2a}\\right)^2 = 1 \\implies \\left(\\frac{y - x}{b}\\right)^2 - \\left(\\frac{y + x}{a}\\right)^2 = 4",
+      },
+    ],
+    answerLatex: "\\left(\\frac{y - x}{b}\\right)^2 - \\left(\\frac{y + x}{a}\\right)^2 = 4",
+  },
 
   // ---------- PROVE THAT (Q6: 1 - 12) ----------
   {

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -237,7 +239,7 @@ export default function TrigonometryRatiosPage() {
                 <div className="space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-3">
                   {currentConcept.formulas.map((f, i) => (
                     <div key={i} className="text-xs sm:text-sm text-blue-950">
-                      <MathFormula latex={f.latex} />
+                      <MathFormula latex={f.latex} display />
                     </div>
                   ))}
                 </div>
@@ -487,7 +489,7 @@ export default function TrigonometryRatiosPage() {
                   <div className="space-y-1.5 rounded-xl bg-blue-50 p-3 text-xs text-blue-950">
                     <p>{t(currentQ.explanation)}</p>
                     <div>
-                      <MathFormula latex={currentQ.explanationLatex} />
+                      <MathFormula latex={currentQ.explanationLatex} display />
                     </div>
                   </div>
                 )}
@@ -495,6 +497,30 @@ export default function TrigonometryRatiosPage() {
             )}
           </CardContent>
         </Card>
+
+        {/* Bottom Next Module Navigation */}
+        <div className="flex gap-2">
+          <Link href="/books/geometry/trigonometry" className="shrink-0">
+            <Button variant="outline">
+              {t({ mr: "मुख्य पान", semi: "Hub", en: "Hub" })}
+            </Button>
+          </Link>
+          <Link
+            href="/books/geometry/trigonometry/identities"
+            className="flex-1"
+          >
+            <Button variant="default" className="w-full">
+              <span>
+                {t({
+                  mr: "पुढे: नित्यसमानता (M2) →",
+                  semi: "Next: Module 2 (Identities) →",
+                  en: "Next: Module 2 (Identities) →",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

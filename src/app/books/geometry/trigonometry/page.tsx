@@ -1,17 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Clock, Play, Sparkles } from "lucide-react";
+import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { TrigStoryIntro } from "@/components/chapters/TrigStoryIntro";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { MathFormula } from "@/components/ui/MathFormula";
 import { TRIG_MODULES } from "@/data/chapters/trigonometry";
 import { useLanguage } from "@/lib/i18n";
 
 export default function TrigonometryHubPage() {
   const { t } = useLanguage();
+  const [showCheatSheet, setShowCheatSheet] = useState(false);
 
   return (
     <AppShell
@@ -114,6 +117,81 @@ export default function TrigonometryHubPage() {
               </Card>
             ))}
           </div>
+        </section>
+        {/* One-Page Board Revision Formula Cheat Sheet */}
+        <section id="formulas" className="space-y-2">
+          <Card className="border-indigo-200/80 bg-gradient-to-br from-indigo-50/60 to-white">
+            <CardContent className="p-3.5">
+              <button
+                type="button"
+                onClick={() => setShowCheatSheet((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                    <BookOpen className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-extrabold text-slate-900">
+                      {t({
+                        mr: "सर्व सूत्रे — १-पान रिविझन (Formula Sheet)",
+                        semi: "One-Page Formula Cheat Sheet (सर्व सूत्रे)",
+                        en: "One-Page Formula Cheat Sheet",
+                      })}
+                    </h2>
+                    <p className="truncate text-[11px] text-slate-500">
+                      {t({
+                        mr: "६ गुणोत्तरे, ३ नित्यसमानता व उन्नत/अवनत नियम",
+                        semi: "6 Ratios, 3 Identities & Exam Quick Check",
+                        en: "All Ratios, 3 Identities & Word Problem Rules",
+                      })}
+                    </p>
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                    showCheatSheet ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {showCheatSheet && (
+                <div className="mt-3 space-y-2.5 border-t border-indigo-100 pt-3 text-xs text-slate-800">
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700">
+                      1. Reciprocals &amp; Ratios
+                    </p>
+                    <MathFormula
+                      latex={"\\sin\\theta\\cdot\\operatorname{cosec}\\theta = 1 \\;\\mid\\; \\cos\\theta\\cdot\\sec\\theta = 1 \\;\\mid\\; \\tan\\theta\\cdot\\cot\\theta = 1"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} \\;,\\quad \\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}"}
+                      display
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700">
+                      2. Three Fundamental Identities
+                    </p>
+                    <MathFormula
+                      latex={"\\sin^2\\theta + \\cos^2\\theta = 1 \\;\\mid\\; 1 + \\tan^2\\theta = \\sec^2\\theta \\;\\mid\\; 1 + \\cot^2\\theta = \\operatorname{cosec}^2\\theta"}
+                      display
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700">
+                      3. Heights &amp; Distances Quick Constants
+                    </p>
+                    <MathFormula
+                      latex={"\\tan 30^\\circ = \\frac{1}{\\sqrt{3}},\\; \\tan 45^\\circ = 1,\\; \\tan 60^\\circ = \\sqrt{3} \\;\\mid\\; \\sqrt{3} \\approx 1.73"}
+                      display
+                    />
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </section>
       </div>
     </AppShell>

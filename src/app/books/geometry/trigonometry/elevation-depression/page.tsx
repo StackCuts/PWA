@@ -387,9 +387,9 @@ export default function TrigonometryElevationPage() {
                 <div className="space-y-2">
                   <p className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
                     {t({
-                      mr: "पाठ्यपुस्तकातील सोडवलेली उदाहरणे (Pages 133–135):",
-                      semi: "Textbook Solved Examples (Pages 133–135):",
-                      en: "Textbook Solved Examples (Pages 133–135):",
+                      mr: "पाठ्यपुस्तकातील सोडवलेली उदाहरणे (Pages 133–136):",
+                      semi: "Textbook Solved Examples (Ex. 1–4):",
+                      en: "Textbook Solved Examples (Ex. 1–4):",
                     })}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -614,15 +614,28 @@ export default function TrigonometryElevationPage() {
           </CardContent>
         </Card>
 
-        <Link href="/books/geometry/trigonometry">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण ६ मुख्य पानावर परत जा",
-              semi: "Back to Chapter 6 Modules",
-              en: "Back to Chapter 6 Hub",
-            })}
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/books/geometry/trigonometry" className="shrink-0">
+            <Button variant="outline">
+              {t({ mr: "मुख्य पान", semi: "Hub", en: "Hub" })}
+            </Button>
+          </Link>
+          <Link
+            href="/books/geometry/trigonometry/applications"
+            className="flex-1"
+          >
+            <Button variant="default" className="w-full">
+              <span>
+                {t({
+                  mr: "पुढे: सराव 6.2 व संकीर्ण (M4) →",
+                  semi: "Next: Module 4 (Sets 6.2 & 6) →",
+                  en: "Next: Module 4 (Sets 6.2 & 6) →",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

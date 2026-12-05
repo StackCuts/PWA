@@ -263,6 +263,52 @@ export const MODULE3_SOLVED_EXAMPLES: SolvedElevationExample[] = [
     ],
     answerLatex: "\\text{Width } = 31.82\\text{ m} \\;,\\quad \\text{Height } = 57.28\\text{ m}",
   },
+  {
+    id: "ex-4",
+    code: "Solved Ex. 4 (Page 135)",
+    mode: "elevation",
+    presetAngleDeg: 52,
+    presetBaseOrHeight: 10,
+    title: {
+      mr: "उदा. (४): रोशनी, गच्ची (4 मी) व गरूड (61° व 52°)",
+      semi: "Ex. (4): Roshani, 4 m Terrace & Eagle (61° & 52°)",
+      en: "Ex. (4): Roshani's Terrace (4 m) & Eagle on Tree",
+    },
+    statement: {
+      mr: "दारातून झाडाच्या शेंड्यावरील गरूडाचा उन्नत कोन 61° व 4 मी उंच गच्चीवरून 52° होता, तर गरूड जमिनीपासून किती उंचीवर होता? (tan 29° = 0.55, tan 38° = 0.78)",
+      semi: "दारातून eagle चा elevation 61° व 4 m उंच गच्चीवरून 52° होता. Eagle जमिनीपासून किती उंच (RS) होता?",
+      en: "Roshani sees an eagle on a treetop at 61° elevation from her door, and 52° from her 4 m terrace. Find the eagle's height (nearest integer).",
+    },
+    steps: [
+      {
+        hint: {
+          mr: "PQ = 4 मी घर, SP = x मी अंतर व TR = y मी मानू. वरच्या कोनांसाठी पूरक कोन (90° − θ) काढा:",
+          semi: "△RSP मध्ये ∠PRS = 90° − 61° = 29°, आणि △RTQ मध्ये ∠QRT = 90° − 52° = 38°:",
+          en: "Let SP = TQ = x and TR = y (RS = y + 4). Find complementary top angles:",
+        },
+        latex:
+          "\\tan 29^\\circ = \\frac{x}{y + 4} \\implies x = 0.55(y + 4) \\;\\;\\text{(I)} \\;\\;\\text{and}\\;\\; \\tan 38^\\circ = \\frac{x}{y} \\implies x = 0.78y \\;\\;\\text{(II)}",
+      },
+      {
+        hint: {
+          mr: "(I) व (II) समान मानून y काढा (100 ने गुणून दशांश काढा):",
+          semi: "दोन्ही equations compare करून y सोडवा:",
+          en: "Equate (I) and (II) and multiply by 100 to clear decimals:",
+        },
+        latex:
+          "78y = 55(y + 4) \\implies 78y - 55y = 220 \\implies 23y = 220 \\implies y \\approx 9.57 \\approx 10\\text{ m}",
+      },
+      {
+        hint: {
+          mr: "गरूडाची जमिनीपासून एकूण उंची RS = y + 4:",
+          semi: "गच्चीची 4 m उंची मिळवा:",
+          en: "Add 4 m terrace height to get RS:",
+        },
+        latex: "RS = y + 4 = 10 + 4 = 14\\text{ m}",
+      },
+    ],
+    answerLatex: "\\text{Eagle Height } RS = 14\\text{ m}",
+  },
 ];
 
 export const MODULE3_QUIZ: TrigQuizQuestion[] = [

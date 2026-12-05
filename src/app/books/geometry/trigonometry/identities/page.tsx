@@ -329,9 +329,9 @@ export default function TrigonometryIdentitiesPage() {
                     )}
                   >
                     {t({
-                      mr: "किंमती काढा (Q1–Q5)",
-                      semi: "Find Values (Q1–Q5)",
-                      en: "Numerical (Q1–Q5)",
+                      mr: "किंमती व उदा. ६ (Q1–Q5)",
+                      semi: "Find Values & Ex. 6",
+                      en: "Numerical & Ex. 6",
                     })}
                   </button>
                   <button
@@ -620,16 +620,29 @@ export default function TrigonometryIdentitiesPage() {
           </CardContent>
         </Card>
 
-        {/* Bottom Next Step Link back to Chapter Hub */}
-        <Link href="/books/geometry/trigonometry">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण ६ मुख्य पानावर परत जा",
-              semi: "Back to Chapter 6 Modules",
-              en: "Back to Chapter 6 Hub",
-            })}
-          </Button>
-        </Link>
+        {/* Bottom Hub + Next Module Navigation */}
+        <div className="flex gap-2">
+          <Link href="/books/geometry/trigonometry" className="shrink-0">
+            <Button variant="outline">
+              {t({ mr: "मुख्य पान", semi: "Hub", en: "Hub" })}
+            </Button>
+          </Link>
+          <Link
+            href="/books/geometry/trigonometry/elevation-depression"
+            className="flex-1"
+          >
+            <Button variant="default" className="w-full">
+              <span>
+                {t({
+                  mr: "पुढे: उन्नत व अवनत कोन (M3) →",
+                  semi: "Next: Module 3 (Elevation) →",
+                  en: "Next: Module 3 (Elevation) →",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

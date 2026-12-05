@@ -60,6 +60,50 @@ export default function PracticePage() {
         </div>
 
         {(filter === "all" || filter === "geometry") && (
+          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-purple-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 6 Trigonometry
+                  </span>
+                </div>
+                <Badge variant="success">4 Modules Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "सरावसंच 6.1 (१७ प्रश्न), सरावसंच 6.2 (६), संकीर्ण ६ व २४ बोर्ड क्विझ प्रश्न.",
+                  semi: "Practice Sets 6.1 & 6.2, Problem Set 6 + 24 Board Quiz Questions.",
+                  en: "Complete Practice Sets 6.1 & 6.2, Problem Set 6 & 24 Board MCQs.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/trigonometry/identities/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 6.1",
+                      semi: "Set 6.1 Solver",
+                      en: "Set 6.1 Solver",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/trigonometry/applications/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "6.2 व संकीर्ण 6",
+                      semi: "6.2 & Set 6",
+                      en: "6.2 & Set 6",
+                    })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {(filter === "all" || filter === "geometry") && (
           <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-white">
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center justify-between">
@@ -118,28 +162,30 @@ export default function PracticePage() {
         )}
 
         {(filter === "all" || filter === "geometry") && (
-          <Card>
-            <CardContent className="flex items-center justify-between gap-3 p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <Layers className="h-5 w-5" />
+          <Link href="/books/geometry/trigonometry/#formulas" className="block">
+            <Card className="border-indigo-200/80 hover:shadow-sm transition">
+              <CardContent className="flex items-center justify-between gap-3 p-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                    <Layers className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-bold text-slate-900">
+                      {t({
+                        mr: "त्रिकोणमिती (Ch. 6) — १-पान सूत्र कार्ड",
+                        semi: "Ch. 6 Trigonometry • Formula Sheet",
+                        en: "Ch. 6 Trigonometry • Formula Sheet",
+                      })}
+                    </h2>
+                    <p className="truncate text-xs text-slate-500">
+                      6 Ratios, 0°–90° Table &amp; 3 Identities
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">
-                    {t({
-                      mr: "भाग २ (Geometry) — सूत्र कार्ड्स",
-                      semi: "Part II (Geometry) • Formula Cards",
-                      en: "Part II (Geometry) • Formula Flashcards",
-                    })}
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Trigonometry Table, Circle &amp; Mensuration
-                  </p>
-                </div>
-              </div>
-              <Badge variant="outline">Coming Soon</Badge>
-            </CardContent>
-          </Card>
+                <Badge variant="success" className="shrink-0">Live</Badge>
+              </CardContent>
+            </Card>
+          </Link>
         )}
       </div>
     </AppShell>
