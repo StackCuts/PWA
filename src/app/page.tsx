@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Download,
-  Pause,
-  Play,
   ShieldCheck,
   SlidersHorizontal,
   Volume2,
@@ -17,6 +15,7 @@ import {
 import { PublicHeader } from "@/components/shell/PublicHeader";
 import { PublicFooter } from "@/components/shell/PublicFooter";
 import { SampleConeStageLoader } from "@/components/three/SampleConeStageLoader";
+import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,25 +27,9 @@ export default function LandingPage() {
   const { isStandalone, promptInstall } = usePwaInstall();
   const [radius, setRadius] = useState(3);
   const [height, setHeight] = useState(4);
-  const [audioPlaying, setAudioPlaying] = useState(false);
-  const [audioProgress, setAudioProgress] = useState(18);
 
   const slantHeight = Math.sqrt(radius * radius + height * height);
   const volume = (Math.PI * radius * radius * height) / 3;
-
-  useEffect(() => {
-    if (!audioPlaying) return;
-    const id = window.setInterval(() => {
-      setAudioProgress((prev) => {
-        if (prev >= 100) {
-          setAudioPlaying(false);
-          return 0;
-        }
-        return prev + 4;
-      });
-    }, 350);
-    return () => window.clearInterval(id);
-  }, [audioPlaying]);
 
   const howItHelps = [
     {
@@ -252,64 +235,39 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Sample Bite-Sized Audio Preview Bar */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
-                <div className="flex items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => setAudioPlaying((v) => !v)}
-                      aria-label={
-                        audioPlaying ? "Pause sample audio" : "Play sample audio"
-                      }
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white shadow-xs transition active:scale-95 cursor-pointer"
-                    >
-                      {audioPlaying ? (
-                        <Pause className="h-4 w-4" />
-                      ) : (
-                        <Play className="h-4 w-4 fill-current ml-0.5" />
-                      )}
-                    </button>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-extrabold text-slate-900">
-                        {t({
-                          mr: "ऑडिओ उदाहरण ऐका (शंकू • 0:38)",
-                          semi: "Sample Audio पहा (शंकू • 0:38)",
-                          en: "Preview Audio Guide (Cone • 0:38)",
-                        })}
-                      </p>
-                      <p className="truncate text-[11px] text-slate-500">
-                        {audioPlaying
-                          ? t({
-                              mr: "“शंकूचा पाया वर्तुळाकार (r) व उंची (h) असते...”",
-                              semi: "“हा Cone आहे — याची Radius r आणि Height h पहा...”",
-                              en: "“Notice how circular base radius r & height h form the cone...”",
-                            })
-                          : t({
-                              mr: "लॉगिनशिवाय Play दाबून ऑडिओ कसा दिसेल ते पहा",
-                              semi: "प्रत्येक 3D आकृतीसोबत असे Audio स्पष्टीकरण मिळेल",
-                              en: "Tap Play to preview how audio guides look inside lessons",
-                            })}
-                      </p>
-                    </div>
-                  </div>
+              {/* Real Marathi + Semi-English Audio Sample */}
+              <div className="space-y-2">
+                <AudioGuideCard
+                  src="/audio/mensuration/m1-solids.mp3"
+                  fallbackDuration="1:02"
+                  ariaLabel="Play real Marathi sample audio"
+                  title={t({
+                    mr: "ऑडिओ उदाहरण ऐका (मराठी + Semi-English)",
+                    semi: "Real Audio Preview (मराठी + Semi-English)",
+                    en: "Real Audio Guide Preview (Marathi + Semi-English)",
+                  })}
+                  idleSubtitle={t({
+                    mr: "लॉगिनशिवाय Play दाबून खरा मराठी ऑडिओ ऐका",
+                    semi: "प्रत्येक 3D धड्यासोबत असा खरा Audio मिळेल — Play दाबा!",
+                    en: "Tap Play to hear a real chapter audio guide without login",
+                  })}
+                  playingSubtitle={t({
+                    mr: "“शंकू, वृत्तचिती व गोल यांच्या ३D आकृत्या व सूत्रे...”",
+                    semi: "“Cone, Cylinder आणि Sphere चे 3D आकार व formulas...”",
+                    en: "“Exploring 3D Cone, Cylinder & Sphere surfaces and volumes...”",
+                  })}
+                />
+                <div className="flex justify-end">
                   <Link
-                    href="/demo"
-                    className="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-100"
+                    href="/books/geometry/mensuration/"
+                    className="inline-flex items-center gap-1 rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition"
                   >
                     {t({
-                      mr: "पूर्ण धडा पहा →",
-                      semi: "Full Lesson →",
-                      en: "Full Lesson →",
+                      mr: "पूर्ण Ch. 7 (Mensuration) पहा →",
+                      semi: "Open Full Ch. 7 Lesson →",
+                      en: "Open Full Ch. 7 Lesson →",
                     })}
                   </Link>
-                </div>
-
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-blue-600 transition-all duration-300"
-                    style={{ width: `${audioProgress}%` }}
-                  />
                 </div>
               </div>
             </div>

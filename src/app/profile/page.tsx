@@ -19,11 +19,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress } from "@/lib/progress-store";
 
 export default function ProfilePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, setStage, profile } = useDemoState();
+  const {
+    totalXP,
+    completedTotal,
+    solvedTotal,
+    quizCorrectTotal,
+    quizAttemptedTotal,
+    resetProgress,
+  } = useProgress();
 
   const isGuest = stage === "guest";
   const displayName = isGuest ? "Guest" : profile.name.trim() || "Student";
@@ -100,6 +109,67 @@ export default function ProfilePage() {
             </CardContent>
           </Card>
         )}
+
+        {/* Real Study Progress & Mastery Summary */}
+        <Card className="border-slate-200/90 bg-white shadow-xs">
+          <CardContent className="p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                {t({
+                  mr: "तुमची अभ्यास प्रगती",
+                  semi: "Your Study Progress",
+                  en: "Your Study Progress",
+                })}
+              </h2>
+              <Badge variant="default" className="px-2 py-0.5 text-[11px]">
+                {totalXP} XP
+              </Badge>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-xl bg-blue-50/70 p-2.5 border border-blue-100">
+                <div className="text-base font-extrabold text-blue-800 tabular-nums">
+                  {completedTotal}/8
+                </div>
+                <div className="text-[10px] font-semibold text-slate-600">
+                  {t({ mr: "पूर्ण भाग", semi: "Modules Done", en: "Modules" })}
+                </div>
+              </div>
+              <div className="rounded-xl bg-emerald-50/70 p-2.5 border border-emerald-100">
+                <div className="text-base font-extrabold text-emerald-800 tabular-nums">
+                  {solvedTotal}
+                </div>
+                <div className="text-[10px] font-semibold text-slate-600">
+                  {t({ mr: "सोडवलेले प्रश्न", semi: "Solved Qs", en: "Solved Qs" })}
+                </div>
+              </div>
+              <div className="rounded-xl bg-amber-50/70 p-2.5 border border-amber-100">
+                <div className="text-base font-extrabold text-amber-800 tabular-nums">
+                  {quizAttemptedTotal > 0
+                    ? `${quizCorrectTotal}/${quizAttemptedTotal}`
+                    : "0"}
+                </div>
+                <div className="text-[10px] font-semibold text-slate-600">
+                  {t({ mr: "अचूक MCQ", semi: "Quiz Correct", en: "Quiz Right" })}
+                </div>
+              </div>
+            </div>
+            {totalXP > 0 && (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={resetProgress}
+                  className="text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  {t({
+                    mr: "प्रगती रीसेट करा",
+                    semi: "Reset Local Progress",
+                    en: "Reset Local Progress",
+                  })}
+                </button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
         {/* Upgrade Banner (Hidden for Pro Active) */}
         {stage !== "paid_pro" && (

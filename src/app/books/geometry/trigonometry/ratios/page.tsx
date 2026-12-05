@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import {
   TrigTriangleStageLoader,
@@ -143,6 +144,25 @@ export default function TrigonometryRatiosPage() {
             semi: "“sin θ चे reciprocal म्हणजे cosec आणि cos चे sec...”",
             en: "“Reciprocal of sin θ is cosec θ, and cos θ is sec θ...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="trig-m1"
+          href="/books/geometry/trigonometry/ratios/"
+          title={{
+            mr: "त्रिकोणमिती M1: गुणोत्तरे व सारणी",
+            semi: "Trig M1: Ratios & Table",
+            en: "Trig M1: Ratios & Table",
+          }}
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

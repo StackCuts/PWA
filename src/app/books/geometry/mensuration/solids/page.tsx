@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { MensurationSolidsStageLoader } from "@/components/three/mensuration/MensurationSolidsStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -187,6 +188,32 @@ export default function MensurationSolidsPage() {
             semi: "“Melting मध्ये Volume equal ठेवा आणि Combined Toys मध्ये फक्त बाह्य CSA जोडा...”",
             en: "“Melting preserves total volume; combined solids expose only outer surfaces...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="mens-m1"
+          href="/books/geometry/mensuration/solids/"
+          title={{
+            mr: "महत्त्वमापन M1: घनाकृती व 7.1",
+            semi: "Mensuration M1: Solids & 7.1",
+            en: "Mensuration M1: Solids & 7.1",
+          }}
+          solvedProblemId={
+            tab === "sets" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

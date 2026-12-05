@@ -17,19 +17,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SSC_BOOKS, type BookId, type ChapterMeta } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress } from "@/lib/progress-store";
 
 export function BookChaptersView({ bookId }: { bookId: BookId }) {
   const { t } = useLanguage();
+  const { savedOffline, toggleChapterOffline, getChapterSummary } = useProgress();
   const book = SSC_BOOKS.find((b) => b.id === bookId) ?? SSC_BOOKS[1];
   const hasAnyReadyChapter = book.chapters.some((c) => c.isDemoReady);
-
-  const [savedOffline, setSavedOffline] = useState<Record<string, boolean>>({
-    mensuration: true,
-  });
   const [comingSoonNotice, setComingSoonNotice] = useState<string | null>(null);
 
   const toggleOffline = (id: string) => {
-    setSavedOffline((prev) => ({ ...prev, [id]: !prev[id] }));
+    toggleChapterOffline(id);
   };
 
   const handleComingSoonClick = (ch: ChapterMeta) => {
@@ -58,15 +56,15 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                 <p className="text-xs font-medium text-blue-950 leading-relaxed">
                   {t({
-                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry मधील शंकू (Cone) 3D डेमो मोफत पाहू शकता!",
-                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry मधील Mensuration 3D Demo मोफत पहा!",
-                    en: "3D lessons for this book are coming soon. Try the live Cone 3D Demo in Geometry meanwhile!",
+                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry मधील Ch. 6 (त्रिकोणमिती) व Ch. 7 (महत्त्वमापन) पूर्ण 3D + ऑडिओसह पाहू शकता!",
+                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry मधील Ch. 6 व Ch. 7 मोफत पहा!",
+                    en: "3D lessons for Algebra are next! Try complete Ch. 6 & Ch. 7 in Geometry meanwhile.",
                   })}
                 </p>
               </div>
-              <Link href="/learn/demo/" className="shrink-0">
+              <Link href="/books/geometry/mensuration/" className="shrink-0">
                 <Button size="sm" variant="default">
-                  3D Demo
+                  Ch. 7 Live
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
@@ -80,16 +78,16 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             <p className="min-w-0">
               <strong>{comingSoonNotice}</strong> —{" "}
               {t({
-                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 07 (Mensuration) मोफत पहा.",
-                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील 3D Demo पहा.",
-                en: "Coming soon! Try the live 3D Cone Demo in Geometry Ch. 07 meanwhile.",
+                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 06 व Ch. 07 (3D + ऑडिओ) मोफत पहा.",
+                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 06 Trigonometry किंवा Ch. 07 Mensuration पहा.",
+                en: "Coming soon! Try complete 3D Ch. 06 Trigonometry or Ch. 07 Mensuration meanwhile.",
               })}
             </p>
             <Link
-              href="/learn/demo/"
+              href="/books/geometry/trigonometry/"
               className="shrink-0 rounded-lg bg-amber-200/70 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-200"
             >
-              Demo →
+              Ch. 6 →
             </Link>
           </div>
         )}
@@ -135,6 +133,17 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}
                           </span>
+                          {(ch.id === "trigonometry" || ch.id === "mensuration") &&
+                            (() => {
+                              const sum = getChapterSummary(ch.id);
+                              if (sum.completedCount === 0 && sum.visitedCount === 0)
+                                return null;
+                              return (
+                                <span className="rounded-full bg-blue-50 px-1.5 py-0 text-[10px] font-bold text-blue-700">
+                                  {sum.completedCount}/4 Done ({sum.percent}%)
+                                </span>
+                              );
+                            })()}
                         </div>
                       </div>
                     </Link>

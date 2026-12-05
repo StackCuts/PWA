@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { MensurationSectorStageLoader } from "@/components/three/mensuration/MensurationSectorStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -169,6 +170,32 @@ export default function MensurationSectorPage() {
             semi: "“Area = (θ/360)πr², Shortcut A = lr/2 आणि Perimeter = l + 2r लक्षात ठेवा...”",
             en: "“Use A = (θ/360)πr², shortcut A = lr/2, and Perimeter = l + 2r...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="mens-m3"
+          href="/books/geometry/mensuration/sector-arc/"
+          title={{
+            mr: "महत्त्वमापन M3: वर्तुळपाकळी व 7.3",
+            semi: "Mensuration M3: Sector & 7.3",
+            en: "Mensuration M3: Sector & 7.3",
+          }}
+          solvedProblemId={
+            tab === "sets" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

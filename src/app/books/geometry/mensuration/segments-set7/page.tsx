@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { MensurationSegmentStageLoader } from "@/components/three/mensuration/MensurationSegmentStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -228,6 +229,32 @@ export default function MensurationSegmentsPage() {
             semi: "“Segment = Sector − Triangle = r²[πθ/360 − sin θ / 2], आणि Major = Circle − Minor...”",
             en: "“Segment = Sector − Triangle = r²[πθ/360 − sin θ / 2] for θ ≤ 90°...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="mens-m4"
+          href="/books/geometry/mensuration/segments-set7/"
+          title={{
+            mr: "महत्त्वमापन M4: वर्तुळखंड व संकीर्ण 7",
+            semi: "Mensuration M4: Segments & Set 7",
+            en: "Mensuration M4: Segments & Set 7",
+          }}
+          solvedProblemId={
+            tab === "sets" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

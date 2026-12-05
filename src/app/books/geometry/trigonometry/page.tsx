@@ -11,10 +11,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { TRIG_MODULES } from "@/data/chapters/trigonometry";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress, type LiveModuleId } from "@/lib/progress-store";
+
+const TRIG_PROGRESS_MAP: Record<string, LiveModuleId> = {
+  ratios: "trig-m1",
+  identities: "trig-m2",
+  "elevation-depression": "trig-m3",
+  applications: "trig-m4",
+};
 
 export default function TrigonometryHubPage() {
   const { t } = useLanguage();
+  const { completedModules, visitedModules, getChapterSummary } = useProgress();
   const [showCheatSheet, setShowCheatSheet] = useState(false);
+  const sum = getChapterSummary("trigonometry");
 
   return (
     <AppShell
@@ -40,16 +50,25 @@ export default function TrigonometryHubPage() {
 
         {/* 4 Bite-Sized Modules List */}
         <section className="space-y-2.5">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-            {t({
-              mr: "या प्रकरणातील ४ भाग (Modules)",
-              semi: "Chapter Modules (4 Parts)",
-              en: "Chapter Modules (4 Parts)",
-            })}
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+              {t({
+                mr: "या प्रकरणातील ४ भाग (Modules)",
+                semi: "Chapter Modules (4 Parts)",
+                en: "Chapter Modules (4 Parts)",
+              })}
+            </h2>
+            <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-[11px] font-bold text-purple-800">
+              {sum.completedCount}/4 {t({ mr: "पूर्ण", semi: "Done", en: "Done" })}
+            </span>
+          </div>
 
           <div className="space-y-2.5">
-            {TRIG_MODULES.map((mod) => (
+            {TRIG_MODULES.map((mod) => {
+              const pId = TRIG_PROGRESS_MAP[mod.id];
+              const isDone = pId ? Boolean(completedModules[pId]) : false;
+              const isVisited = pId ? Boolean(visitedModules[pId]) : false;
+              return (
               <Card
                 key={mod.id}
                 className={
@@ -77,10 +96,14 @@ export default function TrigonometryHubPage() {
                         {t(mod.subtitle)}
                       </p>
                       <div className="mt-1 flex items-center gap-2">
-                        {mod.isReady ? (
+                        {isDone ? (
+                          <Badge variant="success" className="px-2 py-0 text-[10px]">
+                            Done ✓
+                          </Badge>
+                        ) : mod.isReady ? (
                           <Badge variant="success" className="px-2 py-0 text-[10px]">
                             <Sparkles className="h-2.5 w-2.5" />
-                            Interactive Live
+                            {isVisited ? "In Progress" : "Interactive Live"}
                           </Badge>
                         ) : (
                           <Badge variant="outline" className="px-2 py-0 text-[10px]">
@@ -115,7 +138,8 @@ export default function TrigonometryHubPage() {
                   )}
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         </section>
         {/* One-Page Board Revision Formula Cheat Sheet */}

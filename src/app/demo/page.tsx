@@ -8,14 +8,12 @@ import {
   CheckCircle2,
   ChevronLeft,
   HelpCircle,
-  Pause,
-  Play,
   SlidersHorizontal,
-  Volume2,
   XCircle,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { SampleConeStageLoader } from "@/components/three/SampleConeStageLoader";
+import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { UI_COPY, useLanguage } from "@/lib/i18n";
@@ -28,7 +26,6 @@ export default function PublicDemoPage() {
   const [radius, setRadius] = useState(3);
   const [height, setHeight] = useState(4);
   const [step, setStep] = useState(0);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
   const slantHeight = Math.sqrt(radius * radius + height * height);
@@ -103,53 +100,27 @@ export default function PublicDemoPage() {
         {/* Interactive 3D Stage */}
         <SampleConeStageLoader radius={radius} height={height} />
 
-        {/* Audio Bar */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-xs">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => setIsPlayingAudio((v) => !v)}
-                aria-label="Play audio explanation"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white shadow-xs cursor-pointer transition active:scale-95"
-              >
-                {isPlayingAudio ? (
-                  <Pause className="h-4 w-4" />
-                ) : (
-                  <Play className="h-4 w-4 fill-current ml-0.5" />
-                )}
-              </button>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-900">
-                  {t({
-                    mr: "ऑडिओ स्पष्टीकरण • 0:42",
-                    semi: "Audio Explanation • 0:42",
-                    en: "Audio Explanation • 0:42",
-                  })}
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  {isPlayingAudio
-                    ? t({
-                        mr: "“शंकूचा पाया वर्तुळाकार (r) व उंची (h) असते...”",
-                        semi: "“हा Cone आहे — याची Radius r आणि Height h पहा...”",
-                        en: "“Notice how circular base radius r & height h form the cone...”",
-                      })
-                    : t({
-                        mr: "संकल्पना ऐकण्यासाठी Play दाबा",
-                        semi: "30-60s ऑडिओ ऐकण्यासाठी Play दाबा",
-                        en: "Tap Play to hear bite-sized explanation",
-                      })}
-                </p>
-              </div>
-            </div>
-            <Volume2 className="h-4 w-4 shrink-0 text-slate-400" />
-          </div>
-          {isPlayingAudio && (
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full w-2/5 rounded-full bg-blue-600 transition-all" />
-            </div>
-          )}
-        </div>
+        {/* Real Marathi + Semi-English Audio Guide */}
+        <AudioGuideCard
+          src="/audio/mensuration/m1-solids.mp3"
+          fallbackDuration="1:02"
+          ariaLabel="Play Cone 3D audio guide"
+          title={t({
+            mr: "ऑडिओ स्पष्टीकरण (मराठी + Semi-English)",
+            semi: "Audio Guide: Solids & Cone 3D",
+            en: "Audio Guide: Cone & 3D Solids",
+          })}
+          idleSubtitle={t({
+            mr: "संकल्पना ऐकण्यासाठी Play दाबा",
+            semi: "मराठी + Semi-English मध्ये ऐकण्यासाठी Play दाबा",
+            en: "Tap Play to hear real Marathi + Semi-English explanation",
+          })}
+          playingSubtitle={t({
+            mr: "“शंकूचा पाया वर्तुळाकार (r), उंची (h) व तिरकस उंची (l)...”",
+            semi: "“Cone, Cylinder आणि Sphere चे सूत्र व आकार पहा...”",
+            en: "“Exploring Cone radius r, height h and slant height l...”",
+          })}
+        />
 
         {/* 3-Tab Control Drawer */}
         <Card className="overflow-hidden border-slate-200/90 shadow-xs">

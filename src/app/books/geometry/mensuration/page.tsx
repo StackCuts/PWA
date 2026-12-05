@@ -11,10 +11,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { MENSURATION_MODULES } from "@/data/chapters/mensuration";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress, type LiveModuleId } from "@/lib/progress-store";
+
+const MENS_PROGRESS_MAP: Record<string, LiveModuleId> = {
+  solids: "mens-m1",
+  frustum: "mens-m2",
+  "sector-arc": "mens-m3",
+  "segments-set7": "mens-m4",
+};
 
 export default function MensurationHubPage() {
   const { t } = useLanguage();
+  const { completedModules, visitedModules, getChapterSummary } = useProgress();
   const [showCheatSheet, setShowCheatSheet] = useState(true);
+  const sum = getChapterSummary("mensuration");
 
   return (
     <AppShell
@@ -40,16 +50,25 @@ export default function MensurationHubPage() {
 
         {/* 4 Bite-Sized Modules List */}
         <section className="space-y-2.5">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-            {t({
-              mr: "या प्रकरणातील ४ भाग (Modules)",
-              semi: "Chapter Modules (4 Parts)",
-              en: "Chapter Modules (4 Parts)",
-            })}
-          </h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+              {t({
+                mr: "या प्रकरणातील ४ भाग (Modules)",
+                semi: "Chapter Modules (4 Parts)",
+                en: "Chapter Modules (4 Parts)",
+              })}
+            </h2>
+            <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold text-orange-800">
+              {sum.completedCount}/4 {t({ mr: "पूर्ण", semi: "Done", en: "Done" })}
+            </span>
+          </div>
 
           <div className="space-y-2.5">
-            {MENSURATION_MODULES.map((mod) => (
+            {MENSURATION_MODULES.map((mod) => {
+              const pId = MENS_PROGRESS_MAP[mod.id];
+              const isDone = pId ? Boolean(completedModules[pId]) : false;
+              const isVisited = pId ? Boolean(visitedModules[pId]) : false;
+              return (
               <Card
                 key={mod.id}
                 className={
@@ -77,10 +96,14 @@ export default function MensurationHubPage() {
                         {t(mod.subtitle)}
                       </p>
                       <div className="mt-1 flex items-center gap-2">
-                        {mod.isReady ? (
+                        {isDone ? (
+                          <Badge variant="success" className="px-2 py-0 text-[10px]">
+                            Done ✓
+                          </Badge>
+                        ) : mod.isReady ? (
                           <Badge variant="success" className="px-2 py-0 text-[10px]">
                             <Sparkles className="h-2.5 w-2.5" />
-                            Interactive Live
+                            {isVisited ? "In Progress" : "Interactive Live"}
                           </Badge>
                         ) : (
                           <Badge variant="outline" className="px-2 py-0 text-[10px]">
@@ -115,7 +138,8 @@ export default function MensurationHubPage() {
                   )}
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         </section>
 

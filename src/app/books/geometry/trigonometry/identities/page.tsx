@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { TrigIdentityStageLoader } from "@/components/three/trig/TrigIdentityStageLoader";
 import { Badge } from "@/components/ui/badge";
@@ -186,6 +187,32 @@ export default function TrigonometryIdentitiesPage() {
             semi: "“Pythagoras ला AC², cos²θ व sin²θ ने divide केल्यास तिन्ही Identities तयार होतात...”",
             en: "“Dividing Pythagoras by AC², cos²θ, and sin²θ derives all three identities...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="trig-m2"
+          href="/books/geometry/trigonometry/identities/"
+          title={{
+            mr: "त्रिकोणमिती M2: नित्यसमानता व 6.1",
+            semi: "Trig M2: Identities & 6.1",
+            en: "Trig M2: Identities & 6.1",
+          }}
+          solvedProblemId={
+            tab === "practice" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { TrigApplicationsStageLoader } from "@/components/three/trig/TrigApplicationsStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -192,6 +193,32 @@ export default function TrigonometryApplicationsPage() {
             semi: "“Broken tree साठी x + y आणि Kite/Ladder साठी sin θ वापरा...”",
             en: "“Use x + y for broken trees, and sin θ for slanted strings & paths...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="trig-m4"
+          href="/books/geometry/trigonometry/applications/"
+          title={{
+            mr: "त्रिकोणमिती M4: 6.2 व संकीर्ण 6",
+            semi: "Trig M4: 6.2 & Problem Set 6",
+            en: "Trig M4: 6.2 & Problem Set 6",
+          }}
+          solvedProblemId={
+            tab === "sets" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

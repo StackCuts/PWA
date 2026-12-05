@@ -15,6 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { TrigElevationStageLoader } from "@/components/three/trig/TrigElevationStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -221,6 +222,32 @@ export default function TrigonometryElevationPage() {
             semi: "“AM ∥ BC असल्याने Alternate Angle ने ∠ACB = ∠MAC = θ मिळतो...”",
             en: "“Since AM ∥ BC, alternate interior angles make ∠ACB = ∠MAC = θ...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="trig-m3"
+          href="/books/geometry/trigonometry/elevation-depression/"
+          title={{
+            mr: "त्रिकोणमिती M3: उन्नत व अवनत कोन",
+            semi: "Trig M3: Elevation & Depression",
+            en: "Trig M3: Elevation & Depression",
+          }}
+          solvedProblemId={
+            tab === "lab" &&
+            activeEx &&
+            revealedCount >= activeEx.steps.length
+              ? activeEx.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

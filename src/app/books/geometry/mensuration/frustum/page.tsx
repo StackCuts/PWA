@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { MensurationFrustumStageLoader } from "@/components/three/mensuration/MensurationFrustumStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -188,6 +189,32 @@ export default function MensurationFrustumPage() {
             semi: "“Frustum l = √[h² + (r₁−r₂)²] आणि Volume ÷ 1000 ने Litres निघते...”",
             en: "“Use Pythagoras for l = √[h² + (r₁ − r₂)²], and divide cm³ by 1000 for litres...”",
           })}
+        />
+
+        {/* Progress & XP Bar */}
+        <ModuleProgressBar
+          moduleId="mens-m2"
+          href="/books/geometry/mensuration/frustum/"
+          title={{
+            mr: "महत्त्वमापन M2: शंकूछेद व 7.2",
+            semi: "Mensuration M2: Frustum & 7.2",
+            en: "Mensuration M2: Frustum & 7.2",
+          }}
+          solvedProblemId={
+            tab === "sets" &&
+            activeProblem &&
+            revealedCount >= activeProblem.steps.length
+              ? activeProblem.id
+              : null
+          }
+          quizAttempt={
+            selectedOption !== null
+              ? {
+                  id: currentQ.id,
+                  correct: Boolean(currentQ.options[selectedOption]?.correct),
+                }
+              : null
+          }
         />
 
         {/* 3-Tab Control Drawer */}

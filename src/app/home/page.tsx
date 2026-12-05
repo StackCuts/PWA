@@ -24,11 +24,15 @@ import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress } from "@/lib/progress-store";
 
 export default function HomePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile } = useDemoState();
+  const { completedTotal, lastVisited, getChapterSummary } = useProgress();
+  const ch6Sum = getChapterSummary("trigonometry");
+  const ch7Sum = getChapterSummary("mensuration");
 
   const firstName = profile.name.trim().split(" ")[0] || "";
 
@@ -327,21 +331,26 @@ export default function HomePage() {
                     Ganit3D Pro Active • Valid till March 2028
                   </span>
                   <h2 className="text-lg font-extrabold leading-snug">
-                    {t({
-                      mr: "पुढे अभ्यास करा: शंकू (Cone) 3D",
-                      semi: "Continue Studying: Mensuration 3D",
-                      en: "Continue Studying: Mensuration 3D",
-                    })}
+                    {lastVisited
+                      ? t(lastVisited.title)
+                      : t({
+                          mr: "पुढे अभ्यास करा: महत्त्वमापन (Ch. 7)",
+                          semi: "Continue Studying: Mensuration 3D",
+                          en: "Continue Studying: Mensuration 3D",
+                        })}
                   </h2>
                   <p className="text-xs text-emerald-100/90">
                     {t({
-                      mr: "एकूण प्रगती: १३ पैकी ३ प्रकरणे पूर्ण (२३%)",
-                      semi: "Overall Syllabus: 3 of 13 Chapters Completed",
-                      en: "Overall Syllabus: 3 of 13 Chapters Completed",
+                      mr: `लाइव्ह मॉड्यूल्स पूर्ण: ८ पैकी ${completedTotal} (${Math.round((completedTotal / 8) * 100)}%)`,
+                      semi: `Live Progress: ${completedTotal} of 8 Modules Completed`,
+                      en: `Live Progress: ${completedTotal} of 8 Modules Completed`,
                     })}
                   </p>
                 </div>
-                <Link href="/learn/demo/?from=home" className="shrink-0">
+                <Link
+                  href={lastVisited?.href ?? "/books/geometry/mensuration/"}
+                  className="shrink-0"
+                >
                   <Button size="sm" variant="accent" className="rounded-xl px-4">
                     <Play className="h-3.5 w-3.5 fill-current" />
                     Resume
@@ -350,7 +359,10 @@ export default function HomePage() {
               </div>
 
               <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
-                <div className="h-full w-1/4 rounded-full bg-emerald-300" />
+                <div
+                  className="h-full rounded-full bg-emerald-300 transition-all"
+                  style={{ width: `${Math.max(8, Math.round((completedTotal / 8) * 100))}%` }}
+                />
               </div>
             </CardContent>
           </Card>
@@ -407,7 +419,9 @@ export default function HomePage() {
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      4 Modules + Audio
+                      {ch7Sum.completedCount > 0
+                        ? `${ch7Sum.completedCount}/4 Done (${ch7Sum.percent}%)`
+                        : "4 Modules + Audio"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
@@ -444,7 +458,9 @@ export default function HomePage() {
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      4 Modules + Audio
+                      {ch6Sum.completedCount > 0
+                        ? `${ch6Sum.completedCount}/4 Done (${ch6Sum.percent}%)`
+                        : "4 Modules + Audio"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
