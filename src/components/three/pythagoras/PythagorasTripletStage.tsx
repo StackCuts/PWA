@@ -74,156 +74,202 @@ function makePolyGeo(pts: [number, number][], depth = 0.08) {
   return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
 }
 
-function TripletScene({
-  mode,
+function TrapeziumProofView({
+  controlsRef,
+}: {
+  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+}) {
+  const x = 0.92;
+  const y = 0.68;
+  const shift = -(x + y) / 2;
+  const Ax = shift;
+  const Ay = x;
+  const Bx = shift;
+  const By = 0;
+  const Ex = shift + y;
+  const Ey = 0;
+  const Cx = shift + x + y;
+  const Cy = 0;
+  const Dx = shift + x + y;
+  const Dy = y;
+
+  const { leftGeo, rightGeo, midGeo } = useMemo(
+    () => ({
+      leftGeo: makePolyGeo([[Ax, Ay], [Bx, By], [Ex, Ey]], 0.08),
+      rightGeo: makePolyGeo([[Ex, Ey], [Cx, Cy], [Dx, Dy]], 0.08),
+      midGeo: makePolyGeo([[Ax, Ay], [Ex, Ey], [Dx, Dy]], 0.09),
+    }),
+    [Ax, Ay, Bx, By, Ex, Ey, Cx, Cy, Dx, Dy]
+  );
+  useEffect(
+    () => () => {
+      leftGeo.dispose();
+      rightGeo.dispose();
+      midGeo.dispose();
+    },
+    [leftGeo, rightGeo, midGeo]
+  );
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group position={[0, 0.04, 0]}>
+        <mesh geometry={leftGeo}>
+          <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
+        </mesh>
+        <mesh geometry={rightGeo}>
+          <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
+        </mesh>
+        <mesh geometry={midGeo}>
+          <meshStandardMaterial color="#f59e0b" roughness={0.35} transparent opacity={0.78} />
+        </mesh>
+        <Line points={[[Ax, Ay, 0.1], [Bx, By, 0.1], [Cx, Cy, 0.1], [Dx, Dy, 0.1], [Ax, Ay, 0.1]]} color="#ffffff" lineWidth={2.5} />
+        <Line points={[[Ax, Ay, 0.1], [Ex, Ey, 0.1], [Dx, Dy, 0.1]]} color="#fef08a" lineWidth={2.6} />
+
+        <LabelSprite text="x" position={[Ax - 0.18, x / 2, 0.12]} bgColor="#0f766e" scale={[0.32, 0.2, 1]} />
+        <LabelSprite text="y" position={[Cx + 0.18, y / 2, 0.12]} bgColor="#0f766e" scale={[0.32, 0.2, 1]} />
+        <LabelSprite text="z" position={[(Ax + Ex) / 2 + 0.06, Ay * 0.55, 0.12]} bgColor="#b45309" scale={[0.3, 0.2, 1]} />
+        <LabelSprite text="z" position={[(Dx + Ex) / 2 - 0.06, Dy * 0.55, 0.12]} bgColor="#b45309" scale={[0.3, 0.2, 1]} />
+        <LabelSprite text="½(x+y)² = xy + ½z²" position={[0, Math.max(Ay, Dy) + 0.24, 0.12]} bgColor="#0f172a" scale={[1.45, 0.24, 1]} />
+      </group>
+
+      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.52, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
+    </>
+  );
+}
+
+function Tri306090View({
+  sideB,
+  controlsRef,
+}: {
+  sideB: number;
+  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+}) {
+  const hyp = Math.max(4, Math.min(20, Math.round(sideB)));
+  const opp30 = hyp / 2;
+  // Exact 30-60-90 aspect ratio: base / height = tan(30°) = 1/sqrt(3)
+  const hH = 1.52;
+  const hW = hH / Math.sqrt(3);
+  const x0 = -0.44;
+  const triGeo = useMemo(
+    () => makePolyGeo([[x0, 0], [x0 + hW, 0], [x0, hH]], 0.09),
+    [x0, hW, hH]
+  );
+  useEffect(() => () => triGeo.dispose(), [triGeo]);
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group position={[0, 0.04, 0]}>
+        <mesh geometry={triGeo}>
+          <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.88} />
+        </mesh>
+        <Line points={[[x0, 0, 0.1], [x0 + hW, 0, 0.1], [x0, hH, 0.1], [x0, 0, 0.1]]} color="#99f6e4" lineWidth={2.5} />
+        <Line points={[[x0, 0.16, 0.1], [x0 + 0.16, 0.16, 0.1], [x0 + 0.16, 0, 0.1]]} color="#fde047" lineWidth={2} />
+
+        <LabelSprite text="30°" position={[x0 + 0.18, hH - 0.38, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
+        <LabelSprite text="60°" position={[x0 + hW - 0.28, 0.18, 0.12]} bgColor="#0369a1" scale={[0.42, 0.2, 1]} />
+        <LabelSprite text={`Hyp = ${hyp}`} position={[x0 + hW * 0.65 + 0.15, hH * 0.56, 0.12]} bgColor="#0f172a" scale={[0.82, 0.23, 1]} />
+        <LabelSprite text={`Opp 30° = ${opp30}`} position={[x0 + hW * 0.5, -0.19, 0.12]} bgColor="#047857" scale={[0.98, 0.22, 1]} />
+        <LabelSprite text={`Opp 60° = ${opp30}√3`} position={[x0 - 0.45, hH * 0.5, 0.12]} bgColor="#0369a1" scale={[0.96, 0.22, 1]} />
+      </group>
+
+      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
+    </>
+  );
+}
+
+function Tri454590View({
+  sideA,
+  controlsRef,
+}: {
+  sideA: number;
+  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+}) {
+  const leg = Math.max(2, Math.min(14, Math.round(sideA)));
+  const s = 1.28;
+  const triGeo = useMemo(
+    () => makePolyGeo([[-0.64, 0], [-0.64 + s, 0], [-0.64, s]], 0.09),
+    [s]
+  );
+  useEffect(() => () => triGeo.dispose(), [triGeo]);
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group position={[0, 0.04, 0]}>
+        <mesh geometry={triGeo}>
+          <meshStandardMaterial color="#0284c7" roughness={0.35} transparent opacity={0.88} />
+        </mesh>
+        <Line points={[[-0.64, 0, 0.1], [-0.64 + s, 0, 0.1], [-0.64, s, 0.1], [-0.64, 0, 0.1]]} color="#bae6fd" lineWidth={2.5} />
+        <Line points={[[-0.64, 0.16, 0.1], [-0.48, 0.16, 0.1], [-0.48, 0, 0.1]]} color="#fde047" lineWidth={2} />
+
+        <LabelSprite text="45°" position={[-0.42, s - 0.34, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
+        <LabelSprite text="45°" position={[-0.64 + s - 0.34, 0.18, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
+        <LabelSprite text={`Hyp = ${leg}√2`} position={[0.25, s * 0.62, 0.12]} bgColor="#0f172a" scale={[0.86, 0.23, 1]} />
+        <LabelSprite text={`Base = ${leg}`} position={[0, -0.19, 0.12]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
+        <LabelSprite text={`Leg = ${leg}`} position={[-1.06, s * 0.5, 0.12]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
+      </group>
+
+      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
+    </>
+  );
+}
+
+function TripletSquaresView({
   sideA,
   sideB,
   controlsRef,
-}: PythagorasTripletStageProps & {
+}: {
+  sideA: number;
+  sideB: number;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
-  const { invalidate } = useThree();
-
-  useEffect(() => {
-    invalidate();
-  }, [mode, sideA, sideB, invalidate]);
-
-  // Mode: Garfield Trapezium Proof (Page 32 Fig. 2.4)
-  if (mode === "trapezium-proof") {
-    const x = 0.92;
-    const y = 0.68;
-    // Vertices along bottom base: B(0,0), E(y,0), C(y+x, 0); walls B->A(0,x) & C->D(y+x,y)
-    // Shift horizontally by -(x+y)/2 to center
-    const shift = -(x + y) / 2;
-    const Ax = shift;
-    const Ay = x;
-    const Bx = shift;
-    const By = 0;
-    const Ex = shift + y;
-    const Ey = 0;
-    const Cx = shift + x + y;
-    const Cy = 0;
-    const Dx = shift + x + y;
-    const Dy = y;
-
-    const leftGeo = makePolyGeo([[Ax, Ay], [Bx, By], [Ex, Ey]], 0.08);
-    const rightGeo = makePolyGeo([[Ex, Ey], [Cx, Cy], [Dx, Dy]], 0.08);
-    const midGeo = makePolyGeo([[Ax, Ay], [Ex, Ey], [Dx, Dy]], 0.09);
-
-    return (
-      <>
-        <ambientLight intensity={0.86} />
-        <directionalLight position={[3, 6, 5]} intensity={1.0} />
-        <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
-
-        <group position={[0, 0.04, 0]}>
-          <mesh geometry={leftGeo}>
-            <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
-          </mesh>
-          <mesh geometry={rightGeo}>
-            <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
-          </mesh>
-          <mesh geometry={midGeo}>
-            <meshStandardMaterial color="#f59e0b" roughness={0.35} transparent opacity={0.78} />
-          </mesh>
-          <Line points={[[Ax, Ay, 0.1], [Bx, By, 0.1], [Cx, Cy, 0.1], [Dx, Dy, 0.1], [Ax, Ay, 0.1]]} color="#ffffff" lineWidth={2.5} />
-          <Line points={[[Ax, Ay, 0.1], [Ex, Ey, 0.1], [Dx, Dy, 0.1]]} color="#fef08a" lineWidth={2.6} />
-
-          <LabelSprite text="x" position={[Ax - 0.18, x / 2, 0.12]} bgColor="#0f766e" scale={[0.32, 0.2, 1]} />
-          <LabelSprite text="y" position={[Cx + 0.18, y / 2, 0.12]} bgColor="#0f766e" scale={[0.32, 0.2, 1]} />
-          <LabelSprite text="z" position={[(Ax + Ex) / 2 + 0.06, Ay * 0.55, 0.12]} bgColor="#b45309" scale={[0.3, 0.2, 1]} />
-          <LabelSprite text="z" position={[(Dx + Ex) / 2 - 0.06, Dy * 0.55, 0.12]} bgColor="#b45309" scale={[0.3, 0.2, 1]} />
-          <LabelSprite text="½(x+y)² = xy + ½z²" position={[0, Math.max(Ay, Dy) + 0.24, 0.12]} bgColor="#0f172a" scale={[1.45, 0.24, 1]} />
-        </group>
-
-        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.52, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
-      </>
-    );
-  }
-
-  // Mode: 30°-60°-90° Triangle
-  if (mode === "tri306090") {
-    const hyp = Math.max(4, Math.min(20, Math.round(sideB)));
-    const opp30 = hyp / 2;
-    const hW = 1.05;
-    const hH = 1.52;
-    const triGeo = makePolyGeo([[-0.5, 0], [-0.5 + hW, 0], [-0.5, hH]], 0.09);
-
-    return (
-      <>
-        <ambientLight intensity={0.86} />
-        <directionalLight position={[3, 6, 5]} intensity={1.0} />
-        <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
-
-        <group position={[0, 0.04, 0]}>
-          <mesh geometry={triGeo}>
-            <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.88} />
-          </mesh>
-          <Line points={[[-0.5, 0, 0.1], [-0.5 + hW, 0, 0.1], [-0.5, hH, 0.1], [-0.5, 0, 0.1]]} color="#99f6e4" lineWidth={2.5} />
-          <Line points={[[-0.5, 0.16, 0.1], [-0.34, 0.16, 0.1], [-0.34, 0, 0.1]]} color="#fde047" lineWidth={2} />
-
-          <LabelSprite text="30°" position={[-0.3, hH - 0.35, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
-          <LabelSprite text="60°" position={[-0.5 + hW - 0.32, 0.18, 0.12]} bgColor="#0369a1" scale={[0.42, 0.2, 1]} />
-          <LabelSprite text={`Hyp = ${hyp}`} position={[0.25, hH * 0.56, 0.12]} bgColor="#0f172a" scale={[0.82, 0.23, 1]} />
-          <LabelSprite text={`Opp 30° = ${opp30}`} position={[0.02, -0.19, 0.12]} bgColor="#047857" scale={[0.98, 0.22, 1]} />
-          <LabelSprite text={`Opp 60° = ${opp30}√3`} position={[-0.95, hH * 0.5, 0.12]} bgColor="#0369a1" scale={[0.96, 0.22, 1]} />
-        </group>
-
-        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
-      </>
-    );
-  }
-
-  // Mode: 45°-45°-90° Triangle
-  if (mode === "tri454590") {
-    const leg = Math.max(2, Math.min(14, Math.round(sideA)));
-    const s = 1.28;
-    const triGeo = makePolyGeo([[-0.64, 0], [-0.64 + s, 0], [-0.64, s]], 0.09);
-
-    return (
-      <>
-        <ambientLight intensity={0.86} />
-        <directionalLight position={[3, 6, 5]} intensity={1.0} />
-        <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
-
-        <group position={[0, 0.04, 0]}>
-          <mesh geometry={triGeo}>
-            <meshStandardMaterial color="#0284c7" roughness={0.35} transparent opacity={0.88} />
-          </mesh>
-          <Line points={[[-0.64, 0, 0.1], [-0.64 + s, 0, 0.1], [-0.64, s, 0.1], [-0.64, 0, 0.1]]} color="#bae6fd" lineWidth={2.5} />
-          <Line points={[[-0.64, 0.16, 0.1], [-0.48, 0.16, 0.1], [-0.48, 0, 0.1]]} color="#fde047" lineWidth={2} />
-
-          <LabelSprite text="45°" position={[-0.42, s - 0.34, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
-          <LabelSprite text="45°" position={[-0.64 + s - 0.34, 0.18, 0.12]} bgColor="#b45309" scale={[0.42, 0.2, 1]} />
-          <LabelSprite text={`Hyp = ${leg}√2`} position={[0.25, s * 0.62, 0.12]} bgColor="#0f172a" scale={[0.86, 0.23, 1]} />
-          <LabelSprite text={`Base = ${leg}`} position={[0, -0.19, 0.12]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
-          <LabelSprite text={`Leg = ${leg}`} position={[-1.06, s * 0.5, 0.12]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
-        </group>
-
-        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
-      </>
-    );
-  }
-
-  // Default Mode: "triplet" — 3D Triangle + 3 Squares on sides proving a² + b² = c²!
-  // Normalize legs visually so both large ratios like (12,35) and (3,4) remain crystal clear
   const cVal = Math.hypot(sideA, sideB);
   const ratio = sideA / Math.max(0.1, sideB);
   const clampedRatio = Math.max(0.45, Math.min(2.1, ratio));
   const vb = 0.92;
   const va = vb * clampedRatio;
-  // Normalize total bounding extent (va + vb) to ~1.72 world units
-  const k = 1.65 / (va + vb);
+  // Normalize total extent so bottom square never clips below grid y=-0.35 and top stays in view
+  const k = 1.48 / (va + vb);
   const aW = va * k;
   const bW = vb * k;
 
   const shiftX = -(aW - bW) * 0.22 - 0.18;
-  const shiftY = Math.max(0.55, aW * 0.52);
+  const shiftY = Math.max(0.55, aW - 0.25);
 
-  const triGeo = makePolyGeo([[0, 0], [aW, 0], [0, bW]], 0.09);
-  const sqAGeo = makePolyGeo([[0, 0], [aW, 0], [aW, -aW], [0, -aW]], 0.06);
-  const sqBGeo = makePolyGeo([[0, 0], [0, bW], [-bW, bW], [-bW, 0]], 0.06);
-  const sqCGeo = makePolyGeo([[aW, 0], [aW + bW, aW], [bW, aW + bW], [0, bW]], 0.07);
+  const { triGeo, sqAGeo, sqBGeo, sqCGeo } = useMemo(
+    () => ({
+      triGeo: makePolyGeo([[0, 0], [aW, 0], [0, bW]], 0.09),
+      sqAGeo: makePolyGeo([[0, 0], [aW, 0], [aW, -aW], [0, -aW]], 0.06),
+      sqBGeo: makePolyGeo([[0, 0], [0, bW], [-bW, bW], [-bW, 0]], 0.06),
+      sqCGeo: makePolyGeo([[aW, 0], [aW + bW, aW], [bW, aW + bW], [0, bW]], 0.07),
+    }),
+    [aW, bW]
+  );
+  useEffect(
+    () => () => {
+      triGeo.dispose();
+      sqAGeo.dispose();
+      sqBGeo.dispose();
+      sqCGeo.dispose();
+    },
+    [triGeo, sqAGeo, sqBGeo, sqCGeo]
+  );
+
+  const fmtSq = (v: number) => {
+    const r = Math.round(v * 10) / 10;
+    return Number.isInteger(r) ? r.toString() : r.toFixed(1);
+  };
 
   return (
     <>
@@ -253,14 +299,40 @@ function TripletScene({
         <Line points={[[aW, 0, 0.09], [aW + bW, aW, 0.09], [bW, aW + bW, 0.09], [0, bW, 0.09], [aW, 0, 0.09]]} color="#fde68a" lineWidth={1.8} />
 
         {/* Square Area Labels */}
-        <LabelSprite text={`a²=${(sideA * sideA).toFixed(0)}`} position={[aW / 2, -aW / 2, 0.11]} bgColor="#047857" scale={[0.72, 0.22, 1]} />
-        <LabelSprite text={`b²=${(sideB * sideB).toFixed(0)}`} position={[-bW / 2, bW / 2, 0.11]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
-        <LabelSprite text={`c²=${(cVal * cVal).toFixed(0)}`} position={[(aW + bW) / 2, (aW + bW) / 2, 0.12]} bgColor="#b45309" scale={[0.78, 0.24, 1]} />
+        <LabelSprite text={`a²=${fmtSq(sideA * sideA)}`} position={[aW / 2, -aW / 2, 0.11]} bgColor="#047857" scale={[0.74, 0.22, 1]} />
+        <LabelSprite text={`b²=${fmtSq(sideB * sideB)}`} position={[-bW / 2, bW / 2, 0.11]} bgColor="#0369a1" scale={[0.74, 0.22, 1]} />
+        <LabelSprite text={`c²=${fmtSq(cVal * cVal)}`} position={[(aW + bW) / 2, (aW + bW) / 2, 0.12]} bgColor="#b45309" scale={[0.8, 0.24, 1]} />
       </group>
 
       <OrbitControls ref={controlsRef} makeDefault target={[0.15, 0.62, 0]} enablePan={false} minDistance={2.8} maxDistance={6.8} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
+}
+
+function TripletScene({
+  mode,
+  sideA,
+  sideB,
+  controlsRef,
+}: PythagorasTripletStageProps & {
+  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+}) {
+  const { invalidate } = useThree();
+
+  useEffect(() => {
+    invalidate();
+  }, [mode, sideA, sideB, invalidate]);
+
+  if (mode === "trapezium-proof") {
+    return <TrapeziumProofView controlsRef={controlsRef} />;
+  }
+  if (mode === "tri306090") {
+    return <Tri306090View sideB={sideB} controlsRef={controlsRef} />;
+  }
+  if (mode === "tri454590") {
+    return <Tri454590View sideA={sideA} controlsRef={controlsRef} />;
+  }
+  return <TripletSquaresView sideA={sideA} sideB={sideB} controlsRef={controlsRef} />;
 }
 
 export function PythagorasTripletStage({
@@ -295,7 +367,7 @@ export function PythagorasTripletStage({
       </Canvas>
 
       {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-118px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-teal-300">
           {mode === "triplet"
             ? `${sideA}² + ${sideB}² = ${Number.isInteger(cVal) ? `${cVal}²` : (cVal * cVal).toFixed(1)}`

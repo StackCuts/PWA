@@ -142,7 +142,7 @@ export default function PythagorasProblemSet2Page() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/pythagoras/m4-problem-set-2.mp3"
-          fallbackDuration="0:50"
+          fallbackDuration="1:03"
           ariaLabel="Play Pythagoras Module 4 audio guide"
           title={t({
             mr: "ऑडिओ: संकीर्ण प्रश्नसंग्रह २ हाय-स्कोर ट्रिक्स",

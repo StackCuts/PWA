@@ -8,7 +8,7 @@ export const CH2_GAME_DECK: ChapterGameDeck = {
     en: "Ch. 2 Pythagoras • Triplets, Geometric Mean & Apollonius",
   },
   sprintSubtitle: {
-    mr: "त्रिकुटे, ३0°-६0°-९0°, भूमितीमध्य व अपोलोनियस स्प्रिंट",
+    mr: "त्रिकुटे, ३०°-६०°-९०°, भूमितीमध्य व अपोलोनियस स्प्रिंट",
     semi: "Triplets, Special ∠s, Geometric Mean & Apollonius Sprint",
     en: "Triplets, 30-60-90, Geometric Mean & Apollonius",
   },
@@ -61,7 +61,7 @@ export const CH2_GAME_DECK: ChapterGameDeck = {
     {
       id: "p-sp-3",
       prompt: {
-        mr: "45°-45°-90° त्रिकोणात कर्ण 10√2 सेमी असल्यास चौरसाची परिमिती किती?",
+        mr: "एका चौरसाचा कर्ण 10√2 सेमी असल्यास चौरसाची परिमिती किती? (PS2 Q1(5))",
         semi: "Problem Set 2 Q1(5): Square diagonal = 10√2 cm → Perimeter?",
         en: "If diagonal of a square is 10√2 cm, its perimeter is:",
       },
@@ -241,9 +241,9 @@ export const CH2_GAME_DECK: ChapterGameDeck = {
     {
       id: "p-sp-12",
       prompt: {
-        mr: "△ABC मध्ये AM मध्यगा असून AB² + AC² = 290, AM = 8 तर BC किती?",
-        semi: "Set 2.2 Q4: AB²+AC²=290, median AM=8 → BC =",
-        en: "In △ABC, AM is median. If AB² + AC² = 290 and AM = 8, find BC:",
+        mr: "△ABC मध्ये AM मध्यगा असून AB² + AC² = 290 सेमी², AM = 8 सेमी तर BC किती?",
+        semi: "Set 2.2 Q4: AB²+AC² = 290 sq.cm, median AM = 8 cm → BC =",
+        en: "In △ABC, AM is median. If AB² + AC² = 290 sq.cm and AM = 8 cm, find BC:",
       },
       promptLatex: "290 = 2(8^2) + 2BM^2 \\implies BC = \\;?",
       options: [
@@ -268,7 +268,7 @@ export const CH2_GAME_DECK: ChapterGameDeck = {
         en: "Round 1: Core & Special Triangles",
       },
       pairs: [
-        { id: "pr1-a", left: "Hypotenuse PR", rightLatex: "PQ^2 + QR^2" },
+        { id: "pr1-a", left: "Hypotenuse² (PR²)", rightLatex: "PQ^2 + QR^2" },
         { id: "pr1-b", left: "Opp. 30° side", rightLatex: "\\frac{1}{2} \\times \\text{Hyp}" },
         { id: "pr1-c", left: "Opp. 60° side", rightLatex: "\\frac{\\sqrt{3}}{2} \\times \\text{Hyp}" },
         { id: "pr1-d", left: "Opp. 45° side", rightLatex: "\\frac{1}{\\sqrt{2}} \\times \\text{Hyp}" },
@@ -296,8 +296,8 @@ export const CH2_GAME_DECK: ChapterGameDeck = {
         en: "Round 3: Acute, Obtuse & Rhombus",
       },
       pairs: [
-        { id: "pr3-a", left: "Acute ∠C opp. AB", rightLatex: "BC^2+AC^2-2BC\\cdot DC" },
-        { id: "pr3-b", left: "Obtuse ∠C opp. AB", rightLatex: "BC^2+AC^2+2BC\\cdot CD" },
+        { id: "pr3-a", left: "AB² (opp. acute ∠C)", rightLatex: "BC^2+AC^2-2BC\\cdot DC" },
+        { id: "pr3-b", left: "AB² (opp. obtuse ∠C)", rightLatex: "BC^2+AC^2+2BC\\cdot CD" },
         { id: "pr3-c", left: "Rhombus Side² Sum", rightLatex: "d_1^2 + d_2^2" },
         { id: "pr3-d", left: "Square Perimeter", rightLatex: "4 \\times \\frac{d}{\\sqrt{2}}" },
       ],

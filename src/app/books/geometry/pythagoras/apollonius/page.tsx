@@ -196,7 +196,7 @@ export default function PythagorasApolloniusPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/pythagoras/m3-apollonius.mp3"
-          fallbackDuration="0:54"
+          fallbackDuration="1:08"
           ariaLabel="Play Pythagoras Module 3 audio guide"
           title={t({
             mr: "ऑडिओ: उपयोजन, अपोलोनियस व 2.2",

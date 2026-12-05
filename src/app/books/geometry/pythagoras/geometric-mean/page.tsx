@@ -217,7 +217,7 @@ export default function PythagorasGeometricMeanPage() {
                     type="range"
                     min={2}
                     max={18}
-                    step={1}
+                    step={0.5}
                     value={sr}
                     onChange={(e) => setSr(Number(e.target.value))}
                     aria-label="Hypotenuse segment SR slider"
@@ -232,7 +232,7 @@ export default function PythagorasGeometricMeanPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/pythagoras/m2-geometric-mean.mp3"
-          fallbackDuration="0:52"
+          fallbackDuration="1:06"
           ariaLabel="Play Pythagoras Module 2 audio guide"
           title={t({
             mr: "ऑडिओ: काटकोन समरूपता, भूमितीमध्य व सिद्धता",

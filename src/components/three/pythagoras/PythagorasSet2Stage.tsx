@@ -157,11 +157,11 @@ function Trapezium15View({
         {/* Height h = 12 */}
         <Line points={[[dx, dy, 0.12], [dx, 0, 0.12]]} color="#34d399" lineWidth={2.4} dashed dashSize={0.07} gapSize={0.04} />
 
-        <LabelSprite text="D" position={[dx - 0.12, dy + 0.14, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="C" position={[cx + 0.12, dy + 0.14, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text="D" position={[dx - 0.19, dy + 0.11, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text="C" position={[cx + 0.19, dy + 0.11, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
         <LabelSprite text="A" position={[ax - 0.14, -0.04, 0.13]} bgColor="#0f766e" scale={[0.28, 0.2, 1]} />
         <LabelSprite text="B" position={[bx + 0.14, -0.04, 0.13]} bgColor="#0f766e" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="DC=7" position={[0, dy + 0.18, 0.13]} bgColor="#0f172a" scale={[0.58, 0.2, 1]} />
+        <LabelSprite text="DC=7" position={[0, dy + 0.23, 0.13]} bgColor="#0f172a" scale={[0.58, 0.2, 1]} />
         <LabelSprite text="h=12" position={[dx - 0.25, dy * 0.45, 0.13]} bgColor="#047857" scale={[0.56, 0.2, 1]} />
         <LabelSprite text="AB = 25" position={[0, -0.2, 0.13]} bgColor="#0f766e" scale={[0.72, 0.21, 1]} />
       </group>
@@ -299,7 +299,7 @@ export function PythagorasSet2Stage({
       </Canvas>
 
       {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-118px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-teal-300">
           {mode === "equilateral-13"
             ? "Q7★ & Q16★: ST = QR/6 ⇒ 9PS² = 7PQ²"

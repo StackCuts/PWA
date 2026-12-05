@@ -74,6 +74,59 @@ function makeTriGeo(pts: [number, number][], depth = 0.08) {
   return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
 }
 
+function ConverseView({
+  pqrGeo,
+  controlsRef,
+}: {
+  pqrGeo: THREE.BufferGeometry;
+  controlsRef: React.RefObject<OrbitControlsImpl | null>;
+}) {
+  const abcGeo = useMemo(
+    () =>
+      makeTriGeo(
+        [
+          [-1.35, 0],
+          [-0.3, 0],
+          [-1.35, 1.15],
+        ],
+        0.08
+      ),
+    []
+  );
+  useEffect(() => () => abcGeo.dispose(), [abcGeo]);
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group position={[0, 0.04, 0]}>
+        {/* Left △ABC */}
+        <mesh geometry={abcGeo}>
+          <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
+        </mesh>
+        <Line points={[[-1.35, 0, 0.1], [-0.3, 0, 0.1], [-1.35, 1.15, 0.1], [-1.35, 0, 0.1]]} color="#99f6e4" lineWidth={2.5} />
+
+        {/* Right △PQR constructed with ∠Q=90° */}
+        <group position={[0.38, 0, 0]}>
+          <mesh geometry={pqrGeo}>
+            <meshStandardMaterial color="#0284c7" roughness={0.35} transparent opacity={0.86} />
+          </mesh>
+          <Line points={[[-0.08, 0, 0.1], [0.98, 0, 0.1], [-0.08, 1.15, 0.1], [-0.08, 0, 0.1]]} color="#bae6fd" lineWidth={2.5} />
+          <Line points={[[-0.08, 0.16, 0.1], [0.08, 0.16, 0.1], [0.08, 0, 0.1]]} color="#fde047" lineWidth={2.2} />
+        </group>
+
+        <LabelSprite text="△ABC (AC²=AB²+BC²)" position={[-0.82, -0.2, 0.12]} bgColor="#0f766e" scale={[1.38, 0.22, 1]} />
+        <LabelSprite text="△PQR (∠Q=90°)" position={[0.85, -0.2, 0.12]} bgColor="#0369a1" scale={[1.1, 0.22, 1]} />
+        <LabelSprite text="≅ (SSS Test) ⇒ ∠B=90°" position={[0, 1.38, 0.12]} bgColor="#b45309" scale={[1.55, 0.24, 1]} />
+      </group>
+
+      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.58, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
+    </>
+  );
+}
+
 function MeanScene({
   mode,
   ps,
@@ -141,45 +194,7 @@ function MeanScene({
 
   // Mode: Converse of Pythagoras (Compare △ABC on left with right-constructed △PQR on right)
   if (mode === "converse") {
-    const abcGeo = makeTriGeo(
-      [
-        [-1.35, 0],
-        [-0.3, 0],
-        [-1.35, 1.15],
-      ],
-      0.08
-    );
-
-    return (
-      <>
-        <ambientLight intensity={0.86} />
-        <directionalLight position={[3, 6, 5]} intensity={1.0} />
-        <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
-
-        <group position={[0, 0.04, 0]}>
-          {/* Left △ABC */}
-          <mesh geometry={abcGeo}>
-            <meshStandardMaterial color="#0d9488" roughness={0.35} transparent opacity={0.86} />
-          </mesh>
-          <Line points={[[-1.35, 0, 0.1], [-0.3, 0, 0.1], [-1.35, 1.15, 0.1], [-1.35, 0, 0.1]]} color="#99f6e4" lineWidth={2.5} />
-
-          {/* Right △PQR constructed with ∠Q=90° */}
-          <group position={[0.38, 0, 0]}>
-            <mesh geometry={pqrGeo}>
-              <meshStandardMaterial color="#0284c7" roughness={0.35} transparent opacity={0.86} />
-            </mesh>
-            <Line points={[[-0.08, 0, 0.1], [0.98, 0, 0.1], [-0.08, 1.15, 0.1], [-0.08, 0, 0.1]]} color="#bae6fd" lineWidth={2.5} />
-            <Line points={[[-0.08, 0.16, 0.1], [0.08, 0.16, 0.1], [0.08, 0, 0.1]]} color="#fde047" lineWidth={2.2} />
-          </group>
-
-          <LabelSprite text="△ABC (AC²=AB²+BC²)" position={[-0.82, -0.2, 0.12]} bgColor="#0f766e" scale={[1.38, 0.22, 1]} />
-          <LabelSprite text="△PQR (∠Q=90°)" position={[0.85, -0.2, 0.12]} bgColor="#0369a1" scale={[1.1, 0.22, 1]} />
-          <LabelSprite text="≅ (SSS Test) ⇒ ∠B=90°" position={[0, 1.38, 0.12]} bgColor="#b45309" scale={[1.55, 0.24, 1]} />
-        </group>
-
-        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.58, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
-      </>
-    );
+    return <ConverseView pqrGeo={pqrGeo} controlsRef={controlsRef} />;
   }
 
   return (
@@ -207,9 +222,9 @@ function MeanScene({
         {/* Right-angle marker at foot S/D */}
         <Line points={[[sx, 0.13, 0.11], [sx + 0.13, 0.13, 0.11], [sx + 0.13, 0, 0.11]]} color="#fde047" lineWidth={2} />
 
-        {/* Labels */}
-        <LabelSprite text={mode === "right-sim" ? "A" : mode === "pyth-proof" ? "B" : "Q (90°)"} position={[qx, qy + 0.18, 0.12]} bgColor="#0f172a" scale={[mode === "geom-mean" ? 0.65 : 0.34, 0.21, 1]} />
-        <LabelSprite text={mode === "geom-mean" ? "P" : "B"} position={[px - 0.14, -0.02, 0.12]} bgColor="#0f766e" scale={[0.3, 0.2, 1]} />
+        {/* Labels: right-sim & pyth-proof follow △ABC with ∠B=90° and BD ⊥ AC; geom-mean follows △PQR with ∠Q=90° and QS ⊥ PR */}
+        <LabelSprite text={mode === "geom-mean" ? "Q (90°)" : "B (90°)"} position={[qx, qy + 0.18, 0.12]} bgColor="#0f172a" scale={[0.65, 0.21, 1]} />
+        <LabelSprite text={mode === "geom-mean" ? "P" : "A"} position={[px - 0.14, -0.02, 0.12]} bgColor="#0f766e" scale={[0.3, 0.2, 1]} />
         <LabelSprite text={mode === "geom-mean" ? "R" : "C"} position={[rx + 0.14, -0.02, 0.12]} bgColor="#0369a1" scale={[0.3, 0.2, 1]} />
 
         {mode === "geom-mean" && (
@@ -268,7 +283,7 @@ export function PythagorasMeanStage({
       </Canvas>
 
       {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-118px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-teal-300">
           {mode === "geom-mean"
             ? `QS² = ${ps} × ${sr} = ${(ps * sr).toFixed(0)} ⇒ QS = ${Number.isInteger(qsVal) ? qsVal : qsVal.toFixed(2)}`

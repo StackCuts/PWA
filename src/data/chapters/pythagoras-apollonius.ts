@@ -226,7 +226,7 @@ export const PYTHAGORAS_M3_PROBLEMS: PythagorasM3Problem[] = [
     presetShift: 0.3,
     prompt: {
       mr: "सरावसंच 2.2 (4) (Fig. 2.29): △ABC च्या बाजू BC चा M हा मध्यबिंदू आहे. जर AB² + AC² = 290 सेमी², AM = 8 सेमी तर BC काढा.",
-      semi: "Set 2.2 Q4: AB² + AC² = 290, median AM = 8 cm → Find BC.",
+      semi: "Set 2.2 Q4: AB² + AC² = 290 sq.cm, median AM = 8 cm → Find BC.",
       en: "In Fig. 2.29, M is midpoint of BC. If AB² + AC² = 290 sq.cm and AM = 8 cm, find BC.",
     },
     statementLatex: "AB^2 + AC^2 = 290,\\; AM = 8\\text{ cm}",
@@ -419,9 +419,9 @@ export const PYTHAGORAS_M3_QUIZ: TrigQuizQuestion[] = [
   {
     id: "pyth3-q2",
     question: {
-      mr: "△ABC मध्ये M हा BC चा मध्यबिंदू, AB² + AC² = 290 व AM = 8 सेमी तर BC किती? (सरावसंच 2.2 Q4)",
-      semi: "Set 2.2 Q4: AB² + AC² = 290, median AM = 8 cm ⇒ BC = ?",
-      en: "Set 2.2 Q4: AB² + AC² = 290 and median AM = 8 cm ⇒ BC =",
+      mr: "△ABC मध्ये M हा BC चा मध्यबिंदू, AB² + AC² = 290 सेमी² व AM = 8 सेमी तर BC किती? (सरावसंच 2.2 Q4)",
+      semi: "Set 2.2 Q4: AB² + AC² = 290 sq.cm, median AM = 8 cm ⇒ BC = ?",
+      en: "Set 2.2 Q4: AB² + AC² = 290 sq.cm and median AM = 8 cm ⇒ BC =",
     },
     options: [
       { label: "18 cm", correct: true },

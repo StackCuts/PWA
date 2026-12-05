@@ -216,14 +216,30 @@ function ApolloniusScene({
         {mode === "apollonius" && (
           <>
             <Line points={[[ax, ay, 0.12], [mx, 0, 0.12]]} color="#fbbf24" lineWidth={3.2} />
-            <LabelSprite text="M" position={[mx, -0.19, 0.13]} bgColor="#b45309" scale={[0.3, 0.2, 1]} />
+            <LabelSprite
+              text={Math.abs(dx - mx) < 0.05 ? "M=D" : "M"}
+              position={[mx, -0.19, 0.13]}
+              bgColor="#b45309"
+              scale={[Math.abs(dx - mx) < 0.05 ? 0.56 : 0.3, 0.2, 1]}
+            />
           </>
         )}
 
         <LabelSprite text="A" position={[ax, ay + 0.18, 0.13]} bgColor="#0f172a" scale={[0.28, 0.2, 1]} />
         <LabelSprite text="B" position={[bx - 0.14, -0.04, 0.13]} bgColor="#0f766e" scale={[0.28, 0.2, 1]} />
         <LabelSprite text="C" position={[cx + (mode === "obtuse" ? 0 : 0.14), mode === "obtuse" ? -0.2 : -0.04, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="D" position={[dx + (mode === "obtuse" ? 0.15 : 0), -0.2, 0.13]} bgColor="#334155" scale={[0.28, 0.2, 1]} />
+        {!(mode === "apollonius" && Math.abs(dx - mx) < 0.05) && (
+          <LabelSprite
+            text="D"
+            position={[
+              dx + (mode === "obtuse" ? 0.15 : 0),
+              mode === "apollonius" && Math.abs(dx - mx) < 0.36 ? -0.37 : -0.2,
+              0.13,
+            ]}
+            bgColor="#334155"
+            scale={[0.28, 0.2, 1]}
+          />
+        )}
       </group>
 
       <OrbitControls ref={controlsRef} makeDefault target={[0, 0.6, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
@@ -267,7 +283,7 @@ export function PythagorasApolloniusStage({
       </Canvas>
 
       {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-118px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-teal-300">
           {mode === "apollonius"
             ? `AB²+AC² = ${lhs.toFixed(0)} | 2AM²+2BM² = ${rhs.toFixed(0)} ✓`

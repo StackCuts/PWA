@@ -226,6 +226,7 @@ export default function PythagorasTripletsSpecialPage() {
                         type="range"
                         min={4}
                         max={20}
+                        step={0.1}
                         value={sideB}
                         onChange={(e) => setSideB(Number(e.target.value))}
                         aria-label="Leg b slider"
@@ -237,7 +238,7 @@ export default function PythagorasTripletsSpecialPage() {
               )}
               {mode === "tri306090" && (
                 <div className="flex items-center gap-2.5">
-                  <span className="shrink-0">Hypotenuse = {Math.round(sideB)}</span>
+                  <span className="shrink-0">Hypotenuse = {Math.max(4, Math.min(20, Math.round(sideB)))}</span>
                   <input
                     type="range"
                     min={4}
@@ -252,7 +253,7 @@ export default function PythagorasTripletsSpecialPage() {
               )}
               {mode === "tri454590" && (
                 <div className="flex items-center gap-2.5">
-                  <span className="shrink-0">Equal Leg = {Math.round(sideA)}</span>
+                  <span className="shrink-0">Equal Leg = {Math.max(2, Math.min(14, Math.round(sideA)))}</span>
                   <input
                     type="range"
                     min={2}
@@ -281,7 +282,7 @@ export default function PythagorasTripletsSpecialPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/pythagoras/m1-triplets-special.mp3"
-          fallbackDuration="0:52"
+          fallbackDuration="1:14"
           ariaLabel="Play Pythagoras Module 1 audio guide"
           title={t({
             mr: "ऑडिओ: त्रिकुटे, 30°-60°-90° व 45°-45°-90°",
