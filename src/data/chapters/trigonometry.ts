@@ -161,8 +161,8 @@ export const TRIG_MODULES: TrigModuleMeta[] = [
       en: "Broken Tree, Two Buildings & Official Board MCQs",
     },
     pagesRef: "Pages 134–139",
-    isReady: false,
-    href: "/books/geometry/trigonometry/",
+    isReady: true,
+    href: "/books/geometry/trigonometry/applications/",
   },
 ];
 
