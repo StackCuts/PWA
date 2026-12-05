@@ -10,11 +10,14 @@ import {
   Compass,
   Crown,
   Download,
+  Flame,
+  Gamepad2,
   Lock,
   Play,
   ShieldCheck,
   Sparkles,
   Tag,
+  Trophy,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
@@ -30,9 +33,19 @@ export default function HomePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile } = useDemoState();
-  const { completedTotal, lastVisited, getChapterSummary } = useProgress();
+  const {
+    completedTotal,
+    lastVisited,
+    getChapterSummary,
+    totalXP,
+    streakCount,
+    rank,
+    chapterGameStats,
+  } = useProgress();
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
+  const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
+  const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
   const firstName = profile.name.trim().split(" ")[0] || "";
 
@@ -401,6 +414,41 @@ export default function HomePage() {
           </Card>
         )}
 
+        {/* GAMIFICATION XP / STREAK STRIP */}
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-3.5 py-2.5 shadow-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+              <Trophy className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-extrabold text-slate-900 truncate">
+                  Lv.{rank.level} • {t(rank.title)}
+                </span>
+                <span className="rounded-full bg-amber-100 px-1.5 py-0 text-[10px] font-extrabold text-amber-800 tabular-nums shrink-0">
+                  {totalXP} XP
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-500 flex items-center gap-1 truncate">
+                <Flame className="h-3 w-3 text-orange-500 shrink-0" />
+                {streakCount > 0
+                  ? `${streakCount}-Day Streak • Ready for Ch. 6 & 7 Challenge`
+                  : t({
+                      mr: "६० सेकंदांचे चॅलेंज गेम खेळा आणि XP मिळवा!",
+                      semi: "Play Chapter Games to unlock Badges & Streak!",
+                      en: "Play Ch. 6 & 7 Speed Sprints to earn Badges!",
+                    })}
+              </p>
+            </div>
+          </div>
+          <Link href="/books/geometry/trigonometry/#challenge" className="shrink-0">
+            <Button size="sm" variant="outline" className="h-8 text-[11px] px-2.5">
+              <Gamepad2 className="h-3.5 w-3.5 text-purple-700" />
+              Play
+            </Button>
+          </Link>
+        </div>
+
         {/* LIVE CHAPTER 7 HIGHLIGHT CARD */}
         <Link href="/books/geometry/mensuration/" className="block">
           <Card className="border-2 border-orange-500/35 bg-gradient-to-br from-orange-50 via-white to-amber-50/70 shadow-xs hover:shadow-md transition">
@@ -419,9 +467,11 @@ export default function HomePage() {
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch7Sum.completedCount > 0
-                        ? `${ch7Sum.completedCount}/4 Done (${ch7Sum.percent}%)`
-                        : "4 Modules + Audio"}
+                      {ch7Best > 0
+                        ? `Best: ${ch7Best} pts`
+                        : ch7Sum.completedCount > 0
+                          ? `${ch7Sum.completedCount}/4 Done (${ch7Sum.percent}%)`
+                          : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
@@ -458,9 +508,11 @@ export default function HomePage() {
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch6Sum.completedCount > 0
-                        ? `${ch6Sum.completedCount}/4 Done (${ch6Sum.percent}%)`
-                        : "4 Modules + Audio"}
+                      {ch6Best > 0
+                        ? `Best: ${ch6Best} pts`
+                        : ch6Sum.completedCount > 0
+                          ? `${ch6Sum.completedCount}/4 Done (${ch6Sum.percent}%)`
+                          : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">

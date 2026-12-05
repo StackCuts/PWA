@@ -27,13 +27,32 @@ export interface LastVisitedLesson {
   updatedAt: number;
 }
 
+export interface ChapterGameStats {
+  bestScore: number;
+  bestAccuracy: number;
+  maxCombo: number;
+  gamesPlayed: number;
+}
+
+export interface BadgeMeta {
+  id: string;
+  emoji: string;
+  title: LocalizedText;
+  desc: LocalizedText;
+  unlocked: boolean;
+}
+
 export interface ProgressSnapshot {
   visitedModules: Record<string, boolean>;
   completedModules: Record<string, boolean>;
   solvedProblems: Record<string, boolean>;
-  quizResults: Record<string, boolean>; // questionId -> gotRightAtLeastOnce
+  quizResults: Record<string, boolean>;
   savedOffline: Record<string, boolean>;
   lastVisited: LastVisitedLesson | null;
+  streakCount: number;
+  lastStudyDate: string | null;
+  gameBonusXP: number;
+  chapterGameStats: Record<string, ChapterGameStats>;
 }
 
 const STORAGE_KEY = "ganit3d_progress_v1";
@@ -48,10 +67,40 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
     mensuration: true,
   },
   lastVisited: null,
+  streakCount: 0,
+  lastStudyDate: null,
+  gameBonusXP: 0,
+  chapterGameStats: {},
 };
 
 const TRIG_IDS: LiveModuleId[] = ["trig-m1", "trig-m2", "trig-m3", "trig-m4"];
 const MENS_IDS: LiveModuleId[] = ["mens-m1", "mens-m2", "mens-m3", "mens-m4"];
+
+function getLocalDateKey(offsetDays = 0): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function applyDailyStreak(
+  prev: ProgressSnapshot
+): Pick<ProgressSnapshot, "streakCount" | "lastStudyDate"> {
+  const today = getLocalDateKey(0);
+  if (prev.lastStudyDate === today) {
+    return { streakCount: Math.max(1, prev.streakCount), lastStudyDate: today };
+  }
+  const yesterday = getLocalDateKey(-1);
+  if (prev.lastStudyDate === yesterday) {
+    return {
+      streakCount: Math.max(1, prev.streakCount) + 1,
+      lastStudyDate: today,
+    };
+  }
+  return { streakCount: 1, lastStudyDate: today };
+}
 
 interface ChapterSummary {
   completedCount: number;
@@ -66,6 +115,8 @@ interface ProgressContextValue extends ProgressSnapshot {
   solvedTotal: number;
   quizCorrectTotal: number;
   quizAttemptedTotal: number;
+  rank: { level: number; title: LocalizedText };
+  badges: BadgeMeta[];
   markModuleVisited: (
     moduleId: LiveModuleId,
     href: string,
@@ -74,6 +125,13 @@ interface ProgressContextValue extends ProgressSnapshot {
   toggleModuleComplete: (moduleId: LiveModuleId) => void;
   recordProblemSolved: (problemId: string) => void;
   recordQuizAttempt: (questionId: string, isCorrect: boolean) => void;
+  recordChapterGameResult: (args: {
+    chapterId: string;
+    xpEarned: number;
+    score?: number;
+    accuracy?: number;
+    maxCombo?: number;
+  }) => void;
   toggleChapterOffline: (chapterId: string) => void;
   getChapterSummary: (chapterId: "trigonometry" | "mensuration") => ChapterSummary;
   resetProgress: () => void;
@@ -100,10 +158,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
             ...(parsed.savedOffline ?? {}),
           },
           lastVisited: parsed.lastVisited ?? null,
+          streakCount: parsed.streakCount ?? 0,
+          lastStudyDate: parsed.lastStudyDate ?? null,
+          gameBonusXP: parsed.gameBonusXP ?? 0,
+          chapterGameStats: parsed.chapterGameStats ?? {},
         });
       }
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }, []);
 
@@ -111,7 +173,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }, []);
 
@@ -146,6 +208,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     (moduleId: LiveModuleId) => {
       updateState((prev) => ({
         ...prev,
+        ...applyDailyStreak(prev),
         visitedModules: { ...prev.visitedModules, [moduleId]: true },
         completedModules: {
           ...prev.completedModules,
@@ -162,6 +225,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         if (prev.solvedProblems[problemId]) return prev;
         return {
           ...prev,
+          ...applyDailyStreak(prev),
           solvedProblems: { ...prev.solvedProblems, [problemId]: true },
         };
       });
@@ -172,12 +236,52 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const recordQuizAttempt = useCallback(
     (questionId: string, isCorrect: boolean) => {
       updateState((prev) => {
-        // Never downgrade an already-mastered question
         const prevVal = prev.quizResults[questionId];
         if (prevVal === true || (prevVal === false && !isCorrect)) return prev;
         return {
           ...prev,
+          ...applyDailyStreak(prev),
           quizResults: { ...prev.quizResults, [questionId]: isCorrect },
+        };
+      });
+    },
+    [updateState]
+  );
+
+  const recordChapterGameResult = useCallback(
+    ({
+      chapterId,
+      xpEarned,
+      score = 0,
+      accuracy = 0,
+      maxCombo = 0,
+    }: {
+      chapterId: string;
+      xpEarned: number;
+      score?: number;
+      accuracy?: number;
+      maxCombo?: number;
+    }) => {
+      updateState((prev) => {
+        const existing = prev.chapterGameStats[chapterId] ?? {
+          bestScore: 0,
+          bestAccuracy: 0,
+          maxCombo: 0,
+          gamesPlayed: 0,
+        };
+        return {
+          ...prev,
+          ...applyDailyStreak(prev),
+          gameBonusXP: prev.gameBonusXP + Math.max(0, xpEarned),
+          chapterGameStats: {
+            ...prev.chapterGameStats,
+            [chapterId]: {
+              bestScore: Math.max(existing.bestScore, score),
+              bestAccuracy: Math.max(existing.bestAccuracy, accuracy),
+              maxCombo: Math.max(existing.maxCombo, maxCombo),
+              gamesPlayed: existing.gamesPlayed + 1,
+            },
+          },
         };
       });
     },
@@ -218,32 +322,158 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [state.completedModules, state.visitedModules]
   );
 
-  const stats = useMemo(() => {
+  const computed = useMemo(() => {
     const completedTotal = Object.values(state.completedModules).filter(Boolean).length;
     const solvedTotal = Object.values(state.solvedProblems).filter(Boolean).length;
     const quizEntries = Object.values(state.quizResults);
     const quizAttemptedTotal = quizEntries.length;
     const quizCorrectTotal = quizEntries.filter(Boolean).length;
     const totalXP =
-      completedTotal * 25 + solvedTotal * 10 + quizCorrectTotal * 15;
+      completedTotal * 25 +
+      solvedTotal * 10 +
+      quizCorrectTotal * 15 +
+      state.gameBonusXP;
+
+    const rank =
+      totalXP >= 300
+        ? {
+            level: 4,
+            title: {
+              mr: "गणित मास्टर",
+              semi: "SSC Maths Master",
+              en: "SSC Maths Master",
+            },
+          }
+        : totalXP >= 150
+          ? {
+              level: 3,
+              title: {
+                mr: "बोर्ड स्पर्धक",
+                semi: "Board Challenger",
+                en: "Board Challenger",
+              },
+            }
+          : totalXP >= 50
+            ? {
+                level: 2,
+                title: {
+                  mr: "सूत्र अभ्यासक",
+                  semi: "Formula Explorer",
+                  en: "Formula Explorer",
+                },
+              }
+            : {
+                level: 1,
+                title: {
+                  mr: "सुरुवात",
+                  semi: "Starter",
+                  en: "Starter",
+                },
+              };
+
+    const trigCompleted = TRIG_IDS.filter((id) => state.completedModules[id]).length;
+    const mensCompleted = MENS_IDS.filter((id) => state.completedModules[id]).length;
+    const trigStats = state.chapterGameStats.trigonometry;
+    const mensStats = state.chapterGameStats.mensuration;
+    const bestCombo = Math.max(
+      0,
+      ...Object.values(state.chapterGameStats).map((s) => s.maxCombo)
+    );
+    const totalGames = Object.values(state.chapterGameStats).reduce(
+      (acc, s) => acc + s.gamesPlayed,
+      0
+    );
+
+    const badges: BadgeMeta[] = [
+      {
+        id: "first-spark",
+        emoji: "⚡",
+        title: {
+          mr: "पहिला चॅलेंज",
+          semi: "First Sprint Win",
+          en: "First Challenge",
+        },
+        desc: {
+          mr: "कोणत्याही एका प्रकरणाचा गेम खेळा",
+          semi: "Complete 1 Chapter Challenge",
+          en: "Finish any Chapter Challenge game",
+        },
+        unlocked: totalGames >= 1,
+      },
+      {
+        id: "combo-king",
+        emoji: "🔥",
+        title: {
+          mr: "५x कॉम्बो हिरो",
+          semi: "5x Combo Hero",
+          en: "5x Combo Streak",
+        },
+        desc: {
+          mr: "सलग ५ अचूक उत्तरे द्या",
+          semi: "Hit 5+ correct answers in a row",
+          en: "Answer 5+ in a row during a sprint",
+        },
+        unlocked: bestCombo >= 5,
+      },
+      {
+        id: "trig-master",
+        emoji: "📐",
+        title: {
+          mr: "त्रिकोणमिती मास्टर",
+          semi: "Trigonometry Master",
+          en: "Trigonometry Master",
+        },
+        desc: {
+          mr: "Ch. 6 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Trig modules or score 80+ in Ch. 6",
+          en: "Complete all 4 Trig modules or score 80+ in Ch. 6 Sprint",
+        },
+        unlocked: trigCompleted === 4 || (trigStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "mens-master",
+        emoji: "🧊",
+        title: {
+          mr: "महत्त्वमापन मास्टर",
+          semi: "Mensuration Master",
+          en: "Mensuration Master",
+        },
+        desc: {
+          mr: "Ch. 7 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Mensuration modules or score 80+ in Ch. 7",
+          en: "Complete all 4 Mensuration modules or score 80+ in Ch. 7 Sprint",
+        },
+        unlocked: mensCompleted === 4 || (mensStats?.bestScore ?? 0) >= 80,
+      },
+    ];
+
     return {
       totalXP,
       completedTotal,
       solvedTotal,
       quizCorrectTotal,
       quizAttemptedTotal,
+      rank,
+      badges,
     };
-  }, [state.completedModules, state.solvedProblems, state.quizResults]);
+  }, [
+    state.completedModules,
+    state.solvedProblems,
+    state.quizResults,
+    state.gameBonusXP,
+    state.chapterGameStats,
+  ]);
 
   return (
     <ProgressContext.Provider
       value={{
         ...state,
-        ...stats,
+        ...computed,
         markModuleVisited,
         toggleModuleComplete,
         recordProblemSolved,
         recordQuizAttempt,
+        recordChapterGameResult,
         toggleChapterOffline,
         getChapterSummary,
         resetProgress,

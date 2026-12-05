@@ -5,6 +5,8 @@ import Link from "next/link";
 import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { TrigStoryIntro } from "@/components/chapters/TrigStoryIntro";
+import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
+import { CH6_GAME_DECK } from "@/data/chapters/trigonometry-game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -142,6 +144,10 @@ export default function TrigonometryHubPage() {
             })}
           </div>
         </section>
+
+        {/* Chapter-Wise 60s Sprint & Formula Match Game Arena */}
+        <ChapterGameArena deck={CH6_GAME_DECK} accent="purple" />
+
         {/* One-Page Board Revision Formula Cheat Sheet */}
         <section id="formulas" className="space-y-2">
           <Card className="border-indigo-200/80 bg-gradient-to-br from-indigo-50/60 to-white">

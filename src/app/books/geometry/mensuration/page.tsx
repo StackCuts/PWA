@@ -5,6 +5,8 @@ import Link from "next/link";
 import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { MensurationStoryIntro } from "@/components/chapters/MensurationStoryIntro";
+import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
+import { CH7_GAME_DECK } from "@/data/chapters/mensuration-game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -142,6 +144,9 @@ export default function MensurationHubPage() {
             })}
           </div>
         </section>
+
+        {/* Chapter-Wise 60s Sprint & Formula Match Game Arena */}
+        <ChapterGameArena deck={CH7_GAME_DECK} accent="orange" />
 
         {/* One-Page Board Revision Formula Cheat Sheet */}
         <section id="formulas" className="space-y-2">

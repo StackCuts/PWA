@@ -6,9 +6,11 @@ import {
   CheckCircle2,
   Crown,
   Download,
+  Flame,
   HardDrive,
   LogOut,
   MapPin,
+  Trophy,
   UserCircle2,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -31,6 +33,10 @@ export default function ProfilePage() {
     solvedTotal,
     quizCorrectTotal,
     quizAttemptedTotal,
+    streakCount,
+    rank,
+    badges,
+    chapterGameStats,
     resetProgress,
   } = useProgress();
 
@@ -114,16 +120,30 @@ export default function ProfilePage() {
         <Card className="border-slate-200/90 bg-white shadow-xs">
           <CardContent className="p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                {t({
-                  mr: "तुमची अभ्यास प्रगती",
-                  semi: "Your Study Progress",
-                  en: "Your Study Progress",
-                })}
-              </h2>
-              <Badge variant="default" className="px-2 py-0.5 text-[11px]">
-                {totalXP} XP
-              </Badge>
+              <div>
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                  {t({
+                    mr: "तुमची अभ्यास प्रगती",
+                    semi: "Your Study Progress",
+                    en: "Your Study Progress",
+                  })}
+                </h2>
+                <p className="text-xs font-extrabold text-slate-900 mt-0.5 flex items-center gap-1.5">
+                  <Trophy className="h-3.5 w-3.5 text-amber-500" />
+                  Lv.{rank.level} • {t(rank.title)}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {streakCount > 0 && (
+                  <Badge variant="warning" className="px-2 py-0.5 text-[10px]">
+                    <Flame className="h-3 w-3 text-orange-600" />
+                    {streakCount}d
+                  </Badge>
+                )}
+                <Badge variant="default" className="px-2 py-0.5 text-[11px]">
+                  {totalXP} XP
+                </Badge>
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-blue-50/70 p-2.5 border border-blue-100">
@@ -152,6 +172,60 @@ export default function ProfilePage() {
                   {t({ mr: "अचूक MCQ", semi: "Quiz Correct", en: "Quiz Right" })}
                 </div>
               </div>
+            </div>
+            {/* Badges Shelf */}
+            <div className="space-y-1.5 pt-1 border-t border-slate-100">
+              <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                <span>
+                  {t({
+                    mr: "मिळवलेले बॅजेस (Badges)",
+                    semi: "Achievement Badges",
+                    en: "Achievement Badges",
+                  })}
+                </span>
+                <span className="text-slate-400">
+                  {badges.filter((b) => b.unlocked).length}/{badges.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {badges.map((b) => (
+                  <div
+                    key={b.id}
+                    className={`flex items-center gap-2 rounded-xl border p-2 ${
+                      b.unlocked
+                        ? "border-amber-300 bg-amber-50/70 text-slate-900"
+                        : "border-slate-200 bg-slate-50/70 text-slate-400 opacity-75"
+                    }`}
+                  >
+                    <span className="text-base shrink-0">{b.emoji}</span>
+                    <div className="min-w-0">
+                      <div className="truncate text-[11px] font-extrabold">
+                        {t(b.title)}
+                      </div>
+                      <div className="truncate text-[9px]">
+                        {b.unlocked
+                          ? "Unlocked ✓"
+                          : t(b.desc)}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {(chapterGameStats.trigonometry?.bestScore ||
+                chapterGameStats.mensuration?.bestScore) && (
+                <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
+                  {chapterGameStats.trigonometry?.bestScore ? (
+                    <span className="rounded-lg bg-purple-50 px-2 py-0.5 text-purple-800 border border-purple-200">
+                      Ch.6 Sprint Best: {chapterGameStats.trigonometry.bestScore}
+                    </span>
+                  ) : null}
+                  {chapterGameStats.mensuration?.bestScore ? (
+                    <span className="rounded-lg bg-orange-50 px-2 py-0.5 text-orange-800 border border-orange-200">
+                      Ch.7 Sprint Best: {chapterGameStats.mensuration.bestScore}
+                    </span>
+                  ) : null}
+                </div>
+              )}
             </div>
             {totalXP > 0 && (
               <div className="flex justify-end">

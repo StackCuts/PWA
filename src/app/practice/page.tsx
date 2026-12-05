@@ -2,18 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ClipboardCheck, Layers, Sparkles } from "lucide-react";
+import { ClipboardCheck, Gamepad2, Layers, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n";
+import { useProgress } from "@/lib/progress-store";
 
 type SubjectFilter = "all" | "algebra" | "geometry";
 
 export default function PracticePage() {
   const { t } = useLanguage();
+  const { chapterGameStats } = useProgress();
   const [filter, setFilter] = useState<SubjectFilter>("all");
+  const trigGame = chapterGameStats.trigonometry;
+  const mensGame = chapterGameStats.mensuration;
 
   return (
     <AppShell title="Practice">
@@ -98,6 +102,14 @@ export default function PracticePage() {
                     })}
                   </Button>
                 </Link>
+                <Link href="/books/geometry/trigonometry/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-purple-700" />
+                    {trigGame?.bestScore
+                      ? `Game (${trigGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
@@ -149,6 +161,14 @@ export default function PracticePage() {
                       semi: "7.4 & Set 7",
                       en: "7.4 & Set 7",
                     })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/mensuration/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-orange-700" />
+                    {mensGame?.bestScore
+                      ? `Game (${mensGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
                   </Button>
                 </Link>
               </div>
