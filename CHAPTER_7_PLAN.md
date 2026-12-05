@@ -57,7 +57,7 @@
 ---
 
 ### Module 3: Sector of a Circle & Length of an Arc (Pages 149–156)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Sector & Arc Disc + Practice 7.3 + m3-sector-arc.mp3)`
 * **Route:** `/books/geometry/mensuration/sector-arc/`
 * **Data File:** `src/data/chapters/mensuration-sector.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationSectorStage.tsx` (+ Loader)
@@ -98,7 +98,7 @@
 * `[x]` Chapter 7 Hub `/books/geometry/mensuration/` + Story Intro
 * `[x]` Module 1 (`/solids`) + `m1-solids.mp3`
 * `[x]` Module 2 (`/frustum`) + `m2-frustum.mp3`
-* `[ ]` Module 3 (`/sector-arc`) + `m3-sector-arc.mp3`
+* `[x]` Module 3 (`/sector-arc`) + `m3-sector-arc.mp3`
 * `[ ]` Module 4 (`/segments-set7`) + `m4-segments.mp3`
 * `[ ]` Update `curriculum.ts`, `BookChaptersView.tsx`, `practice/page.tsx`, `home/page.tsx` with Chapter 7 Mensuration live links
 * `[ ]` Full `npm run build` + `390x844` mobile Chromium verification across all 4 modules

@@ -581,15 +581,28 @@ export default function MensurationFrustumPage() {
           </CardContent>
         </Card>
 
-        <Link href="/books/geometry/mensuration">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण ७ मुख्य पानावर परत जा",
-              semi: "Back to Chapter 7 Hub",
-              en: "Back to Chapter 7 Hub",
-            })}
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/books/geometry/mensuration" className="shrink-0">
+            <Button variant="outline">
+              {t({ mr: "मुख्य पान", semi: "Hub", en: "Hub" })}
+            </Button>
+          </Link>
+          <Link
+            href="/books/geometry/mensuration/sector-arc"
+            className="flex-1"
+          >
+            <Button variant="default" className="w-full">
+              <span>
+                {t({
+                  mr: "पुढे: वर्तुळपाकळी व कंस (M3) →",
+                  semi: "Next: Module 3 (Sector & Arc) →",
+                  en: "Next: Module 3 (Sector & Arc) →",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

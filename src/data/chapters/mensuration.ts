@@ -141,8 +141,8 @@ export const MENSURATION_MODULES: MensurationModuleMeta[] = [
       en: "Sector Area, Arc Length Shortcut & Practice Set 7.3",
     },
     pagesRef: "Pages 149–156",
-    isReady: false,
-    href: "/books/geometry/mensuration/",
+    isReady: true,
+    href: "/books/geometry/mensuration/sector-arc/",
   },
   {
     id: "segments-set7",
