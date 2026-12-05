@@ -580,15 +580,28 @@ export default function MensurationSolidsPage() {
           </CardContent>
         </Card>
 
-        <Link href="/books/geometry/mensuration">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण ७ मुख्य पानावर परत जा",
-              semi: "Back to Chapter 7 Hub",
-              en: "Back to Chapter 7 Hub",
-            })}
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/books/geometry/mensuration" className="shrink-0">
+            <Button variant="outline">
+              {t({ mr: "मुख्य पान", semi: "Hub", en: "Hub" })}
+            </Button>
+          </Link>
+          <Link
+            href="/books/geometry/mensuration/frustum"
+            className="flex-1"
+          >
+            <Button variant="default" className="w-full">
+              <span>
+                {t({
+                  mr: "पुढे: शंकूछेद (M2) →",
+                  semi: "Next: Module 2 (Frustum) →",
+                  en: "Next: Module 2 (Frustum) →",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

@@ -124,8 +124,8 @@ export const MENSURATION_MODULES: MensurationModuleMeta[] = [
       en: "Cut-Cone Derivation, Bucket Litres & Practice Set 7.2",
     },
     pagesRef: "Pages 146–149",
-    isReady: false,
-    href: "/books/geometry/mensuration/",
+    isReady: true,
+    href: "/books/geometry/mensuration/frustum/",
   },
   {
     id: "sector-arc",
