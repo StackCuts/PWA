@@ -173,6 +173,7 @@ function FrustumScene({
 
       <OrbitControls
         ref={controlsRef}
+        target={[0, sliceCone ? 0.18 : -0.1, 0]}
         enablePan={false}
         minDistance={2.8}
         maxDistance={7.5}

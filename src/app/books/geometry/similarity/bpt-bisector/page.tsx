@@ -4,17 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Eye,
   HelpCircle,
   ListChecks,
   RotateCcw,
-  Sparkles,
+  SlidersHorizontal,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
+import { SimilarityModulePills } from "@/components/chapters/SimilarityModulePills";
 import { SimilarityBptStageLoader } from "@/components/three/similarity/SimilarityBptStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -38,6 +41,7 @@ export default function SimilarityBptPage() {
   const [tab, setTab] = useState<DrawerTab>("concepts");
   const [mode, setMode] = useState<SimilarityBptMode>("bpt");
   const [splitPct, setSplitPct] = useState(50);
+  const [showAdjust, setShowAdjust] = useState(false);
   const [step, setStep] = useState(0);
 
   // Practice 1.2 + Examples state
@@ -97,11 +101,14 @@ export default function SimilarityBptPage() {
       })}
     >
       <div className="flex flex-col gap-3 p-3 sm:p-4">
+        {/* Quick M1-M4 + Game Pill Switcher */}
+        <SimilarityModulePills current={2} />
+
         {/* Top Interactive 3D Stage */}
         <SimilarityBptStageLoader mode={mode} splitPct={splitPct} />
 
-        {/* Mode Switcher + Ratio Split Slider */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-xs space-y-2.5">
+        {/* Mode Switcher + Collapsible Ratio Split Slider */}
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs space-y-2">
           <div className="grid grid-cols-3 gap-1.5">
             {(
               [
@@ -135,23 +142,47 @@ export default function SimilarityBptPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="text-[11px] font-bold text-slate-700 shrink-0">
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700">
               {mode === "bisector"
                 ? `CA Shift = ${splitPct}%`
                 : `Split = ${splitPct}%`}
             </span>
-            <input
-              type="range"
-              min={25}
-              max={75}
-              step={1}
-              value={splitPct}
-              onChange={(e) => setSplitPct(Number(e.target.value))}
-              aria-label="Theorem ratio slider"
-              className="h-2 flex-1 accent-emerald-600 cursor-pointer"
-            />
+            <button
+              type="button"
+              onClick={() => setShowAdjust((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
+            >
+              <SlidersHorizontal className="h-3 w-3" />
+              {t({ mr: "स्लायडर", semi: "Adjust", en: "Adjust" })}
+              <ChevronDown
+                className={cn(
+                  "h-3 w-3 transition-transform",
+                  showAdjust && "rotate-180"
+                )}
+              />
+            </button>
           </div>
+
+          {showAdjust && (
+            <div className="flex items-center gap-2.5 border-t border-slate-100 pt-2">
+              <span className="text-[11px] font-bold text-slate-700 shrink-0">
+                {mode === "bisector"
+                  ? `CA Shift = ${splitPct}%`
+                  : `Split = ${splitPct}%`}
+              </span>
+              <input
+                type="range"
+                min={25}
+                max={75}
+                step={1}
+                value={splitPct}
+                onChange={(e) => setSplitPct(Number(e.target.value))}
+                aria-label="Theorem ratio slider"
+                className="h-2 flex-1 accent-emerald-600 cursor-pointer"
+              />
+            </div>
+          )}
         </div>
 
         {/* Real Offline Marathi + Semi-English Audio Guide */}
@@ -571,14 +602,14 @@ export default function SimilarityBptPage() {
               {t({ mr: "मॉड्यूल १", semi: "Module 1", en: "Module 1" })}
             </Button>
           </Link>
-          <Link href="/books/geometry/similarity/#challenge">
+          <Link href="/books/geometry/similarity/tests/">
             <Button className="w-full text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
               {t({
-                mr: "हब व गेम पान",
-                semi: "Hub & Challenge",
-                en: "Hub & Challenge",
+                mr: "पुढे: मॉड्यूल ३ →",
+                semi: "Next: Module 3 →",
+                en: "Next: Module 3 →",
               })}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
         </div>

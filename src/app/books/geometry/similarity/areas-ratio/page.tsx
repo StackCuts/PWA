@@ -6,14 +6,17 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Eye,
   HelpCircle,
   ListChecks,
   RotateCcw,
+  SlidersHorizontal,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
+import { SimilarityModulePills } from "@/components/chapters/SimilarityModulePills";
 import { SimilarityAreaStageLoader } from "@/components/three/similarity/SimilarityAreaStageLoader";
 import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { Badge } from "@/components/ui/badge";
@@ -40,6 +43,7 @@ export default function SimilarityAreasRatioPage() {
   const [h1, setH1] = useState(5);
   const [b2, setB2] = useState(10);
   const [h2, setH2] = useState(6);
+  const [showAdjust, setShowAdjust] = useState(false);
   const [step, setStep] = useState(0);
 
   // Practice 1.1 + Examples state
@@ -105,6 +109,9 @@ export default function SimilarityAreasRatioPage() {
       })}
     >
       <div className="flex flex-col gap-3 p-3 sm:p-4">
+        {/* Quick M1-M4 + Game Pill Switcher */}
+        <SimilarityModulePills current={1} />
+
         {/* Top Interactive 3D Stage */}
         <SimilarityAreaStageLoader
           mode={mode}
@@ -114,8 +121,8 @@ export default function SimilarityAreasRatioPage() {
           h2={h2}
         />
 
-        {/* Condition Switcher + Sliders */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-3 shadow-xs space-y-2.5">
+        {/* Condition Switcher + Collapsible Sliders */}
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs space-y-2">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {(
               [
@@ -153,63 +160,85 @@ export default function SimilarityAreasRatioPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 text-[11px] font-bold text-slate-700">
-            <div className="space-y-1">
-              <div className="flex justify-between">
-                <span>b₁ = {b1}</span>
-                <span className="text-emerald-700">h₁ = {h1}</span>
-              </div>
-              <input
-                type="range"
-                min={3}
-                max={12}
-                value={b1}
-                onChange={(e) => setB1(Number(e.target.value))}
-                aria-label="Triangle 1 base slider"
-                className="h-2 w-full accent-emerald-600 cursor-pointer"
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700">
+              b₁={b1}, h₁={h1} • b₂={mode === "equal-base" || mode === "parallel-equal" ? b1 : b2}, h₂={mode === "equal-height" || mode === "parallel-equal" ? h1 : h2}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowAdjust((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
+            >
+              <SlidersHorizontal className="h-3 w-3" />
+              {t({ mr: "स्लायडर", semi: "Adjust", en: "Adjust" })}
+              <ChevronDown
+                className={cn(
+                  "h-3 w-3 transition-transform",
+                  showAdjust && "rotate-180"
+                )}
               />
-              <input
-                type="range"
-                min={3}
-                max={10}
-                value={h1}
-                onChange={(e) => setH1(Number(e.target.value))}
-                aria-label="Triangle 1 height slider"
-                className="h-2 w-full accent-emerald-600 cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex justify-between">
-                <span>
-                  b₂ = {mode === "equal-base" || mode === "parallel-equal" ? b1 : b2}
-                </span>
-                <span className="text-orange-700">
-                  h₂ = {mode === "equal-height" || mode === "parallel-equal" ? h1 : h2}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={3}
-                max={12}
-                disabled={mode === "equal-base" || mode === "parallel-equal"}
-                value={mode === "equal-base" || mode === "parallel-equal" ? b1 : b2}
-                onChange={(e) => setB2(Number(e.target.value))}
-                aria-label="Triangle 2 base slider"
-                className="h-2 w-full accent-orange-600 cursor-pointer disabled:opacity-40"
-              />
-              <input
-                type="range"
-                min={3}
-                max={10}
-                disabled={mode === "equal-height" || mode === "parallel-equal"}
-                value={mode === "equal-height" || mode === "parallel-equal" ? h1 : h2}
-                onChange={(e) => setH2(Number(e.target.value))}
-                aria-label="Triangle 2 height slider"
-                className="h-2 w-full accent-orange-600 cursor-pointer disabled:opacity-40"
-              />
-            </div>
+            </button>
           </div>
+
+          {showAdjust && (
+            <div className="grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-2 text-[11px] font-bold text-slate-700">
+              <div className="space-y-1">
+                <div className="flex justify-between">
+                  <span>b₁ = {b1}</span>
+                  <span className="text-emerald-700">h₁ = {h1}</span>
+                </div>
+                <input
+                  type="range"
+                  min={3}
+                  max={12}
+                  value={b1}
+                  onChange={(e) => setB1(Number(e.target.value))}
+                  aria-label="Triangle 1 base slider"
+                  className="h-2 w-full accent-emerald-600 cursor-pointer"
+                />
+                <input
+                  type="range"
+                  min={3}
+                  max={10}
+                  value={h1}
+                  onChange={(e) => setH1(Number(e.target.value))}
+                  aria-label="Triangle 1 height slider"
+                  className="h-2 w-full accent-emerald-600 cursor-pointer"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex justify-between">
+                  <span>
+                    b₂ = {mode === "equal-base" || mode === "parallel-equal" ? b1 : b2}
+                  </span>
+                  <span className="text-orange-700">
+                    h₂ = {mode === "equal-height" || mode === "parallel-equal" ? h1 : h2}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={3}
+                  max={12}
+                  disabled={mode === "equal-base" || mode === "parallel-equal"}
+                  value={mode === "equal-base" || mode === "parallel-equal" ? b1 : b2}
+                  onChange={(e) => setB2(Number(e.target.value))}
+                  aria-label="Triangle 2 base slider"
+                  className="h-2 w-full accent-orange-600 cursor-pointer disabled:opacity-40"
+                />
+                <input
+                  type="range"
+                  min={3}
+                  max={10}
+                  disabled={mode === "equal-height" || mode === "parallel-equal"}
+                  value={mode === "equal-height" || mode === "parallel-equal" ? h1 : h2}
+                  onChange={(e) => setH2(Number(e.target.value))}
+                  aria-label="Triangle 2 height slider"
+                  className="h-2 w-full accent-orange-600 cursor-pointer disabled:opacity-40"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Real Offline Marathi + Semi-English Audio Guide */}

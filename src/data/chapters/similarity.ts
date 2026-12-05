@@ -142,8 +142,8 @@ export const SIMILARITY_MODULES: SimilarityModuleMeta[] = [
       en: "AA, SAS & SSS Tests, Ex. 1–5 & All 9 Qs of Practice Set 1.3",
     },
     pagesRef: "Pages 16–22",
-    isReady: false,
-    href: "/books/geometry/similarity/",
+    isReady: true,
+    href: "/books/geometry/similarity/tests/",
   },
   {
     id: "similar-areas-set1",
