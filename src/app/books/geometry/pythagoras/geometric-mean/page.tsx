@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -12,7 +13,6 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -682,14 +682,14 @@ export default function PythagorasGeometricMeanPage() {
               {t({ mr: "मॉड्यूल १", semi: "Module 1", en: "Module 1" })}
             </Button>
           </Link>
-          <Link href="/books/geometry/pythagoras/#challenge">
+          <Link href="/books/geometry/pythagoras/apollonius/">
             <Button className="w-full bg-teal-700 hover:bg-teal-800 text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
               {t({
-                mr: "हब व गेम पान",
-                semi: "Hub & Challenge",
-                en: "Hub & Challenge",
+                mr: "पुढे: मॉड्यूल ३ →",
+                semi: "Next: Module 3 →",
+                en: "Next: Module 3 →",
               })}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
         </div>

@@ -75,13 +75,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 2 Pythagoras
                   </span>
                 </div>
-                <Badge variant="success">2 Modules + Game</Badge>
+                <Badge variant="success">3 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "त्रिकुटे, 30°-60°-90°, भूमितीमध्य, सिद्धता व सरावसंच 2.1 पूर्ण + गेम.",
-                  semi: "Triplets, Special ∠s, Geometric Mean, Proofs (Set 2.1) + Ch. 2 Game.",
-                  en: "Complete Practice Set 2.1 (Triplets, Geometric Mean & Proofs) + Game.",
+                  mr: "त्रिकुटे (2.1), भूमितीमध्य, अपोलोनियस प्रमेय व सरावसंच 2.2 + गेम.",
+                  semi: "Sets 2.1 & 2.2, Geometric Mean, Apollonius + Ch. 2 Game.",
+                  en: "Practice Sets 2.1 & 2.2, Geometric Mean & Apollonius + Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -101,6 +101,15 @@ export default function PracticePage() {
                       mr: "भूमितीमध्य व सिद्धता",
                       semi: "Geom. Mean (M2)",
                       en: "Geom. Mean (M2)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/pythagoras/apollonius/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "अपोलोनियस व 2.2",
+                      semi: "Apollonius (2.2)",
+                      en: "Apollonius (2.2)",
                     })}
                   </Button>
                 </Link>

@@ -137,8 +137,8 @@ export const PYTHAGORAS_MODULES: PythagorasModuleMeta[] = [
       en: "Apollonius Proof, Median Problems & Complete Set 2.2",
     },
     pagesRef: "Pages 40–43",
-    isReady: false,
-    href: "/books/geometry/pythagoras/",
+    isReady: true,
+    href: "/books/geometry/pythagoras/apollonius/",
   },
   {
     id: "problem-set-2",
