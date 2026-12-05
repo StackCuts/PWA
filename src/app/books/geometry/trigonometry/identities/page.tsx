@@ -9,14 +9,12 @@ import {
   Eye,
   HelpCircle,
   ListChecks,
-  Pause,
-  Play,
   RotateCcw,
   Sparkles,
-  Volume2,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import { TrigIdentityStageLoader } from "@/components/three/trig/TrigIdentityStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,7 +40,6 @@ export default function TrigonometryIdentitiesPage() {
   const [activeIdentity, setActiveIdentity] =
     useState<IdentityId>("pythagoras");
   const [step, setStep] = useState(0);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
   // Practice Set 6.1 state
   const [practiceFilter, setPracticeFilter] =
@@ -170,52 +167,26 @@ export default function TrigonometryIdentitiesPage() {
         </div>
 
         {/* Audio Explanation Bar */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-xs">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => setIsPlayingAudio((v) => !v)}
-                aria-label="Play module 2 audio"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white shadow-xs cursor-pointer transition active:scale-95"
-              >
-                {isPlayingAudio ? (
-                  <Pause className="h-4 w-4" />
-                ) : (
-                  <Play className="h-4 w-4 fill-current ml-0.5" />
-                )}
-              </button>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-900">
-                  {t({
-                    mr: "ऑडिओ स्पष्टीकरण: ३ नित्यसमानता • 1:05",
-                    semi: "Audio Guide: 3 Identities & 6.1 • 1:05",
-                    en: "Audio Guide: 3 Fundamental Identities • 1:05",
-                  })}
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  {isPlayingAudio
-                    ? t({
-                        mr: "“पायथागोरस प्रमेयाला AC², cos²θ आणि sin²θ ने भागले की तीनही सूत्रे मिळतात...”",
-                        semi: "“Pythagoras ला AC², cos²θ व sin²θ ने divide केल्यास तिन्ही Identities तयार होतात...”",
-                        en: "“Dividing Pythagoras by AC², cos²θ, and sin²θ derives all three identities...”",
-                      })
-                    : t({
-                        mr: "संकल्पना ऐकण्यासाठी Play दाबा",
-                        semi: "Identities ची सोपी पद्धत ऐकण्यासाठी Play दाबा",
-                        en: "Tap Play to hear audio explanation",
-                      })}
-                </p>
-              </div>
-            </div>
-            <Volume2 className="h-4 w-4 shrink-0 text-slate-400" />
-          </div>
-          {isPlayingAudio && (
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full w-2/5 rounded-full bg-blue-600 transition-all" />
-            </div>
-          )}
-        </div>
+        <AudioGuideCard
+          src="/audio/trigonometry/m2-identities.mp3"
+          fallbackDuration="0:46"
+          ariaLabel="Play Module 2 audio guide"
+          title={t({
+            mr: "ऑडिओ स्पष्टीकरण: ३ नित्यसमानता",
+            semi: "Audio Guide: 3 Identities & 6.1",
+            en: "Audio Guide: 3 Fundamental Identities",
+          })}
+          idleSubtitle={t({
+            mr: "मराठी + सेमी-इंग्लिश ऐकण्यासाठी Play दाबा",
+            semi: "मराठी + Semi-English मध्ये ऐकण्यासाठी Play दाबा",
+            en: "Tap Play to hear Marathi + Semi-English guide",
+          })}
+          playingSubtitle={t({
+            mr: "“पायथागोरसला AC², cos²θ व sin²θ ने भागून ३ सूत्रे मिळतात...”",
+            semi: "“Pythagoras ला AC², cos²θ व sin²θ ने divide केल्यास तिन्ही Identities तयार होतात...”",
+            en: "“Dividing Pythagoras by AC², cos²θ, and sin²θ derives all three identities...”",
+          })}
+        />
 
         {/* 3-Tab Control Drawer */}
         <Card className="overflow-hidden border-slate-200/90 shadow-xs">

@@ -5,13 +5,11 @@ import {
   BookOpen,
   CheckCircle2,
   HelpCircle,
-  Pause,
-  Play,
   SlidersHorizontal,
-  Volume2,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { AudioGuideCard } from "@/components/ui/AudioGuideCard";
 import {
   TrigTriangleStageLoader,
 } from "@/components/three/trig/TrigTriangleStageLoader";
@@ -36,7 +34,6 @@ export default function TrigonometryRatiosPage() {
   const [angleDeg, setAngleDeg] = useState(30);
   const [highlight, setHighlight] = useState<RatioHighlight>("all");
   const [step, setStep] = useState(0);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
 
   const [quizIdx, setQuizIdx] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -125,52 +122,26 @@ export default function TrigonometryRatiosPage() {
         <TrigTriangleStageLoader angleDeg={angleDeg} highlight={highlight} />
 
         {/* Audio Explanation Bar */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-xs">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => setIsPlayingAudio((v) => !v)}
-                aria-label="Play module audio"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-white shadow-xs cursor-pointer transition active:scale-95"
-              >
-                {isPlayingAudio ? (
-                  <Pause className="h-4 w-4" />
-                ) : (
-                  <Play className="h-4 w-4 fill-current ml-0.5" />
-                )}
-              </button>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-900">
-                  {t({
-                    mr: "ऑडिओ स्पष्टीकरण: cosec, sec, cot • 0:50",
-                    semi: "Audio Guide: cosec, sec, cot • 0:50",
-                    en: "Audio Guide: cosec, sec, cot • 0:50",
-                  })}
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  {isPlayingAudio
-                    ? t({
-                        mr: "“sin च्या उलट गुणोत्तराला cosec म्हणतात...”",
-                        semi: "“sin चे reciprocal म्हणजे cosec आणि cos चे sec...”",
-                        en: "“cosec is simply the reciprocal of sin, and sec of cos...”",
-                      })
-                    : t({
-                        mr: "संकल्पना ऐकण्यासाठी Play दाबा",
-                        semi: "गुणोत्तरे समजावून घेण्यासाठी Play दाबा",
-                        en: "Tap Play to hear audio explanation",
-                      })}
-                </p>
-              </div>
-            </div>
-            <Volume2 className="h-4 w-4 shrink-0 text-slate-400" />
-          </div>
-          {isPlayingAudio && (
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full w-1/3 rounded-full bg-blue-600 transition-all" />
-            </div>
-          )}
-        </div>
+        <AudioGuideCard
+          src="/audio/trigonometry/m1-ratios.mp3"
+          fallbackDuration="0:44"
+          ariaLabel="Play Module 1 audio guide"
+          title={t({
+            mr: "ऑडिओ स्पष्टीकरण: cosec, sec, cot",
+            semi: "Audio Guide: cosec, sec, cot",
+            en: "Audio Guide: cosec, sec, cot",
+          })}
+          idleSubtitle={t({
+            mr: "मराठी + सेमी-इंग्लिश ऐकण्यासाठी Play दाबा",
+            semi: "मराठी + Semi-English मध्ये ऐकण्यासाठी Play दाबा",
+            en: "Tap Play to hear Marathi + Semi-English guide",
+          })}
+          playingSubtitle={t({
+            mr: "“sin θ चे व्यस्त म्हणजेच reciprocal असते cosec θ...”",
+            semi: "“sin θ चे reciprocal म्हणजे cosec आणि cos चे sec...”",
+            en: "“Reciprocal of sin θ is cosec θ, and cos θ is sec θ...”",
+          })}
+        />
 
         {/* 3-Tab Control Drawer */}
         <Card className="overflow-hidden border-slate-200/90 shadow-xs">
