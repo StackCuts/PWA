@@ -234,9 +234,9 @@ export const SSC_BOOKS: BookMeta[] = [
           en: "Circle",
         },
         subtitle: {
-          mr: "कथा परिचय + स्पर्शिका व स्पर्शवर्तुळे (3.1–3.2) + गेम",
-          semi: "Story Intro + Tangents & Touching Circles (M1) + Game",
-          en: "Tangents, Touching Circles, Inscribed Angles & Chords",
+          mr: "स्पर्शिका, कंस, चक्रीय चौकोन व जीवा प्रमेय (3.1–3.5) + गेम",
+          semi: "Story Intro + Tangents, Cyclic Quad & Chords (M1–M3) + Game",
+          en: "Tangents, Inscribed Angles, Cyclic Quad & Chords (3.1–3.5)",
         },
         topicsCount: 4,
         sizeMb: "2.6 MB",

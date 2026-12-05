@@ -94,8 +94,8 @@ function arcPoints(
 function InscribedCentralView({ angle }: { angle: number }) {
   const arcDeg = Math.max(40, Math.min(150, angle));
   const halfDeg = arcDeg / 2;
-  const R = 0.92;
-  const cy = 1.02;
+  const R = 0.9;
+  const cy = 0.94;
 
   // B and C along bottom symmetric around -90 deg
   const degB = -90 - halfDeg;
@@ -131,11 +131,11 @@ function InscribedCentralView({ angle }: { angle: number }) {
         {/* Inscribed angle BAC */}
         <Line points={[[bx, by, 0.12], [ax, ay, 0.12], [cx, cyPt, 0.12]]} color="#34d399" lineWidth={3} />
 
-        <LabelSprite text={`A (${halfDeg.toFixed(0)}°)`} position={[0, ay + 0.16, 0.13]} bgColor="#047857" scale={[0.66, 0.2, 1]} />
-        <LabelSprite text={`O (${arcDeg.toFixed(0)}°)`} position={[0, cy + 0.12, 0.13]} bgColor="#b45309" scale={[0.68, 0.2, 1]} />
-        <LabelSprite text="B" position={[bx - 0.16, by - 0.04, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text="C" position={[cx + 0.16, cyPt - 0.04, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text={`arc BC = ${arcDeg.toFixed(0)}°`} position={[0, cy - R - 0.16, 0.13]} bgColor="#0f172a" scale={[0.92, 0.2, 1]} />
+        <LabelSprite text={`A (${halfDeg.toFixed(0)}°)`} position={[0, ay + 0.15, 0.13]} bgColor="#047857" scale={[0.66, 0.2, 1]} />
+        <LabelSprite text={`O (${arcDeg.toFixed(0)}°)`} position={[0, cy - 0.17, 0.13]} bgColor="#b45309" scale={[0.68, 0.2, 1]} />
+        <LabelSprite text="B" position={[bx - 0.17, by - 0.02, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text="C" position={[cx + 0.17, cyPt - 0.02, 0.13]} bgColor="#0369a1" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={`arc BC = ${arcDeg.toFixed(0)}°`} position={[0, cy - R - 0.21, 0.13]} bgColor="#0f172a" scale={[0.92, 0.2, 1]} />
       </group>
     </>
   );
@@ -213,11 +213,11 @@ function CyclicQuadView({ angle }: { angle: number }) {
   const R = 0.9;
   const cy = 0.98;
 
-  // Keep central arc DCB = 2 * angA so inscribed ∠DAB = angA & ∠DCB = 180 - angA
-  const degB = -25;
-  const degD = -25 + 2 * angA;
-  const degC = -25 + angA;
-  const degA = -138;
+  // Keep central arc DCB = 2 * angA while rotated so exterior ray D->C stays clear of top HUD
+  const degB = -55;
+  const degD = -55 + 2 * angA;
+  const degC = -55 + angA;
+  const degA = -168;
 
   const pt = (d: number): [number, number] => [
     R * Math.cos((d * Math.PI) / 180),
@@ -228,7 +228,7 @@ function CyclicQuadView({ angle }: { angle: number }) {
   const [cx, cyPt] = pt(degC);
   const [dx, dy] = pt(degD);
 
-  // Exterior extension past C along D -> C (stays on middle-right, clear of top HUD)
+  // Exterior extension past C along D -> C (middle-right/downward, clear of top controls)
   const dcLen = Math.hypot(cx - dx, cyPt - dy);
   const ex = cx + ((cx - dx) / dcLen) * 0.56;
   const ey = cyPt + ((cyPt - dy) / dcLen) * 0.56;
@@ -254,11 +254,11 @@ function CyclicQuadView({ angle }: { angle: number }) {
         {/* Exterior extension E along D-C */}
         <Line points={[[cx, cyPt, 0.11], [ex, ey, 0.11]]} color="#fbbf24" lineWidth={2.8} dashed dashSize={0.07} gapSize={0.04} />
 
-        <LabelSprite text={`A (${angA.toFixed(0)}°)`} position={[ax - 0.2, ay - 0.14, 0.13]} bgColor="#047857" scale={[0.64, 0.2, 1]} />
-        <LabelSprite text="B" position={[bx + 0.15, by - 0.06, 0.13]} bgColor="#334155" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text={`C (${angC.toFixed(0)}°)`} position={[cx - 0.14, cyPt + 0.18, 0.13]} bgColor="#0369a1" scale={[0.68, 0.2, 1]} />
-        <LabelSprite text="D" position={[dx - 0.16, dy + 0.1, 0.13]} bgColor="#334155" scale={[0.28, 0.2, 1]} />
-        <LabelSprite text={`Ext = ${angA.toFixed(0)}°`} position={[ex + 0.2, ey - 0.08, 0.13]} bgColor="#b45309" scale={[0.76, 0.2, 1]} />
+        <LabelSprite text={`A (${angA.toFixed(0)}°)`} position={[ax - 0.22, ay - 0.14, 0.13]} bgColor="#047857" scale={[0.64, 0.2, 1]} />
+        <LabelSprite text="B" position={[bx + 0.14, by - 0.1, 0.13]} bgColor="#334155" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={`C (${angC.toFixed(0)}°)`} position={[cx - 0.12, cyPt + 0.18, 0.13]} bgColor="#0369a1" scale={[0.68, 0.2, 1]} />
+        <LabelSprite text="D" position={[dx - 0.16, dy + 0.14, 0.13]} bgColor="#334155" scale={[0.28, 0.2, 1]} />
+        <LabelSprite text={`Ext = ${angA.toFixed(0)}°`} position={[ex + 0.22, ey - 0.12, 0.13]} bgColor="#b45309" scale={[0.76, 0.2, 1]} />
       </group>
     </>
   );
@@ -281,19 +281,10 @@ function SecantAnglesView({
   ];
 
   if (variant === "outside") {
-    const [cx, cyP] = pt(132);
-    const [bx, byP] = pt(30);
-    const [ex, eyP] = pt(-138);
-    const [dx, dyP] = pt(-32);
-    // Intersection outside to the right (approx M = 1.68, cy - 0.02)
-    // Extend secants B-C and D-E carefully or use two converging rays from exterior M(1.42, cy - 0.02)
-    // Let's compute exact intersections with circle via horizontal symmetric lines from M(1.48, cy):
+    // Compute exact ray-circle quadratic intersections for two secants from M(1.48, cy):
+    // parametric ray from M: x = 1.48 - t cos a, y = cy ± t sin a -> t^2 - 2.96 t cos a + (1.48^2 - R^2) = 0
     const mx = 1.48;
     const my = cy;
-    // Upper secant: slope -0.34 passes near y = cy + 0.5 -> intersections
-    // Simpler: define 2 secants from M by symmetric angles +/- 18 deg? If angle alpha=20 deg from M(1.48, cy):
-    // parametric ray from M: x = 1.48 - t cos a, y = cy ± t sin a -> (1.48 - t cos a)^2 + (t sin a)^2 = R^2
-    // t^2 - 2.96 t cos a + (1.48^2 - R^2) = 0
     const alp = (20 * Math.PI) / 180;
     const cosA = Math.cos(alp);
     const Bcoef = 2 * mx * cosA;
@@ -452,7 +443,7 @@ export function CircleInscribedStage({
       </Canvas>
 
       {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-118px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-128px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-sky-300">
           {mode === "inscribed-central"
             ? `Inscribed ∠A = ½(${clampedArc.toFixed(0)}°) = ${(clampedArc / 2).toFixed(0)}°`

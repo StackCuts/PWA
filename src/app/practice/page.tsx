@@ -76,13 +76,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 3 Circle
                   </span>
                 </div>
-                <Badge variant="success">M1–M2 + Game Live</Badge>
+                <Badge variant="success">M1–M3 + Game Live</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "स्पर्शिका, स्पर्शवर्तुळे, कंस, अंतर्लिखित कोन व चक्रीय चौकोन (सरावसंच 3.1–3.4) + 60s गेम.",
-                  semi: "Tangents, Touching Circles, Arcs & Cyclic Quad (Sets 3.1–3.4) + 60s Game.",
-                  en: "Chapter 3 M1–M2: Tangents, Inscribed Angles & Cyclic Quad (Sets 3.1–3.4) + Game.",
+                  mr: "स्पर्शिका, कंस, चक्रीय चौकोन व जीवा प्रमेय (सरावसंच 3.1–3.5) + 60s गेम.",
+                  semi: "Tangents, Arcs, Cyclic Quad & Chords (Sets 3.1–3.5) + 60s Game.",
+                  en: "Chapter 3 M1–M3: Tangents, Cyclic Quad & Chords (Sets 3.1–3.5) + Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -102,6 +102,15 @@ export default function PracticePage() {
                       mr: "अंतर्लिखित व चक्रीय (3.3–3.4)",
                       semi: "Inscribed & Cyclic (M2)",
                       en: "Sets 3.3 & 3.4 (M2)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/circle/tangent-secant-chords/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "जीवा व स्पर्श-छेद (3.5)",
+                      semi: "Set 3.5 & Chords (M3)",
+                      en: "Set 3.5 & Chords (M3)",
                     })}
                   </Button>
                 </Link>

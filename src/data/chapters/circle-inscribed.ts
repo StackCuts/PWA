@@ -503,9 +503,9 @@ export const CIRCLE_M2_PROBLEMS: CircleM2Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १: m(कंस ABC) = 125° + 110° = 235° ⇒ उरलेला m(कंस AC) = 360° − 235° = 125°!",
-          semi: "Step 1: m(arc ABC) = 125° + 110° = 235° ⇒ m(arc AC) = 360° − 235° = 125°!",
-          en: "m(arc ABC) = 125° + 110° = 235° ⇒ m(arc AC) = 360° − 235° = 125°.",
+          mr: "पायरी १ [(i) व (ii)]: ६ कंस = कंस AB, BC, AC, ABC, ACB, BAC. पुढे m(कंस ABC) = 125° + 110° = 235° ⇒ m(कंस AC) = 360° − 235° = 125°!",
+          semi: "Step 1 (i & ii): 6 arcs = AB, BC, AC, ABC, ACB, BAC. Then m(arc ABC) = 235° ⇒ m(arc AC) = 360° − 235° = 125°!",
+          en: "(i) All 6 arcs: arc AB, arc BC, arc AC, arc ABC, arc ACB, arc BAC. (ii) m(arc ABC) = 125° + 110° = 235° ⇒ m(arc AC) = 360° − 235° = 125°.",
         },
         latex: "m(\\text{arc } ABC) = 235^\\circ,\\qquad m(\\text{arc } AC) = 125^\\circ",
       },

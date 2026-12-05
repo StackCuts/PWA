@@ -29,7 +29,7 @@
   - **Quiz:** 6 Official Board MCQs.
   - **Marathi Audio:** `public/audio/circle/m2-arcs-inscribed.mp3`.
 
-- [ ] **Module 3: Tangent-Secant Angle & Chord Segments (`tangent-secant-chords`, Pages 74–82)** — Route `/books/geometry/circle/tangent-secant-chords/`
+- [x] **Module 3: Tangent-Secant Angle & Chord Segments (`tangent-secant-chords`, Pages 74–82)** — Route `/books/geometry/circle/tangent-secant-chords/`
   - **Concepts:** Theorem of Angle Between Tangent & Secant (`½ intercepted arc` & Alternate Segment Form) + Converse, Internal Division of Chords (`AE·EB = CE·ED`), External Division of Chords, Tangent-Secant Segments Theorem (`EA·EB = ET²`).
   - **Interactive 3D Stage:** `CircleChordsStage.tsx` (Alternate Segment Angle, Internal Chords, External Chords, Tangent-Secant `ET²`).
   - **Problems:** Solved Ex. 1–4 (pp. 80–81) + **ALL Practice Set 3.5 (Q1–Q5)**.

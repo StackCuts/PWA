@@ -123,7 +123,7 @@ export const CIRCLE_MODULES: CircleModuleMeta[] = [
     },
     pagesRef: "Pages 74–82",
     href: "/books/geometry/circle/tangent-secant-chords/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "problem-set-3",
