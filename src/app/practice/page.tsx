@@ -74,13 +74,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 1 Similarity
                   </span>
                 </div>
-                <Badge variant="success">3 Modules + Game</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "क्षेत्रफळ गुणोत्तर (1.1), BPT व कोनदुभाजक (1.2), कसोट्या (1.3) व प्रकरण १ गेम.",
-                  semi: "Area Ratios (1.1), BPT (1.2), Similarity Tests (1.3) + Ch. 1 Game.",
-                  en: "Area Ratios (1.1), BPT (1.2), Similarity Tests (1.3) + Ch. 1 Game.",
+                  mr: "क्षेत्रफळ गुणोत्तर (1.1), BPT (1.2), कसोट्या (1.3), समरूप क्षेत्रफळ (1.4 & संकीर्ण 1) व प्रकरण १ गेम.",
+                  semi: "Sets 1.1, 1.2, 1.3, 1.4 & Problem Set 1 (All Modules Complete) + Ch. 1 Game.",
+                  en: "Complete Chapter 1: Sets 1.1–1.4, Problem Set 1 + 60s Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -109,6 +109,15 @@ export default function PracticePage() {
                       mr: "कसोट्या 1.3",
                       semi: "Tests 1.3",
                       en: "Tests 1.3",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/similarity/similar-areas-set1/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "1.4 व संकीर्ण 1",
+                      semi: "1.4 & PS 1",
+                      en: "1.4 & PS 1",
                     })}
                   </Button>
                 </Link>

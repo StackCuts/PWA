@@ -159,8 +159,8 @@ export const SIMILARITY_MODULES: SimilarityModuleMeta[] = [
       en: "Ratio of Squares Theorem, Set 1.4 (7) & Problem Set 1 (Q1–13★)",
     },
     pagesRef: "Pages 23–29",
-    isReady: false,
-    href: "/books/geometry/similarity/",
+    isReady: true,
+    href: "/books/geometry/similarity/similar-areas-set1/",
   },
 ];
 

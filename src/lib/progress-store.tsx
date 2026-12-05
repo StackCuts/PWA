@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { LocalizedText } from "@/lib/i18n";
@@ -151,34 +152,42 @@ interface ProgressContextValue extends ProgressSnapshot {
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
+function readStoredSnapshot(): ProgressSnapshot {
+  if (typeof window === "undefined") return DEFAULT_SNAPSHOT;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_SNAPSHOT;
+    const parsed = JSON.parse(raw) as Partial<ProgressSnapshot>;
+    return {
+      visitedModules: parsed.visitedModules ?? {},
+      completedModules: parsed.completedModules ?? {},
+      solvedProblems: parsed.solvedProblems ?? {},
+      quizResults: parsed.quizResults ?? {},
+      savedOffline: {
+        similarity: true,
+        trigonometry: true,
+        mensuration: true,
+        ...(parsed.savedOffline ?? {}),
+      },
+      lastVisited: parsed.lastVisited ?? null,
+      streakCount: parsed.streakCount ?? 0,
+      lastStudyDate: parsed.lastStudyDate ?? null,
+      gameBonusXP: parsed.gameBonusXP ?? 0,
+      chapterGameStats: parsed.chapterGameStats ?? {},
+    };
+  } catch {
+    return DEFAULT_SNAPSHOT;
+  }
+}
+
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<ProgressSnapshot>(DEFAULT_SNAPSHOT);
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<ProgressSnapshot>;
-        setState({
-          visitedModules: parsed.visitedModules ?? {},
-          completedModules: parsed.completedModules ?? {},
-          solvedProblems: parsed.solvedProblems ?? {},
-          quizResults: parsed.quizResults ?? {},
-          savedOffline: {
-            trigonometry: true,
-            mensuration: true,
-            ...(parsed.savedOffline ?? {}),
-          },
-          lastVisited: parsed.lastVisited ?? null,
-          streakCount: parsed.streakCount ?? 0,
-          lastStudyDate: parsed.lastStudyDate ?? null,
-          gameBonusXP: parsed.gameBonusXP ?? 0,
-          chapterGameStats: parsed.chapterGameStats ?? {},
-        });
-      }
-    } catch {
-      // Ignore storage errors
-    }
+    const loaded = readStoredSnapshot();
+    hydratedRef.current = true;
+    setState(loaded);
   }, []);
 
   const persist = useCallback((next: ProgressSnapshot) => {
@@ -192,7 +201,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const updateState = useCallback(
     (updater: (prev: ProgressSnapshot) => ProgressSnapshot) => {
       setState((prev) => {
-        const next = updater(prev);
+        // Child useEffects (e.g. ModuleProgressBar) fire before parent hydration on cold reload;
+        // always seed from localStorage before writing so saved progress is never overwritten.
+        const base = hydratedRef.current ? prev : readStoredSnapshot();
+        hydratedRef.current = true;
+        const next = updater(base);
         persist(next);
         return next;
       });
@@ -314,6 +327,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetProgress = useCallback(() => {
+    hydratedRef.current = true;
     setState(DEFAULT_SNAPSHOT);
     persist(DEFAULT_SNAPSHOT);
   }, [persist]);

@@ -473,14 +473,14 @@ export default function HomePage() {
                         ? `Best: ${ch1Best} pts`
                         : ch1Sum.completedCount > 0
                           ? `${ch1Sum.completedCount}/4 Done (${ch1Sum.percent}%)`
-                          : "M1 + Game"}
+                          : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "३D क्षेत्रफळ गुणोत्तर, सरावसंच 1.1 व ६०s स्प्रिंट गेम",
-                      semi: "3D Area Ratios, Set 1.1, Marathi Audio & Challenge",
-                      en: "3D Area Ratios, Practice Set 1.1 & Game Arena",
+                      mr: "३D मॉडेल्स, मराठी ऑडिओ, सरावसंच 1.1 ते संकीर्ण 1 पूर्ण",
+                      semi: "3D Labs, Marathi Audio, Sets 1.1–1.4 & Problem Set 1",
+                      en: "3D Labs, Audio Guides, Sets 1.1–1.4 & Problem Set 1",
                     })}
                   </p>
                 </div>
