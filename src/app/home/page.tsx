@@ -44,10 +44,12 @@ export default function HomePage() {
   } = useProgress();
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
+  const ch3Sum = getChapterSummary("circle");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
+  const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
   const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
   const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
@@ -452,6 +454,47 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
+
+        {/* LIVE CHAPTER 3 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/circle/" className="block">
+          <Card className="border-2 border-sky-500/35 bg-gradient-to-br from-sky-50 via-white to-blue-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm">
+                  03
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ३: वर्तुळ (नवीन!)",
+                        semi: "Ch. 3: Circle (NEW)",
+                        en: "Ch. 3: Circle (NEW)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch3Best > 0
+                        ? `Best: ${ch3Best} pts`
+                        : ch3Sum.completedCount > 0
+                          ? `${ch3Sum.completedCount}/4 Done (${ch3Sum.percent}%)`
+                          : "M1 + Game Live"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "स्पर्शिका 90°, DP=DQ, स्पर्शवर्तुळे व सरावसंच 3.1–3.2",
+                      semi: "3D Tangents, Touching Circles, Sets 3.1–3.2 & Game",
+                      en: "3D Tangents, Touching Circles (Sets 3.1–3.2) & Game",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 3 Circle">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 2 HIGHLIGHT CARD */}
         <Link href="/books/geometry/pythagoras/" className="block">

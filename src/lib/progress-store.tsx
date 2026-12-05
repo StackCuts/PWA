@@ -20,6 +20,10 @@ export type LiveModuleId =
   | "pyth-m2"
   | "pyth-m3"
   | "pyth-m4"
+  | "circle-m1"
+  | "circle-m2"
+  | "circle-m3"
+  | "circle-m4"
   | "trig-m1"
   | "trig-m2"
   | "trig-m3"
@@ -32,17 +36,19 @@ export type LiveModuleId =
 export type LiveChapterId =
   | "similarity"
   | "pythagoras"
+  | "circle"
   | "trigonometry"
   | "mensuration";
 
 const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
   pythagoras: ["pyth-m1", "pyth-m2", "pyth-m3", "pyth-m4"],
+  circle: ["circle-m1", "circle-m2", "circle-m3", "circle-m4"],
   trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 16;
+export const LIVE_MODULES_TOTAL = 20;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -414,6 +420,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const pythCompleted = CHAPTER_MODULES_MAP.pythagoras.filter(
       (id) => state.completedModules[id]
     ).length;
+    const circleCompleted = CHAPTER_MODULES_MAP.circle.filter(
+      (id) => state.completedModules[id]
+    ).length;
     const trigCompleted = CHAPTER_MODULES_MAP.trigonometry.filter(
       (id) => state.completedModules[id]
     ).length;
@@ -422,6 +431,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     ).length;
     const simStats = state.chapterGameStats.similarity;
     const pythStats = state.chapterGameStats.pythagoras;
+    const circleStats = state.chapterGameStats.circle;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
     const bestCombo = Math.max(
@@ -493,6 +503,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Ch. 2 modules or score 80+ in Sprint",
         },
         unlocked: pythCompleted === 4 || (pythStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "circle-master",
+        emoji: "⭕",
+        title: {
+          mr: "वर्तुळ मास्टर",
+          semi: "Circle Master",
+          en: "Circle Master",
+        },
+        desc: {
+          mr: "Ch. 3 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Ch. 3 modules or score 80+ pts",
+          en: "Complete all 4 Ch. 3 modules or score 80+ in Sprint",
+        },
+        unlocked: circleCompleted === 4 || (circleStats?.bestScore ?? 0) >= 80,
       },
       {
         id: "trig-master",

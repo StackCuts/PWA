@@ -199,8 +199,11 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
 * **Geometry Chapter 6 — Trigonometry (`Pages 124–139`):** **100% Complete (`1f684e6`) + Gamified (`853f997`)** — Hub + M1–M4 + 4 Marathi `.mp3` clips + Sets 6.1, 6.2, Problem Set 6.
 * **Geometry Chapter 7 — Mensuration (`Pages 140–163`):** **100% Complete (`8e53f33`) + Gamified (`853f997`)** — Hub + Cheat Sheet + M1–M4 + 4 Marathi `.mp3` clips + Sets 7.1–7.4 & Problem Set 7 (Q1 MCQs 1–8 + Q2–Q12).
 * **Geometry Chapter 1 — Similarity (`Pages 1–29`):** **100% Complete + Gamified (`571f291` — `CHAPTER_1_PLAN.md`)** — Hub + `#challenge` (Emerald) + `#formulas` + M1–M4 + Sets 1.1–1.4 + Problem Set 1 (`Q1–Q13★`).
-* **Geometry Chapter 2 — Pythagoras Theorem (`Pages 30–46`):** **100% Complete + Gamified (`CHAPTER_2_PLAN.md`)**
+* **Geometry Chapter 2 — Pythagoras Theorem (`Pages 30–46`):** **100% Complete + Gamified (`20fb637` — `CHAPTER_2_PLAN.md`)**
   * Hub + Story Intro + Game Deck (`CH2_GAME_DECK`, Teal) + `#formulas`, **M1** (`triplets-special` + Set 2.1 `Q1,4,5,6,8,10★` + `m1-triplets-special.mp3`), **M2** (`geometric-mean` + Thales 3D + Set 2.1 `Q2,3,7,9★` + `m2-geometric-mean.mp3`), **M3** (`apollonius` + Set 2.2 `Q1–Q5★` + `m3-apollonius.mp3`), **M4** (`problem-set-2` + Complete Problem Set 2 `8 MCQs & Q2–Q18★` + `m4-problem-set-2.mp3`).
-  * **Next Planned Chapter:** **Geometry Chapter 3 — Circle (`वर्तुळ`)** (awaiting user's English & Marathi Chapter 3 PDFs) -> then Ch. 4 Constructions -> Ch. 5 Co-ordinate Geometry -> Algebra Part I -> PYQs (`Paper Format`).
+* **Geometry Chapter 3 — Circle (`Pages 47–90`, `CHAPTER_3_PLAN.md`):** **IN PROGRESS — Hub, Challenge Arena & Module 1 LIVE**
+  * Hub + Story Intro (`CircleStoryIntro`) + Game Deck (`CH3_GAME_DECK`, Sky) + `#formulas`, **M1** (`tangents-touching` + Sets 3.1 `Q1–4` & 3.2 `Q1–5★` + `m1-tangents-touching.mp3`).
+  * `progress-store.tsx` updated to `LIVE_MODULES_TOTAL = 20` (`circle-m1..circle-m4`) + `circle-master` badge.
+  * **Next Planned Milestone:** Chapter 3 Module 2 (`arcs-inscribed`: Sets 3.3–3.4) -> Module 3 (`tangent-secant-chords`: Set 3.5) -> Module 4 (`problem-set-3`: Q1 MCQs 1–10 & Q2–Q25★) -> Ch. 4 Constructions -> Ch. 5 Co-ordinate Geometry.
 * **Agreed Long-Term Build Order:** Complete Geometry Remaining Chapters (`Ch. 1 -> 2 -> 3 -> 4 -> 5`, each with Day-1 Gamification) -> Complete Algebra Part I (`Ch. 1 -> 6` + Gamification) -> Add 3rd Card on `/books/` (`SSC Board PYQs Paper Format`) -> Firebase Auth/Firestore & Razorpay/Cashfree Launch.
 * **Deployment Reminder:** Sandbox terminal SSL blocks `git push`; commit locally on `main`, and user pushes via `git push origin main`.

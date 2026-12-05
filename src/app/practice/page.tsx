@@ -20,6 +20,7 @@ export default function PracticePage() {
   const mensGame = chapterGameStats.mensuration;
   const simGame = chapterGameStats.similarity;
   const pythGame = chapterGameStats.pythagoras;
+  const circleGame = chapterGameStats.circle;
 
   return (
     <AppShell title="Practice">
@@ -64,6 +65,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "geometry") && (
+          <Card className="border-sky-200 bg-gradient-to-br from-sky-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sky-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 3 Circle
+                  </span>
+                </div>
+                <Badge variant="success">M1 + Game Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "स्पर्शिका-त्रिज्या 90°, स्पर्शिकाखंड, स्पर्शवर्तुळे (सरावसंच 3.1–3.2) + 60s गेम.",
+                  semi: "3D Tangents, Touching Circles (Sets 3.1 & 3.2) + 60s Sprint Game.",
+                  en: "Chapter 3 M1: Tangents & Touching Circles (Sets 3.1–3.2) + Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/circle/tangents-touching/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 3.1 & 3.2",
+                      semi: "Sets 3.1 & 3.2 (M1)",
+                      en: "Sets 3.1 & 3.2 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/circle/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-sky-700" />
+                    {circleGame?.bestScore
+                      ? `Game (${circleGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-white shadow-xs">
