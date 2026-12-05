@@ -32,7 +32,7 @@ type DrawerTab = "concepts" | "play" | "quiz";
 
 export default function TrigonometryRatiosPage() {
   const { t } = useLanguage();
-  const [tab, setTab] = useState<DrawerTab>("play");
+  const [tab, setTab] = useState<DrawerTab>("concepts");
   const [angleDeg, setAngleDeg] = useState(30);
   const [highlight, setHighlight] = useState<RatioHighlight>("all");
   const [step, setStep] = useState(0);
@@ -42,26 +42,70 @@ export default function TrigonometryRatiosPage() {
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
   const rad = (angleDeg * Math.PI) / 180;
-  const sinV = Math.sin(rad);
-  const cosV = Math.cos(rad);
-  const tanV = Math.tan(rad);
-  const cosecV = 1 / sinV;
-  const secV = 1 / cosV;
-  const cotV = 1 / tanV;
+  const oppVal = 10 * Math.sin(rad);
+  const adjVal = 10 * Math.cos(rad);
+  const hypVal = 10;
+
+  const sinV = oppVal / hypVal;
+  const cosV = adjVal / hypVal;
+  const tanV = oppVal / adjVal;
+  const cosecV = hypVal / oppVal;
+  const secV = hypVal / adjVal;
+  const cotV = adjVal / oppVal;
 
   const ratioCards: {
     id: RatioHighlight;
     latex: string;
     val: string;
     pairText: string;
+    calcLatex: string;
   }[] = [
-    { id: "sin", latex: "\\sin\\theta", val: sinV.toFixed(2), pairText: "Opp / Hyp" },
-    { id: "cos", latex: "\\cos\\theta", val: cosV.toFixed(2), pairText: "Adj / Hyp" },
-    { id: "tan", latex: "\\tan\\theta", val: tanV.toFixed(2), pairText: "Opp / Adj" },
-    { id: "cosec", latex: "\\operatorname{cosec}\\theta", val: cosecV.toFixed(2), pairText: "Hyp / Opp" },
-    { id: "sec", latex: "\\sec\\theta", val: secV.toFixed(2), pairText: "Hyp / Adj" },
-    { id: "cot", latex: "\\cot\\theta", val: cotV.toFixed(2), pairText: "Adj / Opp" },
+    {
+      id: "sin",
+      latex: "\\sin\\theta",
+      val: sinV.toFixed(2),
+      pairText: "AB / AC",
+      calcLatex: `\\sin ${angleDeg}^\\circ = \\frac{AB}{AC} = \\frac{${oppVal.toFixed(1)}}{10.0} = ${sinV.toFixed(2)}`,
+    },
+    {
+      id: "cos",
+      latex: "\\cos\\theta",
+      val: cosV.toFixed(2),
+      pairText: "BC / AC",
+      calcLatex: `\\cos ${angleDeg}^\\circ = \\frac{BC}{AC} = \\frac{${adjVal.toFixed(1)}}{10.0} = ${cosV.toFixed(2)}`,
+    },
+    {
+      id: "tan",
+      latex: "\\tan\\theta",
+      val: tanV.toFixed(2),
+      pairText: "AB / BC",
+      calcLatex: `\\tan ${angleDeg}^\\circ = \\frac{AB}{BC} = \\frac{${oppVal.toFixed(1)}}{${adjVal.toFixed(1)}} = ${tanV.toFixed(2)}`,
+    },
+    {
+      id: "cosec",
+      latex: "\\operatorname{cosec}\\theta",
+      val: cosecV.toFixed(2),
+      pairText: "AC / AB",
+      calcLatex: `\\operatorname{cosec} ${angleDeg}^\\circ = \\frac{AC}{AB} = \\frac{10.0}{${oppVal.toFixed(1)}} = ${cosecV.toFixed(2)}`,
+    },
+    {
+      id: "sec",
+      latex: "\\sec\\theta",
+      val: secV.toFixed(2),
+      pairText: "AC / BC",
+      calcLatex: `\\sec ${angleDeg}^\\circ = \\frac{AC}{BC} = \\frac{10.0}{${adjVal.toFixed(1)}} = ${secV.toFixed(2)}`,
+    },
+    {
+      id: "cot",
+      latex: "\\cot\\theta",
+      val: cotV.toFixed(2),
+      pairText: "BC / AB",
+      calcLatex: `\\cot ${angleDeg}^\\circ = \\frac{BC}{AB} = \\frac{${adjVal.toFixed(1)}}{${oppVal.toFixed(1)}} = ${cotV.toFixed(2)}`,
+    },
   ];
+
+  const activeRatioCard =
+    ratioCards.find((rc) => rc.id === highlight) ?? ratioCards[0];
 
   const currentConcept = MODULE1_CONCEPTS[step];
   const currentQ = MODULE1_QUIZ[quizIdx];
@@ -330,6 +374,11 @@ export default function TrigonometryRatiosPage() {
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Live Fraction Calculation Pill */}
+                  <div className="rounded-xl border border-blue-100 bg-blue-50/80 px-3 py-2 text-center text-xs text-blue-950">
+                    <MathFormula latex={activeRatioCard.calcLatex} />
                   </div>
                 </div>
 

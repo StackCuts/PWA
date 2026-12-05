@@ -23,18 +23,15 @@ export default function TrigonometryHubPage() {
       })}
     >
       <div className="space-y-5 p-4">
-        {/* Animated Story Intro (Zero .mp4 bloat, Zoom-in / Pan story) */}
+        {/* Compact Story Intro */}
         <section className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h1 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-              {t({
-                mr: "प्रकरण परिचय (Story Intro)",
-                semi: "Chapter Story Intro",
-                en: "Chapter Story Intro",
-              })}
-            </h1>
-            <Badge variant="default">45-Sec Story</Badge>
-          </div>
+          <h1 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+            {t({
+              mr: "त्रिकोणमिती परिचय",
+              semi: "Trigonometry Intro",
+              en: "Trigonometry Intro",
+            })}
+          </h1>
           <TrigStoryIntro />
         </section>
 

@@ -1,15 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TRIG_STORY_SLIDES } from "@/data/chapters/trigonometry";
@@ -19,59 +12,16 @@ import { cn } from "@/lib/utils";
 export function TrigStoryIntro() {
   const { t } = useLanguage();
   const [idx, setIdx] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(false);
 
   const slide = TRIG_STORY_SLIDES[idx];
 
-  useEffect(() => {
-    if (!autoPlay) return;
-    const timer = window.setInterval(() => {
-      setIdx((prev) => {
-        if (prev >= TRIG_STORY_SLIDES.length - 1) {
-          setAutoPlay(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [autoPlay]);
-
   return (
     <Card className="overflow-hidden border-blue-200/80 bg-white shadow-sm">
-      {/* Animated Ken Burns SVG Visual Stage */}
-      <div className="relative h-52 w-full overflow-hidden bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 select-none">
-        {/* Top Controls */}
-        <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-blue-100 backdrop-blur-xs">
-            <Sparkles className="h-3 w-3 text-orange-300" />
-            {t(slide.badge)}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!autoPlay && idx === TRIG_STORY_SLIDES.length - 1) setIdx(0);
-              setAutoPlay((v) => !v);
-            }}
-            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-xs hover:bg-white/25 cursor-pointer"
-          >
-            {autoPlay ? (
-              <>
-                <Pause className="h-3 w-3" /> Pause
-              </>
-            ) : (
-              <>
-                <Play className="h-3 w-3 fill-current" /> Play Story
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Animated Scene Canvas (Zoom-in / Pan by Slide) */}
+      {/* Compact Animated SVG Visual Stage (No clutter badges or auto-play button) */}
+      <div className="relative h-44 w-full overflow-hidden bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 select-none">
         <div
           className={cn(
-            "h-full w-full transition-transform duration-1000 ease-out",
+            "h-full w-full transition-transform duration-700 ease-out",
             slide.scene === "lighthouse" && "scale-100 translate-x-0 translate-y-0",
             slide.scene === "triangle" && "scale-110 -translate-x-2 translate-y-1",
             slide.scene === "sliders" && "scale-115 translate-x-2 -translate-y-1"
@@ -128,25 +78,8 @@ export function TrigStoryIntro() {
             {/* Triangle Overlay (Revealed on Slide 2 & Slide 3) */}
             {(slide.scene === "triangle" || slide.scene === "sliders") && (
               <g>
-                {/* Opposite Side (Height) */}
-                <line
-                  x1="80"
-                  y1="58"
-                  x2="80"
-                  y2="162"
-                  stroke="#10b981"
-                  strokeWidth="3.5"
-                />
-                {/* Adjacent Side (Distance) */}
-                <line
-                  x1="80"
-                  y1="162"
-                  x2="314"
-                  y2="162"
-                  stroke="#f97316"
-                  strokeWidth="3.5"
-                />
-                {/* Hypotenuse (Line of Vision) */}
+                <line x1="80" y1="58" x2="80" y2="162" stroke="#10b981" strokeWidth="3.5" />
+                <line x1="80" y1="162" x2="314" y2="162" stroke="#f97316" strokeWidth="3.5" />
                 <line
                   x1="80"
                   y1="58"
@@ -156,45 +89,29 @@ export function TrigStoryIntro() {
                   strokeWidth="3.5"
                   strokeDasharray={slide.scene === "triangle" ? "6 4" : undefined}
                 />
-                {/* 90 deg marker */}
-                <rect
-                  x="80"
-                  y="150"
-                  width="12"
-                  height="12"
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth="1.8"
-                />
-                {/* Angle theta arc */}
+                <rect x="80" y="150" width="12" height="12" fill="none" stroke="#ffffff" strokeWidth="1.8" />
                 <path
                   d="M 274 162 A 40 40 0 0 1 280 146"
                   fill="none"
                   stroke="#fde047"
                   strokeWidth="2.5"
                 />
-                <text
-                  x="258"
-                  y="152"
-                  fill="#fde047"
-                  fontSize="13"
-                  fontWeight="bold"
-                >
+                <text x="258" y="152" fill="#fde047" fontSize="13" fontWeight="bold">
                   θ
                 </text>
                 {slide.scene === "sliders" && (
                   <>
                     <rect x="28" y="102" width="46" height="18" rx="4" fill="#10b981" />
                     <text x="51" y="114" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="bold">
-                      Opp
+                      AB
                     </text>
                     <rect x="172" y="168" width="46" height="18" rx="4" fill="#f97316" />
                     <text x="195" y="180" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="bold">
-                      Adj
+                      BC
                     </text>
                     <rect x="178" y="88" width="48" height="18" rx="4" fill="#2563eb" />
                     <text x="202" y="100" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="bold">
-                      Hyp
+                      AC
                     </text>
                   </>
                 )}
@@ -210,10 +127,7 @@ export function TrigStoryIntro() {
               key={s.id}
               type="button"
               aria-label={`Story slide ${i + 1}`}
-              onClick={() => {
-                setAutoPlay(false);
-                setIdx(i);
-              }}
+              onClick={() => setIdx(i)}
               className="h-1.5 rounded-full bg-white/25 overflow-hidden cursor-pointer"
             >
               <div
@@ -227,7 +141,7 @@ export function TrigStoryIntro() {
         </div>
       </div>
 
-      {/* Story Text & Navigation */}
+      {/* Story Text & Manual Prev / Next Navigation */}
       <CardContent className="p-4 space-y-3">
         <div className="space-y-1">
           <h2 className="text-base font-extrabold text-slate-900 leading-snug">
@@ -244,10 +158,7 @@ export function TrigStoryIntro() {
               size="sm"
               variant="outline"
               disabled={idx === 0}
-              onClick={() => {
-                setAutoPlay(false);
-                setIdx((v) => Math.max(0, v - 1));
-              }}
+              onClick={() => setIdx((v) => Math.max(0, v - 1))}
             >
               <ChevronLeft className="h-4 w-4" />
               Prev
@@ -256,12 +167,9 @@ export function TrigStoryIntro() {
               size="sm"
               variant="secondary"
               disabled={idx === TRIG_STORY_SLIDES.length - 1}
-              onClick={() => {
-                setAutoPlay(false);
-                setIdx((v) =>
-                  Math.min(TRIG_STORY_SLIDES.length - 1, v + 1)
-                );
-              }}
+              onClick={() =>
+                setIdx((v) => Math.min(TRIG_STORY_SLIDES.length - 1, v + 1))
+              }
             >
               Next
               <ChevronRight className="h-4 w-4" />

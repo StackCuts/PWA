@@ -395,4 +395,46 @@ export const MODULE1_QUIZ: TrigQuizQuestion[] = [
     },
     explanationLatex: "\\cos 30^\\circ = \\sin(90^\\circ - 30^\\circ) = \\sin 60^\\circ",
   },
+  {
+    id: "q5",
+    question: {
+      mr: "सरावसंच 6.1 (2): जर tan θ = 3/4 असेल, तर sec θ ची किंमत किती?",
+      semi: "Practice Set 6.1 (2): जर tan θ = 3/4 असेल, तर sec θ किती?",
+      en: "Practice Set 6.1 (2): If tan θ = 3/4, find the value of sec θ.",
+    },
+    options: [
+      { label: "4/5", latex: "\\frac{4}{5}", correct: false },
+      { label: "5/4", latex: "\\frac{5}{4}", correct: true },
+      { label: "5/3", latex: "\\frac{5}{3}", correct: false },
+      { label: "3/5", latex: "\\frac{3}{5}", correct: false },
+    ],
+    explanation: {
+      mr: "संमुख बाजू = 3k व लगतची बाजू = 4k. पायथागोरसने कर्ण = √(3² + 4²) = 5k. म्हणून sec θ = कर्ण / लगतची = 5/4.",
+      semi: "Opp = 3k, Adj = 4k → Pythagoras ने Hyp = 5k. म्हणून sec θ = Hyp / Adj = 5/4.",
+      en: "With Opp = 3k and Adj = 4k, Pythagoras gives Hyp = 5k. Thus sec θ = Hyp / Adj = 5/4.",
+    },
+    explanationLatex:
+      "\\sec\\theta = \\frac{\\text{Hyp}}{\\text{Adj}} = \\frac{\\sqrt{3^2 + 4^2}}{4} = \\frac{5}{4}",
+  },
+  {
+    id: "q6",
+    question: {
+      mr: "सरावसंच 6.1 (3): जर cot θ = 40/9 असेल, तर cosec θ ची किंमत किती?",
+      semi: "Practice Set 6.1 (3): जर cot θ = 40/9 असेल, तर cosec θ किती?",
+      en: "Practice Set 6.1 (3): If cot θ = 40/9, find the value of cosec θ.",
+    },
+    options: [
+      { label: "41/9", latex: "\\frac{41}{9}", correct: true },
+      { label: "9/41", latex: "\\frac{9}{41}", correct: false },
+      { label: "41/40", latex: "\\frac{41}{40}", correct: false },
+      { label: "40/41", latex: "\\frac{40}{41}", correct: false },
+    ],
+    explanation: {
+      mr: "लगतची बाजू = 40k व संमुख बाजू = 9k. पायथागोरसने कर्ण = √(40² + 9²) = √1681 = 41k. म्हणून cosec θ = 41/9.",
+      semi: "Adj = 40k, Opp = 9k → Hyp = √(1600 + 81) = 41k. म्हणून cosec θ = Hyp / Opp = 41/9.",
+      en: "With Adj = 40k and Opp = 9k, Hyp = √(40² + 9²) = 41k. Thus cosec θ = Hyp / Opp = 41/9.",
+    },
+    explanationLatex:
+      "\\operatorname{cosec}\\theta = \\frac{\\text{Hyp}}{\\text{Opp}} = \\frac{\\sqrt{40^2 + 9^2}}{9} = \\frac{41}{9}",
+  },
 ];
