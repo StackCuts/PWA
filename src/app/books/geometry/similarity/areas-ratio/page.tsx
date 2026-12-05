@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   Eye,
@@ -621,15 +622,27 @@ export default function SimilarityAreasRatioPage() {
           </CardContent>
         </Card>
 
-        <Link href="/books/geometry/similarity/">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण १ हब व चॅलेंज गेमवर जा",
-              semi: "Chapter 1 Hub & Challenge Game",
-              en: "Chapter 1 Hub & Challenge Game",
-            })}
-          </Button>
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href="/books/geometry/similarity/">
+            <Button variant="outline" className="w-full text-xs">
+              {t({
+                mr: "प्रकरण १ हब",
+                semi: "Chapter 1 Hub",
+                en: "Chapter 1 Hub",
+              })}
+            </Button>
+          </Link>
+          <Link href="/books/geometry/similarity/bpt-bisector/">
+            <Button className="w-full text-xs">
+              {t({
+                mr: "पुढे: मॉड्यूल २ →",
+                semi: "Next: Module 2 →",
+                en: "Next: Module 2 →",
+              })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );

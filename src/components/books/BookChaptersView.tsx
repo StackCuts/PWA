@@ -129,7 +129,7 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             {ch.id === "trigonometry" || ch.id === "mensuration"
                               ? "4 Modules + Game"
                               : ch.id === "similarity"
-                                ? "Module 1 + Game"
+                                ? "2 Modules + Game"
                                 : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">

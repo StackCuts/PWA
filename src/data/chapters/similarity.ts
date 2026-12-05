@@ -125,8 +125,8 @@ export const SIMILARITY_MODULES: SimilarityModuleMeta[] = [
       en: "BPT Proof, Angle Bisector, 3 Parallels & All 11 Qs of Set 1.2",
     },
     pagesRef: "Pages 7–15",
-    isReady: false,
-    href: "/books/geometry/similarity/",
+    isReady: true,
+    href: "/books/geometry/similarity/bpt-bisector/",
   },
   {
     id: "tests",

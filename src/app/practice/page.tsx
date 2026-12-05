@@ -74,13 +74,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 1 Similarity
                   </span>
                 </div>
-                <Badge variant="success">Module 1 + Game</Badge>
+                <Badge variant="success">2 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "त्रिकोणांच्या क्षेत्रफळांचे गुणोत्तर (1.1), कृती व प्रकरण १ चॅलेंज गेम.",
-                  semi: "Ratio of Areas (Set 1.1), 3D Lab + Ch. 1 Speed Sprint Game.",
-                  en: "Ratio of Areas (Set 1.1), Examples & Ch. 1 Speed Sprint Game.",
+                  mr: "क्षेत्रफळ गुणोत्तर (1.1), BPT व कोनदुभाजक (1.2) व प्रकरण १ गेम.",
+                  semi: "Area Ratios (1.1), BPT & Bisector (1.2) + Ch. 1 Game.",
+                  en: "Area Ratios (1.1), BPT & Bisector (1.2) + Ch. 1 Speed Sprint.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -89,8 +89,17 @@ export default function PracticePage() {
                     <ClipboardCheck className="h-4 w-4" />
                     {t({
                       mr: "सरावसंच 1.1",
-                      semi: "Set 1.1 Solver",
-                      en: "Set 1.1 Solver",
+                      semi: "Set 1.1",
+                      en: "Set 1.1",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/similarity/bpt-bisector/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "BPT व 1.2",
+                      semi: "BPT & 1.2",
+                      en: "BPT & 1.2",
                     })}
                   </Button>
                 </Link>
