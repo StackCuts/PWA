@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { RotateCcw } from "lucide-react";
+import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import type { SimilarityAreaMode } from "@/data/chapters/similarity";
 import { useLanguage } from "@/lib/i18n";
 
@@ -294,10 +294,11 @@ function AreaRatioScene({
       <OrbitControls
         ref={controlsRef}
         makeDefault
+        target={[0, 0.68, 0]}
         enableDamping
         dampingFactor={0.08}
-        minDistance={2.1}
-        maxDistance={5.4}
+        minDistance={2.4}
+        maxDistance={6.2}
         maxPolarAngle={Math.PI / 2 - 0.03}
         onChange={() => invalidate()}
       />
@@ -314,6 +315,7 @@ export function SimilarityAreaStage({
 }: SimilarityAreaStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const effH2 =
     mode === "equal-height" || mode === "parallel-equal" ? h1 : h2;
@@ -325,11 +327,15 @@ export function SimilarityAreaStage({
   const ratio = area2 > 0 ? area1 / area2 : 1;
 
   return (
-    <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 shadow-inner">
+    <div
+      className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 shadow-inner transition-all ${
+        expanded ? "h-80" : "h-64"
+      }`}
+    >
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
-        camera={{ position: [0, 1.05, 3.1], fov: 44 }}
+        camera={{ position: [0, 1.05, 4.15], fov: 44 }}
       >
         <AreaRatioScene
           mode={mode}
@@ -369,15 +375,29 @@ export function SimilarityAreaStage({
         </div>
       </div>
 
-      {/* Top-Right Reset Camera */}
-      <button
-        type="button"
-        onClick={() => controlsRef.current?.reset()}
-        aria-label="Reset 3D camera"
-        className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
-      >
-        <RotateCcw className="h-3.5 w-3.5" />
-      </button>
+      {/* Top-Right Expand & Reset Camera */}
+      <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
+          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
+        >
+          {expanded ? (
+            <Minimize2 className="h-3.5 w-3.5" />
+          ) : (
+            <Maximize2 className="h-3.5 w-3.5" />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => controlsRef.current?.reset()}
+          aria-label="Reset 3D camera"
+          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }

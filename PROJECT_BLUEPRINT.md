@@ -190,13 +190,16 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
 
 ## 10. Current Build Status & Resume Handover (Live Checkpoints)
 
-> **Important Note for Session/Account Continuity:** Keep this section and `CHAPTER_7_PLAN.md` updated after each milestone so work can resume seamlessly across sessions without losing context.
+> **Important Note for Session/Account Continuity:** Keep this section, `CHAPTER_7_PLAN.md`, and `CHAPTER_1_PLAN.md` updated after each milestone so work can resume seamlessly across email switches without losing context.
 
-* **Stage 0 App Skeleton (Guest Default, All Tabs, Legal/KYC Pages):** Complete and verified cleanly (`2027–28` academic year, `₹900/yr` or `₹800` with Ambassador coupon).
-* **Geometry Chapter 6 — Trigonometry (`Pages 124–139`):** **100% Complete (`1f684e6`)**
-  * Routes: `/books/geometry/trigonometry/` (Hub + Story Intro + `#formulas` Cheat Sheet), `/ratios/` (`M1`), `/identities/` (`M2` + Practice 6.1 all 17 + Ex. 6), `/elevation-depression/` (`M3` + Ex. 1–4), `/applications/` (`M4` + Ex. 5 + Practice 6.2 + Problem Set 6).
-  * Offline Audio (`edge-tts`, `mr-IN-AarohiNeural`, `--rate="+4%"`, `.mp3` precached via `serwist.config.js`): `public/audio/trigonometry/m1-ratios.mp3` through `m4-applications.mp3`.
-  * Integrated into `Home`, `Books`, and `Practice` tabs.
-* **Geometry Chapter 7 — Mensuration (`Pages 140–163`):** **Plan Ready (`CHAPTER_7_PLAN.md`), Ready to Start Module 1 (`Solids + 7.1`)**
-  * See `C:\PWA\CHAPTER_7_PLAN.md` for full 4-module breakdown (`M1: Solids/7.1`, `M2: Frustum/7.2`, `M3: Sector & Arc/7.3`, `M4: Segment & Problem Set 7`) and `[ ]` / `[x]` progress tracker.
-* **Deployment Reminder:** Sandbox terminal SSL blocks `git push`; changes are committed locally on `main` after every verified module, and the user runs `git push origin main` from their Windows terminal.
+* **Stage 0 App Skeleton & Core Polish (`f87e39e`):** Complete and verified cleanly (`2027–28` academic year, `₹900/yr` or `₹800` with coupon, real Marathi sample audio on `/` + `/demo` + `/learn/demo`, persistent `ProgressProvider` + `ModuleProgressBar`).
+* **Chapter-Wise Gamification Engine (`853f997` + audit fix `cd60e6a`):**
+  * `ChapterGameArena.tsx`: Reusable **60s Speed Sprint** (Fisher-Yates shuffled cards & options, `2x/3x` Combo, Web Audio chimes, hints, Scorecard) + **Formula Match** (explicit derangement rounds, `+40 XP`).
+  * `progress-store.tsx`: Tracks `streakCount`, `rank` (`Lv.1–4`), `chapterGameStats`, `badges`, `LIVE_MODULES_TOTAL = 12`. Synced across `Home`, `Books`, `Practice`, `Profile`, and Chapter Hubs (`#challenge`).
+* **Geometry Chapter 6 — Trigonometry (`Pages 124–139`):** **100% Complete (`1f684e6`) + Gamified (`853f997`)** — Hub + M1–M4 + 4 Marathi `.mp3` clips + Sets 6.1, 6.2, Problem Set 6.
+* **Geometry Chapter 7 — Mensuration (`Pages 140–163`):** **100% Complete (`8e53f33`) + Gamified (`853f997`)** — Hub + Cheat Sheet + M1–M4 + 4 Marathi `.mp3` clips + Sets 7.1–7.4 & Problem Set 7 (Q1 MCQs 1–8 + Q2–Q12).
+* **Geometry Chapter 1 — Similarity (`Pages 1–29`):** **In Progress (`CHAPTER_1_PLAN.md`)**
+  * **Done:** Hub + Story Intro + Game Deck (`CH1_GAME_DECK`) + `#formulas` (`badb983`), Module 1 (`areas-ratio` + Set 1.1 + `m1-areas-ratio.mp3`), Module 2 (`bpt-bisector` + Set 1.2 Q1–Q11★ + `m2-bpt-bisector.mp3`, `f3f53b7`), AND **3D Camera/Target Clipping Fix + Expand `⤢` Toggle** on `SimilarityAreaStage.tsx` & `SimilarityBptStage.tsx`.
+  * **Immediate Next Resume Step:** Confirm with user whether to apply the suggested **Mobile Module UI Improvements** (collapsible `Sliders` pill so 3D + Tabs fit together on `390x844`, Board `Reason` pills on steps, `M1–M4` quick switcher, and Frustum/Solids camera check) BEFORE continuing directly to **Chapter 1 — Module 3 (`Tests of Similarity: AA/SAS/SSS, Ex. 1–5 & Set 1.3`)** and **Module 4 (`Similar Areas s₁²/s₂², Set 1.4 & Problem Set 1`)**!
+* **Agreed Long-Term Build Order:** Complete Geometry Remaining Chapters (`Ch. 1 -> 2 -> 3 -> 4 -> 5`, each with Day-1 Gamification) -> Complete Algebra Part I (`Ch. 1 -> 6` + Gamification) -> Add 3rd Card on `/books/` (`SSC Board PYQs Paper Format`) -> Firebase Auth/Firestore & Razorpay/Cashfree Launch.
+* **Deployment Reminder:** Sandbox terminal SSL blocks `git push`; commit locally on `main`, and user pushes via `git push origin main`.

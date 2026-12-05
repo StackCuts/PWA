@@ -11,5 +11,7 @@
 
 ## Hub, Gamification & Integration
 * `[x]` Hub `/books/geometry/similarity/` (`SimilarityStoryIntro` + 4 Modules + `ChapterGameArena` `#challenge` + Formula Cheat Sheet `#formulas`)
-* `[ ]` Update `curriculum.ts`, `BookChaptersView.tsx`, `home/page.tsx`, `practice/page.tsx`, `profile/page.tsx`, `progress-store.tsx` (`sim-m1..m4`, `sim-master` badge)
+* `[x]` Fixed 3D Camera Target (`target=[0,0.68..0.72,0]`, `z=4.05..4.15`) + `Expand ⤢` toggle on M1 & M2 3D Stages
+* `[ ]` *(Pending User Choice)* Optional Mobile Compact UI Improvements (collapsible Sliders, Reason tags, `M1–M4` switcher) before building Module 3
+* `[x]` Update `curriculum.ts`, `BookChaptersView.tsx`, `home/page.tsx`, `practice/page.tsx`, `profile/page.tsx`, `progress-store.tsx` (`sim-m1..m4`, `sim-master` badge)
 * `[ ]` Full `npm run build` + `390x844` mobile verification across all 4 modules
