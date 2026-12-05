@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -734,10 +734,12 @@ export default function CircleTangentsTouchingPage() {
               {t({ mr: "प्रकरण ३ हब", semi: "Circle Hub", en: "Circle Hub" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: M2 Soon", en: "Next: M2 Soon" })}
-          </Button>
+          <Link href="/books/geometry/circle/arcs-inscribed/">
+            <Button className="w-full bg-sky-700 hover:bg-sky-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल २ →", semi: "Next: Module 2 →", en: "Next: Module 2 →" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

@@ -106,7 +106,7 @@ export const CIRCLE_MODULES: CircleModuleMeta[] = [
     },
     pagesRef: "Pages 59–74",
     href: "/books/geometry/circle/arcs-inscribed/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "tangent-secant-chords",

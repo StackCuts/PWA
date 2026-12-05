@@ -22,7 +22,7 @@
   - **Quiz:** 6 Official Board MCQs (`Problem Set 3` & Set 3.1/3.2).
   - **Marathi Audio:** `public/audio/circle/m1-tangents-touching.mp3`.
 
-- [ ] **Module 2: Arcs, Inscribed Angles & Cyclic Quadrilaterals (`arcs-inscribed`, Pages 59–74)** — Route `/books/geometry/circle/arcs-inscribed/`
+- [x] **Module 2: Arcs, Inscribed Angles & Cyclic Quadrilaterals (`arcs-inscribed`, Pages 59–74)** — Route `/books/geometry/circle/arcs-inscribed/`
   - **Concepts:** Minor/Major Arcs, Central Angle, Congruence & Sum of Arcs, Congruent Chords/Arcs, Inscribed Angle Theorem (`½ arc`) & Corollaries (`Same arc`, `Semicircle = 90°`), Cyclic Quadrilateral Theorem (`180°`), Exterior Angle Corollary, Converse & 4 Concyclic Points, Intersecting Chords Angle (`½(arc₁ ± arc₂)`).
   - **Interactive 3D Stage:** `CircleInscribedStage.tsx` (Central `2θ` vs Inscribed `θ`, Semicircle `90°`, Cyclic Quad `∠A+∠C=180°`, Internal/External chord angles).
   - **Problems:** Solved Ex. 1–2 (pp. 62–63) & Solved Ex. 1–3 (pp. 70–72) + **ALL Practice Set 3.3 (Q1–Q3)** + **ALL Practice Set 3.4 (Q1–Q8)**.

@@ -477,14 +477,14 @@ export default function HomePage() {
                         ? `Best: ${ch3Best} pts`
                         : ch3Sum.completedCount > 0
                           ? `${ch3Sum.completedCount}/4 Done (${ch3Sum.percent}%)`
-                          : "M1 + Game Live"}
+                          : "M1–M2 + Game Live"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "स्पर्शिका 90°, DP=DQ, स्पर्शवर्तुळे व सरावसंच 3.1–3.2",
-                      semi: "3D Tangents, Touching Circles, Sets 3.1–3.2 & Game",
-                      en: "3D Tangents, Touching Circles (Sets 3.1–3.2) & Game",
+                      mr: "स्पर्शिका, कंस, अंतर्लिखित कोन व चक्रीय चौकोन (3.1–3.4)",
+                      semi: "Tangents, Inscribed ∠s, Cyclic Quad (Sets 3.1–3.4)",
+                      en: "Tangents, Inscribed Angles & Cyclic Quad (Sets 3.1–3.4)",
                     })}
                   </p>
                 </div>
