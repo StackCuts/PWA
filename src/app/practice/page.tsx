@@ -104,34 +104,54 @@ export default function PracticePage() {
         )}
 
         {(filter === "all" || filter === "geometry") && (
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-white">
+          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-white shadow-xs">
             <CardContent className="p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-blue-800">
-                  <Sparkles className="h-4 w-4" />
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-orange-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
                   <span className="text-xs font-bold">
-                    Part II: Geometry • Mensuration
+                    Part II: Geometry • Ch. 7 Mensuration
                   </span>
                 </div>
-                <Badge variant="success">Live Demo</Badge>
+                <Badge variant="success">4 Modules Live</Badge>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "शंकू (Cone) वर आधारित 3D प्रश्न आणि स्टेप-बाय-स्टेप उत्तर पहा.",
-                  semi: "Cone वर आधारित interactive 3D MCQ सोडून पहा.",
-                  en: "Try the sample interactive Cone MCQ with visual explanation.",
+                  mr: "सरावसंच 7.1 (१२), 7.2 (३), 7.3 (१३), 7.4 (५), संकीर्ण ७ व सर्व ८ MCQ.",
+                  semi: "Sets 7.1–7.4, Frustum, Sector, Segment + Problem Set 7 (Q1–Q12).",
+                  en: "Complete Practice Sets 7.1–7.4, Problem Set 7 & 8 Board MCQs.",
                 })}
               </p>
-              <Link href="/learn/demo/?from=practice&tab=quiz">
-                <Button size="sm">
-                  <ClipboardCheck className="h-4 w-4" />
-                  {t({
-                    mr: "डेमो क्विझ उघडा",
-                    semi: "Open Sample Quiz",
-                    en: "Open Sample Quiz",
-                  })}
-                </Button>
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/mensuration/solids/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 7.1",
+                      semi: "Set 7.1 Solver",
+                      en: "Set 7.1 Solver",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/mensuration/sector-arc/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "7.2 व 7.3",
+                      semi: "Frustum & 7.3",
+                      en: "Frustum & 7.3",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/mensuration/segments-set7/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "7.4 व संकीर्ण 7",
+                      semi: "7.4 & Set 7",
+                      en: "7.4 & Set 7",
+                    })}
+                  </Button>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         )}

@@ -158,8 +158,8 @@ export const MENSURATION_MODULES: MensurationModuleMeta[] = [
       en: "Area of Segment, Practice 7.4 & Problem Set 7 (Q1–12)",
     },
     pagesRef: "Pages 156–163",
-    isReady: false,
-    href: "/books/geometry/mensuration/",
+    isReady: true,
+    href: "/books/geometry/mensuration/segments-set7/",
   },
 ];
 

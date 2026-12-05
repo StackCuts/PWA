@@ -1,17 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Clock, Play, Sparkles } from "lucide-react";
+import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { MensurationStoryIntro } from "@/components/chapters/MensurationStoryIntro";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { MathFormula } from "@/components/ui/MathFormula";
 import { MENSURATION_MODULES } from "@/data/chapters/mensuration";
 import { useLanguage } from "@/lib/i18n";
 
 export default function MensurationHubPage() {
   const { t } = useLanguage();
+  const [showCheatSheet, setShowCheatSheet] = useState(true);
 
   return (
     <AppShell
@@ -114,6 +117,103 @@ export default function MensurationHubPage() {
               </Card>
             ))}
           </div>
+        </section>
+
+        {/* One-Page Board Revision Formula Cheat Sheet */}
+        <section id="formulas" className="space-y-2">
+          <Card className="border-orange-200/80 bg-gradient-to-br from-orange-50/60 to-white">
+            <CardContent className="p-3.5">
+              <button
+                type="button"
+                onClick={() => setShowCheatSheet((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+                    <BookOpen className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-extrabold text-slate-900">
+                      {t({
+                        mr: "सर्व सूत्रे — १-पान रिविझन (Formula Sheet)",
+                        semi: "One-Page Formula Cheat Sheet (सर्व सूत्रे)",
+                        en: "One-Page Formula Cheat Sheet",
+                      })}
+                    </h2>
+                    <p className="truncate text-[11px] text-slate-500">
+                      {t({
+                        mr: "६ घनाकृती, शंकूछेद, वर्तुळपाकळी व वर्तुळखंड",
+                        semi: "6 Solids, Frustum, Sector, Segment & Conversions",
+                        en: "All 6 Solids, Frustum, Sector & Segment Formulas",
+                      })}
+                    </p>
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                    showCheatSheet ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {showCheatSheet && (
+                <div className="mt-3 space-y-2.5 border-t border-orange-100 pt-3 text-xs text-slate-800">
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-orange-700">
+                      1. Cylinder, Cone, Sphere &amp; Hemisphere
+                    </p>
+                    <MathFormula
+                      latex={"\\text{Cylinder: } CSA = 2\\pi rh,\\; TSA = 2\\pi r(r+h),\\; V = \\pi r^2 h"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"\\text{Cone: } l=\\sqrt{r^2+h^2},\\; CSA = \\pi rl,\\; TSA = \\pi r(r+l),\\; V = \\frac{1}{3}\\pi r^2 h"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"\\text{Sphere: } SA = 4\\pi r^2,\\; V = \\frac{4}{3}\\pi r^3 \\;\\mid\\; \\text{Hemi: } TSA = 3\\pi r^2,\\; V = \\frac{2}{3}\\pi r^3"}
+                      display
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-orange-700">
+                      2. Frustum of Cone (शंकूछेद)
+                    </p>
+                    <MathFormula
+                      latex={"l = \\sqrt{h^2 + (r_1 - r_2)^2} \\;,\\quad CSA = \\pi l(r_1 + r_2)"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"TSA = \\pi l(r_1+r_2)+\\pi r_1^2+\\pi r_2^2 \\;,\\quad V = \\frac{1}{3}\\pi h(r_1^2 + r_2^2 + r_1 r_2)"}
+                      display
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-orange-700">
+                      3. Sector, Arc &amp; Segment (पाकळी, कंस व खंड)
+                    </p>
+                    <MathFormula
+                      latex={"A(\\text{Sector}) = \\frac{\\theta}{360}\\pi r^2 = \\frac{l\\cdot r}{2} \\;\\mid\\; l = \\frac{\\theta}{360}2\\pi r \\;\\mid\\; P = l + 2r"}
+                      display
+                    />
+                    <MathFormula
+                      latex={"A(\\text{Minor Seg}) = r^2\\left[\\frac{\\pi\\theta}{360} - \\frac{\\sin\\theta}{2}\\right] \\;\\mid\\; A(\\text{Major}) = \\pi r^2 - A(\\text{Minor})"}
+                      display
+                    />
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200 space-y-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wide text-orange-700">
+                      4. Board Exam Units &amp; Hollow Solids
+                    </p>
+                    <MathFormula
+                      latex={"1\\text{ m}^3 = 1000\\text{ L} \\;\\mid\\; 1\\text{ L} = 1000\\text{ cm}^3 \\;\\mid\\; V_{\\text{tube}} = \\pi(R^2-r^2)h"}
+                      display
+                    />
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </section>
       </div>
     </AppShell>

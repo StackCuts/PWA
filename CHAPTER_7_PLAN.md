@@ -76,7 +76,7 @@
 ---
 
 ### Module 4: Segment of a Circle & Problem Set 7 (Pages 156–163)
-* **Status:** `[ ] Not Started`
+* **Status:** `[x] Complete & Verified (3D Segment Slicer + Practice 7.4 + Problem Set 7 Q1–Q12 + m4-segments.mp3)`
 * **Route:** `/books/geometry/mensuration/segments-set7/`
 * **Data File:** `src/data/chapters/mensuration-segments.ts`
 * **3D Visual Stage:** `src/components/three/mensuration/MensurationSegmentStage.tsx` (+ Loader)
@@ -99,6 +99,6 @@
 * `[x]` Module 1 (`/solids`) + `m1-solids.mp3`
 * `[x]` Module 2 (`/frustum`) + `m2-frustum.mp3`
 * `[x]` Module 3 (`/sector-arc`) + `m3-sector-arc.mp3`
-* `[ ]` Module 4 (`/segments-set7`) + `m4-segments.mp3`
-* `[ ]` Update `curriculum.ts`, `BookChaptersView.tsx`, `practice/page.tsx`, `home/page.tsx` with Chapter 7 Mensuration live links
-* `[ ]` Full `npm run build` + `390x844` mobile Chromium verification across all 4 modules
+* `[x]` Module 4 (`/segments-set7`) + `m4-segments.mp3`
+* `[x]` Update `curriculum.ts`, `BookChaptersView.tsx`, `practice/page.tsx`, `home/page.tsx` with Chapter 7 Mensuration live links
+* `[x]` Full `npm run build` + `390x844` mobile Chromium verification across all 4 modules

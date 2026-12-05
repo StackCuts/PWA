@@ -128,11 +128,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             className="px-2 py-0 text-[10px]"
                           >
                             <Sparkles className="h-2.5 w-2.5" />
-                            {ch.id === "trigonometry"
+                            {ch.id === "trigonometry" || ch.id === "mensuration"
                               ? "4 Modules Live"
-                              : ch.id === "mensuration"
-                                ? "Module 1 Live"
-                                : "3D Demo Live"}
+                              : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}

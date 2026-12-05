@@ -389,6 +389,43 @@ export default function HomePage() {
           </Card>
         )}
 
+        {/* LIVE CHAPTER 7 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/mensuration/" className="block">
+          <Card className="border-2 border-orange-500/35 bg-gradient-to-br from-orange-50 via-white to-amber-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-800 font-extrabold text-sm">
+                  07
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ७: महत्त्वमापन",
+                        semi: "Ch. 7: Mensuration",
+                        en: "Ch. 7: Mensuration",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      4 Modules + Audio
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D शंकूछेद, पाकळी, वर्तुळखंड व संकीर्ण ७ पूर्ण",
+                      semi: "3D Solids, Frustum, Sector, Segment & Sets 7.1–7.4",
+                      en: "3D Solids, Frustum, Sector, Segment & Complete Set 7",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 7 Mensuration">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
         {/* LIVE CHAPTER 6 HIGHLIGHT CARD */}
         <Link href="/books/geometry/trigonometry/" className="block">
           <Card className="border-2 border-purple-500/35 bg-gradient-to-br from-purple-50 via-white to-indigo-50/70 shadow-xs hover:shadow-md transition">

@@ -562,15 +562,27 @@ export default function MensurationSectorPage() {
           </CardContent>
         </Card>
 
-        <Link href="/books/geometry/mensuration">
-          <Button variant="outline" className="w-full">
-            {t({
-              mr: "प्रकरण ७ मुख्य पानावर परत जा",
-              semi: "Back to Chapter 7 Hub",
-              en: "Back to Chapter 7 Hub",
-            })}
-          </Button>
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href="/books/geometry/mensuration">
+            <Button variant="outline" className="w-full text-xs">
+              {t({
+                mr: "प्रकरण ७ हब",
+                semi: "Chapter 7 Hub",
+                en: "Chapter 7 Hub",
+              })}
+            </Button>
+          </Link>
+          <Link href="/books/geometry/mensuration/segments-set7">
+            <Button className="w-full text-xs">
+              {t({
+                mr: "पुढे: मॉड्यूल ४ →",
+                semi: "Next: Module 4 →",
+                en: "Next: Module 4 →",
+              })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </AppShell>
   );
