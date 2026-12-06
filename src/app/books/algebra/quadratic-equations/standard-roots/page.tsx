@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   BookOpen,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Eye,
   HelpCircle,
@@ -40,7 +39,11 @@ export default function QuadraticStandardRootsPage() {
   const [tab, setTab] = useState<DrawerTab>("concepts");
   const [mode, setMode] = useState<Alg2M1Mode>("root-probe");
   const [probeX, setProbeX] = useState(-6);
-  const [showAdjust, setShowAdjust] = useState(false);
+  const [plotX, setPlotX] = useState(8);
+  const [degA, setDegA] = useState(1);
+  const [degN, setDegN] = useState(2);
+  const [swapPct, setSwapPct] = useState(100);
+  const [alignEqIdx, setAlignEqIdx] = useState(0);
   const [step, setStep] = useState(0);
 
   // Practice Set 2.1 (Q1–Q6) + Textbook Examples & Activities (pp. 30–34)
@@ -86,6 +89,8 @@ export default function QuadraticStandardRootsPage() {
   };
 
   const pVal = probeX * probeX + 5 * probeX - 6;
+  const plotArea = plotX * (plotX + 10);
+  const effDeg = degA === 0 ? 1 : degN;
 
   return (
     <AppShell
@@ -102,10 +107,18 @@ export default function QuadraticStandardRootsPage() {
         <AlgebraCh2Pills current={1} />
 
         {/* Top Interactive 3D Quadratic Stage */}
-        <QuadIntroStageLoader mode={mode} probeX={probeX} />
+        <QuadIntroStageLoader
+          mode={mode}
+          probeX={probeX}
+          plotX={plotX}
+          degA={degA}
+          degN={degN}
+          swapPct={swapPct}
+          alignEqIdx={alignEqIdx}
+        />
 
-        {/* Mode Switcher + Root Probe Slider */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs space-y-2">
+        {/* Mode Switcher + Always-Visible Interactive 3D Sliders */}
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs space-y-2.5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {(
               [
@@ -143,42 +156,191 @@ export default function QuadraticStandardRootsPage() {
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-0.5">
-            <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-800 truncate">
-              {mode === "plot-area"
-                ? "Area x(x+10) = 200 ⇒ x² + 10x − 200 = 0"
-                : mode === "degree-check"
-                  ? "1 Var, Whole Powers, Max Deg 2 (a ≠ 0)"
-                  : mode === "coeff-align"
-                    ? "2y = 10 − y² ⇒ 1y² + 2y − 10 = 0"
-                    : `p(${probeX}) = (${probeX})²+5(${probeX})−6 = ${pVal}${
-                        pVal === 0 ? " ⇒ ROOT ✓!" : ""
-                      }`}
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowAdjust((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0"
-            >
-              <SlidersHorizontal className="h-3 w-3" />
-              {t({ mr: "मूळ x बदला", semi: "Probe x", en: "Probe x" })}
-              <ChevronDown
-                className={cn(
-                  "h-3 w-3 transition-transform",
-                  showAdjust && "rotate-180"
-                )}
-              />
-            </button>
-          </div>
+          {/* Live Contextual Slider Lab for ALL 4 Modes */}
+          <div className="space-y-2 rounded-xl border border-indigo-100 bg-indigo-50/45 p-2.5 text-[11px] font-bold text-slate-700">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-extrabold text-indigo-800 border border-indigo-100">
+                <SlidersHorizontal className="h-3 w-3 shrink-0 text-indigo-600" />
+                {mode === "plot-area"
+                  ? `x = ${plotX}m ⇒ Area = ${plotX}×${plotX + 10} = ${plotArea} m²${
+                      plotArea === 200 ? " ✓" : ""
+                    }`
+                  : mode === "degree-check"
+                    ? `a=${degA}, Deg=${effDeg} ⇒ ${
+                        degA !== 0 && degN === 2 ? "Quadratic ✓" : "NOT Quadratic ✗"
+                      }`
+                    : mode === "coeff-align"
+                      ? `RHS → LHS Transfer: ${swapPct}%`
+                      : `p(${probeX}) = ${pVal}${pVal === 0 ? " ⇒ ROOT ✓!" : " (≠ 0)"}`}
+              </span>
 
-          {showAdjust && (
-            <div className="space-y-1.5 border-t border-slate-100 pt-2 text-[11px] font-bold text-slate-700">
+              {/* Quick Presets per Active Mode */}
+              {mode === "plot-area" && (
+                <div className="flex items-center gap-1">
+                  {[6, 8, 10, 12].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setPlotX(val)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        plotX === val
+                          ? "bg-indigo-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      x={val}
+                      {val === 10 ? "✓" : ""}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {mode === "degree-check" && (
+                <div className="flex items-center gap-1">
+                  {[
+                    { label: "Quad ✓", a: 1, n: 2 },
+                    { label: "a=0 ✗", a: 0, n: 2 },
+                    { label: "Deg 3 ✗", a: 1, n: 3 },
+                  ].map((p) => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => {
+                        setDegA(p.a);
+                        setDegN(p.n);
+                      }}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        degA === p.a && degN === p.n
+                          ? "bg-indigo-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {mode === "root-probe" && (
+                <div className="flex items-center gap-1">
+                  {[-6, -2, 1, 2].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setProbeX(val)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        probeX === val
+                          ? "bg-indigo-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {val}
+                      {val === -6 || val === 1 ? "✓" : ""}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {mode === "coeff-align" && (
+                <div className="flex items-center gap-1">
+                  {[
+                    { idx: 0, label: "2y=10−y²" },
+                    { idx: 1, label: "x²=2x+7" },
+                    { idx: 2, label: "m²=9" },
+                  ].map((p) => (
+                    <button
+                      key={p.idx}
+                      type="button"
+                      onClick={() => setAlignEqIdx(p.idx)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        alignEqIdx === p.idx
+                          ? "bg-indigo-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {mode === "plot-area" && (
               <label className="flex flex-col gap-1">
                 <span>
                   {t({
-                    mr: `x = ${probeX} वर x² + 5x − 6 तपासा (मुळे: x = -6 आणि x = 1): p(${probeX}) = ${pVal}`,
-                    semi: `Slide x = ${probeX} along y = x² + 5x − 6 (Roots at -6 & 1): p(${probeX}) = ${pVal}`,
-                    en: `Probe x = ${probeX} on y = x² + 5x − 6 (Roots: -6, 1): p(${probeX}) = ${pVal}`,
+                    mr: `भूखंड रुंदी x = ${plotX} मी बदला (200 चौमी गाठण्यासाठी x = 10 पहा):`,
+                    semi: `Slide Breadth x = ${plotX}m (Watch 3D plot & bar hit 200 m² at x = 10):`,
+                    en: `Slide Breadth x = ${plotX}m (Target 200 m² at x = 10):`,
+                  })}
+                </span>
+                <input
+                  type="range"
+                  min={4}
+                  max={14}
+                  step={1}
+                  value={plotX}
+                  onChange={(e) => setPlotX(Number(e.target.value))}
+                  aria-label="Garden plot breadth x slider"
+                  className="h-2 w-full accent-indigo-600 cursor-pointer"
+                />
+              </label>
+            )}
+
+            {mode === "degree-check" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label className="flex flex-col gap-1">
+                  <span>
+                    {t({
+                      mr: `सहगुणक a = ${degA} (0 वर पॅराबोला सरळ रेषा होतो!)`,
+                      semi: `Coeff a = ${degA} (At a=0 parabola collapses!)`,
+                      en: `Coeff a = ${degA} (Try a = 0!)`,
+                    })}
+                  </span>
+                  <input
+                    type="range"
+                    min={-2}
+                    max={2}
+                    step={1}
+                    value={degA}
+                    onChange={(e) => setDegA(Number(e.target.value))}
+                    aria-label="Leading coefficient a slider"
+                    className="h-2 w-full accent-indigo-600 cursor-pointer"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span>
+                    {t({
+                      mr: `चल घातांक n = ${degN} (फक्त n=2 वर्गसमीकरण ✓)`,
+                      semi: `Max Index n = ${degN} (1=Line, 2=Quad ✓, 3=Cubic)`,
+                      en: `Exponent n = ${degN} (Only n=2 is Quadratic)`,
+                    })}
+                  </span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={3}
+                    step={1}
+                    value={degN}
+                    onChange={(e) => setDegN(Number(e.target.value))}
+                    aria-label="Maximum variable degree n slider"
+                    className="h-2 w-full accent-indigo-600 cursor-pointer"
+                  />
+                </label>
+              </div>
+            )}
+
+            {mode === "root-probe" && (
+              <label className="flex flex-col gap-1">
+                <span>
+                  {t({
+                    mr: `x = ${probeX} वर x² + 5x − 6 तपासा (मुळे: -6 व 1): p(${probeX}) = ${pVal}`,
+                    semi: `Slide x = ${probeX} along y = x² + 5x − 6 (Roots: -6, 1):`,
+                    en: `Slide x = ${probeX} along y = x² + 5x − 6 (Roots: -6, 1):`,
                   })}
                 </span>
                 <input
@@ -187,16 +349,35 @@ export default function QuadraticStandardRootsPage() {
                   max={2}
                   step={1}
                   value={probeX}
-                  onChange={(e) => {
-                    setMode("root-probe");
-                    setProbeX(Number(e.target.value));
-                  }}
+                  onChange={(e) => setProbeX(Number(e.target.value))}
                   aria-label="Parabola root probe x slider"
-                  className="h-2 accent-indigo-600 cursor-pointer"
+                  className="h-2 w-full accent-indigo-600 cursor-pointer"
                 />
               </label>
-            </div>
-          )}
+            )}
+
+            {mode === "coeff-align" && (
+              <label className="flex flex-col gap-1">
+                <span>
+                  {t({
+                    mr: `पदे '=' पलीकडे आणा (${swapPct}%) — चिन्ह कसे बदलते पहा:`,
+                    semi: `Slide RHS → LHS across '=' (${swapPct}%) to watch signs flip:`,
+                    en: `Slide RHS → LHS (${swapPct}%) to watch blocks move & flip signs:`,
+                  })}
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={10}
+                  value={swapPct}
+                  onChange={(e) => setSwapPct(Number(e.target.value))}
+                  aria-label="Transpose RHS to LHS slider"
+                  className="h-2 w-full accent-indigo-600 cursor-pointer"
+                />
+              </label>
+            )}
+          </div>
         </div>
 
         {/* Marathi Audio Guide */}

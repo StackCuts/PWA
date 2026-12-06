@@ -221,7 +221,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "ax^2 + bx + c = 0 \\quad (a \\neq 0), \\qquad x^2 - 4 = 0 \\implies (a,b,c) = (1, 0, -4)",
+          "\\begin{gathered}ax^2 + bx + c = 0 \\quad (a \\neq 0) \\\\ x^2 - 4 = 0 \\implies (a,b,c) = (1, 0, -4)\\end{gathered}",
       },
     ],
   },
@@ -241,7 +241,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "x + \\frac{1}{x} = -2 \\implies x^2 + 2x + 1 = 0\\;(\\checkmark),\\qquad y^2 + \\frac{1}{y} = 2 \\implies y^3 - 2y + 1 = 0\\;(\\times)",
+          "\\begin{gathered}x + \\frac{1}{x} = -2 \\implies x^2 + 2x + 1 = 0\\;(\\checkmark) \\\\ y^2 + \\frac{1}{y} = 2 \\implies y^3 - 2y + 1 = 0\\;(\\times)\\end{gathered}",
       },
     ],
   },
@@ -261,7 +261,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "p(-6) = (-6)^2 + 5(-6) - 6 = 0 \\;(\\text{Root }\\checkmark),\\qquad p(2) = 8 \\neq 0 \\;(\\times)",
+          "\\begin{gathered}p(-6) = (-6)^2 + 5(-6) - 6 = 0 \\;(\\text{Root }\\checkmark) \\\\ p(2) = 8 \\neq 0 \\;(\\times)\\end{gathered}",
       },
     ],
   },
@@ -314,7 +314,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Set 2.1 Q3(1)–(6): Rewrite in standard quadratic form and list a, b, c.",
     },
     statementLatex:
-      "(1)\\;2y=10-y^2,\\quad (2)\\;(x-1)^2=2x+3,\\quad (3)\\;x^2+5x=-(3-x),\\quad (5)\\;p(3+6p)=-5",
+      "\\begin{gathered}(1)\\;2y=10-y^2,\\qquad (2)\\;(x-1)^2=2x+3 \\\\ (3)\\;x^2+5x=-(3-x),\\qquad (5)\\;p(3+6p)=-5\\end{gathered}",
     steps: [
       {
         hint: {
@@ -336,7 +336,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       },
     ],
     answerLatex:
-      "(1)(1,2,-10),\\;(2)(1,-4,-2),\\;(3)(1,4,3),\\;(4)(1,0,9),\\;(5)(6,3,5),\\;(6)(1,0,-22)",
+      "\\begin{gathered}(1)(1,2,-10),\\quad (2)(1,-4,-2),\\quad (3)(1,4,3) \\\\ (4)(1,0,9),\\quad (5)(6,3,5),\\quad (6)(1,0,-22)\\end{gathered}",
   },
   {
     id: "ps21-q4-1",
