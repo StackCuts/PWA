@@ -354,7 +354,7 @@ export const CONST_M2_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con2-q2",
     question: {
-      mr: "[पान 97 पाठ्यपुस्तक आधारित] केंद्र न वापरता बिंदू C वर स्पर्शिका CD काढताना अंतर्लिखित ∠MAN ≅ ∠BCD सिद्ध करण्यासाठी कोणती त्रिकोण कसोटी वापरतात?",
+      mr: "[पान 97 पाठ्यपुस्तक आधारित] केंद्र न वापरता बिंदू C वर स्पर्शिका CD काढताना △MAN ≅ △RCD (अंतर्लिखित ∠MAN ≅ ∠BCD साठी) कोणती त्रिकोण कसोटी वापरतात?",
       semi: "[Text p. 97 Check] In tangent WITHOUT centre (Fig. 4.12), △MAN ≅ △RCD proves ∠BCD ≅ ∠BAC by which test?",
       en: "[Text p. 97 Concept] When constructing a tangent without centre (Fig. 4.12), △MAN ≅ △RCD is congruent by:",
     },

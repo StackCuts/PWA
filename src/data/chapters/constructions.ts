@@ -238,7 +238,7 @@ export const CONST_M1_CONCEPTS: (ConceptStep & {
     body: {
       mr: "आकृती 4.6 प्रमाणे B च्या विरुद्ध बाजूस किरण AB व CB वाढवून तिकडेही △A'BC' काढता येतो! बदल इतकाच: BC चे 5 समान भाग करून 3 भागाएवढे अंतर कंपासने विरुद्ध किरण BC वर B पासून घेऊन C' नाव द्या, तसेच ∠A'BC' = ∠ABC (विरुद्ध कोन) ठेवून A'B काढा!",
       semi: "In Fig. 4.6, △A'BC' sits opposite △ABC across vertex B! Changes needed: extend rays AB & CB past B, take 3/5 of BC on the opposite ray as C', and draw C'A' ∥ CA (or mark 3/5 of BA as A')!",
-      en: "Fig. 4.6 constructs △A'BC' vertically opposite at B: extend rays AB & CB backward beyond B, mark BC' = (3/5)BC on opposite ray CB, and draw C'A' ∥ AC.",
+      en: "Fig. 4.6 constructs △A'BC' vertically opposite at B: extend rays AB & CB past B, mark BC' = (3/5)BC on opposite ray CB, and draw C'A' ∥ AC.",
     },
     formulas: [
       {
@@ -601,7 +601,7 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
       { label: "केंद्रीय कोन (2∠B)", correct: false },
     ],
     explanation: {
-      mr: "किरण AB व CB B च्या पलीकडे वाढवल्यावर विरुद्ध कोन ∠A'BC' ≅ ∠ABC समान राहतो व B-A-A' एकरेषीय राहतात!",
+      mr: "किरण AB व CB B च्या पलीकडे वाढवल्यावर विरुद्ध कोन ∠A'BC' ≅ ∠ABC समान राहतो व A-B-A' एकरेषीय राहतात!",
       semi: "Extending sides past B keeps vertically opposite ∠A'BC' ≅ ∠ABC equal!",
       en: "Extending AB & CB backward beyond B forms vertically opposite congruent angles ∠A'BC' ≅ ∠ABC.",
     },

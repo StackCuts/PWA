@@ -133,11 +133,11 @@ export const CONST_M3_PROBLEMS: ConstM3Problem[] = [
       },
       {
         hint: {
-          mr: "पायरी ३: बिंदू Q ला A आणि B शी जोडून रेषा QA व रेषा QB वाढवा ⇒ ह्या दोघी Q मधून काढलेल्या इष्ट स्पर्शिका आहेत! (QA = QB ≈ 4.3 सेमी)",
-          semi: "Step 3: Draw rays/lines QA and QB ⇒ QA & QB are the required tangents from exterior point Q (QA = QB ≈ 4.3 cm)!",
+          mr: "पायरी ३: बिंदू Q ला A आणि B शी जोडून रेषा QA व रेषा QB वाढवा ⇒ ह्या दोघी Q मधून काढलेल्या इष्ट स्पर्शिका आहेत! (QA = QB ≈ 4.32 सेमी)",
+          semi: "Step 3: Draw rays/lines QA and QB ⇒ QA & QB are the required tangents from exterior point Q (QA = QB ≈ 4.32 cm)!",
           en: "Join lines QA and QB ⇒ these are the two required tangents from Q (tangent length ≈ 4.32 cm).",
         },
-        latex: "\\text{Lines } QA \\& QB\\text{ are tangents}\\quad (QA = QB \\approx 4.3\\text{ cm})",
+        latex: "\\text{Lines } QA \\& QB\\text{ are tangents}\\quad (QA = QB \\approx 4.32\\text{ cm})",
       },
     ],
     answerLatex: "\\text{Tangents } QA \\& QB\\text{ constructed from } Q\\; (PQ = 5.5,\\; r = 3.4)",
@@ -349,7 +349,7 @@ export const CONST_M3_QUIZ: TrigQuizQuestion[] = [
       semi: "By Tangent Segment Theorem, tangents drawn from an external point have equal lengths: PA = PB!",
       en: "Tangent segments drawn from an exterior point to a circle are congruent: PA = PB (≈ 6.04 cm).",
     },
-    explanationLatex: "PA \\cong PB \\approx \\sqrt{7.3^2 - 4.1^2} \\approx 6.04\\text{ cm}",
+    explanationLatex: "PA = PB = \\sqrt{7.3^2 - 4.1^2} \\approx 6.04\\text{ cm}",
   },
   {
     id: "con3-q6",

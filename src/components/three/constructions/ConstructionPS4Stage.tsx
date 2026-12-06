@@ -89,6 +89,127 @@ function arcPts(
   return pts;
 }
 
+function Q2InsideMidpointView({ step }: { step: number }) {
+  // PS 4 Q2: Centre O, r = 3.5 cm, OP = 5.7 cm => OM = 2.85 < 3.5 (midpoint INSIDE circle)
+  const ox = -0.5;
+  const oy = 1.02;
+  const R = 0.8; // 3.5 cm -> 0.80 => 5.7 cm -> 1.303
+  const d = 1.303;
+  const px = ox + d;
+  const mx = ox + d / 2;
+  const rAux = d / 2;
+  const ax = ox + (R * R) / d;
+  const ay = oy + R * Math.sqrt(1 - (R / d) * (R / d));
+  const by = oy - R * Math.sqrt(1 - (R / d) * (R / d));
+
+  const discGeo = useMemo(() => new THREE.CylinderGeometry(R, R, 0.05, 56), []);
+  useEffect(() => () => discGeo.dispose(), [discGeo]);
+  const mainRim = useMemo(() => circleRimPoints(ox, oy, R, 0.08), [ox, oy, R]);
+  const auxRim = useMemo(() => circleRimPoints(mx, oy, rAux, 0.09), [mx, oy, rAux]);
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group>
+        <mesh geometry={discGeo} position={[ox, oy, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <meshStandardMaterial color="#f59e0b" roughness={0.35} transparent opacity={0.28} />
+        </mesh>
+        <Line points={mainRim} color="#fcd34d" lineWidth={2.6} />
+        <LabelSprite text="O" position={[ox - 0.14, oy, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
+        <LabelSprite text="P (5.7)" position={[px + 0.3, oy, 0.14]} bgColor="#be123c" scale={[0.56, 0.19, 1]} />
+
+        {step >= 2 && (
+          <>
+            <Line points={[[ox, oy, 0.1], [px, oy, 0.1]]} color="#ffffff" lineWidth={2.2} dashed dashSize={0.06} gapSize={0.04} />
+            <Line points={[[mx, oy - 0.85, 0.1], [mx, oy + 0.85, 0.1]]} color="#94a3b8" lineWidth={2.0} />
+            <LabelSprite text="M (2.85)" position={[mx + 0.1, oy - 0.18, 0.14]} bgColor="#334155" scale={[0.6, 0.19, 1]} />
+          </>
+        )}
+
+        {step >= 3 && (
+          <>
+            <Line points={auxRim} color="#38bdf8" lineWidth={2.2} dashed dashSize={0.07} gapSize={0.04} />
+            <LabelSprite text="A" position={[ax - 0.05, ay + 0.14, 0.14]} bgColor="#0369a1" scale={[0.25, 0.18, 1]} />
+            <LabelSprite text="B" position={[ax - 0.05, by - 0.14, 0.14]} bgColor="#0369a1" scale={[0.25, 0.18, 1]} />
+          </>
+        )}
+
+        {step >= 4 && (
+          <>
+            <Line points={[[ax, ay, 0.12], [px, oy, 0.12], [ax, by, 0.12]]} color="#34d399" lineWidth={3.4} />
+            <LabelSprite text="Q2: r=3.5, OP=5.7 ⇒ PA=PB≈4.50" position={[0, -0.02, 0.14]} bgColor="#0f172a" scale={[2.0, 0.2, 1]} />
+          </>
+        )}
+      </group>
+    </>
+  );
+}
+
+function Q3NoCentreView({ step }: { step: number }) {
+  // PS 4 Q3: Point A at bottom (-90°), chord AB & inscribed ∠ACB copied as ∠BAD without centre
+  const cy = 1.04;
+  const R = 0.8;
+  const pt = (d: number): [number, number] => [
+    R * Math.cos((d * Math.PI) / 180),
+    cy + R * Math.sin((d * Math.PI) / 180),
+  ];
+  const [cxP, cyP] = pt(138);
+  const [bx, by] = pt(32);
+  const [ax, ay] = pt(-90);
+
+  const dirCA = (Math.atan2(ay - cyP, ax - cxP) * 180) / Math.PI;
+  const dirCB = (Math.atan2(by - cyP, bx - cxP) * 180) / Math.PI;
+  const dirAB = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
+  const arcC = useMemo(() => arcPts(cxP, cyP, 0.34, dirCA - 8, dirCB + 8, 0.1), [cxP, cyP, dirCA, dirCB]);
+  const arcA = useMemo(() => arcPts(ax, ay, 0.34, -10, dirAB + 8, 0.1), [ax, ay, dirAB]);
+
+  const discGeo = useMemo(() => new THREE.CylinderGeometry(R, R, 0.05, 56), []);
+  useEffect(() => () => discGeo.dispose(), [discGeo]);
+  const rim = useMemo(() => circleRimPoints(0, cy, R, 0.08), [cy, R]);
+
+  return (
+    <>
+      <ambientLight intensity={0.86} />
+      <directionalLight position={[3, 6, 5]} intensity={1.0} />
+      <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
+
+      <group>
+        <mesh geometry={discGeo} position={[0, cy, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <meshStandardMaterial color="#f59e0b" roughness={0.35} transparent opacity={0.26} />
+        </mesh>
+        <Line points={rim} color="#fcd34d" lineWidth={2.4} />
+        <LabelSprite text="A" position={[ax - 0.15, ay + 0.1, 0.14]} bgColor="#b45309" scale={[0.25, 0.18, 1]} />
+
+        {step >= 2 && (
+          <>
+            <Line points={[[cxP, cyP, 0.1], [bx, by, 0.1], [ax, ay, 0.1], [cxP, cyP, 0.1]]} color="#ffffff" lineWidth={2.5} />
+            <LabelSprite text="C" position={[cxP - 0.14, cyP + 0.08, 0.14]} bgColor="#0369a1" scale={[0.25, 0.18, 1]} />
+            <LabelSprite text="B" position={[bx + 0.14, by + 0.06, 0.14]} bgColor="#0369a1" scale={[0.25, 0.18, 1]} />
+          </>
+        )}
+
+        {step >= 3 && (
+          <>
+            <Line points={arcC} color="#38bdf8" lineWidth={2.2} />
+            <Line points={arcA} color="#fb7185" lineWidth={2.2} />
+            <LabelSprite text="D" position={[ax + 0.56, ay + 0.12, 0.14]} bgColor="#be123c" scale={[0.25, 0.18, 1]} />
+          </>
+        )}
+
+        {step >= 4 && (
+          <>
+            <Line points={[[-1.24, ay, 0.12], [1.24, ay, 0.12]]} color="#34d399" lineWidth={3.4} />
+            <LabelSprite text="Q3: ∠BAD ≅ ∠ACB (No Centre!)" position={[0, -0.02, 0.14]} bgColor="#0f172a" scale={[1.95, 0.2, 1]} />
+          </>
+        )}
+      </group>
+    </>
+  );
+}
+
 function DiameterMidpointView({ step }: { step: number }) {
   // PS 4 Q4: diameter = 6.4 => r = 3.2, OR = 6.4 => midpoint M is right ON circle rim!
   const ox = -0.68;
@@ -357,7 +478,11 @@ function PS4Scene({
 
   return (
     <>
-      {mode === "ps4-q5-arc100" ? (
+      {mode === "ps4-q2-inside" ? (
+        <Q2InsideMidpointView step={buildStep} />
+      ) : mode === "ps4-q3-nocenter" ? (
+        <Q3NoCentreView step={buildStep} />
+      ) : mode === "ps4-q5-arc100" ? (
         <Arc100TangentsView step={buildStep} />
       ) : mode === "ps4-q6-collinear" ? (
         <CollinearEFATangentsView step={buildStep} />
@@ -410,13 +535,17 @@ export function ConstructionPS4Stage({
       {/* Top-Left HUD */}
       <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-128px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-amber-300">
-          {mode === "ps4-q5-arc100"
-            ? `Step ${clampedStep}/4 • Q5: Arc AB = 100° ⇒ Angle = 80°`
-            : mode === "ps4-q6-collinear"
-              ? `Step ${clampedStep}/4 • Q6: E-F-A ⇒ EA = 7.5 cm`
-              : mode === "ps4-q7-q8-similar"
-                ? `Step ${clampedStep}/4 • Q7 (4:7) & Q8 (5:6)`
-                : `Step ${clampedStep}/4 • Q4: Dia = 6.4 ⇒ M ON Circle`}
+          {mode === "ps4-q2-inside"
+            ? `Step ${clampedStep}/4 • Q2: r = 3.5 cm, OP = 5.7 cm`
+            : mode === "ps4-q3-nocenter"
+              ? `Step ${clampedStep}/4 • Q3: Tangent at A Without Centre`
+              : mode === "ps4-q5-arc100"
+                ? `Step ${clampedStep}/4 • Q5: Arc AB = 100° ⇒ Angle = 80°`
+                : mode === "ps4-q6-collinear"
+                  ? `Step ${clampedStep}/4 • Q6: E-F-A ⇒ EA = 7.5 cm`
+                  : mode === "ps4-q7-q8-similar"
+                    ? `Step ${clampedStep}/4 • Q7 (4:7) & Q8 (5:6)`
+                    : `Step ${clampedStep}/4 • Q4: Dia = 6.4 ⇒ M ON Circle`}
         </div>
       </div>
 

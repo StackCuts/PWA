@@ -2,6 +2,8 @@ import type { LocalizedText } from "@/lib/i18n";
 import type { ConceptStep, TrigQuizQuestion } from "./trigonometry";
 
 export type ConstM4Mode =
+  | "ps4-q2-inside"
+  | "ps4-q3-nocenter"
   | "ps4-q4-diameter"
   | "ps4-q5-arc100"
   | "ps4-q6-collinear"
@@ -107,7 +109,7 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
     code: "PS4 • Q2",
     category: "circles",
     marks: 3,
-    presetMode: "ps4-q4-diameter",
+    presetMode: "ps4-q2-inside",
     prompt: {
       mr: "संकीर्ण ४ (Q2): केंद्र O असलेले 3.5 सेमी त्रिज्येचे वर्तुळ काढा. वर्तुळ केंद्रापासून 5.7 सेमी अंतरावर बिंदू P घ्या. P बिंदूमधून वर्तुळाची स्पर्शिका काढा.",
       semi: "PS 4 Q2: Circle (centre O, radius 3.5 cm), point P at 5.7 cm from O → Draw tangents from P.",
@@ -139,7 +141,7 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
     code: "PS4 • Q3",
     category: "circles",
     marks: 3,
-    presetMode: "ps4-q5-arc100",
+    presetMode: "ps4-q3-nocenter",
     prompt: {
       mr: "संकीर्ण ४ (Q3): कोणतेही एक वर्तुळ काढा. त्यावर A हा बिंदू घेऊन त्यामधून वर्तुळाची स्पर्शिका वर्तुळकेंद्राचा उपयोग न करता काढा.",
       semi: "PS 4 Q3: Draw any circle, take point A on it, and construct tangent at A WITHOUT using the centre.",
@@ -171,7 +173,7 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
     code: "PS4 • Q4",
     category: "circles",
     marks: 3,
-    presetMode: "ps4-q4-diameter",
+    presetMode: "ps4-q2-inside",
     prompt: {
       mr: "संकीर्ण ४ (Q4): 6.4 सेमी व्यासाचे वर्तुळ काढा. वर्तुळकेंद्रापासून व्यासाएवढ्या अंतरावर बिंदू R घ्या. या बिंदूतून वर्तुळाच्या स्पर्शिका काढा.",
       semi: "PS 4 Q4: Draw circle of diameter 6.4 cm. Take R at distance = diameter from centre. Draw tangents from R.",
@@ -211,7 +213,7 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
     code: "PS4 • Q5",
     category: "circles",
     marks: 3,
-    presetMode: "ps4-q5-arc100",
+    presetMode: "ps4-q3-nocenter",
     prompt: {
       mr: "संकीर्ण ४ (Q5): केंद्र P असलेले वर्तुळ काढा. 100° मापाचा एक लघुकंस AB काढा. बिंदू A व बिंदू B मधून वर्तुळाला स्पर्शिका काढा.",
       semi: "PS 4 Q5: Draw circle (centre P) & minor arc AB of 100°. Construct tangents at A and B.",
@@ -270,10 +272,10 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
       {
         hint: {
           mr: "पायरी ३: रेषा AB आणि रेषा AC काढा ⇒ या A बिंदूतून वर्तुळाच्या इष्ट स्पर्शिका आहेत!",
-          semi: "Step 3: Join lines AB and AC ⇒ required tangents from A (length √(7.5² − 3.4²) ≈ 6.68 cm)!",
-          en: "Draw lines AB and AC ⇒ required tangents from exterior point A (length ≈ 6.68 cm).",
+          semi: "Step 3: Join lines AB and AC ⇒ required tangents from A (length √(7.5² − 3.4²) ≈ 6.69 cm)!",
+          en: "Draw lines AB and AC ⇒ required tangents from exterior point A (length ≈ 6.69 cm).",
         },
-        latex: "\\text{Tangents } AB \\& AC\\quad (AB = AC \\approx 6.68\\text{ cm})",
+        latex: "\\text{Tangents } AB \\& AC\\quad (AB = AC \\approx 6.69\\text{ cm})",
       },
     ],
     answerLatex: "EA = 7.5\\text{ cm},\\;\\text{tangents } AB \\& AC\\text{ constructed}",
