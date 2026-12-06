@@ -30,10 +30,10 @@ Unlike Geometry (wireframe triangles/circles), **Part I Algebra** centers on **e
   - **Problems & Quizzes:** p.1 Activity Table (all 7 equations), Solved Ex. 1–3 (`p.2–4`), **ALL Practice Set 1.1 (`Q1 Activity` + `Q2(1)–(8)`)** + 6 MCQs (incl. general form & `PS 1 Q1` prep).
   - **Audio:** `public/audio/algebra/m1-elimination.mp3`.
 
-- [ ] **Module 2: Graphical Method & Line Intersection Conditions (`graphical-method`, Pages 5–10)**
+- [x] **Module 2: Graphical Method & Line Intersection Conditions (`graphical-method`, Pages 5–10)**
   - **Route:** `/books/algebra/linear-equations/graphical-method/`
   - **Concepts (4):** Ordered Pairs `(x, y)` & Why Plot 4 Points (p.5–6), Axes-Parallel Lines `y = b` & `x = a` (p.6), Graphical Solution `(x₀, y₀)` Intersection (p.7), Intersecting vs Coincident (`a₁/a₂ = b₁/b₂ = c₁/c₂`) vs Parallel (`a₁/a₂ = b₁/b₂ ≠ c₁/c₂`) Ratios (p.9–10).
-  - **3D Visualizer (`AlgGraphStage.tsx`):** Interactive XY Coordinate Plane with live `y`-intercept / line pair switcher, 4 ordered-pair spheres plotted smoothly along each line, glowing gold intersection `(x, y)` marker, and coincident/parallel plane separation view!
+  - **3D Visualizer (`AlgGraphStage.tsx`):** Interactive XY Coordinate Plane (`probeX` scanner `-1..5`), 4 ordered-pair spheres plotted smoothly along each line, glowing gold intersection `(2, 2)` marker, axes-parallel `90°` cross, coincident/parallel dual-board comparison, and 4-point outlier demo!
   - **Problems & Quizzes:** Ex. `2x−y=4`, Activity I–II (`p.8`), Coincident (`p.9`) & Parallel (`p.10`) explorations, **ALL Practice Set 1.2 (`Q1` + `Q2(1)–(6★)`)** + 6 MCQs (incl. `PS 1 Q1(1)` & `Q1(5)`).
   - **Audio:** `public/audio/algebra/m2-graphical.mp3`.
 

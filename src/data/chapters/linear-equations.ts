@@ -144,7 +144,7 @@ export const ALGEBRA_CH1_MODULES: AlgCh1ModuleMeta[] = [
     },
     pagesRef: "Pages 5–10",
     href: "/books/algebra/linear-equations/graphical-method/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "cramer-determinants",

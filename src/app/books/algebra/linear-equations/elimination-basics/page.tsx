@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -638,10 +638,12 @@ export default function AlgebraEliminationBasicsPage() {
               {t({ mr: "प्रकरण १ हब", semi: "Ch. 1 Hub", en: "Ch. 1 Hub" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: M2 Soon", en: "Next: M2 Soon" })}
-          </Button>
+          <Link href="/books/algebra/linear-equations/graphical-method/">
+            <Button className="w-full text-xs bg-indigo-700 hover:bg-indigo-800">
+              {t({ mr: "पुढे: M2 आलेख (1.2)", semi: "Next: M2 Graphical", en: "Next: M2 Graphical" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>
