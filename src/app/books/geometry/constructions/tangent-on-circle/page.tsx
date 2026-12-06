@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -624,10 +624,12 @@ export default function ConstructionTangentOnCirclePage() {
               {t({ mr: "मॉड्यूल १", semi: "Module 1", en: "Module 1" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ३", semi: "Next: M3 Soon", en: "Next: M3 Soon" })}
-          </Button>
+          <Link href="/books/geometry/constructions/tangent-from-outside/">
+            <Button variant="default" className="w-full text-xs">
+              {t({ mr: "पुढे: मॉड्यूल ३", semi: "Next: Module 3", en: "Next: Module 3" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

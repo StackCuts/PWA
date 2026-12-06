@@ -123,7 +123,7 @@ export const CONSTRUCTIONS_MODULES: ConstructionsModuleMeta[] = [
     },
     pagesRef: "Pages 98–99",
     href: "/books/geometry/constructions/tangent-from-outside/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "problem-set-4",

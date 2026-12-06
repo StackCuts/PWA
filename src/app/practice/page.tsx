@@ -77,13 +77,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 4 Constructions
                   </span>
                 </div>
-                <Badge variant="success">M1–M2 + Game Live</Badge>
+                <Badge variant="success">M1–M3 + Game Live</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "समरूप त्रिकोण (4.1 Q1–Q4) व वर्तुळावरील बिंदूतून स्पर्शिका (4.2 Q1–Q5) + 60s गेम.",
-                  semi: "Similar Triangles (4.1) & Tangent on Circle (4.2 Q1–Q5) + 60s Game.",
-                  en: "Chapter 4 M1–M2: Sets 4.1 & 4.2 (Q1–Q5) + 60s Challenge Game.",
+                  mr: "समरूप त्रिकोण (4.1), वर्तुळावरील व बाहेरील स्पर्शिका (4.2 पूर्ण Q1–Q7) + 60s गेम.",
+                  semi: "Similar Triangles (4.1) + All Set 4.2 Tangents (Q1–Q7) + 60s Game.",
+                  en: "Chapter 4 M1–M3: Sets 4.1 & 4.2 Complete (Q1–Q7) + 60s Challenge Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -91,7 +91,7 @@ export default function PracticePage() {
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
                     {t({
-                      mr: "सरावसंच 4.1 (Q1–Q4)",
+                      mr: "सरावसंच 4.1 (M1)",
                       semi: "Set 4.1 (M1)",
                       en: "Set 4.1 (M1)",
                     })}
@@ -100,9 +100,18 @@ export default function PracticePage() {
                 <Link href="/books/geometry/constructions/tangent-on-circle/">
                   <Button size="sm" variant="outline">
                     {t({
-                      mr: "स्पर्शिका 4.2 (M2)",
-                      semi: "Tangent 4.2 (M2)",
-                      en: "Tangent 4.2 (M2)",
+                      mr: "स्पर्शिका (M2)",
+                      semi: "On Circle (M2)",
+                      en: "On Circle (M2)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/constructions/tangent-from-outside/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "बाह्य 4.2 (M3)",
+                      semi: "Outside (M3)",
+                      en: "Outside (M3)",
                     })}
                   </Button>
                 </Link>

@@ -27,10 +27,10 @@
   - **Problems:** Text Examples (`pp. 96–97`) + **Practice Set 4.2 (`Q1–Q5`)**.
   - **Quiz & Audio:** 6 MCQs + `m2-tangent-on-circle.mp3`.
 
-- [ ] **Module 3: Tangents from Exterior Point (`tangent-from-outside`, Pages 98–99)** — Route `/books/geometry/constructions/tangent-from-outside/`
-  - **Concepts:** Midpoint `M` of `OP`, Auxiliary Circle `(M, OM)` intersecting `(O)` at `A, B`, Semicircle `90°` guarantee (`△OAP ≅ △OBP`), Diameter & `E–F–A` collinear exterior cases.
-  - **Problems:** Text Method (`p. 98`) + **Practice Set 4.2 (`Q6–Q7`)** + `PS 4 Q2, Q4, Q6`.
-  - **Quiz & Audio:** 6 MCQs + `m3-tangent-from-outside.mp3`.
+- [x] **Module 3: Tangents from Exterior Point (`tangent-from-outside`, Pages 98–99)** — Route `/books/geometry/constructions/tangent-from-outside/`
+  - **Concepts:** Midpoint `M` of `OP`, Auxiliary Circle `(M, OM)` intersecting `(O)` at `A, B`, Semicircle `90°` guarantee (`△OAP ≅ △OBP`), Interior Midpoint `M` insight (`4.2 Q6`) & Max 2 Tangents (`PS 4 Q1(2)`).
+  - **Problems:** Text Method & Semicircle Proof (`p. 98`) + **Practice Set 4.2 (`Q6–Q7`)**.
+  - **Quiz & Audio:** 6 MCQs (`[Official PS 4 Q1(2)]` + p. 98 / Set 4.2 Q6–Q7 checks) + `m3-tangent-from-outside.mp3`.
 
 - [ ] **Module 4: Complete Problem Set 4 (`problem-set-4`, Page 99)** — Route `/books/geometry/constructions/problem-set-4/`
   - **Interactive 3D Lab:** `Q5` `100°` arc tangents, `Q6` `E–F–A` tangent from distance `7.5 cm`, `Q7` `4:7` expanded `△LBN`, `Q8` `6:5` common-vertex `△XYZ`.
