@@ -153,7 +153,7 @@ export default function MensurationSectorPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/mensuration/m3-sector-arc.mp3"
-          fallbackDuration="0:58"
+          fallbackDuration="1:08"
           ariaLabel="Play Mensuration Module 3 audio guide"
           title={t({
             mr: "ऑडिओ: वर्तुळपाकळी व कंस (7.3)",

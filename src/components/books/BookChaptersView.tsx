@@ -56,15 +56,15 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                 <p className="text-xs font-medium text-blue-950 leading-relaxed">
                   {t({
-                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry मधील Ch. 1, 2, 3, 6 व 7 (3D + ऑडिओ) मोफत पाहू शकता!",
-                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry मधील Ch. 1, 2, 3, 6 व 7 मोफत पहा!",
-                    en: "3D lessons for Algebra are next! Try complete Ch. 1–3, 6 & 7 in Geometry meanwhile.",
+                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry चे संपूर्ण Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + 3D + ऑडिओ) पाहू शकता!",
+                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry चे संपूर्ण Ch. 1–7 (100% Live) पहा!",
+                    en: "3D lessons for Algebra are next! Explore all 7 complete chapters (Ch. 1–7) in Geometry meanwhile.",
                   })}
                 </p>
               </div>
-              <Link href="/books/geometry/mensuration/" className="shrink-0">
+              <Link href="/books/geometry/coordinate-geometry/" className="shrink-0">
                 <Button size="sm" variant="default">
-                  Ch. 7 Live
+                  Part II Live
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
@@ -78,9 +78,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             <p className="min-w-0">
               <strong>{comingSoonNotice}</strong> —{" "}
               {t({
-                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1, 2, 3, 6 व 7 (3D + ऑडिओ) मोफत पहा.",
-                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 1–3, Ch. 6 किंवा Ch. 7 पहा.",
-                en: "Coming soon! Try complete 3D Geometry Ch. 1–3, Ch. 6 or Ch. 7 meanwhile.",
+                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + ऑडिओ) मोफत पहा.",
+                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry चे संपूर्ण Ch. 1–7 पहा.",
+                en: "Coming soon! Explore complete 3D Geometry Chapters 1–7 meanwhile.",
               })}
             </p>
             <Link
@@ -95,7 +95,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
         {/* Chapter List */}
         <div className="space-y-2.5">
           {book.chapters.map((ch) => {
-            const isSaved = Boolean(savedOffline[ch.id]);
+            const storeChapterId =
+              ch.id === "coordinate-geometry" ? "coordinate" : ch.id;
+            const isSaved = Boolean(savedOffline[storeChapterId]);
 
             if (ch.isDemoReady) {
               return (
@@ -167,7 +169,7 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => toggleOffline(ch.id)}
+                        onClick={() => toggleOffline(storeChapterId)}
                         aria-label="Toggle offline download"
                         className={`flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer transition ${
                           isSaved

@@ -172,7 +172,7 @@ export default function MensurationFrustumPage() {
         {/* Real Offline Audio Guide */}
         <AudioGuideCard
           src="/audio/mensuration/m2-frustum.mp3"
-          fallbackDuration="0:56"
+          fallbackDuration="1:08"
           ariaLabel="Play Mensuration Module 2 audio guide"
           title={t({
             mr: "ऑडिओ: शंकूछेद (Frustum) सूत्रे",

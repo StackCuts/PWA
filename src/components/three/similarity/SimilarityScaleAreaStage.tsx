@@ -270,7 +270,7 @@ function ScaleAreaScene({
         />
 
         <Grid position={[0, -0.1, 0]} args={[8, 6]} cellSize={0.5} cellThickness={0.5} cellColor="#cbd5e1" sectionSize={2} sectionThickness={0.9} sectionColor="#94a3b8" fadeDistance={9} />
-        <OrbitControls ref={controlsRef} target={[0, 0.65, 0]} enablePan={false} minDistance={2.8} maxDistance={7.0} maxPolarAngle={Math.PI * 0.56} />
+        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.65, 0]} enablePan={false} minDistance={2.8} maxDistance={7.0} maxPolarAngle={Math.PI * 0.56} />
       </>
     );
   }
@@ -312,7 +312,7 @@ function ScaleAreaScene({
         <LabelSprite text="5 tiles = 25" position={[0, 0.22, 0.05]} bgColor="#b45309" scale={[0.92, 0.23, 1]} />
 
         <Grid position={[0, -0.05, 0]} args={[8, 6]} cellSize={0.5} cellThickness={0.5} cellColor="#cbd5e1" sectionSize={2} sectionThickness={0.9} sectionColor="#94a3b8" fadeDistance={9} />
-        <OrbitControls ref={controlsRef} target={[0, 0.68, 0]} enablePan={false} minDistance={2.8} maxDistance={7.0} maxPolarAngle={Math.PI * 0.56} />
+        <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.8} maxDistance={7.0} maxPolarAngle={Math.PI * 0.56} />
       </>
     );
   }
@@ -413,6 +413,7 @@ function ScaleAreaScene({
       )}
       <OrbitControls
         ref={controlsRef}
+        makeDefault
         target={[-0.1, 0.62, 0]}
         enablePan={false}
         minDistance={2.8}

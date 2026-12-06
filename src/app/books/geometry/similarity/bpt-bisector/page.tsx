@@ -188,7 +188,7 @@ export default function SimilarityBptPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/similarity/m2-bpt-bisector.mp3"
-          fallbackDuration="1:04"
+          fallbackDuration="1:28"
           ariaLabel="Play Similarity Module 2 audio guide"
           title={t({
             mr: "ऑडिओ: BPT, कोनदुभाजक व ३ समांतर रेषा",

@@ -50,11 +50,6 @@ export default function ConstructionsHubPage() {
           <ConstructionsStoryIntro />
         </section>
 
-        {/* Interactive Challenge Arena */}
-        <section id="challenge" className="scroll-mt-20 space-y-2">
-          <ChapterGameArena deck={CH4_GAME_DECK} accent="orange" />
-        </section>
-
         {/* Chapter Modules */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
@@ -94,49 +89,62 @@ export default function ConstructionsHubPage() {
                   }
                 >
                   <CardContent className="flex items-center justify-between gap-3 p-3.5">
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="truncate text-sm font-extrabold text-slate-900">
-                          {t(mod.title)}
-                        </h3>
-                        {isDone ? (
-                          <Badge
-                            variant="success"
-                            className="px-2 py-0 text-[10px]"
-                          >
-                            Completed ✓
-                          </Badge>
-                        ) : mod.isReady && isVisited ? (
-                          <Badge
-                            variant="warning"
-                            className="px-2 py-0 text-[10px]"
-                          >
-                            In Progress
-                          </Badge>
-                        ) : mod.isReady ? (
-                          <Badge
-                            variant="success"
-                            className="px-2 py-0 text-[10px]"
-                          >
-                            <Sparkles className="h-2.5 w-2.5" />
-                            3D + Audio
-                          </Badge>
-                        ) : (
-                          <Badge
-                            variant="outline"
-                            className="px-2 py-0 text-[10px]"
-                          >
-                            <Clock className="h-2.5 w-2.5" />
-                            Soon
-                          </Badge>
-                        )}
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${
+                          isDone
+                            ? "bg-emerald-100 text-emerald-800"
+                            : mod.isReady
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-slate-100 text-slate-500"
+                        }`}
+                      >
+                        M{mod.number}
                       </div>
-                      <p className="truncate text-xs text-slate-500">
-                        {t(mod.subtitle)}
-                      </p>
-                      <span className="inline-block text-[10px] font-semibold text-slate-400">
-                        {mod.pagesRef}
-                      </span>
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-2">
+                          <h3 className="truncate text-sm font-extrabold text-slate-900">
+                            {t(mod.title)}
+                          </h3>
+                          {isDone ? (
+                            <Badge
+                              variant="success"
+                              className="px-2 py-0 text-[10px] shrink-0"
+                            >
+                              Completed ✓
+                            </Badge>
+                          ) : mod.isReady && isVisited ? (
+                            <Badge
+                              variant="warning"
+                              className="px-2 py-0 text-[10px] shrink-0"
+                            >
+                              In Progress
+                            </Badge>
+                          ) : mod.isReady ? (
+                            <Badge
+                              variant="success"
+                              className="px-2 py-0 text-[10px] shrink-0"
+                            >
+                              <Sparkles className="h-2.5 w-2.5" />
+                              3D + Audio
+                            </Badge>
+                          ) : (
+                            <Badge
+                              variant="outline"
+                              className="px-2 py-0 text-[10px] shrink-0"
+                            >
+                              <Clock className="h-2.5 w-2.5" />
+                              Soon
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="truncate text-xs text-slate-500">
+                          {t(mod.subtitle)}
+                        </p>
+                        <span className="inline-block text-[10px] font-semibold text-slate-400">
+                          {mod.pagesRef}
+                        </span>
+                      </div>
                     </div>
 
                     {mod.isReady ? (
@@ -159,6 +167,11 @@ export default function ConstructionsHubPage() {
               );
             })}
           </div>
+        </section>
+
+        {/* Interactive Challenge Arena */}
+        <section id="challenge" className="scroll-mt-20 space-y-2">
+          <ChapterGameArena deck={CH4_GAME_DECK} accent="orange" />
         </section>
 
         {/* One-Page Constructions Blueprint Sheet */}

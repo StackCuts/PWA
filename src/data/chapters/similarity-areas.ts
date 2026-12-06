@@ -891,7 +891,7 @@ export const SIMILARITY_M4_QUIZ: TrigQuizQuestion[] = [
   {
     id: "sim4-q6",
     question: {
-      mr: "△ABC मध्ये A(△PQF) = 20, PF = 2DP (PQ || DE) तर A(□DPQE) किती? (सरावसंच 1.4 Q7)",
+      mr: "△FDE मध्ये A(△PQF) = 20, PF = 2DP (PQ || DE) तर A(□DPQE) किती? (सरावसंच 1.4 Q7)",
       semi: "Set 1.4 Q7: PF = 2x, DP = x, A(△PQF) = 20 ⇒ A(□DPQE) = ?",
       en: "In Set 1.4 Q7, PF = 2 DP, PQ || DE, A(△PQF) = 20 ⇒ A(□DPQE) = ?",
     },

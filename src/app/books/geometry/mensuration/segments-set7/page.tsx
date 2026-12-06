@@ -212,7 +212,7 @@ export default function MensurationSegmentsPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/mensuration/m4-segments.mp3"
-          fallbackDuration="1:04"
+          fallbackDuration="1:46"
           ariaLabel="Play Mensuration Module 4 audio guide"
           title={t({
             mr: "ऑडिओ: वर्तुळखंड (7.4) व संकीर्ण 7",

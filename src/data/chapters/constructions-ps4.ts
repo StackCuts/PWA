@@ -213,7 +213,7 @@ export const CONST_M4_PROBLEMS: ConstM4Problem[] = [
     code: "PS4 • Q5",
     category: "circles",
     marks: 3,
-    presetMode: "ps4-q3-nocenter",
+    presetMode: "ps4-q5-arc100",
     prompt: {
       mr: "संकीर्ण ४ (Q5): केंद्र P असलेले वर्तुळ काढा. 100° मापाचा एक लघुकंस AB काढा. बिंदू A व बिंदू B मधून वर्तुळाला स्पर्शिका काढा.",
       semi: "PS 4 Q5: Draw circle (centre P) & minor arc AB of 100°. Construct tangents at A and B.",

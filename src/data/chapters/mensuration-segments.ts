@@ -560,10 +560,10 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
           semi: "Step 2: Cost = 633.6 × 10 = ₹6336.",
           en: "Expenditure = 633.6 × ₹10 = ₹6336.",
         },
-        latex: "\\text{Expenditure} = 633.6 \\times 10 = ₹6336",
+        latex: "\\text{Expenditure} = 633.6 \\times 10 = \\text{Rs. } 6336",
       },
     ],
-    answerLatex: "₹6336",
+    answerLatex: "\\text{Rs. } 6336",
   },
   {
     id: "set7-q6",

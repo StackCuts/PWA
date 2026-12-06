@@ -244,7 +244,7 @@ export default function SimilarityAreasRatioPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/similarity/m1-areas-ratio.mp3"
-          fallbackDuration="0:56"
+          fallbackDuration="1:32"
           ariaLabel="Play Similarity Module 1 audio guide"
           title={t({
             mr: "ऑडिओ: त्रिकोणांच्या क्षेत्रफळांचे गुणोत्तर (1.1)",

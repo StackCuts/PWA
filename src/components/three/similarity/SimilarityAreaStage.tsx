@@ -348,7 +348,7 @@ export function SimilarityAreaStage({
       </Canvas>
 
       {/* Top-Left Live Ratio HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1 rounded-xl bg-slate-950/75 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-128px)] flex flex-col gap-1 rounded-xl bg-slate-950/75 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
         <div className="font-bold text-emerald-300">
           {mode === "equal-height"
             ? t({

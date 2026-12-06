@@ -108,7 +108,7 @@ export const PYTHAGORAS_M4_CONCEPTS: (ConceptStep & {
     },
     formulas: [
       {
-        latex: "4(BL^2 + CM^2) = 5BC^2\\;\\text{(Q11★)}\\qquad;\\qquad 2AB^2 = 2AC^2 + BC^2\\;\\text{(Q13)}",
+        latex: "4(BL^2 + CM^2) = 5BC^2\\;\\text{(Q11}\\star\\text{)}\\qquad;\\qquad 2AB^2 = 2AC^2 + BC^2\\;\\text{(Q13)}",
       },
     ],
   },

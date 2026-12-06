@@ -176,7 +176,7 @@ export default function TrigonometryApplicationsPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/trigonometry/m4-applications.mp3"
-          fallbackDuration="1:02"
+          fallbackDuration="1:06"
           ariaLabel="Play Module 4 audio guide"
           title={t({
             mr: "ऑडिओ: शब्द-प्रश्न व बोर्ड ट्रिक्स",

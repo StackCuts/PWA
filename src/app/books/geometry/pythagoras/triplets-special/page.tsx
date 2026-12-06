@@ -632,11 +632,13 @@ export default function PythagorasTripletsSpecialPage() {
                       <button
                         key={idx}
                         type="button"
+                        disabled={showResult}
                         onClick={() => setSelectedOption(idx)}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition cursor-pointer",
+                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition",
                           !showResult &&
-                            "border-slate-200 bg-white text-slate-800 hover:border-teal-300 hover:bg-teal-50/40",
+                            "cursor-pointer border-slate-200 bg-white text-slate-800 hover:border-teal-300 hover:bg-teal-50/40",
+                          showResult && "cursor-default",
                           showResult &&
                             opt.correct &&
                             "border-emerald-500 bg-emerald-50 text-emerald-900",

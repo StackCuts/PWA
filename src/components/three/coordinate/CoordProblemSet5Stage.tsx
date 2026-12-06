@@ -218,8 +218,8 @@ function FivePartsView() {
 function ParallelogramThreeView({ variant }: { variant: 1 | 2 | 3 }) {
   // PS 5 Q21★: Given A(5,6), B(1,-2), C(3,-2) -> D1(7,6), D2(-1,-10), D3(3,6)
   const mapPt = (x: number, y: number): [number, number, number] => [
-    (x - 3) * 0.28,
-    0.94 + (y + 2) * 0.062,
+    (x - 3) * 0.27,
+    0.92 + (y + 2) * 0.056,
     0.11,
   ];
   const a = mapPt(5, 6);

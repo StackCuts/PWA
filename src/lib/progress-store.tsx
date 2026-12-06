@@ -199,6 +199,7 @@ function readStoredSnapshot(): ProgressSnapshot {
         pythagoras: true,
         circle: true,
         constructions: true,
+        coordinate: true,
         trigonometry: true,
         mensuration: true,
         ...(parsed.savedOffline ?? {}),

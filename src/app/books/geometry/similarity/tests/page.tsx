@@ -109,7 +109,7 @@ export default function SimilarityTestsPage() {
 
         {/* Compact Test Mode Switcher + Collapsible Scale Adjuster */}
         <div className="rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-xs space-y-2">
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {(
               [
                 {
@@ -205,7 +205,7 @@ export default function SimilarityTestsPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/similarity/m3-tests.mp3"
-          fallbackDuration="0:52"
+          fallbackDuration="1:17"
           ariaLabel="Play Similarity Module 3 audio guide"
           title={t({
             mr: "ऑडिओ: AA, SAS, SSS कसोट्या व 1.3",
@@ -545,11 +545,13 @@ export default function SimilarityTestsPage() {
                       <button
                         key={idx}
                         type="button"
+                        disabled={showResult}
                         onClick={() => setSelectedOption(idx)}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition cursor-pointer",
+                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition",
                           !showResult &&
-                            "border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40",
+                            "cursor-pointer border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40",
+                          showResult && "cursor-default",
                           showResult &&
                             opt.correct &&
                             "border-emerald-500 bg-emerald-50 text-emerald-900",

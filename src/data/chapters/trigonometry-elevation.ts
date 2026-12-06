@@ -120,7 +120,7 @@ export const MODULE3_CONCEPTS: (ConceptStep & {
       },
       {
         latex:
-          "\\text{2 Triangles (Ex. 3 & 4): } \\tan\\theta_1 = \\frac{h}{x},\\ \\tan\\theta_2 = \\frac{h}{x + d}",
+          "\\text{2 Triangles (Ex. 3 \\& 4): } \\tan\\theta_1 = \\frac{h}{x},\\ \\tan\\theta_2 = \\frac{h}{x + d}",
       },
     ],
   },

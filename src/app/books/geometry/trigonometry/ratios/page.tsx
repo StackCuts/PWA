@@ -127,7 +127,7 @@ export default function TrigonometryRatiosPage() {
         {/* Audio Explanation Bar */}
         <AudioGuideCard
           src="/audio/trigonometry/m1-ratios.mp3"
-          fallbackDuration="0:44"
+          fallbackDuration="1:02"
           ariaLabel="Play Module 1 audio guide"
           title={t({
             mr: "ऑडिओ स्पष्टीकरण: cosec, sec, cot",

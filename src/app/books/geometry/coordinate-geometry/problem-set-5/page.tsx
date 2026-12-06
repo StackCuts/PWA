@@ -155,6 +155,7 @@ export default function CoordinateProblemSet5Page() {
                     : "Q4: x = 0 ⇒ Y-axis divides AB in 1 : 3"}
             </span>
             <div className="flex items-center gap-1 shrink-0">
+              <span className="text-[10px] font-bold text-slate-500 mr-0.5">Q21★:</span>
               {([1, 2, 3] as const).map((c) => (
                 <button
                   key={c}

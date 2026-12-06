@@ -188,7 +188,7 @@ export default function SimilarityAreasTheoremPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/similarity/m4-similar-areas.mp3"
-          fallbackDuration="0:54"
+          fallbackDuration="1:06"
           ariaLabel="Play Similarity Module 4 audio guide"
           title={t({
             mr: "ऑडिओ: समरूप क्षेत्रफळ प्रमेय (1.4 व संकीर्ण 1)",
@@ -536,11 +536,13 @@ export default function SimilarityAreasTheoremPage() {
                       <button
                         key={idx}
                         type="button"
+                        disabled={showResult}
                         onClick={() => setSelectedOption(idx)}
                         className={cn(
-                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition cursor-pointer",
+                          "flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left text-xs font-bold transition",
                           !showResult &&
-                            "border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40",
+                            "cursor-pointer border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40",
+                          showResult && "cursor-default",
                           showResult &&
                             opt.correct &&
                             "border-emerald-500 bg-emerald-50 text-emerald-900",

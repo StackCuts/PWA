@@ -254,9 +254,9 @@ function ExternalTouchView({
   const cTopY = cy + visR1 * cosTh;
   const dTopX = bx + visR2 * sinTh;
   const dTopY = cy + visR2 * cosTh;
-  // M on BD (perpendicular from A to BD): B + (visR2 - visR1)*(sinTh, cosTh)? Wait: AM // CD
-  const mx = bx + visR1 * sinTh;
-  const my = cy + visR1 * cosTh;
+  // M on BD (perpendicular from A to BD ⇒ rectangle ACDM): B + (visR2 - visR1)*(sinTh, cosTh)
+  const mx = bx + (visR2 - visR1) * sinTh;
+  const my = cy + (visR2 - visR1) * cosTh;
 
   const { geo1, geo2 } = useMemo(
     () => ({

@@ -171,7 +171,7 @@ export default function MensurationSolidsPage() {
         {/* Real Offline Marathi + Semi-English Audio Guide */}
         <AudioGuideCard
           src="/audio/mensuration/m1-solids.mp3"
-          fallbackDuration="0:56"
+          fallbackDuration="1:02"
           ariaLabel="Play Mensuration Module 1 audio guide"
           title={t({
             mr: "ऑडिओ: ६ घनाकृती व संमिश्र आकार",

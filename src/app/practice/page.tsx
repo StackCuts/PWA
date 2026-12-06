@@ -419,7 +419,7 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 6 Trigonometry
                   </span>
                 </div>
-                <Badge variant="success">4 Modules Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
@@ -429,22 +429,32 @@ export default function PracticePage() {
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/trigonometry/ratios/">
+                  <Button size="sm" variant="outline">
+                    {t({ mr: "गुणोत्तरे (M1)", semi: "Ratios (M1)", en: "Ratios (M1)" })}
+                  </Button>
+                </Link>
                 <Link href="/books/geometry/trigonometry/identities/">
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
                     {t({
-                      mr: "सरावसंच 6.1",
-                      semi: "Set 6.1 Solver",
-                      en: "Set 6.1 Solver",
+                      mr: "सरावसंच 6.1 (M2)",
+                      semi: "Set 6.1 (M2)",
+                      en: "Set 6.1 (M2)",
                     })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/trigonometry/elevation-depression/">
+                  <Button size="sm" variant="outline">
+                    {t({ mr: "उन्नत-अवनत (M3)", semi: "Angles (M3)", en: "Angles (M3)" })}
                   </Button>
                 </Link>
                 <Link href="/books/geometry/trigonometry/applications/">
                   <Button size="sm" variant="outline">
                     {t({
-                      mr: "6.2 व संकीर्ण 6",
-                      semi: "6.2 & Set 6",
-                      en: "6.2 & Set 6",
+                      mr: "6.2 व संकीर्ण 6 (M4)",
+                      semi: "6.2 & Set 6 (M4)",
+                      en: "6.2 & Set 6 (M4)",
                     })}
                   </Button>
                 </Link>
@@ -471,7 +481,7 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 7 Mensuration
                   </span>
                 </div>
-                <Badge variant="success">4 Modules Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
@@ -485,27 +495,36 @@ export default function PracticePage() {
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
                     {t({
-                      mr: "सरावसंच 7.1",
-                      semi: "Set 7.1 Solver",
-                      en: "Set 7.1 Solver",
+                      mr: "सरावसंच 7.1 (M1)",
+                      semi: "Set 7.1 (M1)",
+                      en: "Set 7.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/mensuration/frustum/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "शंकूछेद 7.2 (M2)",
+                      semi: "Frustum 7.2 (M2)",
+                      en: "Frustum 7.2 (M2)",
                     })}
                   </Button>
                 </Link>
                 <Link href="/books/geometry/mensuration/sector-arc/">
                   <Button size="sm" variant="outline">
                     {t({
-                      mr: "7.2 व 7.3",
-                      semi: "Frustum & 7.3",
-                      en: "Frustum & 7.3",
+                      mr: "पाकळी 7.3 (M3)",
+                      semi: "Sector 7.3 (M3)",
+                      en: "Sector 7.3 (M3)",
                     })}
                   </Button>
                 </Link>
                 <Link href="/books/geometry/mensuration/segments-set7/">
                   <Button size="sm" variant="outline">
                     {t({
-                      mr: "7.4 व संकीर्ण 7",
-                      semi: "7.4 & Set 7",
-                      en: "7.4 & Set 7",
+                      mr: "7.4 व संकीर्ण 7 (M4)",
+                      semi: "7.4 & Set 7 (M4)",
+                      en: "7.4 & Set 7 (M4)",
                     })}
                   </Button>
                 </Link>

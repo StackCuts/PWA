@@ -459,171 +459,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* LIVE CHAPTER 5 HIGHLIGHT CARD */}
-        <Link href="/books/geometry/coordinate-geometry/" className="block">
-          <Card className="border-2 border-indigo-500/35 bg-gradient-to-br from-indigo-50 via-white to-violet-50/70 shadow-xs hover:shadow-md transition">
-            <CardContent className="flex items-center justify-between gap-3 p-3.5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-sm">
-                  05
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-extrabold text-slate-900 truncate">
-                      {t({
-                        mr: "प्रकरण ५: निर्देशक भूमिती (नवीन!)",
-                        semi: "Ch. 5: Co-ordinate Geometry (NEW)",
-                        en: "Ch. 5: Co-ordinate Geometry (NEW)",
-                      })}
-                    </span>
-                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch5Best > 0
-                        ? `Best: ${ch5Best} pts`
-                        : ch5Sum.completedCount > 0
-                          ? `${ch5Sum.completedCount}/4 Done (${ch5Sum.percent}%)`
-                          : "100% Complete"}
-                    </Badge>
-                  </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
-                    {t({
-                      mr: "४ मॉड्यूल्स (5.1, 5.2, 5.3 व संकीर्ण ५★) + 60s गेम",
-                      semi: "4 Modules (5.1–5.3 & PS 5★) + 3D XY Plane + Game",
-                      en: "All 4 Modules (5.1–5.3, PS 5 Q1–22★) & 60s Game",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 5 Co-ordinate Geometry">
-                <Play className="h-4 w-4 fill-current" />
-              </Button>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* LIVE CHAPTER 4 HIGHLIGHT CARD */}
-        <Link href="/books/geometry/constructions/" className="block">
-          <Card className="border-2 border-amber-500/35 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 shadow-xs hover:shadow-md transition">
-            <CardContent className="flex items-center justify-between gap-3 p-3.5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm">
-                  04
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-extrabold text-slate-900 truncate">
-                      {t({
-                        mr: "प्रकरण ४: भौमितिक रचना",
-                        semi: "Ch. 4: Constructions",
-                        en: "Ch. 4: Constructions",
-                      })}
-                    </span>
-                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch4Best > 0
-                        ? `Best: ${ch4Best} pts`
-                        : ch4Sum.completedCount > 0
-                          ? `${ch4Sum.completedCount}/4 Done (${ch4Sum.percent}%)`
-                          : "100% Complete + Game"}
-                    </Badge>
-                  </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
-                    {t({
-                      mr: "4.1, 4.2, संकीर्ण 4 (Q1–Q8) — सर्व ४ मॉड्यूल्स + गेम पूर्ण!",
-                      semi: "Complete Ch. 4: Sets 4.1, 4.2 & PS 4 (Q1–Q8) + Game",
-                      en: "Complete Ch. 4: 4 Modules (Sets 4.1–4.2 & PS 4) + Arena",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 4 Constructions">
-                <Play className="h-4 w-4 fill-current" />
-              </Button>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* LIVE CHAPTER 3 HIGHLIGHT CARD */}
-        <Link href="/books/geometry/circle/" className="block">
-          <Card className="border-2 border-sky-500/35 bg-gradient-to-br from-sky-50 via-white to-blue-50/70 shadow-xs hover:shadow-md transition">
-            <CardContent className="flex items-center justify-between gap-3 p-3.5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm">
-                  03
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-extrabold text-slate-900 truncate">
-                      {t({
-                        mr: "प्रकरण ३: वर्तुळ (नवीन!)",
-                        semi: "Ch. 3: Circle (NEW)",
-                        en: "Ch. 3: Circle (NEW)",
-                      })}
-                    </span>
-                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch3Best > 0
-                        ? `Best: ${ch3Best} pts`
-                        : ch3Sum.completedCount > 0
-                          ? `${ch3Sum.completedCount}/4 Done (${ch3Sum.percent}%)`
-                          : "4 Modules + Game"}
-                    </Badge>
-                  </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
-                    {t({
-                      mr: "स्पर्शिका, चक्रीय चौकोन, जीवा व संपूर्ण संकीर्ण ३ (3.1–3.5)",
-                      semi: "3D Tangents, Cyclic Quad, Chords & Complete PS 3",
-                      en: "Tangents, Cyclic Quad, Chords & Complete Problem Set 3",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 3 Circle">
-                <Play className="h-4 w-4 fill-current" />
-              </Button>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* LIVE CHAPTER 2 HIGHLIGHT CARD */}
-        <Link href="/books/geometry/pythagoras/" className="block">
-          <Card className="border-2 border-teal-500/35 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 shadow-xs hover:shadow-md transition">
-            <CardContent className="flex items-center justify-between gap-3 p-3.5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-800 font-extrabold text-sm">
-                  02
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-extrabold text-slate-900 truncate">
-                      {t({
-                        mr: "प्रकरण २: पायथागोरस (नवीन!)",
-                        semi: "Ch. 2: Pythagoras (NEW)",
-                        en: "Ch. 2: Pythagoras (NEW)",
-                      })}
-                    </span>
-                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch2Best > 0
-                        ? `Best: ${ch2Best} pts`
-                        : ch2Sum.completedCount > 0
-                          ? `${ch2Sum.completedCount}/4 Done (${ch2Sum.percent}%)`
-                          : "4 Modules + Game"}
-                    </Badge>
-                  </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
-                    {t({
-                      mr: "३D त्रिकुटे, भूमितीमध्य, अपोलोनियस व संपूर्ण संकीर्ण २",
-                      semi: "3D Labs, Geometric Mean, Apollonius & Complete PS 2",
-                      en: "3D Squares, Proofs, Apollonius & Complete Problem Set 2",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 2 Pythagoras">
-                <Play className="h-4 w-4 fill-current" />
-              </Button>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* LIVE CHAPTER 1 HIGHLIGHT CARD */}
+        {/* LIVE CHAPTER 1–7 HIGHLIGHT CARDS (Ordered Ch. 1 → Ch. 7) */}
         <Link href="/books/geometry/similarity/" className="block">
           <Card className="border-2 border-emerald-500/35 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 shadow-xs hover:shadow-md transition">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
@@ -635,9 +471,9 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-slate-900 truncate">
                       {t({
-                        mr: "प्रकरण १: समरूपता (नवीन!)",
-                        semi: "Ch. 1: Similarity (NEW)",
-                        en: "Ch. 1: Similarity (NEW)",
+                        mr: "प्रकरण १: समरूपता",
+                        semi: "Ch. 1: Similarity",
+                        en: "Ch. 1: Similarity",
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
@@ -664,48 +500,166 @@ export default function HomePage() {
           </Card>
         </Link>
 
-        {/* LIVE CHAPTER 7 HIGHLIGHT CARD */}
-        <Link href="/books/geometry/mensuration/" className="block">
-          <Card className="border-2 border-orange-500/35 bg-gradient-to-br from-orange-50 via-white to-amber-50/70 shadow-xs hover:shadow-md transition">
+        <Link href="/books/geometry/pythagoras/" className="block">
+          <Card className="border-2 border-teal-500/35 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 shadow-xs hover:shadow-md transition">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-800 font-extrabold text-sm">
-                  07
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-800 font-extrabold text-sm">
+                  02
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-slate-900 truncate">
                       {t({
-                        mr: "प्रकरण ७: महत्त्वमापन",
-                        semi: "Ch. 7: Mensuration",
-                        en: "Ch. 7: Mensuration",
+                        mr: "प्रकरण २: पायथागोरसचे प्रमेय",
+                        semi: "Ch. 2: Pythagoras Theorem",
+                        en: "Ch. 2: Pythagoras Theorem",
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
-                      {ch7Best > 0
-                        ? `Best: ${ch7Best} pts`
-                        : ch7Sum.completedCount > 0
-                          ? `${ch7Sum.completedCount}/4 Done (${ch7Sum.percent}%)`
+                      {ch2Best > 0
+                        ? `Best: ${ch2Best} pts`
+                        : ch2Sum.completedCount > 0
+                          ? `${ch2Sum.completedCount}/4 Done (${ch2Sum.percent}%)`
                           : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "३D शंकूछेद, पाकळी, वर्तुळखंड व संकीर्ण ७ पूर्ण",
-                      semi: "3D Solids, Frustum, Sector, Segment & Sets 7.1–7.4",
-                      en: "3D Solids, Frustum, Sector, Segment & Complete Set 7",
+                      mr: "३D त्रिकुटे, भूमितीमध्य, अपोलोनियस व संपूर्ण संकीर्ण २",
+                      semi: "3D Labs, Geometric Mean, Apollonius & Complete PS 2",
+                      en: "3D Squares, Proofs, Apollonius & Complete Problem Set 2",
                     })}
                   </p>
                 </div>
               </div>
-              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 7 Mensuration">
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 2 Pythagoras">
                 <Play className="h-4 w-4 fill-current" />
               </Button>
             </CardContent>
           </Card>
         </Link>
 
-        {/* LIVE CHAPTER 6 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/circle/" className="block">
+          <Card className="border-2 border-sky-500/35 bg-gradient-to-br from-sky-50 via-white to-blue-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 font-extrabold text-sm">
+                  03
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ३: वर्तुळ",
+                        semi: "Ch. 3: Circle",
+                        en: "Ch. 3: Circle",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch3Best > 0
+                        ? `Best: ${ch3Best} pts`
+                        : ch3Sum.completedCount > 0
+                          ? `${ch3Sum.completedCount}/4 Done (${ch3Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "स्पर्शिका, चक्रीय चौकोन, जीवा व संपूर्ण संकीर्ण ३ (3.1–3.5)",
+                      semi: "3D Tangents, Cyclic Quad, Chords & Complete PS 3",
+                      en: "Tangents, Cyclic Quad, Chords & Complete Problem Set 3",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 3 Circle">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/books/geometry/constructions/" className="block">
+          <Card className="border-2 border-amber-500/35 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm">
+                  04
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ४: भौमितिक रचना",
+                        semi: "Ch. 4: Constructions",
+                        en: "Ch. 4: Constructions",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch4Best > 0
+                        ? `Best: ${ch4Best} pts`
+                        : ch4Sum.completedCount > 0
+                          ? `${ch4Sum.completedCount}/4 Done (${ch4Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "4.1, 4.2, संकीर्ण 4 (Q1–Q8) — सर्व ४ मॉड्यूल्स + गेम पूर्ण!",
+                      semi: "Complete Ch. 4: Sets 4.1, 4.2 & PS 4 (Q1–Q8) + Game",
+                      en: "Complete Ch. 4: 4 Modules (Sets 4.1–4.2 & PS 4) + Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 4 Constructions">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/books/geometry/coordinate-geometry/" className="block">
+          <Card className="border-2 border-indigo-500/35 bg-gradient-to-br from-indigo-50 via-white to-violet-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-sm">
+                  05
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ५: निर्देशक भूमिती",
+                        semi: "Ch. 5: Co-ordinate Geometry",
+                        en: "Ch. 5: Co-ordinate Geometry",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch5Best > 0
+                        ? `Best: ${ch5Best} pts`
+                        : ch5Sum.completedCount > 0
+                          ? `${ch5Sum.completedCount}/4 Done (${ch5Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "४ मॉड्यूल्स (5.1, 5.2, 5.3 व संकीर्ण ५★) + 60s गेम",
+                      semi: "4 Modules (5.1–5.3 & PS 5★) + 3D XY Plane + Game",
+                      en: "All 4 Modules (5.1–5.3, PS 5 Q1–22★) & 60s Game",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 5 Co-ordinate Geometry">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
         <Link href="/books/geometry/trigonometry/" className="block">
           <Card className="border-2 border-purple-500/35 bg-gradient-to-br from-purple-50 via-white to-indigo-50/70 shadow-xs hover:shadow-md transition">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
@@ -740,6 +694,46 @@ export default function HomePage() {
                 </div>
               </div>
               <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 6 Trigonometry">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/books/geometry/mensuration/" className="block">
+          <Card className="border-2 border-orange-500/35 bg-gradient-to-br from-orange-50 via-white to-amber-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-800 font-extrabold text-sm">
+                  07
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ७: महत्त्वमापन",
+                        semi: "Ch. 7: Mensuration",
+                        en: "Ch. 7: Mensuration",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch7Best > 0
+                        ? `Best: ${ch7Best} pts`
+                        : ch7Sum.completedCount > 0
+                          ? `${ch7Sum.completedCount}/4 Done (${ch7Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D शंकूछेद, पाकळी, वर्तुळखंड व संकीर्ण ७ पूर्ण",
+                      semi: "3D Solids, Frustum, Sector, Segment & Sets 7.1–7.4",
+                      en: "3D Solids, Frustum, Sector, Segment & Complete Set 7",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 7 Mensuration">
                 <Play className="h-4 w-4 fill-current" />
               </Button>
             </CardContent>

@@ -170,7 +170,7 @@ export default function TrigonometryIdentitiesPage() {
         {/* Audio Explanation Bar */}
         <AudioGuideCard
           src="/audio/trigonometry/m2-identities.mp3"
-          fallbackDuration="0:46"
+          fallbackDuration="1:06"
           ariaLabel="Play Module 2 audio guide"
           title={t({
             mr: "ऑडिओ स्पष्टीकरण: ३ नित्यसमानता",

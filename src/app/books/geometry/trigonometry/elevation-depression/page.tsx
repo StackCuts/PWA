@@ -205,7 +205,7 @@ export default function TrigonometryElevationPage() {
         {/* Audio Explanation Card */}
         <AudioGuideCard
           src="/audio/trigonometry/m3-elevation-depression.mp3"
-          fallbackDuration="0:58"
+          fallbackDuration="1:17"
           ariaLabel="Play Module 3 audio guide"
           title={t({
             mr: "ऑडिओ: उन्नत व अवनत कोन",
