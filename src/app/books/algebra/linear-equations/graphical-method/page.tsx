@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -638,10 +638,12 @@ export default function AlgebraGraphicalMethodPage() {
               {t({ mr: "मागे: M1 निरसन", semi: "Prev: M1", en: "Prev: M1" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ३", semi: "Next: M3 Soon", en: "Next: M3 Soon" })}
-          </Button>
+          <Link href="/books/algebra/linear-equations/cramer-determinants/">
+            <Button className="w-full text-xs bg-indigo-700 hover:bg-indigo-800 text-white">
+              {t({ mr: "पुढे: M3 क्रेमर पद्धती", semi: "Next: M3 Cramer", en: "Next: M3 Cramer" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

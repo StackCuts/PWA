@@ -37,7 +37,7 @@ Unlike Geometry (wireframe triangles/circles), **Part I Algebra** centers on **e
   - **Problems & Quizzes:** Ex. `2x−y=4`, Activity I–II (`p.8`), Coincident (`p.9`) & Parallel (`p.10`) explorations, **ALL Practice Set 1.2 (`Q1` + `Q2(1)–(6★)`)** + 6 MCQs (incl. `PS 1 Q1(1)` & `Q1(5)`).
   - **Audio:** `public/audio/algebra/m2-graphical.mp3`.
 
-- [ ] **Module 3: Determinants & Cramer's Rule (`cramer-determinants`, Pages 10–16)**
+- [x] **Module 3: Determinants & Cramer's Rule (`cramer-determinants`, Pages 10–16)**
   - **Route:** `/books/algebra/linear-equations/cramer-determinants/`
   - **Concepts (4):** `2×2` Determinant Definition & `ad − bc` (p.10), Gabriel Cramer's 3-Column Order `(a₁,a₂), (b₁,b₂), (c₁,c₂)` (p.11–13), Computing `D, Dx, Dy` & Column Swaps, When `D = 0` (Parallel / Coincident, p.16).
   - **3D Visualizer (`AlgCramerStage.tsx`):** 3D Matrix Columns Machine (`a`, `b`, `c` glowing pillars) showing `D` (omits `c`), `Dx` (swaps `c` into `a`), `Dy` (swaps `c` into `b`), plus interactive determinant sliders computing `ad − bc` live!

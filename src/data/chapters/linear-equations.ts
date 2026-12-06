@@ -161,7 +161,7 @@ export const ALGEBRA_CH1_MODULES: AlgCh1ModuleMeta[] = [
     },
     pagesRef: "Pages 10–16",
     href: "/books/algebra/linear-equations/cramer-determinants/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "reducible-applications",
