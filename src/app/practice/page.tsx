@@ -23,6 +23,7 @@ export default function PracticePage() {
   const circleGame = chapterGameStats.circle;
   const constGame = chapterGameStats.constructions;
   const coordGame = chapterGameStats.coordinate;
+  const alg1Game = chapterGameStats["linear-equations"];
 
   return (
     <AppShell title="Practice">
@@ -67,6 +68,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "algebra") && (
+          <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-indigo-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 1 Linear Equations
+                  </span>
+                </div>
+                <Badge variant="success">M1 + Game Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "सामान्यरूप, निरसन पद्धत व सहगुणक अदलाबदल युक्ती (सरावसंच 1.1 Q1–Q2.8) + 60s गेम.",
+                  semi: "Elimination, Substitution & Swapped Coefficients (Set 1.1) + 60s Game.",
+                  en: "Algebra Ch. 1 M1: Elimination & Swapped Pairs (Set 1.1) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/linear-equations/elimination-basics/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 1.1 (M1)",
+                      semi: "Set 1.1 (M1)",
+                      en: "Set 1.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/linear-equations/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-indigo-700" />
+                    {alg1Game?.bestScore
+                      ? `Game (${alg1Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-xs">

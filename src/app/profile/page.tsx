@@ -217,8 +217,14 @@ export default function ProfilePage() {
                 chapterGameStats.constructions?.bestScore ||
                 chapterGameStats.coordinate?.bestScore ||
                 chapterGameStats.trigonometry?.bestScore ||
-                chapterGameStats.mensuration?.bestScore) && (
+                chapterGameStats.mensuration?.bestScore ||
+                chapterGameStats["linear-equations"]?.bestScore) && (
                 <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
+                  {chapterGameStats["linear-equations"]?.bestScore ? (
+                    <span className="rounded-lg bg-blue-50 px-2 py-0.5 text-blue-800 border border-blue-200">
+                      Alg Ch.1 Sprint Best: {chapterGameStats["linear-equations"].bestScore}
+                    </span>
+                  ) : null}
                   {chapterGameStats.similarity?.bestScore ? (
                     <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 border border-emerald-200">
                       Ch.1 Sprint Best: {chapterGameStats.similarity.bestScore}

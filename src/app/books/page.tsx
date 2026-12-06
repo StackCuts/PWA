@@ -82,7 +82,7 @@ export default function BooksPage() {
                             <Sparkles className="h-3 w-3" />
                             {book.id === "geometry"
                               ? "Ch. 1–7 Live (100%)"
-                              : "3D Modules Live"}
+                              : "Ch. 1 M1 + Game Live"}
                           </span>
                         ) : (
                           <span className="inline-flex items-center rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">

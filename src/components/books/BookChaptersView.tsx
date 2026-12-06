@@ -77,17 +77,27 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
           <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-950">
             <p className="min-w-0">
               <strong>{comingSoonNotice}</strong> —{" "}
-              {t({
-                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + ऑडिओ) मोफत पहा.",
-                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry चे संपूर्ण Ch. 1–7 पहा.",
-                en: "Coming soon! Explore complete 3D Geometry Chapters 1–7 meanwhile.",
-              })}
+              {book.id === "algebra"
+                ? t({
+                    mr: "हा धडा लवकरच येत आहे! तोपर्यंत बीजगणित प्रकरण १ (दोन चलांतील रेषीय समीकरणे) मोफत पहा.",
+                    semi: "हा धडा लवकरच येत आहे! तोपर्यंत Algebra Ch. 1 (Linear Equations) पहा.",
+                    en: "Coming soon! Explore Algebra Chapter 1 (Linear Equations) live meanwhile.",
+                  })
+                : t({
+                    mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + ऑडिओ) मोफत पहा.",
+                    semi: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry चे संपूर्ण Ch. 1–7 पहा.",
+                    en: "Coming soon! Explore complete 3D Geometry Chapters 1–7 meanwhile.",
+                  })}
             </p>
             <Link
-              href="/books/geometry/trigonometry/"
+              href={
+                book.id === "algebra"
+                  ? "/books/algebra/linear-equations/"
+                  : "/books/geometry/trigonometry/"
+              }
               className="shrink-0 rounded-lg bg-amber-200/70 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-200"
             >
-              Ch. 6 →
+              {book.id === "algebra" ? "Alg Ch. 1 →" : "Ch. 6 →"}
             </Link>
           </div>
         )}
@@ -136,7 +146,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "constructions" ||
                             ch.id === "coordinate-geometry"
                               ? "4 Modules + Game"
-                              : "3D Demo Live"}
+                              : ch.id === "linear-equations"
+                                ? "M1 + Game Live"
+                                : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}
@@ -147,7 +159,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "constructions" ||
                             ch.id === "coordinate-geometry" ||
                             ch.id === "trigonometry" ||
-                            ch.id === "mensuration") &&
+                            ch.id === "mensuration" ||
+                            ch.id === "linear-equations") &&
                             (() => {
                               const sum = getChapterSummary(
                                 ch.id === "coordinate-geometry"

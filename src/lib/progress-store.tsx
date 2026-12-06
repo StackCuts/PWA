@@ -39,7 +39,11 @@ export type LiveModuleId =
   | "mens-m1"
   | "mens-m2"
   | "mens-m3"
-  | "mens-m4";
+  | "mens-m4"
+  | "alg1-m1"
+  | "alg1-m2"
+  | "alg1-m3"
+  | "alg1-m4";
 
 export type LiveChapterId =
   | "similarity"
@@ -48,7 +52,8 @@ export type LiveChapterId =
   | "constructions"
   | "coordinate"
   | "trigonometry"
-  | "mensuration";
+  | "mensuration"
+  | "linear-equations";
 
 const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
@@ -58,9 +63,10 @@ const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   coordinate: ["coord-m1", "coord-m2", "coord-m3", "coord-m4"],
   trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
+  "linear-equations": ["alg1-m1", "alg1-m2", "alg1-m3", "alg1-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 28;
+export const LIVE_MODULES_TOTAL = 32;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -112,6 +118,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
     coordinate: true,
     trigonometry: true,
     mensuration: true,
+    "linear-equations": true,
   },
   lastVisited: null,
   streakCount: 0,
@@ -202,6 +209,7 @@ function readStoredSnapshot(): ProgressSnapshot {
         coordinate: true,
         trigonometry: true,
         mensuration: true,
+        "linear-equations": true,
         ...(parsed.savedOffline ?? {}),
       },
       lastVisited: parsed.lastVisited ?? null,
@@ -453,6 +461,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const mensCompleted = CHAPTER_MODULES_MAP.mensuration.filter(
       (id) => state.completedModules[id]
     ).length;
+    const alg1Completed = CHAPTER_MODULES_MAP["linear-equations"].filter(
+      (id) => state.completedModules[id]
+    ).length;
     const simStats = state.chapterGameStats.similarity;
     const pythStats = state.chapterGameStats.pythagoras;
     const circleStats = state.chapterGameStats.circle;
@@ -460,6 +471,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const coordStats = state.chapterGameStats.coordinate;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
+    const alg1Stats = state.chapterGameStats["linear-equations"];
     const bestCombo = Math.max(
       0,
       ...Object.values(state.chapterGameStats).map((s) => s.maxCombo)
@@ -604,6 +616,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Mensuration modules or score 80+ in Ch. 7 Sprint",
         },
         unlocked: mensCompleted === 4 || (mensStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "linear-master",
+        emoji: "⚖️",
+        title: {
+          mr: "रेषीय समीकरण मास्टर",
+          semi: "Linear Equations Master",
+          en: "Linear Equations Master",
+        },
+        desc: {
+          mr: "बीजगणित Ch. 1 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Algebra Ch. 1 modules or score 80+ in Sprint",
+          en: "Complete all 4 Algebra Ch. 1 modules or score 80+ pts",
+        },
+        unlocked: alg1Completed === 4 || (alg1Stats?.bestScore ?? 0) >= 80,
       },
     ];
 

@@ -42,6 +42,7 @@ export default function HomePage() {
     rank,
     chapterGameStats,
   } = useProgress();
+  const alg1Sum = getChapterSummary("linear-equations");
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
@@ -49,6 +50,7 @@ export default function HomePage() {
   const ch5Sum = getChapterSummary("coordinate");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
+  const alg1Best = chapterGameStats["linear-equations"]?.bestScore ?? 0;
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
@@ -458,6 +460,47 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
+
+        {/* PART I: ALGEBRA CHAPTER 1 HIGHLIGHT CARD (NEW) */}
+        <Link href="/books/algebra/linear-equations/" className="block">
+          <Card className="border-2 border-indigo-500/40 bg-gradient-to-br from-indigo-50 via-white to-blue-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs">
+                  A•01
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "बीजगणित १: दोन चलांतील रेषीय समीकरणे (नवीन!)",
+                        semi: "Algebra Ch. 1: Linear Equations (NEW!)",
+                        en: "Algebra Ch. 1: Linear Equations (NEW!)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {alg1Best > 0
+                        ? `Best: ${alg1Best} pts`
+                        : alg1Sum.completedCount > 0
+                          ? `${alg1Sum.completedCount}/4 Done (${alg1Sum.percent}%)`
+                          : "M1 + Game Live"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "३D तराजू संतुलन, अदलाबदल युक्ती (1.1 Q1–Q2) + 60s गेम",
+                      semi: "3D Balance Scale, Elimination (1.1 Q1–Q2) & 60s Game",
+                      en: "3D Balance Scale, Elimination (Set 1.1) & Challenge Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 1 Linear Equations">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 1–7 HIGHLIGHT CARDS (Ordered Ch. 1 → Ch. 7) */}
         <Link href="/books/geometry/similarity/" className="block">
