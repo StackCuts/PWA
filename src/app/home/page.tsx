@@ -481,14 +481,14 @@ export default function HomePage() {
                         ? `Best: ${ch5Best} pts`
                         : ch5Sum.completedCount > 0
                           ? `${ch5Sum.completedCount}/4 Done (${ch5Sum.percent}%)`
-                          : "M1–M3 + Game Live"}
+                          : "100% Complete"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "अंतर (5.1), विभाजन/संपात (5.2), चढ (5.3) व ३D गेम",
-                      semi: "3D XY Plane: Distance, Section & Slope (5.1–5.3) + Game",
-                      en: "Interactive 3D XY Plane, Sets 5.1–5.3 & 60s Game",
+                      mr: "४ मॉड्यूल्स (5.1, 5.2, 5.3 व संकीर्ण ५★) + 60s गेम",
+                      semi: "4 Modules (5.1–5.3 & PS 5★) + 3D XY Plane + Game",
+                      en: "All 4 Modules (5.1–5.3, PS 5 Q1–22★) & 60s Game",
                     })}
                   </p>
                 </div>

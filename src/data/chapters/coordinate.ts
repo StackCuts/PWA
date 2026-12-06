@@ -140,7 +140,7 @@ export const COORDINATE_MODULES: CoordinateModuleMeta[] = [
     },
     pagesRef: "Pages 122–123",
     href: "/books/geometry/coordinate-geometry/problem-set-5/",
-    isReady: false,
+    isReady: true,
   },
 ];
 

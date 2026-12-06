@@ -180,8 +180,8 @@ function AngleTanView({ angleDeg }: { angleDeg: number }) {
 
         <LabelSprite text={`θ = ${angleDeg}°`} position={[0.54, oy + 0.24, 0.14]} bgColor="#1e293b" scale={[0.58, 0.18, 1]} />
         <LabelSprite
-          text={isVertical ? "Obtuse/Vertical" : angleDeg === 0 ? "Horizontal (m=0)" : angleDeg < 90 ? "Acute (+Slope)" : "Obtuse (−Slope)"}
-          position={[-0.95, 1.38, 0.14]}
+          text={isVertical ? "Vertical (Undef.)" : angleDeg === 0 ? "Horizontal (m=0)" : angleDeg < 90 ? "Acute (+Slope)" : "Obtuse (−Slope)"}
+          position={[angleDeg >= 90 ? 0.72 : -0.78, 1.38, 0.14]}
           bgColor={angleDeg < 90 ? "#047857" : angleDeg === 90 ? "#b45309" : "#be123c"}
           scale={[0.88, 0.19, 1]}
         />
@@ -202,12 +202,12 @@ function AxesSlopeView() {
       <group>
         {/* X and Y axes */}
         <Line points={[[-1.55, 0.52, 0.06], [1.55, 0.52, 0.06]]} color="#818cf8" lineWidth={1.6} />
-        <Line points={[[-0.25, 0.24, 0.06], [-0.25, 1.56, 0.06]]} color="#818cf8" lineWidth={1.6} />
+        <Line points={[[0.05, 0.24, 0.06], [0.05, 1.56, 0.06]]} color="#818cf8" lineWidth={1.6} />
 
         {/* Horizontal line m || X-axis */}
         <Line points={[[-1.45, 1.18, 0.12], [1.45, 1.18, 0.12]]} color="#34d399" lineWidth={3.8} />
         {/* Vertical line l || Y-axis */}
-        <Line points={[[0.78, 0.28, 0.12], [0.78, 1.54, 0.12]]} color="#fb7185" lineWidth={3.8} dashed dashSize={0.07} gapSize={0.04} />
+        <Line points={[[0.92, 0.28, 0.12], [0.92, 1.54, 0.12]]} color="#fb7185" lineWidth={3.8} dashed dashSize={0.07} gapSize={0.04} />
 
         <LabelSprite text="Line ∥ X-axis (m = 0)" position={[-0.78, 1.36, 0.14]} bgColor="#047857" scale={[1.05, 0.19, 1]} />
         <LabelSprite text="∥ Y-axis (÷0!)" position={[0.92, 0.78, 0.14]} bgColor="#be123c" scale={[0.84, 0.19, 1]} />

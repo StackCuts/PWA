@@ -32,7 +32,7 @@
   - **Problems:** `Activities I–II`, `Parallel Activity`, `Solved Ex. 1–4` (`pp.117–121`) + **ALL Practice Set 5.3 (`Q1–Q8`)**.
   - **Audio:** `public/audio/coordinate/m3-slope-of-line.mp3`.
 
-- [ ] **Module 4: Complete Problem Set 5 (`problem-set-5`, Pages 122–123)** — `/books/geometry/coordinate-geometry/problem-set-5/`
+- [x] **Module 4: Complete Problem Set 5 (`problem-set-5`, Pages 122–123)** — `/books/geometry/coordinate-geometry/problem-set-5/`
   - **Concepts & Tricks (4):** Official `Q1(1–4)` MCQs, Axis Cut Ratios (`Q4`), Challenging `Q14★, Q18★, Q19★, Q21★`, Quadrilateral Diagnostics (`Q11, Q12, Q15, Q22`).
   - **Interactive 3D Stage (`CoordPS5Stage.tsx`):** `Q4` Y-axis cut, `Q19★` 5-part division, `Q21★` 3 candidate vertices $D$, `Q12` Rectangle.
   - **Problems:** Complete Problem Set 5 (`Q1(1–4)` & `Q2–Q22★`).

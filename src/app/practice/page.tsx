@@ -78,13 +78,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 5 Co-ordinate Geometry
                   </span>
                 </div>
-                <Badge variant="success">M1–M3 + Game Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "अंतराचे सूत्र (5.1), विभाजन व मध्यगासंपात (5.2), रेषेचा चढ (5.3) + 60s गेम.",
-                  semi: "Distance (5.1) + Section & Centroid (5.2) + Slope (5.3 Q1–Q8) + 60s Game.",
-                  en: "Chapter 5 M1–M3: Distance (5.1), Section/Centroid (5.2) & Slope (5.3) + 60s Game.",
+                  mr: "अंतर (5.1), विभाजन व संपात (5.2), चढ (5.3) व संपूर्ण संकीर्ण ५ (Q1–Q22★) + 60s गेम.",
+                  semi: "Distance (5.1), Section (5.2), Slope (5.3) & Complete Problem Set 5 (Q1–Q22★) + Game.",
+                  en: "Chapter 5 Complete: Sets 5.1, 5.2, 5.3, Problem Set 5 (Q1–Q22★) & 60s Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -113,6 +113,15 @@ export default function PracticePage() {
                       mr: "सरावसंच 5.3 (M3)",
                       semi: "Set 5.3 (M3)",
                       en: "Set 5.3 (M3)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/coordinate-geometry/problem-set-5/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "संकीर्ण ५ (M4)",
+                      semi: "PS 5 (M4)",
+                      en: "PS 5 (M4)",
                     })}
                   </Button>
                 </Link>
