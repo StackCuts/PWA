@@ -178,7 +178,7 @@ export const ALGEBRA_CH1_MODULES: AlgCh1ModuleMeta[] = [
     },
     pagesRef: "Pages 16–29",
     href: "/books/algebra/linear-equations/reducible-applications/",
-    isReady: false,
+    isReady: true,
   },
 ];
 

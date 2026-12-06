@@ -44,7 +44,7 @@ Unlike Geometry (wireframe triangles/circles), **Part I Algebra** centers on **e
   - **Problems & Quizzes:** Determinant Ex. (1)–(3) (`p.10–11`), Cramer Ex. + Activities 1 & 2 (`p.14–15`), **ALL Practice Set 1.3 (`Q1`, `Q2(1–3)`, `Q3(1–6)`)** + 6 MCQs (incl. `PS 1 Q1(2)`, `Q1(3)`, `Q1(4)`).
   - **Audio:** `public/audio/algebra/m3-cramers-rule.mp3`.
 
-- [ ] **Module 4: Reducible Equations, Word Problems & Problem Set 1 (`reducible-applications`, Pages 16–29)**
+- [x] **Module 4: Reducible Equations, Word Problems & Problem Set 1 (`reducible-applications`, Pages 16–29)**
   - **Route:** `/books/algebra/linear-equations/reducible-applications/`
   - **Concepts (4):** Non-Linear → Linear Substitution `1/x = m, 1/y = n` (p.16–18), Age/Fraction/Perimeter/Watch Word-Model Setup (p.20–22), Upstream/Downstream Speed `(x ± y)` & Digits `10y + x` (p.23–26), Problem Set 1 Mastery Checks (`p.27–29`).
   - **3D Visualizer (`AlgApplicationsStage.tsx`):** Substitution Gate (`1/x → m`), Downstream/Upstream River Boat Simulation (`p.23 Ex. 3`), Rectangle Opposite-Sides Model (`Set 1.5 Q2`), Opposite vs Same-Direction Road Meet (`PS 1 Q7(6★)`).

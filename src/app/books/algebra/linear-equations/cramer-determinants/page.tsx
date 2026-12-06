@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -690,10 +690,12 @@ export default function AlgebraCramerDeterminantsPage() {
               {t({ mr: "मागे: M2 आलेख", semi: "Prev: M2", en: "Prev: M2" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ४", semi: "Next: M4 Soon", en: "Next: M4 Soon" })}
-          </Button>
+          <Link href="/books/algebra/linear-equations/reducible-applications/">
+            <Button className="w-full text-xs bg-indigo-700 hover:bg-indigo-800 text-white">
+              {t({ mr: "पुढे: M4 1.4, 1.5 & PS1", semi: "Next: M4 Apps & PS1", en: "Next: M4 Apps & PS1" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>
