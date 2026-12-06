@@ -47,7 +47,11 @@ export type LiveModuleId =
   | "alg2-m1"
   | "alg2-m2"
   | "alg2-m3"
-  | "alg2-m4";
+  | "alg2-m4"
+  | "alg3-m1"
+  | "alg3-m2"
+  | "alg3-m3"
+  | "alg3-m4";
 
 export type LiveChapterId =
   | "similarity"
@@ -58,7 +62,8 @@ export type LiveChapterId =
   | "trigonometry"
   | "mensuration"
   | "linear-equations"
-  | "quadratic-equations";
+  | "quadratic-equations"
+  | "arithmetic-progression";
 
 const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
@@ -70,9 +75,10 @@ const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
   "linear-equations": ["alg1-m1", "alg1-m2", "alg1-m3", "alg1-m4"],
   "quadratic-equations": ["alg2-m1", "alg2-m2", "alg2-m3", "alg2-m4"],
+  "arithmetic-progression": ["alg3-m1", "alg3-m2", "alg3-m3", "alg3-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 36;
+export const LIVE_MODULES_TOTAL = 40;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -126,6 +132,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
     mensuration: true,
     "linear-equations": true,
     "quadratic-equations": true,
+    "arithmetic-progression": true,
   },
   lastVisited: null,
   streakCount: 0,
@@ -218,6 +225,7 @@ function readStoredSnapshot(): ProgressSnapshot {
         mensuration: true,
         "linear-equations": true,
         "quadratic-equations": true,
+        "arithmetic-progression": true,
         ...(parsed.savedOffline ?? {}),
       },
       lastVisited: parsed.lastVisited ?? null,
@@ -475,6 +483,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const alg2Completed = CHAPTER_MODULES_MAP["quadratic-equations"].filter(
       (id) => state.completedModules[id]
     ).length;
+    const alg3Completed = CHAPTER_MODULES_MAP["arithmetic-progression"].filter(
+      (id) => state.completedModules[id]
+    ).length;
     const simStats = state.chapterGameStats.similarity;
     const pythStats = state.chapterGameStats.pythagoras;
     const circleStats = state.chapterGameStats.circle;
@@ -484,6 +495,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const mensStats = state.chapterGameStats.mensuration;
     const alg1Stats = state.chapterGameStats["linear-equations"];
     const alg2Stats = state.chapterGameStats["quadratic-equations"];
+    const alg3Stats = state.chapterGameStats["arithmetic-progression"];
     const bestCombo = Math.max(
       0,
       ...Object.values(state.chapterGameStats).map((s) => s.maxCombo)
@@ -658,6 +670,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Algebra Ch. 2 modules or score 80+ pts",
         },
         unlocked: alg2Completed === 4 || (alg2Stats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "ap-master",
+        emoji: "🪜",
+        title: {
+          mr: "अंकगणिती श्रेढी मास्टर",
+          semi: "A.P. Master",
+          en: "Arithmetic Progression Master",
+        },
+        desc: {
+          mr: "बीजगणित Ch. 3 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Algebra Ch. 3 modules or score 80+ in Sprint",
+          en: "Complete all 4 Algebra Ch. 3 modules or score 80+ pts",
+        },
+        unlocked: alg3Completed === 4 || (alg3Stats?.bestScore ?? 0) >= 80,
       },
     ];
 

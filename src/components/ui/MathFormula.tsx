@@ -32,7 +32,7 @@ export function MathFormula({
     <span
       className={cn(
         display
-          ? "block w-full overflow-x-auto py-1"
+          ? "block w-full overflow-x-auto py-1 text-[0.86em] sm:text-base"
           : "inline-block align-middle leading-normal",
         className
       )}

@@ -25,6 +25,7 @@ export default function PracticePage() {
   const coordGame = chapterGameStats.coordinate;
   const alg1Game = chapterGameStats["linear-equations"];
   const alg2Game = chapterGameStats["quadratic-equations"];
+  const alg3Game = chapterGameStats["arithmetic-progression"];
 
   return (
     <AppShell title="Practice">
@@ -175,6 +176,61 @@ export default function PracticePage() {
                     <Gamepad2 className="h-4 w-4 text-indigo-700" />
                     {alg2Game?.bestScore
                       ? `Game (${alg2Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-sky-200 bg-gradient-to-br from-sky-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sky-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 3 Arithmetic Progression (NEW!)
+                  </span>
+                </div>
+                <Badge variant="success">4 Modules + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "क्रमिका व फरक d (3.1), n वे पद tn (3.2), गाऊस बेरीज Sn (3.3), उपयोजन 3.4 व संपूर्ण संकीर्ण ३ + 60s गेम.",
+                  semi: "3D Staircase d (3.1), tn Bricks (3.2), Gauss Lock Sn (3.3), Sets 3.4 & PS 3 + 60s Game.",
+                  en: "Algebra Ch. 3: Sets 3.1–3.4, Problem Set 3 (Q1–Q14★) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/arithmetic-progression/sequence-basics/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({ mr: "सराव 3.1 (M1)", semi: "Set 3.1 (M1)", en: "Set 3.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/arithmetic-progression/nth-term/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-sky-700" />
+                    {t({ mr: "n वे पद 3.2 (M2)", semi: "nth Term (M2)", en: "nth Term (M2)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/arithmetic-progression/sum-of-terms/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-sky-700" />
+                    {t({ mr: "बेरीज Sn 3.3 (M3)", semi: "Gauss Sn (M3)", en: "Gauss Sn (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/arithmetic-progression/applications-ps3/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-sky-700" />
+                    {t({ mr: "3.4 व PS3 (M4)", semi: "3.4 & PS3 (M4)", en: "3.4 & PS3 (M4)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/arithmetic-progression/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-sky-700" />
+                    {alg3Game?.bestScore
+                      ? `Game (${alg3Game.bestScore})`
                       : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
                   </Button>
                 </Link>
@@ -658,30 +714,56 @@ export default function PracticePage() {
         )}
 
         {(filter === "all" || filter === "algebra") && (
-          <Link href="/books/algebra/quadratic-equations/#formulas" className="block">
-            <Card className="border-indigo-200/80 hover:shadow-sm transition">
-              <CardContent className="flex items-center justify-between gap-3 p-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
-                    <Layers className="h-5 w-5" />
+          <>
+            <Link href="/books/algebra/quadratic-equations/#formulas" className="block">
+              <Card className="border-indigo-200/80 hover:shadow-sm transition">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+                      <Layers className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-bold text-slate-900">
+                        {t({
+                          mr: "वर्गसमीकरणे (Alg Ch. 2) — १-पान सूत्र कार्ड",
+                          semi: "Alg Ch. 2 Quadratic • Formula Sheet",
+                          en: "Alg Ch. 2 Quadratic • Formula Flashcards",
+                        })}
+                      </h2>
+                      <p className="truncate text-xs text-slate-500">
+                        Formula (-b±√Δ)/2a, Discriminant Δ &amp; Vieta Rules
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h2 className="truncate text-sm font-bold text-slate-900">
-                      {t({
-                        mr: "वर्गसमीकरणे (Alg Ch. 2) — १-पान सूत्र कार्ड",
-                        semi: "Alg Ch. 2 Quadratic • Formula Sheet",
-                        en: "Alg Ch. 2 Quadratic • Formula Flashcards",
-                      })}
-                    </h2>
-                    <p className="truncate text-xs text-slate-500">
-                      Formula (-b±√Δ)/2a, Discriminant Δ &amp; Vieta Rules
-                    </p>
+                  <Badge variant="success" className="shrink-0">Live</Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/books/algebra/arithmetic-progression/#formulas" className="block">
+              <Card className="border-sky-200/80 hover:shadow-sm transition">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+                      <Layers className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-bold text-slate-900">
+                        {t({
+                          mr: "अंकगणिती श्रेढी (Alg Ch. 3) — १-पान सूत्र कार्ड",
+                          semi: "Alg Ch. 3 A.P. • Formula Sheet",
+                          en: "Alg Ch. 3 A.P. • Formula Flashcards",
+                        })}
+                      </h2>
+                      <p className="truncate text-xs text-slate-500">
+                        t_n = a+(n−1)d, Gauss S_n, n² Odd Sum &amp; Symmetric Choices
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <Badge variant="success" className="shrink-0">Live</Badge>
-              </CardContent>
-            </Card>
-          </Link>
+                  <Badge variant="success" className="shrink-0">Live</Badge>
+                </CardContent>
+              </Card>
+            </Link>
+          </>
         )}
 
         {(filter === "all" || filter === "geometry") && (
