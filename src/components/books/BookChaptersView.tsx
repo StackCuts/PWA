@@ -147,7 +147,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "coordinate-geometry" ||
                             ch.id === "linear-equations"
                               ? "4 Modules + Game"
-                              : "3D Demo Live"}
+                              : ch.id === "quadratic-equations"
+                                ? "M1 + Game Live"
+                                : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}
@@ -159,7 +161,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "coordinate-geometry" ||
                             ch.id === "trigonometry" ||
                             ch.id === "mensuration" ||
-                            ch.id === "linear-equations") &&
+                            ch.id === "linear-equations" ||
+                            ch.id === "quadratic-equations") &&
                             (() => {
                               const sum = getChapterSummary(
                                 ch.id === "coordinate-geometry"
