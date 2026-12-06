@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { RotateCcw } from "lucide-react";
@@ -340,7 +341,7 @@ function ApplicationsCanvasScene({
       {scene === "two-buildings" && <TwoBuildingsScene angleDeg={angleDeg} />}
       {scene === "kite-flight" && <KiteFlightScene angleDeg={angleDeg} />}
 
-      <OrbitControls
+      <StageOrbitControls
         ref={controlsRef}
         enablePan={false}
         minDistance={3}

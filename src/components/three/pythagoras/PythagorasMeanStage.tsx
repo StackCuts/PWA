@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -122,7 +123,7 @@ function ConverseView({
         <LabelSprite text="≅ (SSS Test) ⇒ ∠B=90°" position={[0, 1.38, 0.12]} bgColor="#b45309" scale={[1.55, 0.24, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.58, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.58, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
     </>
   );
 }
@@ -252,7 +253,7 @@ function MeanScene({
         )}
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.56, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.56, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }

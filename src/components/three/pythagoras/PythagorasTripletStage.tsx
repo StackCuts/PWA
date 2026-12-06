@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -136,7 +137,7 @@ function TrapeziumProofView({
         <LabelSprite text="½(x+y)² = xy + ½z²" position={[0, Math.max(Ay, Dy) + 0.24, 0.12]} bgColor="#0f172a" scale={[1.45, 0.24, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.52, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.52, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
     </>
   );
 }
@@ -180,7 +181,7 @@ function Tri306090View({
         <LabelSprite text={`Opp 60° = ${opp30}√3`} position={[x0 - 0.45, hH * 0.5, 0.12]} bgColor="#0369a1" scale={[0.96, 0.22, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.6} maxDistance={6.4} maxPolarAngle={Math.PI * 0.55} />
     </>
   );
 }
@@ -220,7 +221,7 @@ function Tri454590View({
         <LabelSprite text={`Leg = ${leg}`} position={[-1.06, s * 0.5, 0.12]} bgColor="#0369a1" scale={[0.72, 0.22, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.55} />
     </>
   );
 }
@@ -304,7 +305,7 @@ function TripletSquaresView({
         <LabelSprite text={`c²=${fmtSq(cVal * cVal)}`} position={[(aW + bW) / 2, (aW + bW) / 2, 0.12]} bgColor="#b45309" scale={[0.8, 0.24, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0.15, 0.62, 0]} enablePan={false} minDistance={2.8} maxDistance={6.8} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0.15, 0.62, 0]} enablePan={false} minDistance={2.8} maxDistance={6.8} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }

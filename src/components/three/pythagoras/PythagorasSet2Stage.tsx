@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -116,7 +117,7 @@ function Equilateral13View({
         <LabelSprite text="ST = QR/6" position={[sx + 0.3, 0.28, 0.14]} bgColor="#be123c" scale={[0.82, 0.21, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -166,7 +167,7 @@ function Trapezium15View({
         <LabelSprite text="AB = 25" position={[0, -0.2, 0.13]} bgColor="#0f766e" scale={[0.72, 0.21, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.56, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.56, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -207,7 +208,7 @@ function Centroid21View({
         <LabelSprite text="Base = 10" position={[0, -0.2, 0.13]} bgColor="#047857" scale={[0.78, 0.21, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.68, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }
@@ -253,7 +254,7 @@ function MedianRightsView({
         <LabelSprite text="4(BL²+CM²) = 5BC²" position={[0.45, by * 0.72, 0.13]} bgColor="#0f172a" scale={[1.38, 0.22, 1]} />
       </group>
 
-      <OrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
+      <StageOrbitControls ref={controlsRef} makeDefault target={[0, 0.62, 0]} enablePan={false} minDistance={2.5} maxDistance={6.2} maxPolarAngle={Math.PI * 0.56} />
     </>
   );
 }

@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
@@ -292,7 +293,7 @@ function BptScene({
         </group>
       )}
 
-      <OrbitControls
+      <StageOrbitControls
         ref={controlsRef}
         makeDefault
         target={[0, 0.72, 0]}

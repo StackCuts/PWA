@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Box, RotateCcw, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
@@ -139,7 +140,7 @@ function ConeScene({
         fadeDistance={10}
       />
 
-      <OrbitControls
+      <StageOrbitControls
         ref={controlsRef}
         enablePan={false}
         minDistance={2.5}

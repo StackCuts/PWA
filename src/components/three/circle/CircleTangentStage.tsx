@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Grid, Line, OrbitControls } from "@react-three/drei";
+import { Grid, Line } from "@react-three/drei";
+import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -443,7 +444,7 @@ function CircleScene({
       ) : (
         <Tangent90View r1={r1} dist={dist} />
       )}
-      <OrbitControls
+      <StageOrbitControls
         ref={controlsRef}
         makeDefault
         target={[0, 0.72, 0]}
