@@ -201,7 +201,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "\\text{Area} = x(x + 10) = 200 \\implies x^2 + 10x - 200 = 0",
+          "\\begin{gathered}\\text{Area} = x(x + 10) = 200 \\\\ \\implies x^2 + 10x - 200 = 0\\end{gathered}",
       },
     ],
   },
@@ -241,7 +241,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "\\begin{gathered}x + \\frac{1}{x} = -2 \\implies x^2 + 2x + 1 = 0\\;(\\checkmark) \\\\ y^2 + \\frac{1}{y} = 2 \\implies y^3 - 2y + 1 = 0\\;(\\times)\\end{gathered}",
+          "\\begin{gathered}x+\\tfrac{1}{x}=-2 \\implies x^2+2x+1=0\\;(\\checkmark) \\\\ y^2+\\tfrac{1}{y}=2 \\implies y^3-2y+1=0\\;(\\times)\\end{gathered}",
       },
     ],
   },
@@ -261,7 +261,7 @@ export const ALG2_M1_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "\\begin{gathered}p(-6) = (-6)^2 + 5(-6) - 6 = 0 \\;(\\text{Root }\\checkmark) \\\\ p(2) = 8 \\neq 0 \\;(\\times)\\end{gathered}",
+          "\\begin{gathered}p(-6) = (-6)^2 + 5(-6) - 6 = 0\\;(\\checkmark) \\\\ p(2) = 2^2 + 5(2) - 6 = 8 \\neq 0\\;(\\times)\\end{gathered}",
       },
     ],
   },
@@ -281,7 +281,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Set 2.1 Q1 & Q2(1)–(6): Identify which equations are quadratic.",
     },
     statementLatex:
-      "\\begin{gathered}(1)\\;x^2+5x-2=0, \\qquad (3)\\;y^2+\\frac{1}{y}=2 \\\\ (4)\\;x+\\frac{1}{x}=-2, \\qquad (6)\\;m^3+3m^2-2=3m^3\\end{gathered}",
+      "\\begin{gathered}(1)\\;x^2+5x-2=0 \\\\ (2)\\;y^2=5y-10 \\\\ (3)\\;y^2+\\frac{1}{y}=2 \\\\ (4)\\;x+\\frac{1}{x}=-2 \\\\ (5)\\;(m+2)(m-5)=0 \\\\ (6)\\;m^3+3m^2-2=3m^3\\end{gathered}",
     steps: [
       {
         hint: {
@@ -289,7 +289,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           semi: "Q1 Samples: x² − 7x + 12 = 0 & 3y² + 5 = 0. Q2(1), Q2(2) y²−5y+10=0, Q2(5) m²−3m−10=0 ⇒ All 3 ARE quadratic ✓!",
           en: "Q2(1), (2), and (5) simplify to degree 2 in one variable ⇒ Yes.",
         },
-        latex: "(1),(2),(5) \\implies \\text{Max index } = 2 \\implies \\text{Quadratic } (\\checkmark)",
+        latex: "\\begin{gathered}(1),(2),(5) \\implies \\text{Max index} = 2 \\\\ \\implies \\text{Quadratic}\\;(\\checkmark)\\end{gathered}",
       },
       {
         hint: {
@@ -297,10 +297,10 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           semi: "Q2(3) ×y gives y³−2y+1=0 (Deg 3 ⇒ NO ✗); Q2(4) ×x gives x²+2x+1=0 (Deg 2 ⇒ YES ✓); Q2(6) gives 2m³−3m²+2=0 (Deg 3 ⇒ NO ✗)!",
           en: "(3) and (6) have degree 3 (Not quadratic); (4) reduces to x² + 2x + 1 = 0 (Quadratic).",
         },
-        latex: "(3),(6)\\;\\text{Not quadratic (deg 3)};\\qquad (4)\\;x^2+2x+1=0\\;(\\checkmark)",
+        latex: "\\begin{gathered}(3),(6):\\;\\deg=3\\;(\\text{Not quad}) \\\\ (4):\\;x^2+2x+1=0\\;(\\checkmark)\\end{gathered}",
       },
     ],
-    answerLatex: "\\text{Quadratic: } (1),\\;(2),\\;(4),\\;(5) \\qquad \\text{Not quadratic: } (3),\\;(6)",
+    answerLatex: "\\begin{gathered}\\text{Quadratic: }(1),(2),(4),(5) \\\\ \\text{Not quadratic: }(3),(6)\\end{gathered}",
   },
   {
     id: "ps21-q3-all",
@@ -314,7 +314,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Set 2.1 Q3(1)–(6): Rewrite in standard quadratic form and list a, b, c.",
     },
     statementLatex:
-      "\\begin{gathered}(1)\\;2y=10-y^2,\\qquad (2)\\;(x-1)^2=2x+3 \\\\ (3)\\;x^2+5x=-(3-x),\\qquad (5)\\;p(3+6p)=-5\\end{gathered}",
+      "\\begin{gathered}(1)\\;2y=10-y^2 \\\\ (2)\\;(x-1)^2=2x+3 \\\\ (3)\\;x^2+5x=-(3-x) \\\\ (4)\\;3m^2=2m^2-9 \\\\ (5)\\;p(3+6p)=-5 \\\\ (6)\\;x^2-9=13\\end{gathered}",
     steps: [
       {
         hint: {
@@ -323,7 +323,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           en: "(1) (1, 2, -10); (2) (1, -4, -2); (3) (1, 4, 3).",
         },
         latex:
-          "(1)\\;y^2+2y-10=0,\\quad (2)\\;x^2-4x-2=0,\\quad (3)\\;x^2+4x+3=0",
+          "\\begin{gathered}(1)\\;y^2+2y-10=0 \\\\ (2)\\;x^2-4x-2=0 \\\\ (3)\\;x^2+4x+3=0\\end{gathered}",
       },
       {
         hint: {
@@ -332,11 +332,11 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           en: "(4) (1, 0, 9); (5) (6, 3, 5); (6) (1, 0, -22).",
         },
         latex:
-          "(4)\\;m^2+0m+9=0,\\quad (5)\\;6p^2+3p+5=0,\\quad (6)\\;x^2+0x-22=0",
+          "\\begin{gathered}(4)\\;m^2+0m+9=0 \\\\ (5)\\;6p^2+3p+5=0 \\\\ (6)\\;x^2+0x-22=0\\end{gathered}",
       },
     ],
     answerLatex:
-      "\\begin{gathered}(1)(1,2,-10),\\quad (2)(1,-4,-2),\\quad (3)(1,4,3) \\\\ (4)(1,0,9),\\quad (5)(6,3,5),\\quad (6)(1,0,-22)\\end{gathered}",
+      "\\begin{gathered}(1)(1,2,-10),\\;(2)(1,-4,-2) \\\\ (3)(1,4,3),\\;(4)(1,0,9) \\\\ (5)(6,3,5),\\;(6)(1,0,-22)\\end{gathered}",
   },
   {
     id: "ps21-q4-1",
@@ -482,7 +482,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Complete Pages 30–31 polynomial classification, plot example, and table.",
     },
     statementLatex:
-      "5x+9,\\; x^2+3x-5,\\; 3x-7,\\; 3x^2-5x,\\; 5x^2 \\qquad \\text{Table: } y^2=2y-7,\\; x^2+2x=0",
+      "\\begin{gathered}5x+9,\\; x^2+3x-5,\\; 3x-7,\\; 3x^2-5x,\\; 5x^2 \\\\ \\text{Table: } y^2=2y-7,\\quad x^2+2x=0\\end{gathered}",
     steps: [
       {
         hint: {
@@ -498,10 +498,43 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           semi: "p.31 Table: y²−2y+7=0 ⇒ (1, -2, 7); x²+2x+0=0 ⇒ (1, 2, 0)!",
           en: "y² − 2y + 7 = 0 gives (1, -2, 7); x² + 2x + 0 = 0 gives (1, 2, 0).",
         },
-        latex: "y^2-2y+7=0:\\;(1,-2,7),\\qquad x^2+2x+0=0:\\;(1,2,0)",
+        latex: "\\begin{gathered}y^2-2y+7=0:\\;(1,-2,7) \\\\ x^2+2x+0=0:\\;(1,2,0)\\end{gathered}",
       },
     ],
     answerLatex: "\\text{Both activities completed}",
+  },
+  {
+    id: "alg2-m1-ex-p31-classify",
+    code: "pp.31–32 Ex.(1)",
+    category: "examples",
+    marks: 2,
+    presetMode: "degree-check",
+    prompt: {
+      mr: "पान ३१–३२ सोडवलेले उदा. (1): खालीलपैकी कोणती समीकरणे वर्गसमीकरणे आहेत ते ठरवा.",
+      semi: "Pages 31–32 Solved Ex.(1): Decide which of the 4 equations are quadratic equations.",
+      en: "Pages 31–32 Solved Ex.(1): Classify each equation as quadratic or not.",
+    },
+    statementLatex:
+      "\\begin{gathered}(1)\\;3x^2-5x+3=0 \\\\ (2)\\;9y^2+5=0 \\\\ (3)\\;m^3-5m^2+4=0 \\\\ (4)\\;(l+2)(l-5)=0\\end{gathered}",
+    steps: [
+      {
+        hint: {
+          mr: "(1) 3x²−5x+3=0 मध्ये एकच चल x व मोठा घातांक २ ⇒ आहे ✓. (2) 9y²+5=0 मध्ये एकच चल y व मोठा घातांक २ ⇒ आहे ✓.",
+          semi: "(1) Only var x, max index 2 ⇒ Quadratic ✓. (2) 9y²+0y+5=0: only var y, max index 2 ⇒ Quadratic ✓.",
+          en: "(1) and (2) both have one variable with maximum index 2 ⇒ Quadratic.",
+        },
+        latex: "\\begin{gathered}(1)\\;3x^2-5x+3=0\\;(\\checkmark) \\\\ (2)\\;9y^2+5=0\\;(\\checkmark)\\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "(3) m³−5m²+4=0 मध्ये मोठा घातांक ३ (२ नाही) ⇒ वर्गसमीकरण नाही ✗. (4) विस्तार: l²−3l−10=0 (एकच चल l, कोटी २) ⇒ आहे ✓!",
+          semi: "(3) Max index is 3 ≠ 2 ⇒ NOT quadratic ✗. (4) Expands to l² − 3l − 10 = 0 (Deg 2) ⇒ Quadratic ✓!",
+          en: "(3) Max index is 3 (Not quadratic); (4) simplifies to l² − 3l − 10 = 0 (Quadratic).",
+        },
+        latex: "\\begin{gathered}(3)\\;\\deg=3\\;(\\times) \\\\ (4)\\;l^2-3l-10=0\\;(\\checkmark)\\end{gathered}",
+      },
+    ],
+    answerLatex: "\\begin{gathered}\\text{Quadratic: }(1),(2),(4) \\\\ \\text{Not Quadratic: }(3)\\end{gathered}",
   },
   {
     id: "alg2-m1-ex-p31-32",
@@ -515,7 +548,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Check roots of 2x² − 7x + 6 = 0 and solve Page 33 activity for k.",
     },
     statementLatex:
-      "2x^2 - 7x + 6 = 0\\;\\text{at } x=\\frac{3}{2}, -2;\\qquad kx^2-14x-5=0\\;(\\text{root } 5)",
+      "\\begin{gathered}2x^2-7x+6=0\\;\\text{at } x=\\tfrac{3}{2},-2 \\\\ kx^2-14x-5=0\\;(\\text{root }5)\\end{gathered}",
     steps: [
       {
         hint: {
@@ -523,7 +556,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           semi: "x = 3/2 gives 0 (Solution ✓); x = -2 gives 28 ≠ 0 (Not a solution ✗).",
           en: "3/2 gives 0 (solution); -2 gives 28 ≠ 0 (not solution).",
         },
-        latex: "\\text{At } x=\\frac{3}{2}:\\; 0\\;(\\checkmark);\\qquad \\text{At } x=-2:\\; 28 \\neq 0\\;(\\times)",
+        latex: "\\begin{gathered}x=\\tfrac{3}{2}:\\; 0\\;(\\checkmark) \\\\ x=-2:\\; 28 \\neq 0\\;(\\times)\\end{gathered}",
       },
       {
         hint: {
@@ -548,7 +581,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
       en: "Factorise the 3 warm-up polynomials ahead of Module 2.",
     },
     statementLatex:
-      "(1)\\;x^2-4x-5,\\qquad (2)\\;2m^2-5m,\\qquad (3)\\;a^2-25",
+      "\\begin{gathered}(1)\\;x^2-4x-5 \\\\ (2)\\;2m^2-5m \\\\ (3)\\;a^2-25\\end{gathered}",
     steps: [
       {
         hint: {
@@ -556,10 +589,10 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           semi: "(1) (x − 5)(x + 1); (2) m(2m − 5); (3) (a + 5)(a − 5)!",
           en: "(x−5)(x+1); m(2m−5); (a+5)(a−5).",
         },
-        latex: "(x-5)(x+1),\\qquad m(2m-5),\\qquad (a+5)(a-5)",
+        latex: "\\begin{gathered}(x-5)(x+1) \\\\ m(2m-5),\\quad (a+5)(a-5)\\end{gathered}",
       },
     ],
-    answerLatex: "(x-5)(x+1);\\quad m(2m-5);\\quad (a+5)(a-5)",
+    answerLatex: "\\begin{gathered}(x-5)(x+1) \\\\ m(2m-5),\\quad (a+5)(a-5)\\end{gathered}",
   },
 ];
 

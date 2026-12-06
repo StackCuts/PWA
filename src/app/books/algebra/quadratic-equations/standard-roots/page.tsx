@@ -37,7 +37,7 @@ type FilterCat = "set21" | "examples";
 export default function QuadraticStandardRootsPage() {
   const { t } = useLanguage();
   const [tab, setTab] = useState<DrawerTab>("concepts");
-  const [mode, setMode] = useState<Alg2M1Mode>("root-probe");
+  const [mode, setMode] = useState<Alg2M1Mode>("plot-area");
   const [probeX, setProbeX] = useState(-6);
   const [plotX, setPlotX] = useState(8);
   const [degA, setDegA] = useState(1);
@@ -511,7 +511,7 @@ export default function QuadraticStandardRootsPage() {
 
                 <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
                   {currentConcept.formulas.map((f, i) => (
-                    <div key={i} className="text-slate-950">
+                    <div key={i} className="text-xs sm:text-sm text-slate-950">
                       <MathFormula latex={f.latex} display />
                     </div>
                   ))}
@@ -617,7 +617,7 @@ export default function QuadraticStandardRootsPage() {
                   <p className="text-xs font-semibold leading-relaxed text-slate-800">
                     {t(activeProblem.prompt)}
                   </p>
-                  <div className="pt-1 text-slate-950">
+                  <div className="pt-1 text-xs sm:text-sm text-slate-950">
                     <MathFormula latex={activeProblem.statementLatex} display />
                   </div>
                 </div>
@@ -645,7 +645,9 @@ export default function QuadraticStandardRootsPage() {
                     <div className="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 mb-1">
                       Final Answer
                     </div>
-                    <MathFormula latex={activeProblem.answerLatex} display />
+                    <div className="text-xs sm:text-sm text-teal-950">
+                      <MathFormula latex={activeProblem.answerLatex} display />
+                    </div>
                   </div>
                 )}
 
