@@ -32,7 +32,7 @@
   - **Problems:** Text Method & Semicircle Proof (`p. 98`) + **Practice Set 4.2 (`Q6–Q7`)**.
   - **Quiz & Audio:** 6 MCQs (`[Official PS 4 Q1(2)]` + p. 98 / Set 4.2 Q6–Q7 checks) + `m3-tangent-from-outside.mp3`.
 
-- [ ] **Module 4: Complete Problem Set 4 (`problem-set-4`, Page 99)** — Route `/books/geometry/constructions/problem-set-4/`
-  - **Interactive 3D Lab:** `Q5` `100°` arc tangents, `Q6` `E–F–A` tangent from distance `7.5 cm`, `Q7` `4:7` expanded `△LBN`, `Q8` `6:5` common-vertex `△XYZ`.
-  - **Problems:** **ALL Subjective Questions (`Q2–Q8`, 7 Qs)** + **Official MCQs (`Q1(1)–Q1(3)`)** + Board Construction Quiz (`6 MCQs`).
+- [x] **Module 4: Complete Problem Set 4 (`problem-set-4`, Page 99)** — Route `/books/geometry/constructions/problem-set-4/`
+  - **Interactive 3D Lab (`ConstructionPS4Stage.tsx`):** `Q4` Diameter = 6.4 (`M` on rim), `Q5` `100°` arc tangents (`80°` intersect), `Q6` `E–F–A` tangent from `7.5 cm`, `Q7–Q8` `4:7` / `5:6` expanded similar triangles.
+  - **Problems:** **ALL Subjective Questions (`Q2–Q8`, 7 Qs)** + **Official MCQs (`Q1(1)–Q1(3)`)** + PS 4 Board Checks (`6 MCQs`).
   - **Marathi Audio:** `public/audio/constructions/m4-problem-set-4.mp3`.

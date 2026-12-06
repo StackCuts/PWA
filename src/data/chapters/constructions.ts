@@ -140,7 +140,7 @@ export const CONSTRUCTIONS_MODULES: ConstructionsModuleMeta[] = [
     },
     pagesRef: "Page 99",
     href: "/books/geometry/constructions/problem-set-4/",
-    isReady: false,
+    isReady: true,
   },
 ];
 

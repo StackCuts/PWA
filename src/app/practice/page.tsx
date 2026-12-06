@@ -77,41 +77,41 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 4 Constructions
                   </span>
                 </div>
-                <Badge variant="success">M1–M3 + Game Live</Badge>
+                <Badge variant="success">All 4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "समरूप त्रिकोण (4.1), वर्तुळावरील व बाहेरील स्पर्शिका (4.2 पूर्ण Q1–Q7) + 60s गेम.",
-                  semi: "Similar Triangles (4.1) + All Set 4.2 Tangents (Q1–Q7) + 60s Game.",
-                  en: "Chapter 4 M1–M3: Sets 4.1 & 4.2 Complete (Q1–Q7) + 60s Challenge Game.",
+                  mr: "समरूप त्रिकोण (4.1), सर्व स्पर्शिका (4.2) व संपूर्ण संकीर्ण प्रश्नसंग्रह ४ (Q1–Q8) + गेम.",
+                  semi: "Complete Ch. 4: Sets 4.1 & 4.2 + Problem Set 4 (Q1–Q8) + 60s Game.",
+                  en: "Chapter 4 Complete: Sets 4.1, 4.2 & Problem Set 4 (Q1–Q8) + Arena.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
-                <Link href="/books/geometry/constructions/similar-triangles/">
+                <Link href="/books/geometry/constructions/problem-set-4/">
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
                     {t({
-                      mr: "सरावसंच 4.1 (M1)",
-                      semi: "Set 4.1 (M1)",
-                      en: "Set 4.1 (M1)",
+                      mr: "संकीर्ण ४ (Q1–Q8)",
+                      semi: "Problem Set 4 (M4)",
+                      en: "Problem Set 4 (M4)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/constructions/similar-triangles/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "4.1 (M1)",
+                      semi: "4.1 (M1)",
+                      en: "4.1 (M1)",
                     })}
                   </Button>
                 </Link>
                 <Link href="/books/geometry/constructions/tangent-on-circle/">
                   <Button size="sm" variant="outline">
                     {t({
-                      mr: "स्पर्शिका (M2)",
-                      semi: "On Circle (M2)",
-                      en: "On Circle (M2)",
-                    })}
-                  </Button>
-                </Link>
-                <Link href="/books/geometry/constructions/tangent-from-outside/">
-                  <Button size="sm" variant="outline">
-                    {t({
-                      mr: "बाह्य 4.2 (M3)",
-                      semi: "Outside (M3)",
-                      en: "Outside (M3)",
+                      mr: "स्पर्शिका (M2–M3)",
+                      semi: "Tangents (M2–M3)",
+                      en: "Tangents (M2–M3)",
                     })}
                   </Button>
                 </Link>

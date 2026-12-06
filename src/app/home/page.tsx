@@ -479,14 +479,14 @@ export default function HomePage() {
                         ? `Best: ${ch4Best} pts`
                         : ch4Sum.completedCount > 0
                           ? `${ch4Sum.completedCount}/4 Done (${ch4Sum.percent}%)`
-                          : "M1–M3 + Game Live"}
+                          : "100% Complete + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "समरूप त्रिकोण (4.1), स्पर्शिका (4.2), बाह्यबिंदू ३D व गेम",
-                      semi: "3D Tangents Outside & On Circle (4.1–4.2) + Game",
-                      en: "3D Step Constructions (Sets 4.1–4.2 Complete) & Arena",
+                      mr: "4.1, 4.2, संकीर्ण 4 (Q1–Q8) — सर्व ४ मॉड्यूल्स + गेम पूर्ण!",
+                      semi: "Complete Ch. 4: Sets 4.1, 4.2 & PS 4 (Q1–Q8) + Game",
+                      en: "Complete Ch. 4: 4 Modules (Sets 4.1–4.2 & PS 4) + Arena",
                     })}
                   </p>
                 </div>

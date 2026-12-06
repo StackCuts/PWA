@@ -130,11 +130,10 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "mensuration" ||
                             ch.id === "similarity" ||
                             ch.id === "pythagoras" ||
-                            ch.id === "circle"
+                            ch.id === "circle" ||
+                            ch.id === "constructions"
                               ? "4 Modules + Game"
-                              : ch.id === "constructions"
-                                ? "M1–M3 + Game Live"
-                                : "3D Demo Live"}
+                              : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}

@@ -100,42 +100,42 @@ function ExternalTangentsView({
   const cfg =
     mode === "ps42-q6"
       ? {
-          ox: -0.52,
-          oy: 0.96,
-          R: 0.85,
-          d: 1.375, // ratio 5.5 / 3.4 * 0.85 = 1.375
+          ox: -0.5,
+          oy: 1.02,
+          R: 0.78,
+          d: 1.262, // ratio 5.5 / 3.4 * 0.78 = 1.262
           centreLabel: "P",
           extLabel: "Q (5.5)",
-          banner: "Set 4.2 Q6: PM = 2.75 < r = 3.4 ⇒ M inside!",
+          banner: "Q6: PM = 2.75 < r = 3.4 (M inside!)",
         }
       : mode === "ps42-q7"
         ? {
-            ox: -0.62,
-            oy: 0.96,
-            R: 0.88,
-            d: 1.567, // ratio 7.3 / 4.1 * 0.88 = 1.567
+            ox: -0.6,
+            oy: 1.02,
+            R: 0.8,
+            d: 1.424, // ratio 7.3 / 4.1 * 0.80 = 1.424
             centreLabel: "O",
             extLabel: "P (7.3)",
-            banner: "Set 4.2 Q7: r = 4.1, OP = 7.3 ⇒ PA = PB ≈ 6.04",
+            banner: "Q7: r=4.1, OP=7.3 ⇒ PA=PB≈6.04",
           }
         : mode === "semicircle-proof"
           ? {
               ox: -0.78,
-              oy: 0.96,
-              R: 0.7,
-              d: 1.88,
+              oy: 1.02,
+              R: 0.68,
+              d: 1.82,
               centreLabel: "O",
               extLabel: "P",
-              banner: "Semicircle Proof: ∠OAP = ∠OBP = 90° ⇒ PA = PB",
+              banner: "Proof: ∠OAP = ∠OBP = 90° ⇒ PA=PB",
             }
           : {
               ox: -0.78,
-              oy: 0.96,
-              R: 0.7,
-              d: 1.88,
+              oy: 1.02,
+              R: 0.68,
+              d: 1.82,
               centreLabel: "O",
               extLabel: "P",
-              banner: "Fig. 4.14: ⊥ Bisector M → ⊙(M, OM) → PA & PB",
+              banner: "Fig. 4.14: Bisector M → ⊙(M, OM)",
             };
 
   const { ox, oy, R, d } = cfg;
@@ -209,7 +209,7 @@ function ExternalTangentsView({
         {step >= 2 && (
           <>
             <Line points={[[ox, oy, 0.1], [px, py, 0.1]]} color="#ffffff" lineWidth={2.2} dashed dashSize={0.06} gapSize={0.04} />
-            <Line points={[[mx, oy - 0.92, 0.1], [mx, oy + 0.92, 0.1]]} color="#94a3b8" lineWidth={2.0} />
+            <Line points={[[mx, oy - 0.84, 0.1], [mx, oy + 0.84, 0.1]]} color="#94a3b8" lineWidth={2.0} />
             <LabelSprite
               text="M"
               position={[mx, oy - 0.16, 0.14]}
@@ -223,8 +223,8 @@ function ExternalTangentsView({
         {step >= 3 && (
           <>
             <Line points={auxRim} color="#38bdf8" lineWidth={2.2} dashed dashSize={0.07} gapSize={0.04} />
-            <LabelSprite text="A" position={[ax - 0.04, ay + 0.16, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
-            <LabelSprite text="B" position={[bx - 0.04, by - 0.16, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
+            <LabelSprite text="A" position={[ax - 0.04, ay + 0.14, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
+            <LabelSprite text="B" position={[bx - 0.04, by - 0.14, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
           </>
         )}
 
@@ -238,9 +238,9 @@ function ExternalTangentsView({
             <Line points={cornerB} color="#fde047" lineWidth={2.2} />
             <LabelSprite
               text={cfg.banner}
-              position={[0.05, 0.03, 0.14]}
+              position={[0.05, -0.02, 0.14]}
               bgColor="#0f172a"
-              scale={[2.2, 0.2, 1]}
+              scale={[1.85, 0.2, 1]}
             />
           </>
         )}
