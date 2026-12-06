@@ -658,28 +658,30 @@ export default function PracticePage() {
         )}
 
         {(filter === "all" || filter === "algebra") && (
-          <Card>
-            <CardContent className="flex items-center justify-between gap-3 p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
-                  <Layers className="h-5 w-5" />
+          <Link href="/books/algebra/quadratic-equations/#formulas" className="block">
+            <Card className="border-indigo-200/80 hover:shadow-sm transition">
+              <CardContent className="flex items-center justify-between gap-3 p-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+                    <Layers className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-bold text-slate-900">
+                      {t({
+                        mr: "वर्गसमीकरणे (Alg Ch. 2) — १-पान सूत्र कार्ड",
+                        semi: "Alg Ch. 2 Quadratic • Formula Sheet",
+                        en: "Alg Ch. 2 Quadratic • Formula Flashcards",
+                      })}
+                    </h2>
+                    <p className="truncate text-xs text-slate-500">
+                      Formula (-b±√Δ)/2a, Discriminant Δ &amp; Vieta Rules
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">
-                    {t({
-                      mr: "भाग १ (Algebra) — सूत्र कार्ड्स",
-                      semi: "Part I (Algebra) • Formula Cards",
-                      en: "Part I (Algebra) • Formula Flashcards",
-                    })}
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Quadratic Formula, A.P. tn/Sn &amp; Probability
-                  </p>
-                </div>
-              </div>
-              <Badge variant="outline">Coming Soon</Badge>
-            </CardContent>
-          </Card>
+                <Badge variant="success" className="shrink-0">Live</Badge>
+              </CardContent>
+            </Card>
+          </Link>
         )}
 
         {(filter === "all" || filter === "geometry") && (

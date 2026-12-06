@@ -363,7 +363,7 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
       en: "Solve Problem Set 2 Q2, Q3, and Q4 (page 54).",
     },
     statementLatex:
-      "\\begin{gathered}\\text{Q2: }m^2+2m+11=0,\\;x^2-2x+5=x^2,\\;(x+2)^2=2x^2 \\\\ \\text{Q3: }2y^2-y+2=0,\\;5m^2-m=0,\\;\\sqrt{5}x^2-x-\\sqrt{5}=0 \\\\ \\text{Q4: }2x^2+kx-2=0\\;(\\text{root }-2)\\end{gathered}",
+      "\\begin{gathered}\\text{Q2(1) }m^2+2m+11=0 \\\\ \\text{Q2(2) }x^2-2x+5=x^2 \\\\ \\text{Q2(3) }(x+2)^2=2x^2 \\\\ \\text{Q3(1) }2y^2-y+2=0 \\\\ \\text{Q3(2) }5m^2-m=0 \\\\ \\text{Q3(3) }\\sqrt{5}x^2-x-\\sqrt{5}=0 \\\\ \\text{Q4: }2x^2+kx-2=0\\;(\\text{root }-2)\\end{gathered}",
     steps: [
       {
         hint: {
@@ -433,7 +433,7 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
       en: "Solve all 6 quadratic equations in Problem Set 2 Q7.",
     },
     statementLatex:
-      "\\begin{gathered}(1)\\;\\tfrac{1}{x+5}=\\tfrac{1}{x^2} \\quad (2)\\;x^2-\\tfrac{3x}{10}-\\tfrac{1}{10}=0 \\\\ (3)\\;(2x+3)^2=25 \\quad (4)\\;m^2+5m+5=0 \\\\ (5)\\;5m^2+2m+1=0 \\quad (6)\\;x^2-4x-3=0\\end{gathered}",
+      "\\begin{gathered}(1)\\;\\tfrac{1}{x+5}=\\tfrac{1}{x^2} \\\\ (2)\\;x^2-\\tfrac{3x}{10}-\\tfrac{1}{10}=0 \\\\ (3)\\;(2x+3)^2=25 \\\\ (4)\\;m^2+5m+5=0 \\\\ (5)\\;5m^2+2m+1=0 \\\\ (6)\\;x^2-4x-3=0\\end{gathered}",
     steps: [
       {
         hint: {

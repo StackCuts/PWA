@@ -77,9 +77,9 @@ export const SSC_BOOKS: BookMeta[] = [
           en: "Quadratic Equations",
         },
         subtitle: {
-          mr: "सामान्यरूप (2.1), अवयव, पूर्ण वर्ग, सूत्र व पॅराबोला वक्र",
-          semi: "Standard Form (2.1), Factoring, Formula & 3D Parabola",
-          en: "3D Parabola Roots, Standard Form (2.1) & Discriminant",
+          mr: "सामान्यरूप (2.1), अवयव-पूर्ण वर्ग (2.2–2.3), सूत्र Δ (2.4–2.5), संकीर्ण २ + 60s गेम",
+          semi: "3D Parabola, Square Tiles, Formula Δ, Sets 2.1–2.6, PS 2 & Game",
+          en: "4 Modules (Sets 2.1–2.6, Problem Set 2) + 60s Challenge",
         },
         topicsCount: 4,
         sizeMb: "2.1 MB",

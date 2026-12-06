@@ -398,7 +398,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           en: "At m = 5/2, LHS = 25/2 − 25/2 = 0 (Root).",
         },
         latex:
-          "\\text{At } m = \\frac{5}{2}:\\; 2\\left(\\frac{25}{4}\\right) - 5\\left(\\frac{5}{2}\\right) = \\frac{25}{2} - \\frac{25}{2} = 0",
+          "\\begin{gathered}m = \\tfrac{5}{2}:\\; 2\\left(\\tfrac{25}{4}\\right) - 5\\left(\\tfrac{5}{2}\\right) \\\\ = \\tfrac{25}{2} - \\tfrac{25}{2} = 0\\end{gathered}",
       },
     ],
     answerLatex: "m = 2\\text{ is NOT a root};\\quad m = \\frac{5}{2}\\text{ IS a root}",
@@ -455,7 +455,7 @@ export const ALG2_M1_PROBLEMS: Alg2M1Problem[] = [
           en: "5(49/25) + 2(-7/5) + k = 49/5 − 14/5 + k = 0.",
         },
         latex:
-          "5\\left[-\\frac{7}{5}\\right]^2 + 2\\left[-\\frac{7}{5}\\right] + k = 0 \\implies \\left[\\frac{49}{5}\\right] + \\left[-\\frac{14}{5}\\right] + k = 0",
+          "\\begin{gathered}5\\left[-\\tfrac{7}{5}\\right]^2 + 2\\left[-\\tfrac{7}{5}\\right] + k = 0 \\\\ \\implies \\left[\\tfrac{49}{5}\\right] + \\left[-\\tfrac{14}{5}\\right] + k = 0\\end{gathered}",
       },
       {
         hint: {
