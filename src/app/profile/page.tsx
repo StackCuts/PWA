@@ -214,6 +214,7 @@ export default function ProfilePage() {
               {(chapterGameStats.similarity?.bestScore ||
                 chapterGameStats.pythagoras?.bestScore ||
                 chapterGameStats.circle?.bestScore ||
+                chapterGameStats.constructions?.bestScore ||
                 chapterGameStats.trigonometry?.bestScore ||
                 chapterGameStats.mensuration?.bestScore) && (
                 <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
@@ -230,6 +231,11 @@ export default function ProfilePage() {
                   {chapterGameStats.circle?.bestScore ? (
                     <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-sky-800 border border-sky-200">
                       Ch.3 Sprint Best: {chapterGameStats.circle.bestScore}
+                    </span>
+                  ) : null}
+                  {chapterGameStats.constructions?.bestScore ? (
+                    <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-amber-800 border border-amber-200">
+                      Ch.4 Sprint Best: {chapterGameStats.constructions.bestScore}
                     </span>
                   ) : null}
                   {chapterGameStats.trigonometry?.bestScore ? (

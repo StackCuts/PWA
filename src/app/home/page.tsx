@@ -45,11 +45,13 @@ export default function HomePage() {
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
+  const ch4Sum = getChapterSummary("constructions");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
+  const ch4Best = chapterGameStats.constructions?.bestScore ?? 0;
   const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
   const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
@@ -447,13 +449,54 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <Link href="/books/geometry/circle/#challenge" className="shrink-0">
+          <Link href="/books/geometry/constructions/#challenge" className="shrink-0">
             <Button size="sm" variant="outline" className="h-8 text-[11px] px-2.5">
-              <Gamepad2 className="h-3.5 w-3.5 text-sky-700" />
+              <Gamepad2 className="h-3.5 w-3.5 text-amber-700" />
               Play
             </Button>
           </Link>
         </div>
+
+        {/* LIVE CHAPTER 4 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/constructions/" className="block">
+          <Card className="border-2 border-amber-500/35 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm">
+                  04
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ४: भौमितिक रचना (नवीन!)",
+                        semi: "Ch. 4: Constructions (NEW)",
+                        en: "Ch. 4: Constructions (NEW)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch4Best > 0
+                        ? `Best: ${ch4Best} pts`
+                        : ch4Sum.completedCount > 0
+                          ? `${ch4Sum.completedCount}/4 Done (${ch4Sum.percent}%)`
+                          : "M1 + Game Live"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "समरूप त्रिकोण (4.1), ३D स्टेप्स, मराठी ऑडिओ व चॅलेंज गेम",
+                      semi: "3D Step-by-Step Similar Triangles (4.1) & Arena",
+                      en: "3D Step Constructions, Set 4.1 & Challenge Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 4 Constructions">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 3 HIGHLIGHT CARD */}
         <Link href="/books/geometry/circle/" className="block">

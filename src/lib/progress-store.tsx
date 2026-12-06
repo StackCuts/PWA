@@ -24,6 +24,10 @@ export type LiveModuleId =
   | "circle-m2"
   | "circle-m3"
   | "circle-m4"
+  | "const-m1"
+  | "const-m2"
+  | "const-m3"
+  | "const-m4"
   | "trig-m1"
   | "trig-m2"
   | "trig-m3"
@@ -37,6 +41,7 @@ export type LiveChapterId =
   | "similarity"
   | "pythagoras"
   | "circle"
+  | "constructions"
   | "trigonometry"
   | "mensuration";
 
@@ -44,11 +49,12 @@ const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   similarity: ["sim-m1", "sim-m2", "sim-m3", "sim-m4"],
   pythagoras: ["pyth-m1", "pyth-m2", "pyth-m3", "pyth-m4"],
   circle: ["circle-m1", "circle-m2", "circle-m3", "circle-m4"],
+  constructions: ["const-m1", "const-m2", "const-m3", "const-m4"],
   trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 20;
+export const LIVE_MODULES_TOTAL = 24;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -96,6 +102,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
     similarity: true,
     pythagoras: true,
     circle: true,
+    constructions: true,
     trigonometry: true,
     mensuration: true,
   },
@@ -184,6 +191,7 @@ function readStoredSnapshot(): ProgressSnapshot {
         similarity: true,
         pythagoras: true,
         circle: true,
+        constructions: true,
         trigonometry: true,
         mensuration: true,
         ...(parsed.savedOffline ?? {}),
@@ -425,6 +433,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const circleCompleted = CHAPTER_MODULES_MAP.circle.filter(
       (id) => state.completedModules[id]
     ).length;
+    const constCompleted = CHAPTER_MODULES_MAP.constructions.filter(
+      (id) => state.completedModules[id]
+    ).length;
     const trigCompleted = CHAPTER_MODULES_MAP.trigonometry.filter(
       (id) => state.completedModules[id]
     ).length;
@@ -434,6 +445,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const simStats = state.chapterGameStats.similarity;
     const pythStats = state.chapterGameStats.pythagoras;
     const circleStats = state.chapterGameStats.circle;
+    const constStats = state.chapterGameStats.constructions;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
     const bestCombo = Math.max(
@@ -520,6 +532,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Ch. 3 modules or score 80+ in Sprint",
         },
         unlocked: circleCompleted === 4 || (circleStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "constructions-master",
+        emoji: "🧭",
+        title: {
+          mr: "रचना मास्टर",
+          semi: "Constructions Master",
+          en: "Constructions Master",
+        },
+        desc: {
+          mr: "Ch. 4 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Ch. 4 modules or score 80+ pts",
+          en: "Complete all 4 Ch. 4 modules or score 80+ in Sprint",
+        },
+        unlocked: constCompleted === 4 || (constStats?.bestScore ?? 0) >= 80,
       },
       {
         id: "trig-master",

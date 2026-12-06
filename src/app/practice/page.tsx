@@ -21,6 +21,7 @@ export default function PracticePage() {
   const simGame = chapterGameStats.similarity;
   const pythGame = chapterGameStats.pythagoras;
   const circleGame = chapterGameStats.circle;
+  const constGame = chapterGameStats.constructions;
 
   return (
     <AppShell title="Practice">
@@ -65,6 +66,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "geometry") && (
+          <Card className="border-amber-200 bg-gradient-to-br from-amber-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-amber-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 4 Constructions
+                  </span>
+                </div>
+                <Badge variant="success">M1 + Game Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "समरूप त्रिकोणाची रचना (सरावसंच 4.1 Q1–Q4 + उदा. 1–3) + 60s गेम.",
+                  semi: "Similar Triangle Constructions (Set 4.1 Q1–Q4 & Ex. 1–3) + 60s Game.",
+                  en: "Chapter 4 M1: Similar Triangles (Set 4.1 Q1–Q4 & Ex. 1–3) + Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/constructions/similar-triangles/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 4.1 (Q1–Q4)",
+                      semi: "Set 4.1 (M1)",
+                      en: "Set 4.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/constructions/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-amber-700" />
+                    {constGame?.bestScore
+                      ? `Game (${constGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-sky-200 bg-gradient-to-br from-sky-50 to-white shadow-xs">
