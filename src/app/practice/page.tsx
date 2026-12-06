@@ -22,6 +22,7 @@ export default function PracticePage() {
   const pythGame = chapterGameStats.pythagoras;
   const circleGame = chapterGameStats.circle;
   const constGame = chapterGameStats.constructions;
+  const coordGame = chapterGameStats.coordinate;
 
   return (
     <AppShell title="Practice">
@@ -66,6 +67,49 @@ export default function PracticePage() {
             </button>
           ))}
         </div>
+
+        {(filter === "all" || filter === "geometry") && (
+          <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-indigo-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part II: Geometry • Ch. 5 Co-ordinate Geometry
+                  </span>
+                </div>
+                <Badge variant="success">M1 + Game Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "अंतराचे सूत्र, एकरेषीय बिंदू व चौकोन प्रकार (सरावसंच 5.1 Q1–Q8) + 60s गेम.",
+                  semi: "Distance Formula, Collinearity & Quadrilaterals (Set 5.1 Q1–Q8) + 60s Game.",
+                  en: "Chapter 5 M1: Distance Formula (Set 5.1 Q1–Q8 & Ex. 1–8) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/geometry/coordinate-geometry/distance-formula/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({
+                      mr: "सरावसंच 5.1 (Q1–Q8)",
+                      semi: "Set 5.1 (M1)",
+                      en: "Set 5.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/coordinate-geometry/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-indigo-700" />
+                    {coordGame?.bestScore
+                      ? `Game (${coordGame.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {(filter === "all" || filter === "geometry") && (
           <Card className="border-amber-200 bg-gradient-to-br from-amber-50 to-white shadow-xs">

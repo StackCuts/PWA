@@ -203,9 +203,10 @@ Visuals must feel **modern, clean, and premium** (inspired by *Brilliant.org* / 
   * Hub + Story Intro + Game Deck (`CH2_GAME_DECK`, Teal) + `#formulas`, **M1** (`triplets-special` + Set 2.1 `Q1,4,5,6,8,10★` + `m1-triplets-special.mp3`), **M2** (`geometric-mean` + Thales 3D + Set 2.1 `Q2,3,7,9★` + `m2-geometric-mean.mp3`), **M3** (`apollonius` + Set 2.2 `Q1–Q5★` + `m3-apollonius.mp3`), **M4** (`problem-set-2` + Complete Problem Set 2 `8 MCQs & Q2–Q18★` + `m4-problem-set-2.mp3`).
 * **Geometry Chapter 3 — Circle (`Pages 47–90`, `CHAPTER_3_PLAN.md`):** **100% Complete (`e668ab4`) + Gamified**
   * Hub + Story Intro (`CircleStoryIntro`) + Game Deck (`CH3_GAME_DECK`, Sky) + `#formulas`, **M1–M4** (`tangents-touching`, `arcs-inscribed`, `tangent-secant-chords`, `problem-set-3`) + 4 Marathi `.mp3` clips + `circle-master` badge.
-* **Geometry Chapter 4 — Geometric Constructions (`Pages 91–99`, `CHAPTER_4_PLAN.md`):** **100% Complete — Hub, Story Intro, Game Arena & All 4 Modules (M1–M4) LIVE**
-  * Hub (`/books/geometry/constructions/`) + Story Intro (`ConstructionsStoryIntro`) + Game Deck (`CH4_GAME_DECK`, Orange/Amber) + `#formulas` Cheat Sheet + **M1–M4** (`similar-triangles`, `tangent-on-circle`, `tangent-from-outside`, `problem-set-4`) + 4 Marathi `.mp3` clips + Sets 4.1–4.2 & Problem Set 4 (`Q1 MCQs 1–3 & Q2–Q8`).
-  * `progress-store.tsx` tracks `LIVE_MODULES_TOTAL = 24` (`const-m1..const-m4`) + `constructions-master` badge.
-  * **Next Planned Milestone:** Chapter 5 Co-ordinate Geometry (`Pages 100–123`) -> Ch. 6 & Ch. 7 (already complete) -> Algebra Part I (`Ch. 1 -> 6`).
+* **Geometry Chapter 4 — Geometric Constructions (`Pages 91–99`, `CHAPTER_4_PLAN.md`):** **100% Complete (`88692a8`) — Hub, Story Intro, Game Arena & M1–M4 LIVE**
+* **Geometry Chapter 5 — Co-ordinate Geometry (`Pages 100–123`, `CHAPTER_5_PLAN.md`):** **IN PROGRESS — Hub, Story Intro, Game Arena & Module 1 LIVE**
+  * Hub (`/books/geometry/coordinate-geometry/`) + Story Intro (`CoordinateStoryIntro`) + Game Deck (`CH5_GAME_DECK`, Indigo) + `#formulas` Cheat Sheet + **M1** (`distance-formula`: Solved Ex. 1–8, p.102 Activity & Set 5.1 `Q1–Q8`, `CoordDistanceStage` interactive XY sliders + `m1-distance-formula.mp3`).
+  * `progress-store.tsx` updated to `LIVE_MODULES_TOTAL = 28` (`coord-m1..coord-m4`) + `coordinate-master` badge.
+  * **Next Planned Milestone:** Chapter 5 M2 (`section-centroid`: Set 5.2 Q1–Q12) -> M3 (`slope-of-line`: Set 5.3 Q1–Q8) -> M4 (`problem-set-5`: Q1–Q22★) -> Algebra Part I (`Ch. 1 -> 6`).
 * **Agreed Long-Term Build Order:** Complete Geometry Remaining Chapters (`Ch. 1 -> 2 -> 3 -> 4 -> 5`, each with Day-1 Gamification) -> Complete Algebra Part I (`Ch. 1 -> 6` + Gamification) -> Add 3rd Card on `/books/` (`SSC Board PYQs Paper Format`) -> Firebase Auth/Firestore & Razorpay/Cashfree Launch.
 * **Deployment Reminder:** Sandbox terminal SSL blocks `git push`; commit locally on `main`, and user pushes via `git push origin main`.

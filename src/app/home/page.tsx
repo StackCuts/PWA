@@ -46,12 +46,14 @@ export default function HomePage() {
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
   const ch4Sum = getChapterSummary("constructions");
+  const ch5Sum = getChapterSummary("coordinate");
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
   const ch4Best = chapterGameStats.constructions?.bestScore ?? 0;
+  const ch5Best = chapterGameStats.coordinate?.bestScore ?? 0;
   const ch6Best = chapterGameStats.trigonometry?.bestScore ?? 0;
   const ch7Best = chapterGameStats.mensuration?.bestScore ?? 0;
 
@@ -449,13 +451,54 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <Link href="/books/geometry/constructions/#challenge" className="shrink-0">
+          <Link href="/books/geometry/coordinate-geometry/#challenge" className="shrink-0">
             <Button size="sm" variant="outline" className="h-8 text-[11px] px-2.5">
-              <Gamepad2 className="h-3.5 w-3.5 text-amber-700" />
+              <Gamepad2 className="h-3.5 w-3.5 text-indigo-700" />
               Play
             </Button>
           </Link>
         </div>
+
+        {/* LIVE CHAPTER 5 HIGHLIGHT CARD */}
+        <Link href="/books/geometry/coordinate-geometry/" className="block">
+          <Card className="border-2 border-indigo-500/35 bg-gradient-to-br from-indigo-50 via-white to-violet-50/70 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-sm">
+                  05
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "प्रकरण ५: निर्देशक भूमिती (नवीन!)",
+                        semi: "Ch. 5: Co-ordinate Geometry (NEW)",
+                        en: "Ch. 5: Co-ordinate Geometry (NEW)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {ch5Best > 0
+                        ? `Best: ${ch5Best} pts`
+                        : ch5Sum.completedCount > 0
+                          ? `${ch5Sum.completedCount}/4 Done (${ch5Sum.percent}%)`
+                          : "M1 + Game Live"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "अंतराचे सूत्र (5.1 Q1–Q8), ३D XY प्रतल व 60s चॅलेंज गेम",
+                      semi: "3D XY Grid, Distance Formula (5.1 Q1–Q8) & Challenge Arena",
+                      en: "Interactive 3D XY Plane, Set 5.1 (Q1–Q8) & 60s Game",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Chapter 5 Co-ordinate Geometry">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* LIVE CHAPTER 4 HIGHLIGHT CARD */}
         <Link href="/books/geometry/constructions/" className="block">
@@ -469,9 +512,9 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-slate-900 truncate">
                       {t({
-                        mr: "प्रकरण ४: भौमितिक रचना (नवीन!)",
-                        semi: "Ch. 4: Constructions (NEW)",
-                        en: "Ch. 4: Constructions (NEW)",
+                        mr: "प्रकरण ४: भौमितिक रचना",
+                        semi: "Ch. 4: Constructions",
+                        en: "Ch. 4: Constructions",
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">

@@ -28,6 +28,10 @@ export type LiveModuleId =
   | "const-m2"
   | "const-m3"
   | "const-m4"
+  | "coord-m1"
+  | "coord-m2"
+  | "coord-m3"
+  | "coord-m4"
   | "trig-m1"
   | "trig-m2"
   | "trig-m3"
@@ -42,6 +46,7 @@ export type LiveChapterId =
   | "pythagoras"
   | "circle"
   | "constructions"
+  | "coordinate"
   | "trigonometry"
   | "mensuration";
 
@@ -50,11 +55,12 @@ const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   pythagoras: ["pyth-m1", "pyth-m2", "pyth-m3", "pyth-m4"],
   circle: ["circle-m1", "circle-m2", "circle-m3", "circle-m4"],
   constructions: ["const-m1", "const-m2", "const-m3", "const-m4"],
+  coordinate: ["coord-m1", "coord-m2", "coord-m3", "coord-m4"],
   trigonometry: ["trig-m1", "trig-m2", "trig-m3", "trig-m4"],
   mensuration: ["mens-m1", "mens-m2", "mens-m3", "mens-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 24;
+export const LIVE_MODULES_TOTAL = 28;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;
@@ -103,6 +109,7 @@ const DEFAULT_SNAPSHOT: ProgressSnapshot = {
     pythagoras: true,
     circle: true,
     constructions: true,
+    coordinate: true,
     trigonometry: true,
     mensuration: true,
   },
@@ -436,6 +443,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const constCompleted = CHAPTER_MODULES_MAP.constructions.filter(
       (id) => state.completedModules[id]
     ).length;
+    const coordCompleted = CHAPTER_MODULES_MAP.coordinate.filter(
+      (id) => state.completedModules[id]
+    ).length;
     const trigCompleted = CHAPTER_MODULES_MAP.trigonometry.filter(
       (id) => state.completedModules[id]
     ).length;
@@ -446,6 +456,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     const pythStats = state.chapterGameStats.pythagoras;
     const circleStats = state.chapterGameStats.circle;
     const constStats = state.chapterGameStats.constructions;
+    const coordStats = state.chapterGameStats.coordinate;
     const trigStats = state.chapterGameStats.trigonometry;
     const mensStats = state.chapterGameStats.mensuration;
     const bestCombo = Math.max(
@@ -547,6 +558,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           en: "Complete all 4 Ch. 4 modules or score 80+ in Sprint",
         },
         unlocked: constCompleted === 4 || (constStats?.bestScore ?? 0) >= 80,
+      },
+      {
+        id: "coordinate-master",
+        emoji: "📍",
+        title: {
+          mr: "निर्देशक मास्टर",
+          semi: "Co-ordinate Master",
+          en: "Co-ordinate Master",
+        },
+        desc: {
+          mr: "Ch. 5 चे ४ भाग पूर्ण किंवा 80+ गुण",
+          semi: "Finish all 4 Ch. 5 modules or score 80+ pts",
+          en: "Complete all 4 Ch. 5 modules or score 80+ in Sprint",
+        },
+        unlocked: coordCompleted === 4 || (coordStats?.bestScore ?? 0) >= 80,
       },
       {
         id: "trig-master",
