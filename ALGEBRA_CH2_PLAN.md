@@ -46,7 +46,12 @@ Chapter 2 explores **degree-2 equations (`ax² + bx + c = 0`), roots as X-axis c
 
 - [ ] **Module 4: Quadratic Word Applications & Problem Set 2 (`applications-ps2`, Pages 50–54)**
   - **Route:** `/books/algebra/quadratic-equations/applications-ps2/`
+  - **UI & Mobile Rule (CRITICAL):** Always-open contextual range sliders directly below the 4 3D mode pills (matching M1–M3); use 1-equation-per-row `\begin{gathered}` KaTeX wrapping + `text-xs sm:text-sm` for zero mobile internal overflow.
   - **Concepts (4):** Geometry & Pythagoras Models (`Kandachal x, x+7, x+8` & Trapezium p.52), Relative Speed / Train Time Reduction (`360/x − 360/(x+5) = 48/60`), Shared Work & Rate (`1/x + 1/(x+6) = 1/4` & Dual Taps `PS 2 Q15★`), Rejecting Negative Roots & `PS 2` Star Mastery.
-  - **3D Visualizer (`QuadAppsStage.tsx`):** Interactive 3D Onion Storehouse (`Kandachal`) right triangle `(x, x+7, x+8)`, Train `360 km` speed curve, Trapezium `ABCD` (`33 cm²`) height drop `AM`, and Dual-Tap Tank Fill Rate Visualizer!
-  - **Problems & Quizzes:** p.50–51 Kandachal & Train Ex., **ALL Practice Set 2.6 (`Q1`–`Q10★`)**, **Complete Problem Set 2 (`Q1(1–8)` + `Q2`–`Q15★`)** + 6 MCQs.
+  - **3D Visualizer (`QuadAppsStage.tsx`):** Relatable interactive 3D sliders across all 4 modes:
+    1. `kandachal` (Breadth `x = 2..8`, target `x = 5` ⇒ `5, 12, 13` Pythagoras right triangle)
+    2. `train-speed` (Speed `v = 25..60 km/h`, target `v = 45` where `360/v − 360/(v+5) = 0.8 h / 48 min`)
+    3. `trapezium` (`ABCD` p.52–53 Activity, `x = 3..9` vs `Area = 33 cm²` hitting `x = 7`)
+    4. `dual-taps` (`PS 2 Q15★` & `Set 2.6 Q6`, smaller tap fill time slider `t = 4..12 h`, combined fill tank level vs `1 hr / 2 hr`)
+  - **Problems & Quizzes:** p.50–51 Kandachal & Train Ex., **ALL Practice Set 2.6 (`Q1`–`Q10★`)**, **Complete Problem Set 2 (`Q1`–`Q15★`)** + 6 MCQs, `ch2-m4-apps-ps2.mp3`, unlock M4 link on M3 page & update `BookChaptersView.tsx` to `"4 Modules + Game"`.
   - **Audio:** `public/audio/algebra/ch2-m4-apps-ps2.mp3`.

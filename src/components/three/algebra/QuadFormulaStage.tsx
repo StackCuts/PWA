@@ -304,15 +304,16 @@ function ParabolaLineView({ lineK }: { lineK: number }) {
     return arr;
   }, [bx, by, sx, sy, yZero]);
 
-  const linePts = useMemo(() => {
-    const arr: [number, number, number][] = [];
-    for (let x = -3.2; x <= 3.41; x += 0.4) {
-      const y = 2 * x + lineK;
-      if (y >= -2.8 && y <= 10.6) {
-        arr.push([bx + x * sx, by + (y - yZero) * sy, 0.045]);
-      }
-    }
-    return arr;
+  const linePts = useMemo<[number, number, number][]>(() => {
+    const xMin = Math.max(-3.25, (-2.7 - lineK) / 2);
+    const xMax = Math.min(3.35, (10.5 - lineK) / 2);
+    if (xMin >= xMax) return [];
+    const yMin = 2 * xMin + lineK;
+    const yMax = 2 * xMax + lineK;
+    return [
+      [bx + xMin * sx, by + (yMin - yZero) * sy, 0.045],
+      [bx + xMax * sx, by + (yMax - yZero) * sy, 0.045],
+    ];
   }, [lineK, bx, by, sx, sy, yZero]);
 
   const kLabel = lineK >= 0 ? `+ ${lineK}` : `− ${Math.abs(lineK)}`;

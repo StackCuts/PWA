@@ -41,7 +41,7 @@ export const ALG2_M3_CONCEPTS: (ConceptStep & {
     formulas: [
       {
         latex:
-          "\\begin{gathered}x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ m^2-14m+13=0 \\implies \\frac{14 \\pm \\sqrt{144}}{2} = 13, 1\\end{gathered}",
+          "\\begin{gathered}x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ m^2-14m+13=0 \\\\ \\implies m = \\frac{14 \\pm \\sqrt{144}}{2} = 13, 1\\end{gathered}",
       },
     ],
   },
@@ -264,7 +264,7 @@ export const ALG2_M3_PROBLEMS: Alg2M3Problem[] = [
       en: "Complete all three Practice Set 2.5 Q1 activity boxes.",
     },
     statementLatex:
-      "\\begin{gathered}(1)\\;\\Delta=5,\\;-5 \\quad (2)\\;\\alpha+\\beta=-7,\\;\\alpha\\beta=5 \\\\ (3)\\;2x^2-4x-3=0\\end{gathered}",
+      "\\begin{gathered}(1)\\;\\Delta=5,\\;-5 \\\\ (2)\\;\\alpha+\\beta=-7,\\;\\alpha\\beta=5 \\\\ (3)\\;2x^2-4x-3=0\\end{gathered}",
     steps: [
       {
         hint: {
@@ -459,7 +459,7 @@ export const ALG2_M3_PROBLEMS: Alg2M3Problem[] = [
           semi: "p.48: Roots -3, -7 ⇒ Sum = -10, Prod = 21 ⇒ x² + 10x + 21 = 0!",
           en: "With sum -10 and product 21, the equation is x² + 10x + 21 = 0.",
         },
-        latex: "x^2 - (-10)x + 21 = 0 \\implies x^2 + 10x + 21 = 0",
+        latex: "\\begin{gathered}x^2 - (-10)x + 21 = 0 \\\\ \\implies x^2 + 10x + 21 = 0\\end{gathered}",
       },
     ],
     answerLatex:
