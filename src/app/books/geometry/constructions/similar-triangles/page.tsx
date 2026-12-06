@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -634,10 +634,12 @@ export default function ConstructionSimilarTrianglesPage() {
               {t({ mr: "प्रकरण ४ हब", semi: "Ch. 4 Hub", en: "Ch. 4 Hub" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: M2 Soon", en: "Next: M2 Soon" })}
-          </Button>
+          <Link href="/books/geometry/constructions/tangent-on-circle/">
+            <Button variant="default" className="w-full text-xs">
+              {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: Module 2", en: "Next: Module 2" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

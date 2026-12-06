@@ -106,7 +106,7 @@ export const CONSTRUCTIONS_MODULES: ConstructionsModuleMeta[] = [
     },
     pagesRef: "Pages 96–99",
     href: "/books/geometry/constructions/tangent-on-circle/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "tangent-from-outside",
@@ -313,9 +313,9 @@ export const CONST_M1_PROBLEMS: ConstM1Problem[] = [
       },
       {
         hint: {
-          mr: "पायरी २ (रचनेच्या पायऱ्या): प्रथम △PQR (QR=5.4, PQ=4.2, PR=4.8) काढा. R मधून खाली किरण काढून 3 समान भाग R₁, R₂, R₃, R₄ करा; R₃Q जोडून R₄ मधून समांतर रेषा वाढवलेल्या किरण RQ वर बिंदू T घ्या; T मधून QP ला समांतर रेषा किरण RP ला L मध्ये छेदेल!",
-          semi: "Step 2 (Construct): Draw △PQR, divide base RQ into 3 equal parts (ray R₁..R₄), mark 4th part T on extended ray RQ, then draw TL ∥ QP to meet ray RP at L!",
-          en: "Construct △PQR (SSS). Divide base RQ into 3 equal parts via ray R₁..R₄; extend ray RQ to the 4th part T; draw line through T ∥ QP meeting extended ray RP at L.",
+          mr: "पायरी २ (रचनेच्या पायऱ्या): प्रथम △PQR (QR=5.4, PQ=4.2, PR=4.8) काढा. R मधून खाली किरण काढून त्यावर 4 समान भाग R₁, R₂, R₃, R₄ करा; R₃Q जोडा (3 भाग) व R₄ मधून R₃Q ला समांतर रेषा काढून वाढवलेल्या किरण RQ वर बिंदू T घ्या; T मधून QP ला समांतर रेषा किरण RP ला L मध्ये छेदेल!",
+          semi: "Step 2 (Construct): Draw △PQR; draw ray from R with 4 equal arcs R₁..R₄; join R₃Q (3 parts), draw R₄T ∥ R₃Q to meet extended ray RQ at T, then draw TL ∥ QP to meet ray RP at L!",
+          en: "Construct △PQR (SSS). Draw an acute ray from R with 4 equal arcs R₁..R₄; join R₃Q, draw R₄T ∥ R₃Q meeting extended ray RQ at T, and draw TL ∥ QP meeting extended ray RP at L.",
         },
         latex: "R_3Q \\parallel R_4T,\\quad TL \\parallel QP \\implies \\triangle LTR \\sim \\triangle PQR",
       },
@@ -490,9 +490,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q1",
     question: {
-      mr: "जर △ABC ~ △PQR आणि AB / PQ = 7 / 5 तर ........... (संकीर्ण 4 Q1(3))",
-      semi: "PS 4 Q1(3): If △ABC ~ △PQR and AB / PQ = 7 / 5, then:",
-      en: "PS 4 Q1(3): If △ABC ~ △PQR and AB / PQ = 7 / 5, then:",
+      mr: "[बोर्ड संकीर्ण 4 Q1(3)] जर △ABC ~ △PQR आणि AB / PQ = 7 / 5 तर ...........",
+      semi: "[Official PS 4 Q1(3)] If △ABC ~ △PQR and AB / PQ = 7 / 5, then:",
+      en: "[Official PS 4 Q1(3)] If △ABC ~ △PQR and AB / PQ = 7 / 5, then:",
     },
     options: [
       { label: "△ABC मोठा असेल (△ABC is bigger)", correct: true },
@@ -510,9 +510,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q2",
     question: {
-      mr: "△ABC ~ △LMN, BC = 6 सेमी आणि BC/MN = 5/4 तर बाजू MN ची लांबी किती? (सरावसंच 4.1 Q1)",
-      semi: "Set 4.1 Q1: △ABC ~ △LMN, BC = 6 cm, BC/MN = 5/4 → Find MN:",
-      en: "If △ABC ~ △LMN, BC = 6 cm and BC/MN = 5/4, find side MN:",
+      mr: "[सरावसंच 4.1 Q1 आधारित] △ABC ~ △LMN, BC = 6 सेमी आणि BC/MN = 5/4 तर बाजू MN ची लांबी किती?",
+      semi: "[Set 4.1 Q1 Check] △ABC ~ △LMN, BC = 6 cm, BC/MN = 5/4 → Find MN:",
+      en: "[Set 4.1 Q1 Check] If △ABC ~ △LMN, BC = 6 cm and BC/MN = 5/4, find side MN:",
     },
     options: [
       { label: "7.5 सेमी (cm)", correct: false },
@@ -530,9 +530,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q3",
     question: {
-      mr: "सामाईक शिरोबिंदू B असताना AB : A'B = 5 : 7 असा △A'BC' काढायचा असल्यास रेख BC चे किती समान भाग करावे लागतील व C' कुठे असेल?",
-      semi: "For common vertex △A'BC' ~ △ABC with AB : A'B = 5 : 7, divide BC into how many parts and put C' at?",
-      en: "To construct △A'BC' ~ △ABC (common vertex B) with AB:A'B = 5:7, BC is divided into:",
+      mr: "[पान 95 उदा. 3 आधारित] सामाईक शिरोबिंदू B असताना AB : A'B = 5 : 7 असा △A'BC' काढताना रेख BC चे किती समान भाग करावेत व C' कुठे घ्यावा?",
+      semi: "[Solved Ex. 3 p. 95 Check] For △A'BC' ~ △ABC (common B) with AB : A'B = 5 : 7, divide BC into how many parts?",
+      en: "[Solved Ex. 3 p. 95 Check] To construct △A'BC' ~ △ABC (common vertex B) with AB:A'B = 5:7, BC is divided into:",
     },
     options: [
       { label: "7 भाग, 5 वा भाग C'", correct: false },
@@ -550,9 +550,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q4",
     question: {
-      mr: "△AMT ~ △AHE मध्ये AM = 6.3 सेमी व AM / AH = 7 / 5 तर AH ची लांबी किती? (सरावसंच 4.1 Q4)",
-      semi: "Set 4.1 Q4: △AMT ~ △AHE, AM = 6.3 cm, AM / AH = 7 / 5 → Find AH:",
-      en: "In △AMT ~ △AHE, AM = 6.3 cm and AM / AH = 7 / 5. Find AH:",
+      mr: "[सरावसंच 4.1 Q4 आधारित] △AMT ~ △AHE मध्ये AM = 6.3 सेमी व AM / AH = 7 / 5 तर AH ची लांबी किती?",
+      semi: "[Set 4.1 Q4 Check] △AMT ~ △AHE, AM = 6.3 cm, AM / AH = 7 / 5 → Find AH:",
+      en: "[Set 4.1 Q4 Check] In △AMT ~ △AHE, AM = 6.3 cm and AM / AH = 7 / 5. Find AH:",
     },
     options: [
       { label: "4.5 सेमी (cm)", correct: true },
@@ -570,9 +570,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q5",
     question: {
-      mr: "△RST ~ △XYZ मध्ये ∠RST = 40° व RS/XY = 3/5 तर संगत कोन ∠XYZ चे माप किती?",
-      semi: "Set 4.1 Q3: △RST ~ △XYZ with ∠RST = 40° and RS/XY = 3/5 → What is ∠XYZ?",
-      en: "If △RST ~ △XYZ, ∠RST = 40° and scale ratio = 3/5, what is ∠XYZ?",
+      mr: "[सरावसंच 4.1 Q3 आधारित] △RST ~ △XYZ मध्ये ∠RST = 40° व RS/XY = 3/5 तर संगत कोन ∠XYZ चे माप किती?",
+      semi: "[Set 4.1 Q3 Check] △RST ~ △XYZ with ∠RST = 40° and RS/XY = 3/5 → What is ∠XYZ?",
+      en: "[Set 4.1 Q3 Check] If △RST ~ △XYZ, ∠RST = 40° and scale ratio = 3/5, what is ∠XYZ?",
     },
     options: [
       { label: "24°", correct: false },
@@ -590,9 +590,9 @@ export const CONST_M1_QUIZ: TrigQuizQuestion[] = [
   {
     id: "con1-q6",
     question: {
-      mr: "पान 94 आकृती 4.6 नुसार (बो-टाय पद्धतीने) △A'BC' ~ △ABC काढण्यासाठी कोणाची कोणती जोडी वापरली जाते?",
-      semi: "In p. 94 Fig. 4.6 (opposite-side bowtie △A'BC'), which angle pair at common vertex B makes it work?",
-      en: "In p. 94 Fig. 4.6 (constructing △A'BC' opposite △ABC at vertex B), what angle relation is used?",
+      mr: "[पान 94 आकृती 4.6 आधारित] बो-टाय पद्धतीने △A'BC' ~ △ABC काढण्यासाठी कोनाची कोणती जोडी वापरली जाते?",
+      semi: "[Text p. 94 Fig. 4.6 Check] In opposite-side bowtie △A'BC', which angle pair at common vertex B makes it work?",
+      en: "[Text p. 94 Fig. 4.6 Check] Constructing △A'BC' opposite △ABC at vertex B relies on:",
     },
     options: [
       { label: "पूरक कोन (180° − ∠B)", correct: false },

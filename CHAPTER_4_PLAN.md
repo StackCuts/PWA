@@ -22,7 +22,7 @@
   - **Quiz:** 6 Official Board MCQs (`PS 4 Q1(3)` & Set 4.1 ratios).
   - **Marathi Audio:** `public/audio/constructions/m1-similar-triangles.mp3`.
 
-- [ ] **Module 2: Tangent at a Point on Circle (`tangent-on-circle`, Pages 96–99)** — Route `/books/geometry/constructions/tangent-on-circle/`
+- [x] **Module 2: Tangent at a Point on Circle (`tangent-on-circle`, Pages 96–99)** — Route `/books/geometry/constructions/tangent-on-circle/`
   - **Concepts:** Using Centre (`ray CP ⊥ l`), Without Using Centre (`∠MAN ≅ ∠BCD` by SSS `△MAN ≅ △RCD`), Diameter Endpoints (`∥ tangents`) vs Chord Endpoints (`intersecting tangents`).
   - **Problems:** Text Examples (`pp. 96–97`) + **Practice Set 4.2 (`Q1–Q5`)**.
   - **Quiz & Audio:** 6 MCQs + `m2-tangent-on-circle.mp3`.

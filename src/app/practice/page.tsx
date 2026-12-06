@@ -77,13 +77,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 4 Constructions
                   </span>
                 </div>
-                <Badge variant="success">M1 + Game Live</Badge>
+                <Badge variant="success">M1–M2 + Game Live</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "समरूप त्रिकोणाची रचना (सरावसंच 4.1 Q1–Q4 + उदा. 1–3) + 60s गेम.",
-                  semi: "Similar Triangle Constructions (Set 4.1 Q1–Q4 & Ex. 1–3) + 60s Game.",
-                  en: "Chapter 4 M1: Similar Triangles (Set 4.1 Q1–Q4 & Ex. 1–3) + Game.",
+                  mr: "समरूप त्रिकोण (4.1 Q1–Q4) व वर्तुळावरील बिंदूतून स्पर्शिका (4.2 Q1–Q5) + 60s गेम.",
+                  semi: "Similar Triangles (4.1) & Tangent on Circle (4.2 Q1–Q5) + 60s Game.",
+                  en: "Chapter 4 M1–M2: Sets 4.1 & 4.2 (Q1–Q5) + 60s Challenge Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -94,6 +94,15 @@ export default function PracticePage() {
                       mr: "सरावसंच 4.1 (Q1–Q4)",
                       semi: "Set 4.1 (M1)",
                       en: "Set 4.1 (M1)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/constructions/tangent-on-circle/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "स्पर्शिका 4.2 (M2)",
+                      semi: "Tangent 4.2 (M2)",
+                      en: "Tangent 4.2 (M2)",
                     })}
                   </Button>
                 </Link>

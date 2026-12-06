@@ -479,14 +479,14 @@ export default function HomePage() {
                         ? `Best: ${ch4Best} pts`
                         : ch4Sum.completedCount > 0
                           ? `${ch4Sum.completedCount}/4 Done (${ch4Sum.percent}%)`
-                          : "M1 + Game Live"}
+                          : "M1–M2 + Game Live"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "समरूप त्रिकोण (4.1), ३D स्टेप्स, मराठी ऑडिओ व चॅलेंज गेम",
-                      semi: "3D Step-by-Step Similar Triangles (4.1) & Arena",
-                      en: "3D Step Constructions, Set 4.1 & Challenge Arena",
+                      mr: "समरूप त्रिकोण (4.1), स्पर्शिका (4.2), ३D स्टेप्स व गेम",
+                      semi: "3D Step Constructions (4.1 & 4.2) & Arena",
+                      en: "3D Step Constructions, Sets 4.1–4.2 & Arena",
                     })}
                   </p>
                 </div>

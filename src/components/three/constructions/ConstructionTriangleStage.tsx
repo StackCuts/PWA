@@ -140,7 +140,7 @@ function NoCommonVertexView({ step }: { step: number }) {
           <Line points={[[q[0], q[1], 0.11], [r[0], r[1], 0.11], [p[0], p[1], 0.11]]} color="#34d399" lineWidth={3.2} />
         )}
 
-        <LabelSprite text="Separate △s: AB/PQ = 3/2 ⇒ PQ=3.6, QR=2.8, PR=4.0" position={[0, 0.14, 0.12]} bgColor="#0f172a" scale={[2.35, 0.21, 1]} />
+        <LabelSprite text="PQ=3.6, QR=2.8, PR=4.0" position={[0, 0.14, 0.12]} bgColor="#0f172a" scale={[1.5, 0.21, 1]} />
       </group>
     </>
   );
@@ -223,9 +223,9 @@ function CommonSmallerView({ step }: { step: number }) {
 
 function CommonLargerView({ step }: { step: number }) {
   // Textbook Fig. 4.8 (Ex. 3): AB : A'B = 5 : 7 (△A'BC' ENCLOSES △ABC)
-  const b: [number, number] = [-1.25, 0.72];
-  const c: [number, number] = [0.45, 0.72];
-  const a: [number, number] = [-0.28, 1.56];
+  const b: [number, number] = [-1.25, 0.66];
+  const c: [number, number] = [0.45, 0.66];
+  const a: [number, number] = [-0.28, 1.4];
 
   const cPrime: [number, number] = [
     b[0] + (c[0] - b[0]) * 1.4,
@@ -345,7 +345,7 @@ function BowtieAltView({ step }: { step: number }) {
           <Line points={[[b[0], b[1], 0.12], [cPrime[0], cPrime[1], 0.12], [aPrime[0], aPrime[1], 0.12], [b[0], b[1], 0.12]]} color="#34d399" lineWidth={3.4} />
         )}
 
-        <LabelSprite text="Fig. 4.6: Vertically Opposite ∠A'BC' ≅ ∠ABC" position={[0, 0.06, 0.13]} bgColor="#0f172a" scale={[2.1, 0.21, 1]} />
+        <LabelSprite text="∠A'BC' ≅ ∠ABC (Opposite)" position={[0, 0.06, 0.13]} bgColor="#0f172a" scale={[1.65, 0.21, 1]} />
       </group>
     </>
   );
