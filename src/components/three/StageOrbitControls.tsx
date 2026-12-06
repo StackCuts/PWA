@@ -1,12 +1,17 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef } from "react";
+import { useThree } from "@react-three/fiber";
 import { OrbitControls, type OrbitControlsProps } from "@react-three/drei";
+import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+
+export type StageInteractionMode = "rotate" | "pan";
 
 export interface StageOrbitControlsProps
   extends Omit<OrbitControlsProps, "target"> {
   target?: [number, number, number];
+  interactionMode?: StageInteractionMode;
 }
 
 export const StageOrbitControls = React.forwardRef<
@@ -18,17 +23,19 @@ export const StageOrbitControls = React.forwardRef<
     minDistance,
     maxDistance,
     zoomSpeed = 1.15,
-    panSpeed = 0.85,
+    panSpeed = 1.05,
     enablePan: _ignoredLegacyPan,
     zoomToCursor = true,
     screenSpacePanning = true,
     makeDefault = true,
+    interactionMode = "rotate",
     ...rest
   },
   forwardedRef
 ) {
   void _ignoredLegacyPan;
   const localRef = useRef<OrbitControlsImpl | null>(null);
+  const { camera, scene, gl, invalidate } = useThree();
 
   const setRefs = useCallback(
     (node: OrbitControlsImpl | null) => {
@@ -44,6 +51,11 @@ export const StageOrbitControls = React.forwardRef<
     [forwardedRef]
   );
 
+  const effectiveMinDistance =
+    minDistance !== undefined ? Math.min(minDistance, 0.55) : 0.45;
+  const effectiveMaxDistance =
+    maxDistance !== undefined ? Math.max(maxDistance, 8.5) : 8.5;
+
   const hasTarget = target !== undefined;
   const tx = target?.[0] ?? 0;
   const ty = target?.[1] ?? 0;
@@ -56,10 +68,131 @@ export const StageOrbitControls = React.forwardRef<
     localRef.current.saveState();
   }, [hasTarget, tx, ty, tz]);
 
-  const effectiveMinDistance =
-    minDistance !== undefined ? Math.min(minDistance, 0.55) : 0.45;
-  const effectiveMaxDistance =
-    maxDistance !== undefined ? Math.max(maxDistance, 8.5) : 8.5;
+  const mouseButtons = useMemo(
+    () =>
+      interactionMode === "pan"
+        ? {
+            LEFT: THREE.MOUSE.PAN,
+            MIDDLE: THREE.MOUSE.DOLLY,
+            RIGHT: THREE.MOUSE.ROTATE,
+          }
+        : {
+            LEFT: THREE.MOUSE.ROTATE,
+            MIDDLE: THREE.MOUSE.DOLLY,
+            RIGHT: THREE.MOUSE.PAN,
+          },
+    [interactionMode]
+  );
+
+  const touches = useMemo(
+    () =>
+      interactionMode === "pan"
+        ? {
+            ONE: THREE.TOUCH.PAN,
+            TWO: THREE.TOUCH.DOLLY_PAN,
+          }
+        : {
+            ONE: THREE.TOUCH.ROTATE,
+            TWO: THREE.TOUCH.DOLLY_PAN,
+          },
+    [interactionMode]
+  );
+
+  useEffect(() => {
+    const controls = localRef.current;
+    if (!controls) return;
+    controls.mouseButtons = mouseButtons;
+    controls.touches = touches;
+  }, [mouseButtons, touches]);
+
+  // Double-click to center & focus any spot + Shift+Wheel / horizontal swipe to pan freely
+  useEffect(() => {
+    const dom = gl.domElement;
+    if (!dom) return;
+
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    const plane = new THREE.Plane();
+    const camDir = new THREE.Vector3();
+    const rightVec = new THREE.Vector3();
+    const upVec = new THREE.Vector3();
+    const offsetVec = new THREE.Vector3();
+    const focusPt = new THREE.Vector3();
+
+    const onDblClick = (e: MouseEvent) => {
+      const controls = localRef.current;
+      if (!controls) return;
+      const rect = dom.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(scene.children, true);
+      const validHit = hits.find((h) => {
+        const obj = h.object as THREE.Mesh;
+        if (!obj.visible) return false;
+        const mat = obj.material as THREE.Material | undefined;
+        // Skip background floor shader grid
+        if (mat && mat.type === "ShaderMaterial") return false;
+        return true;
+      });
+
+      if (validHit) {
+        focusPt.copy(validHit.point);
+      } else {
+        camera.getWorldDirection(camDir);
+        plane.setFromNormalAndCoplanarPoint(camDir, controls.target);
+        if (!raycaster.ray.intersectPlane(plane, focusPt)) return;
+      }
+
+      offsetVec.copy(camera.position).sub(controls.target);
+      const currDist = offsetVec.length();
+      const nextDist = Math.max(effectiveMinDistance, currDist * 0.72);
+      offsetVec.normalize().multiplyScalar(nextDist);
+
+      controls.target.copy(focusPt);
+      camera.position.copy(focusPt).add(offsetVec);
+      controls.update();
+      invalidate();
+    };
+
+    const onWheelCapture = (e: WheelEvent) => {
+      const controls = localRef.current;
+      if (!controls) return;
+      const isHorizontalSwipe =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 0;
+      if (!e.shiftKey && !isHorizontalSwipe) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      if (camera instanceof THREE.PerspectiveCamera) {
+        const dist = camera.position.distanceTo(controls.target);
+        const factor =
+          (2 * dist * Math.tan((camera.fov * Math.PI) / 360)) /
+          Math.max(1, dom.clientHeight);
+        rightVec.setFromMatrixColumn(camera.matrix, 0);
+        upVec.setFromMatrixColumn(camera.matrix, 1);
+
+        const dx = (e.deltaX || (e.shiftKey ? e.deltaY : 0)) * factor * 0.85;
+        const dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * factor * 0.85;
+
+        controls.target.addScaledVector(rightVec, dx).addScaledVector(upVec, -dy);
+        camera.position.addScaledVector(rightVec, dx).addScaledVector(upVec, -dy);
+        controls.update();
+        invalidate();
+      }
+    };
+
+    dom.addEventListener("dblclick", onDblClick);
+    dom.addEventListener("wheel", onWheelCapture, { capture: true, passive: false });
+    return () => {
+      dom.removeEventListener("dblclick", onDblClick);
+      dom.removeEventListener("wheel", onWheelCapture, { capture: true });
+    };
+  }, [gl, camera, scene, invalidate, effectiveMinDistance]);
 
   return (
     <OrbitControls
@@ -72,6 +205,8 @@ export const StageOrbitControls = React.forwardRef<
       panSpeed={panSpeed}
       minDistance={effectiveMinDistance}
       maxDistance={effectiveMaxDistance}
+      mouseButtons={mouseButtons}
+      touches={touches}
       {...rest}
     />
   );

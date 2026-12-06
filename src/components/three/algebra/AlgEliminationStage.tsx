@@ -3,10 +3,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line, RoundedBox } from "@react-three/drei";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { Hand, Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { StageOrbitControls } from "@/components/three/StageOrbitControls";
+import {
+  StageOrbitControls,
+  type StageInteractionMode,
+} from "@/components/three/StageOrbitControls";
 import type { Alg1M1Mode } from "@/data/chapters/linear-equations";
 import { useLanguage } from "@/lib/i18n";
 
@@ -31,8 +34,8 @@ function LabelSprite({
   const sw = scale[0];
   const sh = scale[1];
   const texture = useMemo(() => {
-    const ch = 76;
-    const cw = Math.max(92, Math.round(ch * (sw / Math.max(0.08, sh))));
+    const ch = 112;
+    const cw = Math.max(128, Math.round(ch * (sw / Math.max(0.08, sh))));
     const canvas = document.createElement("canvas");
     canvas.width = cw;
     canvas.height = ch;
@@ -40,19 +43,22 @@ function LabelSprite({
     if (ctx) {
       ctx.fillStyle = bgColor;
       ctx.beginPath();
-      ctx.roundRect(4, 4, cw - 8, ch - 8, 16);
+      ctx.roundRect(5, 5, cw - 10, ch - 10, 22);
       ctx.fill();
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 4;
       ctx.strokeStyle = borderColor;
       ctx.stroke();
 
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 28px system-ui, -apple-system, sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 44px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(text, cw / 2, ch / 2 + 1, cw - 18);
+      ctx.fillText(text, cw / 2, ch / 2 + 1, cw - 24);
     }
     const tex = new THREE.CanvasTexture(canvas);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
     tex.needsUpdate = true;
     return tex;
   }, [text, bgColor, borderColor, sw, sh]);
@@ -823,27 +829,36 @@ function LinearTestView() {
 function EliminationScene({
   mode,
   scaleK,
+  interactionMode,
   controlsRef,
 }: AlgEliminationStageProps & {
+  interactionMode: StageInteractionMode;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }) {
-  const { camera, invalidate } = useThree();
+  const { size, invalidate } = useThree();
+  const rawAspect = size.width / Math.max(1, size.height);
+  const distScale =
+    rawAspect < 0.92 ? Number((0.96 / Math.max(0.4, rawAspect)).toFixed(2)) : 1;
 
   useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+    const cam = controls.object;
+
     if (mode === "substitution-flow") {
-      camera.position.set(1.95, 2.3, 3.05);
-      controlsRef.current?.target.set(0.1, 0.5, 0.05);
+      cam.position.set(1.8 * distScale, 2.15 * distScale, 2.85 * distScale);
+      controls.target.set(0.1, 0.5, 0.05);
     } else if (mode === "linear-test") {
-      camera.position.set(0, 1.05, 4.75);
-      controlsRef.current?.target.set(0, 0.9, 0);
+      cam.position.set(0, 1.02, 4.45 * distScale);
+      controls.target.set(0, 0.9, 0);
     } else {
-      camera.position.set(0, 1.06, 4.65);
-      controlsRef.current?.target.set(0, 0.88, 0);
+      cam.position.set(0, 1.04, 4.35 * distScale);
+      controls.target.set(0, 0.88, 0);
     }
-    controlsRef.current?.update();
-    controlsRef.current?.saveState();
+    controls.update();
+    controls.saveState();
     invalidate();
-  }, [mode, camera, controlsRef, invalidate]);
+  }, [mode, distScale, controlsRef, invalidate]);
 
   useEffect(() => {
     invalidate();
@@ -862,8 +877,9 @@ function EliminationScene({
       )}
       <StageOrbitControls
         ref={controlsRef}
+        interactionMode={interactionMode}
         minDistance={0.45}
-        maxDistance={8.5}
+        maxDistance={12}
         maxPolarAngle={Math.PI * 0.54}
       />
     </>
@@ -874,65 +890,123 @@ export function AlgEliminationStage(props: AlgEliminationStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [interactionMode, setInteractionMode] =
+    useState<StageInteractionMode>("rotate");
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [expanded]);
 
   return (
-    <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-indigo-200/80 bg-gradient-to-b from-slate-900 via-blue-950/65 to-slate-900 shadow-inner transition-all duration-200 ${
-        expanded ? "h-96" : "h-72"
-      }`}
-    >
-      <Canvas
-        frameloop="demand"
-        dpr={[1, 2]}
-        camera={{ position: [0, 1.06, 3.85], fov: 44 }}
+    <>
+      {expanded && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs"
+          onClick={() => setExpanded(false)}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        className={`overflow-hidden border border-indigo-200/80 bg-gradient-to-b from-slate-900 via-blue-950/65 to-slate-900 shadow-inner transition-all duration-200 ${
+          expanded
+            ? "fixed inset-2 sm:inset-5 z-[60] h-auto rounded-3xl shadow-2xl"
+            : "relative w-full h-[350px] sm:h-[440px] rounded-2xl"
+        }`}
       >
-        <EliminationScene {...props} controlsRef={controlsRef} />
-      </Canvas>
+        <Canvas
+          frameloop="demand"
+          dpr={[1, 2]}
+          camera={{ position: [0, 1.04, 4.35], fov: 44 }}
+        >
+          <EliminationScene
+            {...props}
+            interactionMode={interactionMode}
+            controlsRef={controlsRef}
+          />
+        </Canvas>
 
-      {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-122px)] rounded-xl bg-slate-950/80 px-2.5 py-1 text-[10px] text-white backdrop-blur-sm">
-        <div className="truncate font-bold text-blue-300">
-          {props.mode === "swapped-trick"
-            ? "Ex. 3: Tight 7° Swapped Lines → 90° Orthogonal Cross (-2, 3)"
-            : props.mode === "substitution-flow"
-              ? "Method II: Error Curtain Along y = 2 − 3x Drops to 0 at (1, -1)"
-              : props.mode === "linear-test"
-                ? "Page 1 Exhibits: Linear Straight Line vs Parabola / Hyperbola / Flat"
-                : `Line Pencil + Zero-Pair Seesaw (k = ${props.scaleK}${
-                    props.scaleK === 3 ? " → Vertical x=1!" : ""
-                  })`}
+        {/* Top-Left HUD */}
+        <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-156px)] sm:max-w-[calc(100%-220px)] rounded-xl bg-slate-950/80 px-2.5 py-1 text-[10px] sm:text-[11px] text-white backdrop-blur-sm">
+          <div className="truncate font-bold text-blue-300">
+            {props.mode === "swapped-trick"
+              ? "Ex. 3: Tight 7° Swapped Lines → 90° Orthogonal Cross (-2, 3)"
+              : props.mode === "substitution-flow"
+                ? "Method II: Error Curtain Along y = 2 − 3x Drops to 0 at (1, -1)"
+                : props.mode === "linear-test"
+                  ? "Page 1 Exhibits: Linear Straight Line vs Parabola / Hyperbola / Flat"
+                  : `Line Pencil + Zero-Pair Seesaw (k = ${props.scaleK}${
+                      props.scaleK === 3 ? " → Vertical x=1!" : ""
+                    })`}
+          </div>
+        </div>
+
+        {/* Top-Right Controls: Move/Pan toggle + Fullscreen Expand + Reset */}
+        <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() =>
+              setInteractionMode((m) => (m === "rotate" ? "pan" : "rotate"))
+            }
+            aria-label={
+              interactionMode === "pan"
+                ? "Switch drag to rotate mode"
+                : "Switch drag to move and pan mode"
+            }
+            aria-pressed={interactionMode === "pan"}
+            title={
+              interactionMode === "pan"
+                ? "Move/Pan active (Drag anywhere to scroll)"
+                : "Click to Move/Pan around with drag (or double-click any spot to center)"
+            }
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-xs transition cursor-pointer ${
+              interactionMode === "pan"
+                ? "bg-indigo-600 text-white ring-2 ring-indigo-300"
+                : "bg-white/95 text-slate-800 hover:bg-white"
+            }`}
+          >
+            <Hand className="h-3 w-3" />
+            <span className="hidden sm:inline">
+              {interactionMode === "pan"
+                ? t({ mr: "सरकवा ✓", semi: "Move ✓", en: "Move ✓" })
+                : t({ mr: "सरकवा", semi: "Move", en: "Move" })}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
+            className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
+          >
+            {expanded ? (
+              <Minimize2 className="h-3 w-3" />
+            ) : (
+              <Maximize2 className="h-3 w-3" />
+            )}
+            <span className="hidden sm:inline">
+              {expanded
+                ? t({ mr: "लहान करा", semi: "Exit Full", en: "Exit Full" })
+                : t({ mr: "मोठी स्क्रीन", semi: "Full View", en: "Full View" })}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              controlsRef.current?.reset();
+              setInteractionMode("rotate");
+            }}
+            aria-label="Reset 3D view"
+            className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
+          >
+            <RotateCcw className="h-3 w-3" />
+            {t({ mr: "रीसेट", semi: "Reset", en: "Reset" })}
+          </button>
         </div>
       </div>
-
-      {/* Top-Right Controls */}
-      <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
-          className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
-        >
-          {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.reset()}
-          aria-label="Reset 3D view"
-          className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
-        >
-          <RotateCcw className="h-3 w-3" />
-          {t({ mr: "रीसेट", semi: "Reset", en: "Reset" })}
-        </button>
-      </div>
-
-      {/* Bottom-Center Area-Zoom Gesture Hint */}
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-950/75 px-2.5 py-0.5 text-[9px] font-medium text-slate-200 backdrop-blur-xs">
-        {t({
-          mr: "कोठेही कर्सर ठेवून स्क्रोल करा → तो भाग झूम होईल • ड्रॅग = फिरवा",
-          semi: "Scroll over any part to zoom there • Drag = Orbit • Right-drag = Pan",
-          en: "Hover & scroll any spot to zoom into that area • Drag = Orbit • Right-drag = Pan",
-        })}
-      </div>
-    </div>
+    </>
   );
 }
