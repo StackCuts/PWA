@@ -30,7 +30,7 @@ Chapter 2 explores **degree-2 equations (`ax² + bx + c = 0`), roots as X-axis c
   - **Problems & Quizzes:** p.30–31 Activities, p.31–33 Solved Ex & Activity (`k=3`), **ALL Practice Set 2.1 (`Q1`–`Q6`)** + p.34 Factor Recall + 6 MCQs (incl. `PS 2 Q1(1),(2),(8)`).
   - **Audio:** `public/audio/algebra/ch2-m1-standard-roots.mp3`.
 
-- [ ] **Module 2: Factorisation & Completing the Square (`factorisation-square`, Pages 34–39)**
+- [x] **Module 2: Factorisation & Completing the Square (`factorisation-square`, Pages 34–39)**
   - **Route:** `/books/algebra/quadratic-equations/factorisation-square/`
   - **Concepts (4):** Splitting Middle Term `ac = p × q, p + q = b`, Special Factor Forms (`x² = 3`, `3y² = 15y`, Surds `√2`, `√3`), Completing the Square Geometry `x² + bx + (b/2)²`, General Dividing-by-`a` Step (`5x² − 4x − 3 = 0`).
   - **3D Visualizer (`QuadSquareStage.tsx`):** 3D Completing-the-Square tile assembler showing `(x)²` block + two `x × (b/2)` strips + missing corner square `(b/2)² = 25` locking into place to complete `(x + 5)²`, plus parabola X-intercept factor pairs!

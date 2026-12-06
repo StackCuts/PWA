@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   BookOpen,
   CheckCircle2,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -821,10 +820,11 @@ export default function QuadraticStandardRootsPage() {
               {t({ mr: "प्रकरण मुख्य पान", semi: "Chapter Hub", en: "Chapter Hub" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: M2 Soon", en: "Next: M2 Soon" })}
-          </Button>
+          <Link href="/books/algebra/quadratic-equations/factorisation-square/">
+            <Button className="w-full bg-indigo-700 hover:bg-indigo-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल २ →", semi: "Next: Module 2 →", en: "Next: Module 2 →" })}
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

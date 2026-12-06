@@ -144,7 +144,7 @@ export const ALGEBRA_CH2_MODULES: AlgCh2ModuleMeta[] = [
     },
     pagesRef: "Pages 34–39",
     href: "/books/algebra/quadratic-equations/factorisation-square/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "formula-discriminant",
