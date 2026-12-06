@@ -99,11 +99,13 @@ function RightTriangleDistanceView({
   x2: number;
   y2: number;
 }) {
-  // Fit coordinates up to +-5 smoothly around origin (0, 0.94)
+  // Keep all coordinates inside safe mobile canvas bounds:
+  // world y in [0.36, 1.56] (well clear of Top-Left HUD & Bottom Banner)
   const ox = 0;
-  const oy = 0.94;
-  const maxCoord = Math.max(5, Math.abs(x1), Math.abs(x2), Math.abs(y1), Math.abs(y2));
-  const sc = 1.05 / maxCoord;
+  const oy = 0.96;
+  const maxAbsX = Math.max(5, Math.abs(x1), Math.abs(x2));
+  const maxAbsY = Math.max(4, Math.abs(y1), Math.abs(y2));
+  const sc = Math.min(1.22 / maxAbsX, 0.58 / maxAbsY);
 
   const px1 = ox + x1 * sc;
   const py1 = oy + y1 * sc;
@@ -115,9 +117,16 @@ function RightTriangleDistanceView({
   const dy = py1;
   const dist = Math.hypot(x2 - x1, y2 - y1);
 
-  const sq = 0.09;
+  const sq = 0.085;
   const sx = px1 < px2 ? -1 : 1;
   const sy = py2 > py1 ? 1 : -1;
+  const equalY = Math.abs(py1 - py2) < 0.01;
+  const aPos: [number, number, number] = equalY
+    ? [px1 - 0.24, py1 + 0.15, 0.15]
+    : [px1 - 0.12, py1 + (py1 > py2 ? 0.15 : -0.15), 0.15];
+  const bPos: [number, number, number] = equalY
+    ? [px2 + 0.24, py2 - 0.15, 0.15]
+    : [px2 + 0.12, py2 + (py2 > py1 ? 0.15 : -0.15), 0.15];
 
   return (
     <>
@@ -126,7 +135,7 @@ function RightTriangleDistanceView({
       <Grid position={[0, -0.04, 0]} args={[7, 7]} cellSize={0.5} cellColor="#cbd5e1" sectionColor="#94a3b8" fadeDistance={7} />
 
       <group>
-        <AxesOverlay ox={ox} oy={oy} />
+        <AxesOverlay ox={ox} oy={oy} xSpan={1.55} yDown={0.72} yUp={0.74} />
 
         {/* Horizontal & vertical legs + Hypotenuse */}
         <Line points={[[px1, py1, 0.1], [dx, dy, 0.1]]} color="#38bdf8" lineWidth={2.4} dashed dashSize={0.05} gapSize={0.03} />
@@ -157,13 +166,13 @@ function RightTriangleDistanceView({
 
         <LabelSprite
           text={`A(${x1},${y1})`}
-          position={[px1 - 0.12, py1 + (py1 >= py2 ? 0.18 : -0.18), 0.15]}
+          position={aPos}
           bgColor="#1d4ed8"
           scale={[0.66, 0.19, 1]}
         />
         <LabelSprite
           text={`B(${x2},${y2})`}
-          position={[px2 + 0.12, py2 + (py2 >= py1 ? 0.18 : -0.18), 0.15]}
+          position={bPos}
           bgColor="#047857"
           scale={[0.66, 0.19, 1]}
         />

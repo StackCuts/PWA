@@ -20,7 +20,7 @@
   - **Quiz (6):** Verbatim **`[Official PS 5 Q1(1)]`**, **`[Official PS 5 Q1(2)]`**, **`[Official PS 5 Q1(3)]`** + 3 Practice Set 5.1 checks.
   - **Marathi Audio:** `public/audio/coordinate/m1-distance-formula.mp3`.
 
-- [ ] **Module 2: Section, Midpoint & Centroid Formulas (`section-centroid`, Pages 108–116)** — `/books/geometry/coordinate-geometry/section-centroid/`
+- [x] **Module 2: Section, Midpoint & Centroid Formulas (`section-centroid`, Pages 108–116)** — `/books/geometry/coordinate-geometry/section-centroid/`
   - **Concepts (4):** Section Formula ($m:n$), Midpoint Formula, Centroid Formula ($2:1$ Median), Trisection & External Division (`p.115`).
   - **Interactive 3D Stage (`CoordSectionStage.tsx`):** Dynamic $m:n$ ratio divider, Midpoint, Trisection ($1:2$ & $2:1$), Centroid medians meeting at $G$.
   - **Problems:** `Solved Ex. 1–4` (`pp.110–114`) + **ALL Practice Set 5.2 (`Q1–Q12`)**.

@@ -134,7 +134,7 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "constructions"
                               ? "4 Modules + Game"
                               : ch.id === "coordinate-geometry"
-                                ? "M1 + Game Live"
+                                ? "M1–M2 + Game Live"
                                 : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">

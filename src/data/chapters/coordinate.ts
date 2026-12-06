@@ -20,7 +20,7 @@ export const COORDINATE_STORY_SLIDES: {
   {
     id: "gps-distance-grid",
     badge: {
-      mr: "पान १००–१०७ • अंतराचे सूत्र (Distance)",
+      mr: "पान १००–१०८ • अंतराचे सूत्र (Distance)",
       semi: "Story 1 • GPS Grid & Pythagoras Distance",
       en: "Story 1 • From Number Line to 2D Distance Formula",
     },
@@ -38,7 +38,7 @@ export const COORDINATE_STORY_SLIDES: {
   {
     id: "section-balance-centroid",
     badge: {
-      mr: "पान १०८–११५ • विभाजन, मध्यबिंदू व मध्यगासंपात",
+      mr: "पान १०८–११६ • विभाजन, मध्यबिंदू व मध्यगासंपात",
       semi: "Story 2 • Ratio Divider, Midpoint & Centroid Balance",
       en: "Story 2 • Section Division m:n & Triangle Centroid G",
     },
@@ -78,9 +78,9 @@ export const COORDINATE_MODULES: CoordinateModuleMeta[] = [
     id: "distance-formula",
     number: 1,
     title: {
-      mr: "१. अंतराचे सूत्र व एकरेषीय बिंदू (5.1)",
-      semi: "1. Distance Formula & Set 5.1 (Q1–Q8)",
-      en: "1. Distance Formula, Collinearity & Set 5.1",
+      mr: "अंतराचे सूत्र व एकरेषीय बिंदू (5.1)",
+      semi: "Distance Formula & Set 5.1 (Q1–Q8)",
+      en: "Distance Formula, Collinearity & Set 5.1",
     },
     subtitle: {
       mr: "अंतराचे सूत्र, आरंभबिंदू अंतर, एकरेषीयता व चौकोन प्रकार (Q1–Q8)",
@@ -95,26 +95,26 @@ export const COORDINATE_MODULES: CoordinateModuleMeta[] = [
     id: "section-centroid",
     number: 2,
     title: {
-      mr: "२. विभाजन, मध्यबिंदू व मध्यगासंपात सूत्र (5.2)",
-      semi: "2. Section, Midpoint & Centroid (Set 5.2)",
-      en: "2. Section, Midpoint & Centroid Formulas",
+      mr: "विभाजन, मध्यबिंदू व मध्यगासंपात सूत्र (5.2)",
+      semi: "Section, Midpoint & Centroid (Set 5.2)",
+      en: "Section, Midpoint & Centroid Formulas",
     },
     subtitle: {
-      mr: "m:n विभाजन, त्रिभाजन, बाह्यविभाजन व संपातबिंदू G (Q1–Q12)",
+      mr: "m:n विभाजन, मध्यबिंदू, त्रिभाजन व संपातबिंदू G (Q1–Q12)",
       semi: "Section m:n, Midpoint, Trisection & Centroid + Set 5.2 Q1–Q12",
       en: "Division Ratio m:n, Centroid G & Complete Practice Set 5.2",
     },
     pagesRef: "Pages 108–116",
     href: "/books/geometry/coordinate-geometry/section-centroid/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "slope-of-line",
     number: 3,
     title: {
-      mr: "३. रेषेचा चढ व समांतर रेषा (5.3)",
-      semi: "3. Slope of a Line & Parallel Lines (Set 5.3)",
-      en: "3. Slope of a Line, tan θ & Set 5.3",
+      mr: "रेषेचा चढ व समांतर रेषा (5.3)",
+      semi: "Slope of a Line & Parallel Lines (Set 5.3)",
+      en: "Slope of a Line, tan θ & Set 5.3",
     },
     subtitle: {
       mr: "चढ सूत्र (y₂−y₁)/(x₂−x₁), m = tan θ, अक्ष चढ व सरावसंच 5.3",
@@ -129,9 +129,9 @@ export const COORDINATE_MODULES: CoordinateModuleMeta[] = [
     id: "problem-set-5",
     number: 4,
     title: {
-      mr: "४. संपूर्ण संकीर्ण प्रश्नसंग्रह ५ (Q1–Q22★)",
-      semi: "4. Complete Problem Set 5 (Q1–Q22★)",
-      en: "4. Complete Problem Set 5 (MCQs & Q2–Q22★)",
+      mr: "संपूर्ण संकीर्ण प्रश्नसंग्रह ५ (Q1–Q22★)",
+      semi: "Complete Problem Set 5 (Q1–Q22★)",
+      en: "Complete Problem Set 5 (MCQs & Q2–Q22★)",
     },
     subtitle: {
       mr: "४ बोर्ड MCQs + Y-अक्ष विभाजन, ५ समान भाग व ★ आव्हानात्मक प्रश्न",
@@ -293,7 +293,7 @@ export const COORD_M1_PROBLEMS: CoordM1Problem[] = [
     category: "ps51",
     marks: 3,
     presetMode: "right-triangle",
-    presetCoords: { x1: -2, y1: -3, x2: 3, y2: 2 },
+    presetCoords: { x1: 5, y1: -8, x2: -7, y2: -3 },
     prompt: {
       mr: "सरावसंच 5.1 Q1(4–6): बिंदूंच्या जोड्यांतील अंतर काढा: (4) L(5, -8), M(-7, -3)  (5) T(-3, 6), R(9, -10)  (6) W(-7/2, 4), X(11, 4).",
       semi: "Set 5.1 Q1(4–6): Find distance between: (4) L(5, -8), M(-7, -3)  (5) T(-3, 6), R(9, -10)  (6) W(-7/2, 4), X(11, 4).",

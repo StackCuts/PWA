@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -187,8 +187,8 @@ export default function CoordinateDistanceFormulaPage() {
                 <span>x₁ = {x1}</span>
                 <input
                   type="range"
-                  min={-5}
-                  max={5}
+                  min={-8}
+                  max={8}
                   step={1}
                   value={x1}
                   onChange={(e) => {
@@ -203,8 +203,8 @@ export default function CoordinateDistanceFormulaPage() {
                 <span>y₁ = {y1}</span>
                 <input
                   type="range"
-                  min={-4}
-                  max={4}
+                  min={-8}
+                  max={15}
                   step={1}
                   value={y1}
                   onChange={(e) => {
@@ -219,8 +219,8 @@ export default function CoordinateDistanceFormulaPage() {
                 <span>x₂ = {x2}</span>
                 <input
                   type="range"
-                  min={-5}
-                  max={5}
+                  min={-8}
+                  max={8}
                   step={1}
                   value={x2}
                   onChange={(e) => {
@@ -235,8 +235,8 @@ export default function CoordinateDistanceFormulaPage() {
                 <span>y₂ = {y2}</span>
                 <input
                   type="range"
-                  min={-4}
-                  max={4}
+                  min={-8}
+                  max={15}
                   step={1}
                   value={y2}
                   onChange={(e) => {
@@ -692,10 +692,12 @@ export default function CoordinateDistanceFormulaPage() {
               {t({ mr: "प्रकरण ५ हब", semi: "Ch. 5 Hub", en: "Ch. 5 Hub" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: M2 Soon", en: "Next: M2 Soon" })}
-          </Button>
+          <Link href="/books/geometry/coordinate-geometry/section-centroid/">
+            <Button variant="default" className="w-full bg-indigo-700 hover:bg-indigo-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल २", semi: "Next: Module 2", en: "Next: Module 2" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>
