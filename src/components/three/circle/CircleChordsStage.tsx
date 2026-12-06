@@ -157,7 +157,7 @@ function TangentSecantAngleView({ angleDeg }: { angleDeg: number }) {
         <LabelSprite text={`T (${theta.toFixed(0)}°)`} position={[tx - 0.22, ty + 0.08, 0.13]} bgColor="#047857" scale={[0.64, 0.2, 1]} />
         <LabelSprite
           text={`∠ABC = ∠ATB = ${theta.toFixed(0)}° (arc ${(2 * theta).toFixed(0)}°)`}
-          position={[0, cy - R - 0.36, 0.13]}
+          position={[0, cy - R - 0.42, 0.13]}
           bgColor="#0f172a"
           scale={[1.85, 0.21, 1]}
         />
@@ -168,7 +168,7 @@ function TangentSecantAngleView({ angleDeg }: { angleDeg: number }) {
 
 function InternalChordsView({ aeVal }: { aeVal: number }) {
   // Textbook Fig. 3.67 / Set 3.5 Q2 / PS 3 Q1(7): Chords AB & CD intersect internally at E
-  // Fix EB = 10, CE = 8 => ED = (aeVal * 10) / 8 (symmetric visual proportions)
+  // Fix EB = 6, CE = 4 => ED = (ae * 6) / 4 = 1.5 * ae
   const ae = Math.max(3, Math.min(9, aeVal));
   const eb = 6;
   const ce = 4;
@@ -233,7 +233,7 @@ function InternalChordsView({ aeVal }: { aeVal: number }) {
         <LabelSprite text="D" position={[dx + 0.15, dy + 0.08, 0.13]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="E" position={[ex, ey + 0.17, 0.13]} bgColor="#be123c" scale={[0.28, 0.2, 1]} />
         <LabelSprite
-          text={`AE(${ae.toFixed(0)})×EB(${eb}) = CE(${ce})×ED(${ed.toFixed(1).replace(".0", "")})`}
+          text={`AE(${ae.toFixed(1).replace(/\.0$/, "")})×EB(${eb}) = CE(${ce})×ED(${ed.toFixed(1).replace(/\.0$/, "")})`}
           position={[0, cy - R - 0.22, 0.13]}
           bgColor="#0f172a"
           scale={[1.95, 0.21, 1]}
@@ -312,7 +312,7 @@ function ExternalChordsView({ param }: { param: number }) {
         <LabelSprite text="Q" position={[lower.near[0] + 0.04, lower.near[1] - 0.15, 0.13]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="P" position={[px + 0.16, cy, 0.13]} bgColor="#be123c" scale={[0.28, 0.2, 1]} />
         <LabelSprite
-          text={`PQ(${pq.toFixed(0)})×PR(${pr.toFixed(0)}) = PS(8)×PT(${ptLen.toFixed(1).replace(".0", "")})`}
+          text={`PQ(${pq.toFixed(1).replace(/\.0$/, "")})×PR(${pr.toFixed(1).replace(/\.0$/, "")}) = PS(8)×PT(${ptLen.toFixed(1).replace(/\.0$/, "")})`}
           position={[0, cy - R - 0.22, 0.13]}
           bgColor="#0f172a"
           scale={[2.05, 0.21, 1]}
@@ -408,7 +408,7 @@ function TangentSecantSegView({ param }: { param: number }) {
         <LabelSprite text="B" position={[bx + 0.14, by + 0.08, 0.13]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="T (90°)" position={[tx - 0.04, ty - 0.18, 0.13]} bgColor="#b45309" scale={[0.56, 0.19, 1]} />
         <LabelSprite
-          text={`EA(${eaNum.toFixed(1).replace(".0", "")})×EB(${ebNum.toFixed(1).replace(".0", "")}) = ET² (${etNum.toFixed(1).replace(".0", "")}²)`}
+          text={`EA(${eaNum.toFixed(1).replace(/\.0$/, "")})×EB(${ebNum.toFixed(1).replace(/\.0$/, "")}) ≈ ET² (${etNum.toFixed(1).replace(/\.0$/, "")}²)`}
           position={[0, cy - R - 0.26, 0.13]}
           bgColor="#0f172a"
           scale={[2.05, 0.21, 1]}
@@ -492,9 +492,9 @@ export function CircleChordsStage({ mode, param }: CircleChordsStageProps) {
           {mode === "tangent-secant-angle"
             ? `∠ABC = ½ m(arc ${(2 * deg).toFixed(0)}°) = ${deg.toFixed(0)}° = ∠ATB`
             : mode === "internal-chords"
-              ? `Inside Chords: AE(${seg.toFixed(0)})×6 = 4×ED(${((seg * 6) / 4).toFixed(1).replace(".0", "")})`
+              ? `Inside Chords: AE(${seg.toFixed(1).replace(/\.0$/, "")})×6 = 4×ED(${((seg * 6) / 4).toFixed(1).replace(/\.0$/, "")})`
               : mode === "external-chords"
-                ? `Outside Chords: PQ(${seg.toFixed(0)})×PR(${(seg + 10).toFixed(0)}) = 8×PT`
+                ? `Outside Chords: PQ(${seg.toFixed(1).replace(/\.0$/, "")})×PR(${(seg + 10).toFixed(1).replace(/\.0$/, "")}) = 8×PT(${((seg * (seg + 10)) / 8).toFixed(1).replace(/\.0$/, "")})`
                 : `Tangent-Secant: EA×EB = ET² ≈ ${ptVal.toFixed(1)}²`}
         </div>
       </div>

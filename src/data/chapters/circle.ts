@@ -140,7 +140,7 @@ export const CIRCLE_MODULES: CircleModuleMeta[] = [
     },
     pagesRef: "Pages 83–90",
     href: "/books/geometry/circle/problem-set-3/",
-    isReady: false,
+    isReady: true,
   },
 ];
 

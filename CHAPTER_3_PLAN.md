@@ -36,7 +36,7 @@
   - **Quiz:** 6 Official Board MCQs.
   - **Marathi Audio:** `public/audio/circle/m3-tangent-secant-chords.mp3`.
 
-- [ ] **Module 4: Complete Problem Set 3 (`problem-set-3`, Pages 83–90)** — Route `/books/geometry/circle/problem-set-3/`
+- [x] **Module 4: Complete Problem Set 3 (`problem-set-3`, Pages 83–90)** — Route `/books/geometry/circle/problem-set-3/`
   - **Concepts:** HOTS Proof Patterns (Rhombus/Parallelogram circumscribing circle `Q5`, Touching Circles `MS:SR` `Q6`, Common Tangent Cyclic `Q22★–Q24★`, Orthocentre = Incentre `Q25★`).
   - **Interactive 3D Stage:** `CircleSet3Stage.tsx` (`Q6`, `Q9`, `Q22★–Q24★`, `Q25★`).
   - **Problems:** **ALL 24 Subjective Questions (`Q2–Q25★`)** categorized across clean filters (`Q2–Q12★`, `Q13–Q19`, `Q20–Q25★ HOTS`).

@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -101,7 +101,8 @@ export default function CircleTangentSecantChordsPage() {
   };
 
   const clampedDeg = Math.max(35, Math.min(115, param));
-  const clampedSeg = Math.max(3, Math.min(9, param));
+  const clampedSeg = Number(Math.max(3, Math.min(9, param)).toFixed(1));
+  const fmtSeg = clampedSeg.toFixed(1).replace(/\.0$/, "");
 
   return (
     <AppShell
@@ -164,10 +165,10 @@ export default function CircleTangentSecantChordsPage() {
               {mode === "tangent-secant-angle"
                 ? `∠ABC = ∠ATB = ${clampedDeg.toFixed(0)}° (arc ${(2 * clampedDeg).toFixed(0)}°)`
                 : mode === "internal-chords"
-                  ? `AE=${clampedSeg}, EB=6, CE=4 ⇒ ED=${((clampedSeg * 6) / 4).toFixed(1).replace(".0", "")}`
+                  ? `AE=${fmtSeg}, EB=6, CE=4 ⇒ ED=${((clampedSeg * 6) / 4).toFixed(1).replace(/\.0$/, "")}`
                   : mode === "external-chords"
-                    ? `PQ=${clampedSeg}, PR=${clampedSeg + 10} ⇒ PT=${(((clampedSeg * (clampedSeg + 10)) / 8)).toFixed(1).replace(".0", "")}`
-                    : `EA=${clampedSeg}, EB=${clampedSeg + 10} ⇒ ET≈${Math.sqrt(clampedSeg * (clampedSeg + 10)).toFixed(1)}`}
+                    ? `PQ=${fmtSeg}, PR=${(clampedSeg + 10).toFixed(1).replace(/\.0$/, "")} ⇒ PT=${((clampedSeg * (clampedSeg + 10)) / 8).toFixed(1).replace(/\.0$/, "")}`
+                    : `EA=${fmtSeg}, EB=${(clampedSeg + 10).toFixed(1).replace(/\.0$/, "")} ⇒ ET≈${Math.sqrt(clampedSeg * (clampedSeg + 10)).toFixed(1)}`}
             </span>
             <button
               type="button"
@@ -191,16 +192,16 @@ export default function CircleTangentSecantChordsPage() {
                 {mode === "tangent-secant-angle"
                   ? `∠ABC = ${clampedDeg.toFixed(0)}°`
                   : mode === "internal-chords"
-                    ? `AE = ${clampedSeg}`
+                    ? `AE = ${fmtSeg}`
                     : mode === "external-chords"
-                      ? `PQ = ${clampedSeg}`
-                      : `EA = ${clampedSeg}`}
+                      ? `PQ = ${fmtSeg}`
+                      : `EA = ${fmtSeg}`}
               </span>
               <input
                 type="range"
                 min={mode === "tangent-secant-angle" ? 35 : 3}
                 max={mode === "tangent-secant-angle" ? 115 : 9}
-                step={mode === "tangent-secant-angle" ? 1 : 0.5}
+                step={mode === "tangent-secant-angle" ? 1 : 0.1}
                 value={mode === "tangent-secant-angle" ? clampedDeg : clampedSeg}
                 onChange={(e) => setParam(Number(e.target.value))}
                 aria-label="Circle theorem parameter slider"
@@ -657,10 +658,12 @@ export default function CircleTangentSecantChordsPage() {
               {t({ mr: "मॉड्यूल २", semi: "Module 2", en: "Module 2" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ४", semi: "Next: M4 Soon", en: "Next: M4 Soon" })}
-          </Button>
+          <Link href="/books/geometry/circle/problem-set-3/">
+            <Button className="w-full bg-sky-700 hover:bg-sky-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल ४ →", semi: "Next: Module 4 →", en: "Next: Module 4 →" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

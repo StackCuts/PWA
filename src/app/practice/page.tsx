@@ -76,13 +76,13 @@ export default function PracticePage() {
                     Part II: Geometry • Ch. 3 Circle
                   </span>
                 </div>
-                <Badge variant="success">M1–M3 + Game Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "स्पर्शिका, कंस, चक्रीय चौकोन व जीवा प्रमेय (सरावसंच 3.1–3.5) + 60s गेम.",
-                  semi: "Tangents, Arcs, Cyclic Quad & Chords (Sets 3.1–3.5) + 60s Game.",
-                  en: "Chapter 3 M1–M3: Tangents, Cyclic Quad & Chords (Sets 3.1–3.5) + Game.",
+                  mr: "स्पर्शिका, चक्रीय चौकोन, जीवा व संपूर्ण संकीर्ण ३ (3.1–3.5, Q1–Q25★) + 60s गेम.",
+                  semi: "Complete Ch. 3: Sets 3.1–3.5 & Problem Set 3 (Q1–Q25★) + 60s Game.",
+                  en: "Complete Chapter 3: Sets 3.1–3.5 & Problem Set 3 (Q1–Q25★) + Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -111,6 +111,15 @@ export default function PracticePage() {
                       mr: "जीवा व स्पर्श-छेद (3.5)",
                       semi: "Set 3.5 & Chords (M3)",
                       en: "Set 3.5 & Chords (M3)",
+                    })}
+                  </Button>
+                </Link>
+                <Link href="/books/geometry/circle/problem-set-3/">
+                  <Button size="sm" variant="outline">
+                    {t({
+                      mr: "संकीर्ण 3 (Q1–Q25★)",
+                      semi: "Problem Set 3 (M4)",
+                      en: "Problem Set 3 (M4)",
                     })}
                   </Button>
                 </Link>

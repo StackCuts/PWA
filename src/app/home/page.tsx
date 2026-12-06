@@ -477,14 +477,14 @@ export default function HomePage() {
                         ? `Best: ${ch3Best} pts`
                         : ch3Sum.completedCount > 0
                           ? `${ch3Sum.completedCount}/4 Done (${ch3Sum.percent}%)`
-                          : "M1–M3 + Game Live"}
+                          : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "स्पर्शिका, कंस, चक्रीय चौकोन व जीवा प्रमेय (3.1–3.5)",
-                      semi: "Tangents, Cyclic Quad & Chords Theorems (Sets 3.1–3.5)",
-                      en: "Tangents, Inscribed ∠s, Cyclic & Chords (Sets 3.1–3.5)",
+                      mr: "स्पर्शिका, चक्रीय चौकोन, जीवा व संपूर्ण संकीर्ण ३ (3.1–3.5)",
+                      semi: "3D Tangents, Cyclic Quad, Chords & Complete PS 3",
+                      en: "Tangents, Cyclic Quad, Chords & Complete Problem Set 3",
                     })}
                   </p>
                 </div>
