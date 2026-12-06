@@ -145,11 +145,10 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "circle" ||
                             ch.id === "constructions" ||
                             ch.id === "coordinate-geometry" ||
-                            ch.id === "linear-equations"
+                            ch.id === "linear-equations" ||
+                            ch.id === "quadratic-equations"
                               ? "4 Modules + Game"
-                              : ch.id === "quadratic-equations"
-                                ? "M1–3 + Game"
-                                : "3D Demo Live"}
+                              : "3D Demo Live"}
                           </Badge>
                           <span className="text-[10px] text-slate-400">
                             {ch.topicsCount} Topics • {ch.sizeMb}

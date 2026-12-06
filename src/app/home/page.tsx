@@ -43,6 +43,7 @@ export default function HomePage() {
     chapterGameStats,
   } = useProgress();
   const alg1Sum = getChapterSummary("linear-equations");
+  const alg2Sum = getChapterSummary("quadratic-equations");
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
@@ -51,6 +52,7 @@ export default function HomePage() {
   const ch6Sum = getChapterSummary("trigonometry");
   const ch7Sum = getChapterSummary("mensuration");
   const alg1Best = chapterGameStats["linear-equations"]?.bestScore ?? 0;
+  const alg2Best = chapterGameStats["quadratic-equations"]?.bestScore ?? 0;
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
@@ -496,6 +498,47 @@ export default function HomePage() {
                 </div>
               </div>
               <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 1 Linear Equations">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* ALGEBRA CHAPTER 2 HIGHLIGHT CARD */}
+        <Link href="/books/algebra/quadratic-equations/" className="block">
+          <Card className="border-2 border-indigo-600/45 bg-gradient-to-br from-indigo-50 via-white to-blue-50/80 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-700 text-white font-extrabold text-sm">
+                  A•02
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "बीजगणित २: वर्गसमीकरणे (नवीन!)",
+                        semi: "Algebra Ch. 2: Quadratic Equations (NEW!)",
+                        en: "Algebra Ch. 2: Quadratic Equations (NEW!)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {alg2Best > 0
+                        ? `Best: ${alg2Best} pts`
+                        : alg2Sum.completedCount > 0
+                          ? `${alg2Sum.completedCount}/4 Done (${alg2Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "सामान्यरूप (2.1), अवयव-पूर्ण वर्ग (2.2–2.3), सूत्र Δ (2.4–2.5), संकीर्ण २",
+                      semi: "3D Parabola, Square Tiles, Formula Δ (2.1–2.6) & Problem Set 2",
+                      en: "4 Modules (Sets 2.1–2.6 & PS 2) + 60s Challenge Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 2 Quadratic Equations">
                 <Play className="h-4 w-4 fill-current" />
               </Button>
             </CardContent>

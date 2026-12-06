@@ -24,6 +24,7 @@ export default function PracticePage() {
   const constGame = chapterGameStats.constructions;
   const coordGame = chapterGameStats.coordinate;
   const alg1Game = chapterGameStats["linear-equations"];
+  const alg2Game = chapterGameStats["quadratic-equations"];
 
   return (
     <AppShell title="Practice">
@@ -70,6 +71,7 @@ export default function PracticePage() {
         </div>
 
         {(filter === "all" || filter === "algebra") && (
+          <>
           <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-xs">
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -124,6 +126,62 @@ export default function PracticePage() {
               </div>
             </CardContent>
           </Card>
+
+          <Card className="border-indigo-200 bg-gradient-to-br from-indigo-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-indigo-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 2 Quadratic Equations
+                  </span>
+                </div>
+                <Badge variant="success">4 Modules + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "सामान्यरूप (2.1), अवयव-पूर्ण वर्ग (2.2–2.3), सूत्र Δ (2.4–2.5), उपयोजन व संकीर्ण २ + 60s गेम.",
+                  semi: "Standard Form (2.1), Factor & Square (2.2–2.3), Formula Δ (2.4–2.5), Apps & PS 2 (2.6) + 60s Game.",
+                  en: "Algebra Ch. 2: Sets 2.1–2.6, Problem Set 2 (Q1–Q15★) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/quadratic-equations/standard-roots/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({ mr: "सराव 2.1 (M1)", semi: "Set 2.1 (M1)", en: "Set 2.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/quadratic-equations/factorisation-square/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "2.2–2.3 (M2)", semi: "2.2–2.3 (M2)", en: "2.2–2.3 (M2)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/quadratic-equations/formula-discriminant/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "सूत्र Δ (M3)", semi: "Formula Δ (M3)", en: "Formula Δ (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/quadratic-equations/applications-ps2/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "2.6 व PS2 (M4)", semi: "2.6 & PS2 (M4)", en: "2.6 & PS2 (M4)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/quadratic-equations/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-indigo-700" />
+                    {alg2Game?.bestScore
+                      ? `Game (${alg2Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+          </>
         )}
 
         {(filter === "all" || filter === "geometry") && (

@@ -44,7 +44,7 @@ Chapter 2 explores **degree-2 equations (`ax² + bx + c = 0`), roots as X-axis c
   - **Problems & Quizzes:** p.40–46 Solved Ex & Activities, **ALL Practice Set 2.4 (`Q1`–`Q3`)**, **ALL Practice Set 2.5 (`Q1`–`Q7★`)** + 6 MCQs (incl. `PS 2 Q1(3),(4),(5),(6),(7)`).
   - **Audio:** `public/audio/algebra/ch2-m3-formula-vieta.mp3`.
 
-- [ ] **Module 4: Quadratic Word Applications & Problem Set 2 (`applications-ps2`, Pages 50–54)**
+- [x] **Module 4: Quadratic Word Applications & Problem Set 2 (`applications-ps2`, Pages 50–54)**
   - **Route:** `/books/algebra/quadratic-equations/applications-ps2/`
   - **UI & Mobile Rule (CRITICAL):** Always-open contextual range sliders directly below the 4 3D mode pills (matching M1–M3); use 1-equation-per-row `\begin{gathered}` KaTeX wrapping + `text-xs sm:text-sm` for zero mobile internal overflow.
   - **Concepts (4):** Geometry & Pythagoras Models (`Kandachal x, x+7, x+8` & Trapezium p.52), Relative Speed / Train Time Reduction (`360/x − 360/(x+5) = 48/60`), Shared Work & Rate (`1/x + 1/(x+6) = 1/4` & Dual Taps `PS 2 Q15★`), Rejecting Negative Roots & `PS 2` Star Mastery.

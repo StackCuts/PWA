@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   BookOpen,
   CheckCircle2,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -869,10 +868,11 @@ export default function QuadraticFormulaDiscriminantPage() {
               {t({ mr: "← मॉड्यूल २", semi: "← Module 2", en: "← Module 2" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ४", semi: "Next: M4 Soon", en: "Next: M4 Soon" })}
-          </Button>
+          <Link href="/books/algebra/quadratic-equations/applications-ps2/">
+            <Button className="w-full bg-indigo-700 hover:bg-indigo-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल ४ →", semi: "Next: Module 4 →", en: "Next: Module 4 →" })}
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

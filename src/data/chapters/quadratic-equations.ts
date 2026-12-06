@@ -178,7 +178,7 @@ export const ALGEBRA_CH2_MODULES: AlgCh2ModuleMeta[] = [
     },
     pagesRef: "Pages 50–54",
     href: "/books/algebra/quadratic-equations/applications-ps2/",
-    isReady: false,
+    isReady: true,
   },
 ];
 
