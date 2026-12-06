@@ -26,7 +26,7 @@
   - **Problems:** `Solved Ex. 1–4` (`pp.110–114`) + **ALL Practice Set 5.2 (`Q1–Q12`)**.
   - **Audio:** `public/audio/coordinate/m2-section-centroid.mp3`.
 
-- [ ] **Module 3: Slope of a Line & Parallel Lines (`slope-of-line`, Pages 116–122)** — `/books/geometry/coordinate-geometry/slope-of-line/`
+- [x] **Module 3: Slope of a Line & Parallel Lines (`slope-of-line`, Pages 116–122)** — `/books/geometry/coordinate-geometry/slope-of-line/`
   - **Concepts (4):** Coordinate Slope $m = \frac{y_2-y_1}{x_2-x_1}$, Trigonometry $m = \tan\theta$ (Acute/Obtuse), Axes Slopes ($0$ vs Undefined), Parallel Lines & Collinearity (`Ex. 1–4`).
   - **Interactive 3D Stage (`CoordSlopeStage.tsx`):** Interactive $\theta$ angle & slope visualizer, Rise/Run triangle (`Fig. 5.23`), Parallel lines `l ∥ t`, Parallelogram `Ex. 4`.
   - **Problems:** `Activities I–II`, `Parallel Activity`, `Solved Ex. 1–4` (`pp.117–121`) + **ALL Practice Set 5.3 (`Q1–Q8`)**.

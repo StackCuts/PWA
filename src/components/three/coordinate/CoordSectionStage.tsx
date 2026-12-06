@@ -119,17 +119,19 @@ function MidpointDiameterView() {
   const pt = (x: number, y: number): [number, number, number] => [ox + x * sc, oy + y * sc, 0.11];
   const a = pt(2, -3);
   const b = pt(-6, 3);
-  const p = pt(-2, 0);
+  const px = ox - 2 * sc;
+  const py = oy;
+  const p: [number, number, number] = [px, py, 0.11];
   const R = 5 * sc;
 
   const rim = useMemo(() => {
     const pts: [number, number, number][] = [];
     for (let i = 0; i <= 64; i++) {
       const th = (i / 64) * Math.PI * 2;
-      pts.push([p[0] + R * Math.cos(th), p[1] + R * Math.sin(th), 0.08]);
+      pts.push([px + R * Math.cos(th), py + R * Math.sin(th), 0.08]);
     }
     return pts;
-  }, [p, R]);
+  }, [px, py, R]);
 
   return (
     <>
@@ -201,8 +203,8 @@ function TrisectionView() {
 
 function CentroidView() {
   // Textbook Fig. 5.16: △ABC with 3 medians meeting at G(x,y) 2:1!
-  const a: [number, number, number] = [0.08, 1.56, 0.1];
-  const b: [number, number, number] = [-1.18, 0.44, 0.1];
+  const a: [number, number, number] = [0.08, 1.46, 0.1];
+  const b: [number, number, number] = [-1.18, 0.46, 0.1];
   const c: [number, number, number] = [1.18, 0.56, 0.1];
   const d: [number, number, number] = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2, 0.1];
   const e: [number, number, number] = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, 0.1];

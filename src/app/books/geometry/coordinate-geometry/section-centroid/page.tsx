@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Eye,
   HelpCircle,
   ListChecks,
@@ -160,7 +160,13 @@ export default function CoordinateSectionCentroidPage() {
 
           <div className="flex items-center justify-between gap-2 pt-0.5">
             <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-800 truncate">
-              {`m:n = ${ratioM}:${ratioN} ⇒ P(${px}, ${py})`}
+              {mode === "midpoint"
+                ? "Midpoint: P(-2,0) = mid(A(2,-3), B(-6,3))"
+                : mode === "trisection"
+                  ? "Trisection (1:2 & 2:1) • Ex.4: (-1,0), (-4,2)"
+                  : mode === "centroid"
+                    ? "Centroid G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)"
+                    : `A(-1,7), B(4,-3) • ${ratioM}:${ratioN} ⇒ P(${px}, ${py})`}
             </span>
             <button
               type="button"
@@ -656,10 +662,12 @@ export default function CoordinateSectionCentroidPage() {
               {t({ mr: "मॉड्यूल १", semi: "Module 1", en: "Module 1" })}
             </Button>
           </Link>
-          <Button variant="outline" disabled className="w-full text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            {t({ mr: "पुढे: मॉड्यूल ३", semi: "Next: M3 Soon", en: "Next: M3 Soon" })}
-          </Button>
+          <Link href="/books/geometry/coordinate-geometry/slope-of-line/">
+            <Button variant="default" className="w-full bg-indigo-700 hover:bg-indigo-800 text-xs">
+              {t({ mr: "पुढे: मॉड्यूल ३", semi: "Next: Module 3", en: "Next: Module 3" })}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </AppShell>

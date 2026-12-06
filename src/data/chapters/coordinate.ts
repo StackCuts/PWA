@@ -123,7 +123,7 @@ export const COORDINATE_MODULES: CoordinateModuleMeta[] = [
     },
     pagesRef: "Pages 116–122",
     href: "/books/geometry/coordinate-geometry/slope-of-line/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "problem-set-5",
