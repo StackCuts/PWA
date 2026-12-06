@@ -4,9 +4,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { RotateCcw, Scissors } from "lucide-react";
+import { Scissors } from "lucide-react";
 import type { SegmentMode } from "@/data/chapters/mensuration-segments";
 import { useLanguage } from "@/lib/i18n";
 
@@ -346,7 +347,50 @@ export function MensurationSegmentStage({
   const sixSegments = 6 * minorSegArea;
 
   return (
-    <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 shadow-inner">
+    <StageViewportShell
+      controlsRef={controlsRef}
+      className="border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900"
+      hudTopLeft={
+        <div className="flex flex-col gap-0.5 rounded-xl bg-slate-950/75 px-2.5 py-1 text-[10px] text-white backdrop-blur-sm">
+          <div className="font-bold text-orange-300 truncate">
+            {mode === "hexagon"
+              ? t({
+                  mr: `षट्कोन बाजू = ${radius} सेमी • 6 बाहेरील भाग`,
+                  semi: `Hexagon (r = ${radius} cm) • Circle − Hexagon`,
+                  en: `Inscribed Hexagon (side = r = ${radius})`,
+                })
+              : `Sector = ${sectorArea.toFixed(1)} • Δ = ${triArea.toFixed(1)} cm²`}
+          </div>
+          <div className="font-semibold text-teal-200 tabular-nums truncate">
+            {mode === "hexagon"
+              ? `Circle = ${circleArea.toFixed(1)} • 6 Segs ≈ ${sixSegments.toFixed(1)} cm²`
+              : mode === "major"
+                ? `Major Seg = ${majorSegArea.toFixed(1)} • Minor = ${minorSegArea.toFixed(1)} cm²`
+                : `Minor Seg = Sector − Δ ≈ ${minorSegArea.toFixed(2)} cm²`}
+          </div>
+        </div>
+      }
+      extraTopRight={
+        <button
+          type="button"
+          onClick={() => setSeparateTriangle((v) => !v)}
+          className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-xs cursor-pointer transition ${
+            separateTriangle
+              ? "bg-orange-600 text-white hover:bg-orange-500"
+              : "bg-slate-800/90 text-slate-200 hover:bg-slate-700"
+          }`}
+        >
+          <Scissors className="h-3 w-3" />
+          <span className="hidden sm:inline">
+            {mode === "hexagon"
+              ? t({ mr: "षट्कोन वेगळा", semi: "Lift Hex", en: "Lift Hex" })
+              : separateTriangle
+                ? t({ mr: "△ वजा करा", semi: "− Δ Lift", en: "− Δ Lift" })
+                : t({ mr: "जोडून पहा", semi: "Join Δ", en: "Join Δ" })}
+          </span>
+        </button>
+      }
+    >
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
@@ -360,55 +404,6 @@ export function MensurationSegmentStage({
           controlsRef={controlsRef}
         />
       </Canvas>
-
-      {/* Top-Left Live Measurements HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col gap-1 rounded-xl bg-slate-950/75 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
-        <div className="font-bold text-orange-300">
-          {mode === "hexagon"
-            ? t({
-                mr: `षट्कोन बाजू = ${radius} सेमी • 6 बाहेरील भाग`,
-                semi: `Hexagon (r = ${radius} cm) • Circle − Hexagon`,
-                en: `Inscribed Hexagon (side = r = ${radius})`,
-              })
-            : `Sector = ${sectorArea.toFixed(1)} • Δ = ${triArea.toFixed(1)} cm²`}
-        </div>
-        <div className="font-semibold text-teal-200 tabular-nums">
-          {mode === "hexagon"
-            ? `Circle = ${circleArea.toFixed(1)} • 6 Segs ≈ ${sixSegments.toFixed(1)} cm²`
-            : mode === "major"
-              ? `Major Seg = ${majorSegArea.toFixed(1)} • Minor = ${minorSegArea.toFixed(1)} cm²`
-              : `Minor Seg = Sector − Δ ≈ ${minorSegArea.toFixed(2)} cm²`}
-        </div>
-      </div>
-
-      {/* Top-Right Subtract Δ Toggle + Reset View */}
-      <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setSeparateTriangle((v) => !v)}
-          className={`flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold shadow cursor-pointer transition ${
-            separateTriangle
-              ? "bg-orange-600 text-white hover:bg-orange-500"
-              : "bg-slate-800/90 text-slate-200 hover:bg-slate-700"
-          }`}
-        >
-          <Scissors className="h-3 w-3" />
-          {mode === "hexagon"
-            ? t({ mr: "षट्कोन वेगळा", semi: "Lift Hex", en: "Lift Hex" })
-            : separateTriangle
-              ? t({ mr: "△ वजा करा", semi: "− Δ Lift", en: "− Δ Lift" })
-              : t({ mr: "जोडून पहा", semi: "Join Δ", en: "Join Δ" })}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.reset()}
-          aria-label="Reset 3D camera"
-          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </button>
-      </div>
-    </div>
+    </StageViewportShell>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import type { SimilarityBptMode } from "@/data/chapters/similarity-bpt";
 import { useLanguage } from "@/lib/i18n";
 
@@ -314,15 +314,41 @@ export function SimilarityBptStage({
 }: SimilarityBptStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [expanded, setExpanded] = useState(false);
   const f = splitPct / 100;
   const ratio = (f / (1 - f)).toFixed(2);
 
   return (
-    <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 shadow-inner transition-all ${
-        expanded ? "h-80" : "h-64"
-      }`}
+    <StageViewportShell
+      controlsRef={controlsRef}
+      className="border-slate-200 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900"
+      hudTopLeft={
+        <div className="flex flex-col gap-0.5 rounded-xl bg-slate-950/75 px-2.5 py-1 text-[10px] text-white backdrop-blur-sm">
+          <div className="font-bold text-emerald-300 truncate">
+            {mode === "bpt"
+              ? t({
+                  mr: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
+                  semi: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
+                  en: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
+                })
+              : mode === "bisector"
+                ? t({
+                    mr: "कोनदुभाजक: CA/CB = AE/EB",
+                    semi: "Angle Bisector: CA/CB = AE/EB",
+                    en: "Angle Bisector: CA/CB = AE/EB",
+                  })
+                : t({
+                    mr: "३ समांतर रेषा: AB/BC = PQ/QR",
+                    semi: "3 Parallels: AB/BC = PQ/QR",
+                    en: "3 Parallels: AB/BC = PQ/QR",
+                  })}
+          </div>
+          <div className="font-semibold text-amber-200 tabular-nums truncate">
+            {mode === "bisector"
+              ? "Split Point E adjusts to keep both ratios identical"
+              : `Both Intercept Ratios Locked Equal = ${ratio}`}
+          </div>
+        </div>
+      }
     >
       <Canvas
         frameloop="demand"
@@ -331,58 +357,6 @@ export function SimilarityBptStage({
       >
         <BptScene mode={mode} splitPct={splitPct} controlsRef={controlsRef} />
       </Canvas>
-
-      {/* Top-Left Live HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-128px)] flex flex-col gap-1 rounded-xl bg-slate-950/75 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
-        <div className="font-bold text-emerald-300">
-          {mode === "bpt"
-            ? t({
-                mr: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
-                semi: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
-                en: "BPT: PQ || BC ⇒ AP/PB = AQ/QC",
-              })
-            : mode === "bisector"
-              ? t({
-                  mr: "कोनदुभाजक: CA/CB = AE/EB",
-                  semi: "Angle Bisector: CA/CB = AE/EB",
-                  en: "Angle Bisector: CA/CB = AE/EB",
-                })
-              : t({
-                  mr: "३ समांतर रेषा: AB/BC = PQ/QR",
-                  semi: "3 Parallels: AB/BC = PQ/QR",
-                  en: "3 Parallels: AB/BC = PQ/QR",
-                })}
-        </div>
-        <div className="font-semibold text-amber-200 tabular-nums">
-          {mode === "bisector"
-            ? `Split Point E adjusts to keep both ratios identical`
-            : `Both Intercept Ratios Locked Equal = ${ratio}`}
-        </div>
-      </div>
-
-      {/* Top-Right Expand & Reset Camera */}
-      <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
-          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
-        >
-          {expanded ? (
-            <Minimize2 className="h-3.5 w-3.5" />
-          ) : (
-            <Maximize2 className="h-3.5 w-3.5" />
-          )}
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.reset()}
-          aria-label="Reset 3D camera"
-          className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800/90 text-slate-200 hover:bg-slate-700 cursor-pointer"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </button>
-      </div>
-    </div>
+    </StageViewportShell>
   );
 }

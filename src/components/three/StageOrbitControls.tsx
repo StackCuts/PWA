@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useThree } from "@react-three/fiber";
 import { OrbitControls, type OrbitControlsProps } from "@react-three/drei";
 import * as THREE from "three";
@@ -12,6 +18,7 @@ export interface StageOrbitControlsProps
   extends Omit<OrbitControlsProps, "target"> {
   target?: [number, number, number];
   interactionMode?: StageInteractionMode;
+  autoPortraitFit?: boolean;
 }
 
 export const StageOrbitControls = React.forwardRef<
@@ -28,14 +35,19 @@ export const StageOrbitControls = React.forwardRef<
     zoomToCursor = true,
     screenSpacePanning = true,
     makeDefault = true,
-    interactionMode = "rotate",
+    interactionMode,
+    autoPortraitFit = true,
     ...rest
   },
   forwardedRef
 ) {
   void _ignoredLegacyPan;
   const localRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera, scene, gl, invalidate } = useThree();
+  const { camera, scene, gl, size, invalidate } = useThree();
+  const [domMode, setDomMode] = useState<StageInteractionMode>("rotate");
+  const lastDistFactorRef = useRef(1);
+
+  const activeMode: StageInteractionMode = interactionMode ?? domMode;
 
   const setRefs = useCallback(
     (node: OrbitControlsImpl | null) => {
@@ -51,10 +63,28 @@ export const StageOrbitControls = React.forwardRef<
     [forwardedRef]
   );
 
+  // Sync with ancestor [data-stage-mode] set by StageViewportShell (bridges across R3F reconciler)
+  useEffect(() => {
+    const dom = gl.domElement;
+    const host = dom?.closest("[data-stage-mode]") as HTMLElement | null;
+    if (!host) return;
+    const read = () => {
+      const m = host.getAttribute("data-stage-mode");
+      setDomMode(m === "pan" ? "pan" : "rotate");
+    };
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(host, {
+      attributes: true,
+      attributeFilter: ["data-stage-mode"],
+    });
+    return () => obs.disconnect();
+  }, [gl]);
+
   const effectiveMinDistance =
     minDistance !== undefined ? Math.min(minDistance, 0.55) : 0.45;
   const effectiveMaxDistance =
-    maxDistance !== undefined ? Math.max(maxDistance, 8.5) : 8.5;
+    maxDistance !== undefined ? Math.max(maxDistance, 12) : 12;
 
   const hasTarget = target !== undefined;
   const tx = target?.[0] ?? 0;
@@ -68,9 +98,31 @@ export const StageOrbitControls = React.forwardRef<
     localRef.current.saveState();
   }, [hasTarget, tx, ty, tz]);
 
+  // Adjust camera radius smoothly when toggling portrait Full View on mobile (< 0.92 aspect)
+  const rawAspect = size.width / Math.max(1, size.height);
+  const portraitDistFactor = autoPortraitFit
+    ? rawAspect < 0.92
+      ? Number((0.96 / Math.max(0.4, rawAspect)).toFixed(2))
+      : 1
+    : 1;
+
+  useEffect(() => {
+    const controls = localRef.current;
+    if (!controls) return;
+    const prev = lastDistFactorRef.current;
+    if (prev === portraitDistFactor) return;
+    const ratio = portraitDistFactor / prev;
+    const cam = controls.object;
+    const offset = cam.position.clone().sub(controls.target).multiplyScalar(ratio);
+    cam.position.copy(controls.target).add(offset);
+    lastDistFactorRef.current = portraitDistFactor;
+    controls.update();
+    invalidate();
+  }, [portraitDistFactor, invalidate]);
+
   const mouseButtons = useMemo(
     () =>
-      interactionMode === "pan"
+      activeMode === "pan"
         ? {
             LEFT: THREE.MOUSE.PAN,
             MIDDLE: THREE.MOUSE.DOLLY,
@@ -81,12 +133,12 @@ export const StageOrbitControls = React.forwardRef<
             MIDDLE: THREE.MOUSE.DOLLY,
             RIGHT: THREE.MOUSE.PAN,
           },
-    [interactionMode]
+    [activeMode]
   );
 
   const touches = useMemo(
     () =>
-      interactionMode === "pan"
+      activeMode === "pan"
         ? {
             ONE: THREE.TOUCH.PAN,
             TWO: THREE.TOUCH.DOLLY_PAN,
@@ -95,7 +147,7 @@ export const StageOrbitControls = React.forwardRef<
             ONE: THREE.TOUCH.ROTATE,
             TWO: THREE.TOUCH.DOLLY_PAN,
           },
-    [interactionMode]
+    [activeMode]
   );
 
   useEffect(() => {
@@ -105,7 +157,7 @@ export const StageOrbitControls = React.forwardRef<
     controls.touches = touches;
   }, [mouseButtons, touches]);
 
-  // Double-click to center & focus any spot + Shift+Wheel / horizontal swipe to pan freely
+  // Double-click center+focus AND trackpad/wheel horizontal + vertical panning
   useEffect(() => {
     const dom = gl.domElement;
     if (!dom) return;
@@ -134,7 +186,6 @@ export const StageOrbitControls = React.forwardRef<
         const obj = h.object as THREE.Mesh;
         if (!obj.visible) return false;
         const mat = obj.material as THREE.Material | undefined;
-        // Skip background floor shader grid
         if (mat && mat.type === "ShaderMaterial") return false;
         return true;
       });
@@ -161,9 +212,26 @@ export const StageOrbitControls = React.forwardRef<
     const onWheelCapture = (e: WheelEvent) => {
       const controls = localRef.current;
       if (!controls) return;
+
+      // Trackpad pinch-to-zoom arrives with ctrlKey=true -> let OrbitControls zoom at cursor
+      const isPinchZoom = e.ctrlKey || e.metaKey;
       const isHorizontalSwipe =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 0;
-      if (!e.shiftKey && !isHorizontalSwipe) return;
+      const hostMode =
+        interactionMode ??
+        (dom.closest("[data-stage-mode]")?.getAttribute("data-stage-mode") ===
+        "pan"
+          ? "pan"
+          : "rotate");
+
+      // In Move/Pan mode: non-pinch 2-finger vertical AND horizontal scroll BOTH pan!
+      // In Rotate mode: Shift+Wheel or horizontal swipe pans; vertical wheel zooms at cursor.
+      const shouldPan =
+        (hostMode === "pan" && !isPinchZoom) ||
+        e.shiftKey ||
+        isHorizontalSwipe;
+
+      if (!shouldPan) return;
 
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -176,23 +244,30 @@ export const StageOrbitControls = React.forwardRef<
         rightVec.setFromMatrixColumn(camera.matrix, 0);
         upVec.setFromMatrixColumn(camera.matrix, 1);
 
-        const dx = (e.deltaX || (e.shiftKey ? e.deltaY : 0)) * factor * 0.85;
-        const dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * factor * 0.85;
+        const moveX = e.deltaX * factor * 0.28;
+        const moveY = e.deltaY * factor * 0.28;
 
-        controls.target.addScaledVector(rightVec, dx).addScaledVector(upVec, -dy);
-        camera.position.addScaledVector(rightVec, dx).addScaledVector(upVec, -dy);
+        controls.target
+          .addScaledVector(rightVec, moveX)
+          .addScaledVector(upVec, -moveY);
+        camera.position
+          .addScaledVector(rightVec, moveX)
+          .addScaledVector(upVec, -moveY);
         controls.update();
         invalidate();
       }
     };
 
     dom.addEventListener("dblclick", onDblClick);
-    dom.addEventListener("wheel", onWheelCapture, { capture: true, passive: false });
+    dom.addEventListener("wheel", onWheelCapture, {
+      capture: true,
+      passive: false,
+    });
     return () => {
       dom.removeEventListener("dblclick", onDblClick);
       dom.removeEventListener("wheel", onWheelCapture, { capture: true });
     };
-  }, [gl, camera, scene, invalidate, effectiveMinDistance]);
+  }, [gl, camera, scene, invalidate, effectiveMinDistance, interactionMode]);
 
   return (
     <OrbitControls

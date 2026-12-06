@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { CircleM2Mode } from "@/data/chapters/circle-inscribed";
-import { useLanguage } from "@/lib/i18n";
 
 export interface CircleInscribedStageProps {
   mode: CircleM2Mode;
@@ -417,18 +416,28 @@ export function CircleInscribedStage({
   angle,
   secantVariant = "inside",
 }: CircleInscribedStageProps) {
-  const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [expanded, setExpanded] = useState(false);
 
   const clampedArc = Math.max(40, Math.min(150, angle));
   const clampedCyc = Math.max(55, Math.min(115, angle));
 
   return (
-    <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-sky-200/80 bg-gradient-to-b from-slate-900 via-sky-950 to-slate-900 shadow-inner transition-all duration-200 ${
-        expanded ? "h-80" : "h-64"
-      }`}
+    <StageViewportShell
+      controlsRef={controlsRef}
+      className="border-sky-200/80 bg-gradient-to-b from-slate-900 via-sky-950 to-slate-900"
+      hudTopLeft={
+        <div className="rounded-xl bg-slate-950/80 px-2.5 py-1 text-[10px] font-bold text-sky-300 backdrop-blur-sm truncate">
+          {mode === "inscribed-central"
+            ? `Inscribed ∠A = ½(${clampedArc.toFixed(0)}°) = ${(clampedArc / 2).toFixed(0)}°`
+            : mode === "same-semicircle"
+              ? "Same Arc Angles Congruent • Semicircle = 90°"
+              : mode === "cyclic-quad"
+                ? `Cyclic: ∠A(${clampedCyc.toFixed(0)}°) + ∠C(${(180 - clampedCyc).toFixed(0)}°) = 180°`
+                : secantVariant === "outside"
+                  ? "Outside (−): ½ [m(arc₁) − m(arc₂)]"
+                  : "Inside (+): ½ [m(arc₁) + m(arc₂)]"}
+        </div>
+      }
     >
       <Canvas
         frameloop="demand"
@@ -442,42 +451,6 @@ export function CircleInscribedStage({
           controlsRef={controlsRef}
         />
       </Canvas>
-
-      {/* Top-Left HUD */}
-      <div className="pointer-events-none absolute left-2.5 top-2.5 max-w-[calc(100%-128px)] flex flex-col gap-0.5 rounded-xl bg-slate-950/80 px-2.5 py-1.5 text-[10px] text-white backdrop-blur-sm">
-        <div className="font-bold text-sky-300">
-          {mode === "inscribed-central"
-            ? `Inscribed ∠A = ½(${clampedArc.toFixed(0)}°) = ${(clampedArc / 2).toFixed(0)}°`
-            : mode === "same-semicircle"
-              ? "Same Arc Angles Congruent • Semicircle = 90°"
-              : mode === "cyclic-quad"
-                ? `Cyclic: ∠A(${clampedCyc.toFixed(0)}°) + ∠C(${(180 - clampedCyc).toFixed(0)}°) = 180°`
-                : secantVariant === "outside"
-                  ? "Outside (−): ½ [m(arc₁) − m(arc₂)]"
-                  : "Inside (+): ½ [m(arc₁) + m(arc₂)]"}
-        </div>
-      </div>
-
-      {/* Top-Right Controls */}
-      <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
-          className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
-        >
-          {expanded ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.reset()}
-          aria-label="Reset 3D view"
-          className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-xs hover:bg-white cursor-pointer"
-        >
-          <RotateCcw className="h-3 w-3" />
-          {t({ mr: "रीसेट", semi: "Reset", en: "Reset" })}
-        </button>
-      </div>
-    </div>
+    </StageViewportShell>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { RotateCcw } from "lucide-react";
 import type { AppSceneId } from "@/data/chapters/trigonometry-applications";
 import { useLanguage } from "@/lib/i18n";
 
@@ -358,12 +358,6 @@ export function TrigApplicationsStage({
 }: TrigApplicationsStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [resetting, setResetting] = useState(false);
-
-  const handleReset = () => {
-    controlsRef.current?.reset();
-    setResetting((v) => !v);
-  };
 
   const sceneBadgeText =
     scene === "broken-tree"
@@ -404,49 +398,33 @@ export function TrigApplicationsStage({
           });
 
   return (
-    <div className="relative h-[38dvh] min-h-[250px] max-h-[345px] w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-sky-50 via-blue-50/40 to-slate-100 select-none">
-      {/* Top Overlay */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 p-2.5">
-        <span className="rounded-full border border-blue-200 bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-blue-950 shadow-xs">
+    <StageViewportShell
+      controlsRef={controlsRef}
+      inlineHeightClass="h-[320px] sm:h-[380px]"
+      className="border-slate-200 bg-gradient-to-b from-sky-50 via-blue-50/40 to-slate-100"
+      hudTopLeft={
+        <span className="inline-block max-w-full truncate rounded-full border border-blue-200 bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-blue-950 shadow-xs">
           {sceneBadgeText}
         </span>
-
-        <button
-          type="button"
-          onClick={handleReset}
-          aria-label="Reset 3D view"
-          data-reset={resetting}
-          className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-xs backdrop-blur-sm hover:bg-white cursor-pointer"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          <span>Reset</span>
-        </button>
-      </div>
-
-      {/* Bottom Legend */}
-      <div className="pointer-events-none absolute bottom-2.5 inset-x-2.5 z-10 flex flex-wrap items-center justify-between gap-1.5">
+      }
+      hudBottom={
         <span className="rounded-full bg-slate-900/90 px-2.5 py-1 text-[10px] font-bold text-white shadow-xs">
           {bottomHint}
         </span>
-        <span className="rounded-full bg-slate-900/70 px-2 py-0.5 text-[10px] font-medium text-white">
-          360° Rotate
-        </span>
-      </div>
-
-      <div className="h-full w-full min-w-0 touch-none">
-        <Canvas
-          frameloop="demand"
-          dpr={[1, 1.5]}
-          style={{ width: "100%", height: "100%" }}
-          camera={{ position: [0.15, 0.3, 4.45], fov: 42 }}
-        >
-          <ApplicationsCanvasScene
-            scene={scene}
-            angleDeg={angleDeg}
-            controlsRef={controlsRef}
-          />
-        </Canvas>
-      </div>
-    </div>
+      }
+    >
+      <Canvas
+        frameloop="demand"
+        dpr={[1, 1.5]}
+        style={{ width: "100%", height: "100%" }}
+        camera={{ position: [0.15, 0.3, 4.45], fov: 42 }}
+      >
+        <ApplicationsCanvasScene
+          scene={scene}
+          angleDeg={angleDeg}
+          controlsRef={controlsRef}
+        />
+      </Canvas>
+    </StageViewportShell>
   );
 }

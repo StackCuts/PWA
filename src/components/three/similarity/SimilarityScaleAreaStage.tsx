@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { SimilarityScaleAreaMode } from "@/data/chapters/similarity-areas";
-import { useLanguage } from "@/lib/i18n";
 
 export interface SimilarityScaleAreaStageProps {
   mode: SimilarityScaleAreaMode;
@@ -429,21 +428,15 @@ export function SimilarityScaleAreaStage({
   mode,
   k,
 }: SimilarityScaleAreaStageProps) {
-  const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [expanded, setExpanded] = useState(false);
-
   const n = Math.max(2, Math.min(4, Math.round(k)));
 
   return (
-    <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-slate-50 to-amber-50/40 shadow-inner transition-all duration-200 ${
-        expanded ? "h-80 sm:h-96" : "h-64 sm:h-72"
-      }`}
-    >
-      {/* Top-Left Live HUD */}
-      <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
-        <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/90 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
+    <StageViewportShell
+      controlsRef={controlsRef}
+      className="border-emerald-200/80 bg-gradient-to-b from-slate-50 to-amber-50/40"
+      hudTopLeft={
+        <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/90 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs truncate">
           {mode === "set14-q7"
             ? "Set 1.4 Q7: 9 − 4 = 5 tiles"
             : mode === "ps1-trapezium"
@@ -452,33 +445,8 @@ export function SimilarityScaleAreaStage({
                 ? `A₁/A₂ = h₁²/h₂² = 1 : ${n * n}`
                 : `A₁/A₂ = s₁²/s₂² = 1 : ${n * n}`}
         </span>
-      </div>
-
-      {/* Top-Right Controls */}
-      <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-label={expanded ? "Shrink 3D canvas" : "Expand 3D canvas"}
-          className="flex items-center gap-1 rounded-full border border-slate-200 bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-700 shadow-xs hover:bg-slate-50 cursor-pointer"
-        >
-          {expanded ? (
-            <Minimize2 className="h-3 w-3" />
-          ) : (
-            <Maximize2 className="h-3 w-3" />
-          )}
-        </button>
-        <button
-          type="button"
-          onClick={() => controlsRef.current?.reset()}
-          aria-label="Reset 3D view"
-          className="flex items-center gap-1 rounded-full border border-slate-200 bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-700 shadow-xs hover:bg-slate-50 cursor-pointer"
-        >
-          <RotateCcw className="h-3 w-3" />
-          {t({ mr: "रीसेट", semi: "Reset", en: "Reset" })}
-        </button>
-      </div>
-
+      }
+    >
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
@@ -486,6 +454,6 @@ export function SimilarityScaleAreaStage({
       >
         <ScaleAreaScene mode={mode} k={n} controlsRef={controlsRef} />
       </Canvas>
-    </div>
+    </StageViewportShell>
   );
 }

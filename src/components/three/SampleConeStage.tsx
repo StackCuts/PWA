@@ -4,8 +4,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Grid, Line } from "@react-three/drei";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
+import { StageViewportShell } from "@/components/three/StageViewportShell";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { Box, RotateCcw, Sparkles } from "lucide-react";
+import { Box, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 
 export interface SampleConeStageProps {
@@ -162,23 +163,17 @@ export function SampleConeStage({
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const slant = Math.sqrt(radius * radius + height * height).toFixed(1);
 
-  const handleReset = () => {
-    controlsRef.current?.reset();
-  };
-
   return (
-    <div
-      className={`relative w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-100 select-none ${
-        compact ? "h-64 sm:h-72" : "h-[46dvh] min-h-[280px] max-h-[420px]"
-      }`}
-    >
-      {/* Top Stage Overlay Controls */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between p-2.5">
-        {showModeToggle ? (
+    <StageViewportShell
+      controlsRef={controlsRef}
+      inlineHeightClass={compact ? "h-64 sm:h-72" : "h-[320px] sm:h-[400px]"}
+      className="border-slate-200 bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-100"
+      hudTopLeft={
+        showModeToggle ? (
           <button
             type="button"
             onClick={() => setRealLifeMode((v) => !v)}
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs backdrop-blur-sm transition hover:bg-white cursor-pointer"
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-xs backdrop-blur-sm transition hover:bg-white cursor-pointer"
           >
             {realLifeMode ? (
               <>
@@ -200,23 +195,9 @@ export function SampleConeStage({
               </>
             )}
           </button>
-        ) : (
-          <span />
-        )}
-
-        <button
-          type="button"
-          onClick={handleReset}
-          aria-label="Reset 3D camera"
-          className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/90 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs backdrop-blur-sm hover:bg-white cursor-pointer"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          <span className="hidden xs:inline">Reset</span>
-        </button>
-      </div>
-
-      {/* Devanagari-Safe Dimension HUD Legend */}
-      <div className="pointer-events-none absolute bottom-2.5 inset-x-2.5 z-10 flex flex-wrap items-center justify-between gap-1.5">
+        ) : undefined
+      }
+      hudBottom={
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-full bg-orange-500/95 px-2 py-0.5 text-[11px] font-bold text-white shadow-xs">
             {t({ mr: `त्रिज्या r=${radius}`, semi: `r = ${radius}`, en: `r = ${radius}` })}
@@ -228,32 +209,21 @@ export function SampleConeStage({
             {t({ mr: `तिरकस l=${slant}`, semi: `l = ${slant}`, en: `l = ${slant}` })}
           </span>
         </div>
-
-        <span className="rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
-          {t({
-            mr: "बोटाने 360° फिरवा",
-            semi: "360° Rotate",
-            en: "Drag to Rotate",
-          })}
-        </span>
-      </div>
-
-      {/* Single Performance-Capped R3F Canvas */}
-      <div className="h-full w-full min-w-0 touch-none">
-        <Canvas
-          frameloop="demand"
-          dpr={[1, 1.5]}
-          style={{ width: "100%", height: "100%" }}
-          camera={{ position: [3.2, 2.2, 3.6], fov: 42 }}
-        >
-          <ConeScene
-            radius={radius}
-            height={height}
-            realLifeMode={realLifeMode}
-            controlsRef={controlsRef}
-          />
-        </Canvas>
-      </div>
-    </div>
+      }
+    >
+      <Canvas
+        frameloop="demand"
+        dpr={[1, 1.5]}
+        style={{ width: "100%", height: "100%" }}
+        camera={{ position: [3.2, 2.2, 3.6], fov: 42 }}
+      >
+        <ConeScene
+          radius={radius}
+          height={height}
+          realLifeMode={realLifeMode}
+          controlsRef={controlsRef}
+        />
+      </Canvas>
+    </StageViewportShell>
   );
 }
