@@ -358,11 +358,11 @@ export const CIRCLE_M4_PROBLEMS: CircleM4Problem[] = [
       },
       {
         hint: {
-          mr: "पायरी २: (3/4)r² = 36 ⇒ r² = 48 ⇒ r = √(16 × 3) = 4√3 सेमी!",
+          mr: "पायरी २: (3/4)r² = 36 ⇒ r² = 48 ⇒ r = √(16 × 3) = 4√3!",
           semi: "Step 2: 3r² / 4 = 36 ⇒ r² = 48 ⇒ r = 4√3!",
           en: "3r² / 4 = 36 ⇒ r² = 48 ⇒ r = √(16 × 3) = 4√3.",
         },
-        latex: "r^2 = 48 \\implies r = 4\\sqrt{3}\\text{ cm}",
+        latex: "r^2 = 48 \\implies r = 4\\sqrt{3}",
       },
     ],
     answerLatex: "\\text{Radius } r = 4\\sqrt{3}",
@@ -816,15 +816,15 @@ export const CIRCLE_M4_PROBLEMS: CircleM4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "पायरी १: सामाईक जीवा MN काढा. चक्रीय □RMNP चा बाह्यकोन ∠SMN ≅ ∠RPN (किंवा ∠PRN + ∠MNP = 180°). तसेच चक्रीय □SMNQ चे संमुख कोन ∠SMN + ∠NQS = 180°.",
+          mr: "पायरी १: सामाईक जीवा MN काढा. चक्रीय □RMNP चा बाह्यकोन ∠SMN ≅ ∠RPN (किंवा ∠PRN + ∠MNP = 180°). तसेच चक्रीय □SMNQ चे संमुख कोन ∠SMN + ∠SQN = 180°.",
           semi: "Step 1: Draw chord MN. Exterior ∠SMN of cyclic □RMNP = ∠RPN; also in cyclic □SMNQ, ∠SMN + ∠SQN = 180°.",
           en: "Draw common chord MN. In cyclic □RMNP, ∠RPN + ∠RMN = 180° = ∠SMN + ∠RMN ⇒ ∠SMN = ∠RPN. In cyclic □SMNQ, ∠SMN + ∠SQN = 180°.",
         },
-        latex: "\\angle RPN + \\angle NQS = \\angle SMN + \\angle SQN = 180^\\circ",
+        latex: "\\angle RPN + \\angle SQN = \\angle SMN + \\angle SQN = 180^\\circ",
       },
       {
         hint: {
-          mr: "पायरी २: रेषा PQ छेदिकेच्या एकाच बाजूच्या आंतरकोनांची बेरीज ∠RPN + ∠SQP = 180° ⇒ आंतरकोन कसोटीने रेख SQ ∥ रेख RP सिद्ध!",
+          mr: "पायरी २: रेषा PQ छेदिकेच्या एकाच बाजूच्या आंतरकोनांची बेरीज ∠RPQ + ∠SQP = 180° ⇒ आंतरकोन कसोटीने रेख SQ ∥ रेख RP सिद्ध!",
           semi: "Step 2: Interior angles on same side of PQ sum to 180° ⇒ seg SQ ∥ seg RP ✓",
           en: "Interior angles ∠RPQ + ∠SQP = 180° along transversal PQ ⇒ seg SQ ∥ seg RP.",
         },

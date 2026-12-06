@@ -80,7 +80,7 @@ function Q6TouchingMsView({ innerR }: { innerR: number }) {
   const sc = 1.05 / Rcm;
   const R = 1.05;
   const r = rSmallVal * sc;
-  const cy = 1.04;
+  const cy = 0.94;
   const mx = 0;
   const my = cy;
 
@@ -163,10 +163,10 @@ function Q6TouchingMsView({ innerR }: { innerR: number }) {
         <LabelSprite text="N" position={[nx - 0.14, ny - 0.12, 0.14]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="T" position={[tx - 0.14, ty + 0.08, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="S (90°)" position={[sx + 0.24, sy - 0.04, 0.14]} bgColor="#b45309" scale={[0.56, 0.19, 1]} />
-        <LabelSprite text="R" position={[rx + 0.12, ry + 0.14, 0.14]} bgColor="#334155" scale={[0.26, 0.19, 1]} />
+        <LabelSprite text="R" position={[rx + 0.14, ry + 0.06, 0.14]} bgColor="#334155" scale={[0.26, 0.19, 1]} />
         <LabelSprite
           text={`MN=${mnCm}, MS≈${msCm.toFixed(1)}, SR≈${srCm.toFixed(1)}`}
-          position={[0, my - R - 0.2, 0.14]}
+          position={[0, my - R - 0.22, 0.14]}
           bgColor="#0f172a"
           scale={[1.85, 0.21, 1]}
         />
@@ -212,7 +212,7 @@ function Q9ChordRadiusView() {
         <LabelSprite text="P" position={[px, py - 0.15, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="R" position={[-halfRS - 0.15, qy, 0.14]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="S" position={[halfRS + 0.15, qy, 0.14]} bgColor="#047857" scale={[0.26, 0.19, 1]} />
-        <LabelSprite text="OQ=r/2, RQ=6 ⇒ r = 4√3" position={[0, py - 0.36, 0.14]} bgColor="#0f172a" scale={[1.85, 0.21, 1]} />
+        <LabelSprite text="OQ=r/2, RQ=6 ⇒ r = 4√3" position={[0, py - 0.43, 0.14]} bgColor="#0f172a" scale={[1.85, 0.21, 1]} />
       </group>
     </>
   );
@@ -271,7 +271,7 @@ function Q22CommonTangentView() {
         <LabelSprite text="R" position={[rx, ry + 0.16, 0.14]} bgColor="#334155" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="P" position={[px, py - 0.16, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="Q" position={[qx, qy - 0.16, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
-        <LabelSprite text="∠PRQ + ∠PSQ = 180°" position={[0, py - 0.38, 0.14]} bgColor="#0f172a" scale={[1.65, 0.21, 1]} />
+        <LabelSprite text="∠PRQ + ∠PSQ = 180°" position={[0, py - 0.45, 0.14]} bgColor="#0f172a" scale={[1.65, 0.21, 1]} />
       </group>
     </>
   );
@@ -280,7 +280,7 @@ function Q22CommonTangentView() {
 function Q25OrthocentreView() {
   // Textbook Fig. 3.103 (PS 3 Q25★): Acute △ABC, altitudes AD, BE, CF meeting at O, plus pedal △DEF
   const ax = -0.25;
-  const ay = 1.92;
+  const ay = 1.84;
   const bx = -1.15;
   const by = 0.22;
   const cx = 1.18;
@@ -314,16 +314,20 @@ function Q25OrthocentreView() {
         <Line points={[[ax, ay, 0.11], [dxP, dyP, 0.11]]} color="#94a3b8" lineWidth={2} />
         <Line points={[[bx, by, 0.11], [exP, eyP, 0.11]]} color="#94a3b8" lineWidth={2} />
         <Line points={[[cx, cy, 0.11], [fxP, fyP, 0.11]]} color="#94a3b8" lineWidth={2} />
-        {/* Pedal △DEF highlighted in gold */}
+        {/* Pedal △DEF highlighted in gold + Orthocentre dot */}
         <Line points={[[dxP, dyP, 0.12], [exP, eyP, 0.12], [fxP, fyP, 0.12], [dxP, dyP, 0.12]]} color="#fbbf24" lineWidth={3.2} />
+        <mesh position={[ox, oy, 0.12]}>
+          <sphereGeometry args={[0.045, 16, 16]} />
+          <meshStandardMaterial color="#f43f5e" />
+        </mesh>
 
         <LabelSprite text="A" position={[ax, ay + 0.14, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="B" position={[bx - 0.14, by - 0.04, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="C" position={[cx + 0.14, cy - 0.04, 0.14]} bgColor="#0369a1" scale={[0.26, 0.19, 1]} />
-        <LabelSprite text="D" position={[dxP, dyP - 0.15, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
+        <LabelSprite text="D" position={[dxP, dyP - 0.16, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="E" position={[exP + 0.16, eyP + 0.06, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
         <LabelSprite text="F" position={[fxP - 0.16, fyP + 0.06, 0.14]} bgColor="#b45309" scale={[0.26, 0.19, 1]} />
-        <LabelSprite text="O (Incentre)" position={[ox + 0.34, oy + 0.14, 0.14]} bgColor="#be123c" scale={[0.78, 0.2, 1]} />
+        <LabelSprite text="O (Incentre)" position={[ox + 0.3, oy - 0.26, 0.14]} bgColor="#be123c" scale={[0.78, 0.2, 1]} />
       </group>
     </>
   );

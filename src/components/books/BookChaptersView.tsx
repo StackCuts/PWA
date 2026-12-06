@@ -56,9 +56,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                 <p className="text-xs font-medium text-blue-950 leading-relaxed">
                   {t({
-                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry मधील Ch. 6 (त्रिकोणमिती) व Ch. 7 (महत्त्वमापन) पूर्ण 3D + ऑडिओसह पाहू शकता!",
-                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry मधील Ch. 6 व Ch. 7 मोफत पहा!",
-                    en: "3D lessons for Algebra are next! Try complete Ch. 6 & Ch. 7 in Geometry meanwhile.",
+                    mr: "या पुस्तकाचे 3D धडे तयार होत आहेत. तोपर्यंत तुम्ही Geometry मधील Ch. 1, 2, 3, 6 व 7 (3D + ऑडिओ) मोफत पाहू शकता!",
+                    semi: "या पुस्तकाचे 3D Chapters तयार होत आहेत. तोपर्यंत Geometry मधील Ch. 1, 2, 3, 6 व 7 मोफत पहा!",
+                    en: "3D lessons for Algebra are next! Try complete Ch. 1–3, 6 & 7 in Geometry meanwhile.",
                   })}
                 </p>
               </div>
@@ -78,9 +78,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             <p className="min-w-0">
               <strong>{comingSoonNotice}</strong> —{" "}
               {t({
-                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 06 व Ch. 07 (3D + ऑडिओ) मोफत पहा.",
-                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 06 Trigonometry किंवा Ch. 07 Mensuration पहा.",
-                en: "Coming soon! Try complete 3D Ch. 06 Trigonometry or Ch. 07 Mensuration meanwhile.",
+                mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1, 2, 3, 6 व 7 (3D + ऑडिओ) मोफत पहा.",
+                semi: "हा धडा लवकरच येत आहे! तोपर्यंत Ch. 1–3, Ch. 6 किंवा Ch. 7 पहा.",
+                en: "Coming soon! Try complete 3D Geometry Ch. 1–3, Ch. 6 or Ch. 7 meanwhile.",
               })}
             </p>
             <Link
