@@ -79,24 +79,38 @@ export default function PracticePage() {
                     Part I: Algebra • Ch. 1 Linear Equations
                   </span>
                 </div>
-                <Badge variant="success">M1 + Game Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "सामान्यरूप, निरसन पद्धत व सहगुणक अदलाबदल युक्ती (सरावसंच 1.1 Q1–Q2.8) + 60s गेम.",
-                  semi: "Elimination, Substitution & Swapped Coefficients (Set 1.1) + 60s Game.",
-                  en: "Algebra Ch. 1 M1: Elimination & Swapped Pairs (Set 1.1) + 60s Game.",
+                  mr: "निरसन (1.1), आलेख (1.2), क्रेमर (1.3), रूपांतरण-उपयोजन (1.4–1.5) व संपूर्ण संकीर्ण १ + 60s गेम.",
+                  semi: "Elimination (1.1), Graphical (1.2), Cramer (1.3), Sets 1.4–1.5 & Complete PS 1 + 60s Game.",
+                  en: "Algebra Ch. 1: Sets 1.1–1.5, Problem Set 1 (Q1–Q7★) + 60s Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
                 <Link href="/books/algebra/linear-equations/elimination-basics/">
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
-                    {t({
-                      mr: "सरावसंच 1.1 (M1)",
-                      semi: "Set 1.1 (M1)",
-                      en: "Set 1.1 (M1)",
-                    })}
+                    {t({ mr: "सराव 1.1 (M1)", semi: "Set 1.1 (M1)", en: "Set 1.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/linear-equations/graphical-method/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "आलेख 1.2 (M2)", semi: "Graph 1.2 (M2)", en: "Graph 1.2 (M2)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/linear-equations/cramer-determinants/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "क्रेमर 1.3 (M3)", semi: "Cramer 1.3 (M3)", en: "Cramer 1.3 (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/linear-equations/reducible-applications/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-indigo-700" />
+                    {t({ mr: "1.4–1.5 व PS1 (M4)", semi: "1.4–1.5 & PS1", en: "1.4–1.5 & PS1" })}
                   </Button>
                 </Link>
                 <Link href="/books/algebra/linear-equations/#challenge">

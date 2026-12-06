@@ -57,9 +57,9 @@ export const SSC_BOOKS: BookMeta[] = [
           en: "Linear Equations in Two Variables",
         },
         subtitle: {
-          mr: "कथा + निरसन (1.1) + 3D संतुलन + गेम",
-          semi: "Story + Elimination (1.1) + Balance Scale + Game",
-          en: "3D Balance Elimination (Set 1.1) + Story + Game",
+          mr: "निरसन (1.1), आलेख (1.2), क्रेमर (1.3), 1.4–1.5, संकीर्ण 1 + गेम",
+          semi: "Sets 1.1–1.5, Problem Set 1 (Q1–Q7★), 3D Labs & Game",
+          en: "Full Chapter 1: 3D Graph, Balance, Cramer, Boat & Game",
         },
         topicsCount: 4,
         sizeMb: "2.1 MB",

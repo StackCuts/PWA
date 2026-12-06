@@ -31,6 +31,18 @@ export function LinearEqStoryIntro() {
             className="h-full w-full"
             aria-hidden="true"
           >
+            <defs>
+              <marker
+                id="arrow"
+                markerWidth="7"
+                markerHeight="7"
+                refX="6"
+                refY="3.5"
+                orient="auto"
+              >
+                <polygon points="0 0, 7 3.5, 0 7" fill="#fde047" />
+              </marker>
+            </defs>
             {idx === 0 && (
               <g>
                 {/* Equation Balance Scale Beam */}

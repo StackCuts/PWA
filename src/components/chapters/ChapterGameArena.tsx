@@ -310,7 +310,7 @@ export function ChapterGameArena({
   const comboMultiplier = combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
 
   return (
-    <section id="challenge" className="space-y-2">
+    <section id="challenge" className="scroll-mt-20 space-y-2">
       <Card className={cn("overflow-hidden border-2 shadow-sm", accentCardClass)}>
         <CardContent className="p-3.5 space-y-3">
           {/* Header Row */}

@@ -170,9 +170,9 @@ export default function LinearEquationsHubPage() {
         </section>
 
         {/* Interactive Challenge Arena */}
-        <section id="challenge" className="scroll-mt-20 space-y-2">
+        <div className="space-y-2">
           <ChapterGameArena deck={ALG_CH1_GAME_DECK} accent="indigo" />
-        </section>
+        </div>
 
         {/* Algebra Decision & Formula Cheat Sheet */}
         <section id="formulas" className="scroll-mt-20">

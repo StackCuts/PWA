@@ -483,14 +483,14 @@ export default function HomePage() {
                         ? `Best: ${alg1Best} pts`
                         : alg1Sum.completedCount > 0
                           ? `${alg1Sum.completedCount}/4 Done (${alg1Sum.percent}%)`
-                          : "M1 + Game Live"}
+                          : "4 Modules + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "३D तराजू संतुलन, अदलाबदल युक्ती (1.1 Q1–Q2) + 60s गेम",
-                      semi: "3D Balance Scale, Elimination (1.1 Q1–Q2) & 60s Game",
-                      en: "3D Balance Scale, Elimination (Set 1.1) & Challenge Arena",
+                      mr: "निरसन (1.1), आलेख (1.2), क्रेमर (1.3), उपयोजन व संकीर्ण १",
+                      semi: "3D Balance, Graphs, Cramer (1.1–1.5) & Problem Set 1",
+                      en: "4 Modules (Sets 1.1–1.5 & PS 1) + 60s Challenge Arena",
                     })}
                   </p>
                 </div>

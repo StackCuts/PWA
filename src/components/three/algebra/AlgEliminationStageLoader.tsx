@@ -9,7 +9,7 @@ const DynamicAlgEliminationStage = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-indigo-200/80 bg-slate-900 text-xs font-bold text-blue-300 animate-pulse">
+      <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-2xl border border-indigo-200/80 bg-slate-900 text-xs font-bold text-blue-300 animate-pulse">
         Loading 3D Equation Balance...
       </div>
     ),
