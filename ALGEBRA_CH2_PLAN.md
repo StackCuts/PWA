@@ -37,7 +37,7 @@ Chapter 2 explores **degree-2 equations (`ax² + bx + c = 0`), roots as X-axis c
   - **Problems & Quizzes:** p.35–39 Ex (1)–(5), **ALL Practice Set 2.2 (`Q1(1)–(12★)`)**, Ex (1)–(2) p.38–39, **ALL Practice Set 2.3 (`Q1`–`Q6`)** + 6 MCQs.
   - **Audio:** `public/audio/algebra/ch2-m2-factor-square.mp3`.
 
-- [ ] **Module 3: Quadratic Formula, Discriminant & Roots-Coeff Relation (`formula-discriminant`, Pages 39–50)**
+- [x] **Module 3: Quadratic Formula, Discriminant & Roots-Coeff Relation (`formula-discriminant`, Pages 39–50)**
   - **Route:** `/books/algebra/quadratic-equations/formula-discriminant/`
   - **Concepts (4):** Quadratic Formula Derivation `(-b ± √(b²−4ac))/(2a)`, Parabola Intersection (`y = x²` vs `y = 2x + 3`, p.42), Discriminant `Δ = b² − 4ac` Nature (`>0`, `=0`, `<0`), Vieta `α+β = -b/a, αβ = c/a` & Framing Equation `x² − (α+β)x + αβ = 0`.
   - **3D Visualizer (`QuadFormulaStage.tsx`):** Live 3D Discriminant Slider changing `Δ` continuously (`>0` two real roots crossing X-axis, `=0` tangent double root touching X-axis, `<0` floating parabola above X-axis with no real roots), plus p.42 `y = x²` & `y = 2x + 3` dual-intersection lab!

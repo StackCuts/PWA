@@ -135,7 +135,7 @@ export const ALGEBRA_CH2_MODULES: AlgCh2ModuleMeta[] = [
     title: {
       mr: "अवयव (2.2) व पूर्ण वर्ग पद्धती (2.3)",
       semi: "Factorisation & Completing the Square (2.2–2.3)",
-      en: "Factorisation (2.2) & Completing Square (2.3)",
+      en: "Factorisation (2.2) & Completing the Square (2.3)",
     },
     subtitle: {
       mr: "अवयव पद्धत (2.2 Q1–12★) व (x+b/2)² पूर्ण वर्ग पद्धत (2.3 Q1–6)",
@@ -161,7 +161,7 @@ export const ALGEBRA_CH2_MODULES: AlgCh2ModuleMeta[] = [
     },
     pagesRef: "Pages 39–50",
     href: "/books/algebra/quadratic-equations/formula-discriminant/",
-    isReady: false,
+    isReady: true,
   },
   {
     id: "applications-ps2",
