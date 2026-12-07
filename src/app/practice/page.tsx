@@ -248,13 +248,13 @@ export default function PracticePage() {
                     Part I: Algebra • Ch. 4 Financial Planning (NEW!)
                   </span>
                 </div>
-                <Badge variant="success">M1–M3 + Game Live</Badge>
+                <Badge variant="success">4 Modules + Game</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "GST व बीजक (4.1), साखळी ITC व संकीर्ण 4A (4.2), शेअर्स व RoR (4.3) + 60s गेम.",
-                  semi: "3D GST (4.1), Chain ITC & PS 4A (4.2), Shares Dividend-on-FV (4.3) + 60s Game.",
-                  en: "Algebra Ch. 4: Set 4.1 (M1), Set 4.2 & 4A (M2), Set 4.3 (M3) + 60s Game.",
+                  mr: "GST (4.1), साखळी ITC व 4A (4.2), शेअर्स व RoR (4.3), दलाली, MF, SIP व संकीर्ण 4B (4.4) + 60s गेम.",
+                  semi: "3D GST (4.1), Chain ITC & 4A (4.2), Shares Dividend (4.3), Brokerage, MF & PS 4B (4.4) + 60s Game.",
+                  en: "Algebra Ch. 4: Sets 4.1–4.4, Problem Sets 4A & 4B (Q1–Q11★) + 60s Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -274,6 +274,12 @@ export default function PracticePage() {
                   <Button size="sm" variant="outline">
                     <ClipboardCheck className="h-4 w-4 text-cyan-700" />
                     {t({ mr: "शेअर्स 4.3 (M3)", semi: "Set 4.3 (M3)", en: "Set 4.3 (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/financial-planning/brokerage-mf-ps4b/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-cyan-700" />
+                    {t({ mr: "4.4 व PS 4B (M4)", semi: "4.4 & PS 4B (M4)", en: "4.4 & PS 4B (M4)" })}
                   </Button>
                 </Link>
                 <Link href="/books/algebra/financial-planning/#challenge">

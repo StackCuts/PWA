@@ -141,11 +141,11 @@ export const ALGEBRA_CH4_STORY_SLIDES: {
       en: "Understand Demat/Trading accounts, 18% GST on brokerage, Mutual Fund NAV, and SIP wealth building.",
     },
     ctaLabel: {
-      mr: "M1 अभ्यास सुरू करा",
-      semi: "Start Module 1 Now",
-      en: "Start Module 1 (GST)",
+      mr: "M4: दलाली, MF व संकीर्ण 4B",
+      semi: "Launch M4 Brokerage & MF",
+      en: "Start M4: Brokerage & MF",
     },
-    ctaHref: "/books/algebra/financial-planning/gst-invoice/",
+    ctaHref: "/books/algebra/financial-planning/brokerage-mf-ps4b/",
   },
 ];
 
@@ -212,11 +212,11 @@ export const ALGEBRA_CH4_MODULES: AlgCh4ModuleMeta[] = [
     subtitle: {
       mr: "दलालीवरील 18% GST, NAV युनिट्स, SIP व संकीर्ण 4B (4.4–4B)",
       semi: "Buy/Sell Broker Gate, NAV Pool, SIP Wave & PS 4B",
-      en: "Set 4.4 & Problem Set 4B (Coming Soon)",
+      en: "18% Tax on Brokerage, MF NAV, SIP & All Set 4.4 / PS 4B",
     },
     pagesRef: "Pages 103–112 • Set 4.4 & 4B",
-    href: "/books/algebra/financial-planning/#challenge",
-    isReady: false,
+    href: "/books/algebra/financial-planning/brokerage-mf-ps4b/",
+    isReady: true,
   },
 ];
 

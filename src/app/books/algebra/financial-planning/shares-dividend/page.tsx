@@ -10,7 +10,7 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
-  Trophy,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -288,6 +288,34 @@ export default function FpSharesDividendPage() {
                   ))}
                 </div>
               )}
+
+              {mode === "ror-duel" && (
+                <div className="flex flex-wrap gap-1">
+                  {[
+                    { label: "4.3 Q6", aMv: 80, aDiv: 16, bMv: 120, bDiv: 20 },
+                    { label: "4B Q7", aMv: 132, aDiv: 12, bMv: 144, bDiv: 16 },
+                  ].map((pr) => (
+                    <button
+                      key={pr.label}
+                      type="button"
+                      onClick={() => {
+                        setCompAMv(pr.aMv);
+                        setCompADiv(pr.aDiv);
+                        setCompBMv(pr.bMv);
+                        setCompBDiv(pr.bDiv);
+                      }}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        compAMv === pr.aMv && compADiv === pr.aDiv && compBMv === pr.bMv && compBDiv === pr.bDiv
+                          ? "bg-cyan-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {(mode === "fv-mv-meter" || mode === "dividend-fv-lock") && (
@@ -376,31 +404,61 @@ export default function FpSharesDividendPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="flex items-center gap-2">
                   <label htmlFor="m3-coa-mv" className="shrink-0 text-slate-600">
-                    Co.A MV (₹{compAMv}, {compADiv}%)
+                    Co.A MV (₹{compAMv})
                   </label>
                   <input
                     id="m3-coa-mv"
                     type="range"
                     min={40}
                     max={200}
-                    step={5}
+                    step={2}
                     value={compAMv}
                     onChange={(e) => setCompAMv(Number(e.target.value))}
                     className="flex-1 accent-cyan-700"
                   />
                 </div>
                 <div className="flex items-center gap-2">
+                  <label htmlFor="m3-coa-div" className="shrink-0 text-slate-600">
+                    Co.A Div ({compADiv}%)
+                  </label>
+                  <input
+                    id="m3-coa-div"
+                    type="range"
+                    min={5}
+                    max={30}
+                    step={1}
+                    value={compADiv}
+                    onChange={(e) => setCompADiv(Number(e.target.value))}
+                    className="flex-1 accent-cyan-700"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
                   <label htmlFor="m3-cob-mv" className="shrink-0 text-slate-600">
-                    Co.B MV (₹{compBMv}, {compBDiv}%)
+                    Co.B MV (₹{compBMv})
                   </label>
                   <input
                     id="m3-cob-mv"
                     type="range"
                     min={40}
                     max={200}
-                    step={5}
+                    step={2}
                     value={compBMv}
                     onChange={(e) => setCompBMv(Number(e.target.value))}
+                    className="flex-1 accent-cyan-700"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <label htmlFor="m3-cob-div" className="shrink-0 text-slate-600">
+                    Co.B Div ({compBDiv}%)
+                  </label>
+                  <input
+                    id="m3-cob-div"
+                    type="range"
+                    min={5}
+                    max={30}
+                    step={1}
+                    value={compBDiv}
+                    onChange={(e) => setCompBDiv(Number(e.target.value))}
                     className="flex-1 accent-cyan-700"
                   />
                 </div>
@@ -785,13 +843,13 @@ export default function FpSharesDividendPage() {
                     {t({ mr: "पुढचा प्रश्न", semi: "Next Question", en: "Next Question" })}
                   </Button>
                 ) : (
-                  <Link href="/books/algebra/financial-planning/#challenge">
+                  <Link href="/books/algebra/financial-planning/brokerage-mf-ps4b/">
                     <Button size="sm" className="bg-cyan-700 hover:bg-cyan-800">
-                      <Trophy className="h-3.5 w-3.5" />
+                      <Sparkles className="h-3.5 w-3.5" />
                       {t({
-                        mr: "प्रकरण ४ चॅलेंज खेळा →",
-                        semi: "Play Ch. 4 Challenge →",
-                        en: "Play Ch. 4 Challenge →",
+                        mr: "पुढे: M4 दलाली, MF व 4B →",
+                        semi: "Next: M4 Brokerage & MF →",
+                        en: "Next: M4 Brokerage & MF →",
                       })}
                     </Button>
                   </Link>

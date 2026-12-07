@@ -240,7 +240,7 @@ export const FP_M3_PROBLEMS: FpM3Problem[] = [
     marks: 3,
     presetMode: "dividend-fv-lock",
     prompt: {
-      mr: "पान १०० सोडवलेली उदाहरणे: गुंतवणूक उदा.(1) 50 शेअर्स (FV 100, MV 120); उदा.(2) 50 शेअर्स (MV 50); व RoR उदा.(1) श्रेयस (FV 100, MV 120, 15% लाभांश).",
+      mr: "पान १०० सोडवलेली उदाहरणे: गुंतवणूक उदा.(1) 50 शेअर्स (FV 100, MV 120); उदा.(2) 50 शेअर्स (MV 50); व RoR उदा.(1) श्रीयश (FV 100, MV 120, 15% लाभांश).",
       semi: "p.100 Solved: Sum Ex.(1) 50@MV 120; Ex.(2) 50@MV 50; Shriyash RoR Ex.(1) FV 100, MV 120, 15% dividend.",
       en: "Textbook p.100: Sum Invested & Shriyash Rate of Return.",
     },
@@ -258,7 +258,7 @@ export const FP_M3_PROBLEMS: FpM3Problem[] = [
       },
       {
         hint: {
-          mr: "श्रेयस (RoR Ex.1): ₹120 गुंतवून ₹15 लाभांश मिळाला ⇒ (15/120) × 100 = 25/2 = 12.5%.",
+          mr: "श्रीयश (RoR Ex.1): ₹120 गुंतवून ₹15 लाभांश मिळाला ⇒ (15/120) × 100 = 25/2 = 12.5%.",
           semi: "Shriyash: On ₹120 invested, he gets ₹15 ⇒ RoR = (15/120)×100 = 12.5%.",
           en: "Shriyash's Rate of Return is 12.5%.",
         },

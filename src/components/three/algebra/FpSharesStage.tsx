@@ -225,7 +225,7 @@ function DividendFvLockView({
       />
 
       {/* Left: Face Value Anchor */}
-      <group position={[-2.0, 0, 0]}>
+      <group position={[-1.82, 0, 0]}>
         <RoundedBox args={[1.05, fvH, 0.85]} radius={0.05} position={[0, fvH / 2, 0]}>
           <meshStandardMaterial color="#f59e0b" emissive="#92400e" emissiveIntensity={0.3} />
         </RoundedBox>
@@ -242,7 +242,7 @@ function DividendFvLockView({
       {/* Golden Laser Beam Locking Dividend to FV */}
       <Line
         points={[
-          [-1.47, fvH * 0.65, 0],
+          [-1.3, fvH * 0.65, 0],
           [-0.08, stackCoins * 0.14 + 0.18, 0],
         ]}
         color="#fde047"
@@ -268,7 +268,7 @@ function DividendFvLockView({
         <FacePlate
           text="Always on FV!"
           position={[0, 0.14, 1.05]}
-          size={[1.55, 0.28]}
+          size={[1.5, 0.28]}
           bgColor="#78350f"
           borderColor="#fde047"
           fontPx={40}
@@ -276,25 +276,25 @@ function DividendFvLockView({
       </group>
 
       {/* Right: MV Cost Pillar (Only Investment Moves When MV Changes) */}
-      <group position={[2.0, 0, 0]}>
+      <group position={[1.82, 0, 0]}>
         <RoundedBox args={[1.05, mvH, 0.85]} radius={0.05} position={[0, mvH / 2, 0]}>
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
-          text={`MV ₹${mv} | ${ror}%`}
+          text={`MV ₹${mv} | RoR ${ror}%`}
           position={[0, mvH + 0.28, 0.1]}
-          size={[1.7, 0.32]}
+          size={[1.65, 0.32]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={43}
+          fontPx={42}
         />
         <FacePlate
           text="Invest = n × MV"
           position={[0, 0.14, 1.05]}
-          size={[1.75, 0.28]}
+          size={[1.62, 0.28]}
           bgColor="#0f172a"
           borderColor="#38bdf8"
-          fontPx={40}
+          fontPx={39}
         />
       </group>
     </group>
@@ -335,25 +335,25 @@ function PortfolioSkylineView({
 
   return (
     <group>
-      <RoundedBox args={[6.6, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[6.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
         text={`${pf.name} Total = ₹${pf.total.toLocaleString("en-IN")}`}
         position={[0, 2.42, 0]}
-        size={[4.95, 0.38]}
+        size={[4.85, 0.38]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
         fontPx={46}
       />
 
       {pf.companies.map((co, i) => {
-        const x = (i - 1) * 1.95;
+        const x = (i - 1) * 1.75;
         const h = Math.max(0.32, (co.amt / maxAmt) * 1.85);
         const lit = focusCo === 0 || focusCo === i + 1;
         return (
           <group key={co.code} position={[x, 0, 0]}>
-            <RoundedBox args={[1.1, h, 0.9]} radius={0.05} position={[0, h / 2, 0]}>
+            <RoundedBox args={[1.05, h, 0.85]} radius={0.05} position={[0, h / 2, 0]}>
               <meshStandardMaterial
                 color={lit ? co.color : "#334155"}
                 emissive={lit ? co.color : "#000000"}
@@ -363,18 +363,18 @@ function PortfolioSkylineView({
             <FacePlate
               text={`${co.code}: ₹${co.amt.toLocaleString("en-IN")}`}
               position={[0, h + 0.28, 0.1]}
-              size={[1.75, 0.32]}
+              size={[1.65, 0.32]}
               bgColor={lit ? "#0f172a" : "#1e293b"}
               borderColor={lit ? co.color : "#64748b"}
-              fontPx={44}
+              fontPx={42}
             />
             <FacePlate
               text={co.detail}
               position={[0, 0.14, 1.05]}
-              size={[1.65, 0.28]}
+              size={[1.55, 0.28]}
               bgColor="#1e293b"
               borderColor={co.color}
-              fontPx={42}
+              fontPx={40}
             />
           </group>
         );
@@ -510,7 +510,7 @@ function FpSharesInner({
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(0.1, 2.05, 7.6);
+    controls.object.position.set(0.1, 2.05, 8.0);
     controls.target.set(0, 0.85, 0);
     controls.update();
     controls.saveState();
@@ -581,7 +581,7 @@ export function FpSharesStage(props: FpSharesStageProps) {
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}
         dpr={[1, 2]}
-        camera={{ position: [0.1, 2.05, 7.6], fov: 44 }}
+        camera={{ position: [0.1, 2.05, 8.0], fov: 44 }}
       >
         <FpSharesInner {...props} controlsRef={controlsRef} />
       </Canvas>
