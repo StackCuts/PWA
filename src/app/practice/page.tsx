@@ -26,6 +26,7 @@ export default function PracticePage() {
   const alg1Game = chapterGameStats["linear-equations"];
   const alg2Game = chapterGameStats["quadratic-equations"];
   const alg3Game = chapterGameStats["arithmetic-progression"];
+  const alg4Game = chapterGameStats["financial-planning"];
 
   return (
     <AppShell title="Practice">
@@ -231,6 +232,43 @@ export default function PracticePage() {
                     <Gamepad2 className="h-4 w-4 text-sky-700" />
                     {alg3Game?.bestScore
                       ? `Game (${alg3Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-cyan-200 bg-gradient-to-br from-cyan-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-cyan-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 4 Financial Planning (NEW!)
+                  </span>
+                </div>
+                <Badge variant="success">M1 + Game Live</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "GST परिचय, GSTIN 15-अंकी कोड, HSN/SAC, कर स्लॅब व सरावसंच 4.1 (M1) + 60s गेम.",
+                  semi: "3D GST Funnel, 15-Char GSTIN, Reverse Tax Peeler (Set 4.1 M1) + 60s Game.",
+                  en: "Algebra Ch. 4: GST & Tax Invoice (Set 4.1, M1 Live) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/financial-planning/gst-invoice/">
+                  <Button size="sm" variant="default">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({ mr: "GST व कर बीजक 4.1 (M1)", semi: "Set 4.1 (M1)", en: "Set 4.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/financial-planning/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-cyan-700" />
+                    {alg4Game?.bestScore
+                      ? `Game (${alg4Game.bestScore})`
                       : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
                   </Button>
                 </Link>
@@ -756,6 +794,30 @@ export default function PracticePage() {
                       </h2>
                       <p className="truncate text-xs text-slate-500">
                         tₙ = a+(n−1)d, Gauss Sₙ, n² Odd Sum &amp; Symmetric Choices
+                      </p>
+                    </div>
+                  </div>
+                  <Badge variant="success" className="shrink-0">Live</Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/books/algebra/financial-planning/#formulas" className="block">
+              <Card className="border-cyan-200/80 hover:shadow-sm transition">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
+                      <Layers className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-bold text-slate-900">
+                        {t({
+                          mr: "अर्थनियोजन (Alg Ch. 4) — १-पान सूत्र कार्ड",
+                          semi: "Alg Ch. 4 Financial • Formula Sheet",
+                          en: "Alg Ch. 4 Financial • Formula Flashcards",
+                        })}
+                      </h2>
+                      <p className="truncate text-xs text-slate-500">
+                        GST = CGST+SGST, ITC Offset, Dividend on FV, RoR &amp; NAV
                       </p>
                     </div>
                   </div>
