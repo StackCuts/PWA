@@ -248,13 +248,13 @@ export default function PracticePage() {
                     Part I: Algebra • Ch. 4 Financial Planning (NEW!)
                   </span>
                 </div>
-                <Badge variant="success">M1 + Game Live</Badge>
+                <Badge variant="success">M1–M2 + Game Live</Badge>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t({
-                  mr: "GST परिचय, GSTIN 15-अंकी कोड, HSN/SAC, कर स्लॅब व सरावसंच 4.1 (M1) + 60s गेम.",
-                  semi: "3D GST Funnel, 15-Char GSTIN, Reverse Tax Peeler (Set 4.1 M1) + 60s Game.",
-                  en: "Algebra Ch. 4: GST & Tax Invoice (Set 4.1, M1 Live) + 60s Game.",
+                  mr: "GST व कर बीजक (4.1), व्यवसाय साखळी, ITC व संकीर्ण 4A (4.2) + 60s गेम.",
+                  semi: "3D GST Funnel (4.1), Watch Chain ITC & PS 4A (4.2) + 60s Game.",
+                  en: "Algebra Ch. 4: Set 4.1 (M1), Set 4.2 & PS 4A (M2) + 60s Game.",
                 })}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -262,6 +262,12 @@ export default function PracticePage() {
                   <Button size="sm" variant="default">
                     <ClipboardCheck className="h-4 w-4" />
                     {t({ mr: "GST व कर बीजक 4.1 (M1)", semi: "Set 4.1 (M1)", en: "Set 4.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/financial-planning/trading-chain-itc/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-cyan-700" />
+                    {t({ mr: "साखळी व 4A (M2)", semi: "4.2 & PS 4A (M2)", en: "4.2 & PS 4A (M2)" })}
                   </Button>
                 </Link>
                 <Link href="/books/algebra/financial-planning/#challenge">

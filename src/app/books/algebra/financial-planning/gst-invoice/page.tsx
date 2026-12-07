@@ -10,7 +10,6 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
-  Trophy,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -728,13 +727,12 @@ export default function FpGstInvoicePage() {
                     {t({ mr: "पुढचा प्रश्न", semi: "Next Question", en: "Next Question" })}
                   </Button>
                 ) : (
-                  <Link href="/books/algebra/financial-planning/#challenge">
-                    <Button size="sm" className="bg-cyan-700 hover:bg-cyan-800">
-                      <Trophy className="h-3.5 w-3.5" />
+                  <Link href="/books/algebra/financial-planning/trading-chain-itc/">
+                    <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700">
                       {t({
-                        mr: "प्रकरण ४ चॅलेंज खेळा →",
-                        semi: "Play Ch. 4 Challenge →",
-                        en: "Play Ch. 4 Challenge →",
+                        mr: "M2: साखळी व ITC (4.2) →",
+                        semi: "Next: M2 Chain & ITC →",
+                        en: "Next: Module 2 (Chain & ITC) →",
                       })}
                     </Button>
                   </Link>

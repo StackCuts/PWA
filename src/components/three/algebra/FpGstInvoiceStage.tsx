@@ -336,12 +336,12 @@ function GstinScannerView({
         fontPx={32}
       />
       <FacePlate
-        text="Service Bill → SAC Code (e.g. 9963 Food)"
+        text="Service Bill → SAC Code (e.g. 9961–9963 Food)"
         position={[1.7, 0.12, 0.1]}
         size={[3.1, 0.22]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={32}
+        fontPx={31}
       />
     </group>
   );
@@ -387,11 +387,15 @@ function InvoiceStackView({
   const sgst = Math.round((totalGst / 2) * 100) / 100;
   const grandTotal = isReverse ? printedOrTotal : taxable + totalGst;
 
-  const baseH = 1.35;
-  const gstH = Math.max(0.06, (effectiveGst / 28) * 0.65);
+  const baseH = 1.12;
+  const gstH = Math.max(0.06, (effectiveGst / 28) * 0.56);
   const cgstH = effectiveGst === 0 ? 0.04 : gstH / 2;
   const sgstH = effectiveGst === 0 ? 0.04 : gstH / 2;
-  const peelOffset = (peelPct / 100) * 0.36;
+  const peelOffset = (peelPct / 100) * 0.28;
+  const cgstCenterY = baseH + peelOffset + cgstH / 2 + 0.02;
+  const sgstCenterY = baseH + peelOffset * 1.45 + cgstH + sgstH / 2 + 0.04;
+  const cgstLabelY = cgstCenterY;
+  const sgstLabelY = Math.max(cgstLabelY + 0.26, sgstCenterY);
 
   return (
     <group>
@@ -430,13 +434,13 @@ function InvoiceStackView({
         <RoundedBox
           args={[1.45, cgstH, 1.1]}
           radius={0.05}
-          position={[0, baseH + peelOffset + cgstH / 2 + 0.02, 0]}
+          position={[0, cgstCenterY, 0]}
         >
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
           text={`CGST (${effectiveGst / 2}%): ₹${cgst.toLocaleString("en-IN")}`}
-          position={[1.95, baseH + peelOffset + cgstH / 2 + 0.02, 0.1]}
+          position={[1.95, cgstLabelY, 0.1]}
           size={[2.35, 0.21]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
@@ -447,13 +451,13 @@ function InvoiceStackView({
         <RoundedBox
           args={[1.45, sgstH, 1.1]}
           radius={0.05}
-          position={[0, baseH + peelOffset * 1.4 + cgstH + sgstH / 2 + 0.04, 0]}
+          position={[0, sgstCenterY, 0]}
         >
           <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
           text={`SGST (${effectiveGst / 2}%): ₹${sgst.toLocaleString("en-IN")}`}
-          position={[1.95, baseH + peelOffset * 1.4 + cgstH + sgstH / 2 + 0.22, 0.1]}
+          position={[1.95, sgstLabelY, 0.1]}
           size={[2.35, 0.21]}
           bgColor="#92400e"
           borderColor="#fde047"

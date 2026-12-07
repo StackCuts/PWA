@@ -93,11 +93,11 @@ export const ALGEBRA_CH4_STORY_SLIDES: {
       en: "Because dealers claim ITC on purchases, tax-on-tax cascading vanishes across the trading chain.",
     },
     ctaLabel: {
-      mr: "सूत्र तक्ता पहा",
-      semi: "Preview Ch.4 Formula Sheet",
-      en: "View Formula Sheet",
+      mr: "M2: साखळी व ITC (4.2)",
+      semi: "Launch M2 Chain & ITC",
+      en: "Start M2: Chain & ITC",
     },
-    ctaHref: "/books/algebra/financial-planning/#formulas",
+    ctaHref: "/books/algebra/financial-planning/trading-chain-itc/",
   },
   {
     id: "alg4-story-3",
@@ -177,12 +177,12 @@ export const ALGEBRA_CH4_MODULES: AlgCh4ModuleMeta[] = [
     },
     subtitle: {
       mr: "B2B/B2C, इनपुट टॅक्स क्रेडिट, आपसमेळ योजना, सरावसंच 4.2 व 4A",
-      semi: "Watch Conveyor, Output − ITC Piston & Problem Set 4A",
-      en: "Set 4.2 & Problem Set 4A (Coming Next)",
+      semi: "Watch Conveyor, Output − ITC Piston, IGST & PS 4A",
+      en: "B2B/B2C, ITC, Composition, IGST & All Set 4.2 / PS 4A",
     },
-    pagesRef: "Pages 87–96, 109–111 • Set 4.2",
-    href: "/books/algebra/financial-planning/#challenge",
-    isReady: false,
+    pagesRef: "Pages 87–96, 109–111 • Set 4.2 & 4A",
+    href: "/books/algebra/financial-planning/trading-chain-itc/",
+    isReady: true,
   },
   {
     id: "shares-dividend",
@@ -248,9 +248,9 @@ export const FP_M1_CONCEPTS: (FpConceptStep & { linkedMode: FpM1Mode })[] = [
     formula:
       "\\begin{gathered} \\underbrace{27}_{\\text{State}}\\ \\underbrace{\\text{ABCDE1234H}}_{\\text{10-char PAN}}\\ \\underbrace{1}_{\\text{Reg}}\\ \\underbrace{Z}_{\\text{Def}}\\ \\underbrace{5}_{\\text{Check}} \\\\ \\text{Goods} \\to \\text{HSN} \\quad | \\quad \\text{Services} \\to \\text{SAC} \\end{gathered}",
     explanation: {
-      mr: "मागील वर्षात उलाढाल ₹20 लाखापेक्षा जास्त असल्यास GSTIN बंधनकारक असतो. या 15 अंकाक्षरांत पहिले 2 अंक राज्य संकेतांक (महाराष्ट्र = 27), पुढील 10 अंकाक्षरे PAN, नंतर नोंदणी (1), Z व शेवटी तपासणी अंक (Checksum) असतो. वस्तूंना HSN (Harmonized System of Nomenclature) तर सेवांना SAC (Service Accounting Code) देतात.",
-      semi: "Mandatory for dealers above ₹20 lakh turnover: 27 (Maharashtra) + 10-char firm PAN + 1 (registration) + Z (default) + 5 (checksum). Goods bills use HSN codes; restaurant/courier service bills use SAC codes!",
-      en: "GSTIN embeds the 2-digit state code (27 = Maharashtra), 10-character PAN, registration count, Z default, and checksum digit.",
+      mr: "मागील वर्षात उलाढाल ₹20 लाखापेक्षा जास्त असल्यास GSTIN बंधनकारक असतो. या 15 अंकाक्षरांत पहिले 2 अंक राज्य संकेतांक (महाराष्ट्र = 27), पुढील 10 अंकाक्षरे PAN, नंतर नोंदणी (1), Z व शेवटी तपासणी अंक/अक्षर (Checksum, उदा. 5 किंवा A) असतो. वस्तूंना HSN तर सेवांना SAC कोड देतात.",
+      semi: "Mandatory for dealers above ₹20 lakh turnover: 27 (Maharashtra) + 10-char firm PAN + 1 (registration) + Z (default) + Checksum digit/letter (e.g., 5 or A). Goods bills use HSN codes; service bills use SAC codes!",
+      en: "GSTIN embeds the 2-digit state code (27 = Maharashtra), 10-character PAN, registration count, Z default, and a checksum digit or letter.",
     },
   },
   {
@@ -513,8 +513,8 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
       },
       {
         hint: {
-          mr: "सेवा बिल (Food Junction, p.83): Coffee 20 (0.50+0.50), Masala Tea 10 (2.5% = 0.25 + 0.25), Masala Dosa 2×60=120 (2.5% = 3.00 + 3.00). करपात्र एकूण = ₹150, CGST = ₹3.75, SGST = ₹3.75 ⇒ Grand Total = ₹157.50!",
-          semi: "Service Invoice (SAC): Coffee 20 (0.50+0.50), Tea 10 (0.25+0.25), Dosa 120 (3.00+3.00) ⇒ Taxable = ₹150, CGST = ₹3.75, SGST = ₹3.75 ⇒ Grand Total = ₹157.50!",
+          mr: "सेवा बिल (आहार सोनेरी / Food Junction, p.83): Coffee ₹20 (SAC 9961/9963: 0.50+0.50), Masala Tea ₹10 (SAC 9963: 2.5% = 0.25 + 0.25), Masala Dosa 2×₹60=₹120 (SAC 9962/9963: 2.5% = 3.00 + 3.00). करपात्र एकूण = ₹150, CGST = ₹3.75, SGST = ₹3.75 ⇒ Grand Total = ₹157.50!",
+          semi: "Service Invoice (SAC 9961–9963): Coffee 20 (0.50+0.50), Tea 10 (0.25+0.25), Dosa 120 (3.00+3.00) ⇒ Taxable = ₹150, CGST = ₹3.75, SGST = ₹3.75 ⇒ Grand Total = ₹157.50!",
           en: "Service invoice total taxable = ₹150 + ₹3.75 CGST + ₹3.75 SGST = ₹157.50.",
         },
         latex:
@@ -595,6 +595,41 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
     ],
     answerLatex:
       "\\begin{gathered} \\text{CGST = SGST = Rs.\\ }4,050 \\\\ \\text{Shreekar Paid = Rs.\\ }53,100 \\end{gathered}",
+  },
+  {
+    id: "ex41-act3-p85",
+    code: "p.85 • Act. III",
+    category: "examples",
+    marks: 2,
+    presetMode: "slab-shelf",
+    prompt: {
+      mr: "कृती III (पान ८५): तक्त्यातील सेवांचे SAC कोड व वस्तूंचे HSN कोड यांनुसार GST चे दर पूर्ण करा (परीक्षेत पाठ करण्याची गरज नाही, संदर्भासाठी).",
+      semi: "Activity III (p.85): Complete GST rates for Services (SAC) and Goods (HSN) from the slab chart.",
+      en: "Textbook p.85 Activity III: Service SAC & Goods HSN GST Rate Table.",
+    },
+    statementLatex:
+      "\\begin{gathered} \\text{SAC: Rail, Air, Forex, Broker} \\\\ \\text{HSN: Paint, Bearing, Speedo, Potato} \\end{gathered}",
+    steps: [
+      {
+        hint: {
+          mr: "सेवा (SAC): रेल्वे (996511) = 5%, विमान इकॉनॉमी (996411) = 5%, टॅक्सी (996423) = 5%, चलन विनिमय (997157) = 18%, ब्रोकर (997152) = 18%, ५-स्टार हॉटेल (9963) = 28%.",
+          semi: "Services (SAC): Railway 996511 (5%), Airways Economy 996411 (5%), Taxi 996423 (5%), Forex 997157 (18%), Brokerage 997152 (18%), 5-Star Hotel 9963 (28%).",
+          en: "Rail/Air(Eco)/Taxi fall in 5%, Forex/Brokerage in 18%, 5-Star Hotel in 28%.",
+        },
+        latex:
+          "\\begin{gathered} \\text{Rail, Air(Eco), Taxi} \\to 5\\% \\\\ \\text{Forex, Brokerage} \\to 18\\% \\\\ \\text{5-Star Hotel (9963)} \\to 28\\% \\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "वस्तू (HSN): ड्युलक्स पेंट (3208) = 28%, बॉलबेअरिंग (84821011) = 28%, स्पीडोमीटर (8714) = 28%, बटाटे (0701) = 0%.",
+          semi: "Goods (HSN): Dulux Paint 3208 (28%), Ball bearing 84821011 (28%), Speedometer 8714 (28%), Potatoes 0701 (0%).",
+          en: "Paint, Bearing & Speedometer are 28%; Potatoes are 0%.",
+        },
+        latex:
+          "\\begin{gathered} \\text{Paint, Bearing, Speedo} \\to 28\\% \\\\ \\text{Potatoes (0701)} \\to 0\\% \\end{gathered}",
+      },
+    ],
+    answerLatex: "\\text{Activity III Table Completed}",
   },
 ];
 

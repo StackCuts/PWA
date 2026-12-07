@@ -117,9 +117,9 @@ export const SSC_BOOKS: BookMeta[] = [
           en: "Financial Planning",
         },
         subtitle: {
-          mr: "GST कर प्रणाली व कर बीजक (4.1) + 60s गेम",
-          semi: "3D GST Funnel, GSTIN & Tax Invoice (4.1) + Game",
-          en: "GST & Tax Invoice (M1 Live) + 60s Challenge",
+          mr: "GST व कर बीजक (4.1), व्यवसाय साखळी व ITC (4.2, 4A) + गेम",
+          semi: "3D GST Funnel (4.1), Trading Chain ITC & PS 4A (4.2) + Game",
+          en: "M1 GST & Invoice + M2 Trading Chain & PS 4A + 60s Game",
         },
         topicsCount: 4,
         sizeMb: "1.6 MB",
