@@ -195,9 +195,9 @@ export default function ArithmeticProgressionHubPage() {
                     </p>
                     <p className="text-[11px] text-slate-500 truncate">
                       {t({
-                        mr: "सामान्य फरक d, n वे पद t_n, बेरीज S_n, विषम-सम बेरीज व क्रमागत पदे",
-                        semi: "Common Diff d, nth Term t_n, Gauss S_n, Odd/Even Sums & Choices",
-                        en: "Common Diff d, nth Term, S_n Formulae & Special Series Sums",
+                        mr: "सामान्य फरक d, n वे पद tₙ, बेरीज Sₙ, विषम-सम बेरीज व क्रमागत पदे",
+                        semi: "Common Diff d, nth Term tₙ, Gauss Sₙ, Odd/Even Sums & Choices",
+                        en: "Common Diff d, nth Term, Sₙ Formulae & Special Series Sums",
                       })}
                     </p>
                   </div>

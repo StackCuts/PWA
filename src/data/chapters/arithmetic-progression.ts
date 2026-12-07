@@ -64,8 +64,8 @@ export const ALGEBRA_CH3_STORY_SLIDES: {
       en: "Constant Difference Between Consecutive Terms = A.P.",
     },
     line: {
-      mr: "जर प्रत्येक दोन क्रमागत पदांमधील फरक d = t_{n+1} − t_n स्थिर (धन, ऋण किंवा 0) असेल, तर त्या क्रमिकेला अंकगणिती श्रेढी (A.P.) म्हणतात.",
-      semi: "When t_{n+1} − t_n = d stays constant (+ve Ascending, −ve Descending, or 0 Flat), the sequence is an Arithmetic Progression!",
+      mr: "जर प्रत्येक दोन क्रमागत पदांमधील फरक d = tₙ₊₁ − tₙ स्थिर (धन, ऋण किंवा 0) असेल, तर त्या क्रमिकेला अंकगणिती श्रेढी (A.P.) म्हणतात.",
+      semi: "When tₙ₊₁ − tₙ = d stays constant (+ve Ascending, −ve Descending, or 0 Flat), the sequence is an Arithmetic Progression!",
       en: "An A.P. starts at a and moves by equal step d: a, a + d, a + 2d, a + 3d, ...",
     },
     ctaLabel: {
@@ -88,9 +88,9 @@ export const ALGEBRA_CH3_STORY_SLIDES: {
       en: "Formulae for tn and Sum of First n Terms (Sn)",
     },
     line: {
-      mr: "t_n = a + (n−1)d ने शंभरावे पद थेट मिळते, तर गाऊस क्लृप्तीने S_n = (n/2)[2a + (n−1)d] = (n/2)[t_1 + t_n] ने संपूर्ण मालिकेची बेरीज निघते.",
-      semi: "Use t_n = a + (n−1)d for direct term jumps, and Gauss's 101 × 100 / 2 pairing rule for S_n!",
-      en: "Jump n − 1 steps of d for t_n, or fold the staircase in reverse to double-pair into n × (t_1 + t_n).",
+      mr: "tₙ = a + (n−1)d ने शंभरावे पद थेट मिळते, तर गाऊस क्लृप्तीने Sₙ = (n/2)[2a + (n−1)d] = (n/2)[t₁ + tₙ] ने संपूर्ण मालिकेची बेरीज निघते.",
+      semi: "Use tₙ = a + (n−1)d for direct term jumps, and Gauss's 101 × 100 / 2 pairing rule for Sₙ!",
+      en: "Jump n − 1 steps of d for tₙ, or fold the staircase in reverse to double-pair into n × (t₁ + tₙ).",
     },
     ctaLabel: {
       mr: "प्रकरण ३ गेम खेळा",
@@ -147,12 +147,12 @@ export const ALGEBRA_CH3_MODULES: AlgCh3ModuleMeta[] = [
     id: "nth-term",
     number: 2,
     title: {
-      mr: "अंकगणिती श्रेढीचे n वे पद t_n (3.2)",
-      semi: "nth Term Formula t_n & Divisibility (3.2)",
+      mr: "अंकगणिती श्रेढीचे n वे पद tₙ (3.2)",
+      semi: "nth Term Formula tₙ & Divisibility (3.2)",
       en: "nth Term of an A.P. & Practice Set 3.2",
     },
     subtitle: {
-      mr: "t_n = a+(n−1)d ब्लॉक मॉडेल, विभाज्यता संख्या व सरावसंच 3.2 (Q1–Q10)",
+      mr: "tₙ = a+(n−1)d ब्लॉक मॉडेल, विभाज्यता संख्या व सरावसंच 3.2 (Q1–Q10)",
       semi: "Base a + (n−1) d-Bricks 3D Tower, Kabir Height & Set 3.2 (Q1–Q10)",
       en: "Visual (n−1)d Blocks, Jump Line, Examples (1–5) & Set 3.2 (Q1–Q10)",
     },
@@ -164,12 +164,12 @@ export const ALGEBRA_CH3_MODULES: AlgCh3ModuleMeta[] = [
     id: "sum-of-terms",
     number: 3,
     title: {
-      mr: "पहिल्या n पदांची बेरीज S_n व गाऊस (3.3)",
-      semi: "Gauss Sum S_n, Odd/Even Patterns & Set 3.3",
+      mr: "पहिल्या n पदांची बेरीज Sₙ व गाऊस (3.3)",
+      semi: "Gauss Sum Sₙ, Odd/Even Patterns & Set 3.3",
       en: "Sum of First n Terms (Sn) & Practice Set 3.3",
     },
     subtitle: {
-      mr: "गाऊस लॉक 2S_n, विषम-सम टाइल्स, कृती Q5 व स्टार प्रश्न (Q6★–Q9★)",
+      mr: "गाऊस लॉक 2Sₙ, विषम-सम टाइल्स, कृती Q5 व स्टार प्रश्न (Q6★–Q9★)",
       semi: "3D Gauss Inverted Staircase Lock, Odd n² Tiles & Set 3.3 (Q1–Q9★)",
       en: "Gauss 3D Doubling Proof, Examples (1–4) & All Set 3.3 (Q1–Q9★)",
     },
@@ -208,7 +208,7 @@ export const ALG3_M1_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M1Mode })[] 
     formula: "t_1, t_2, t_3, \\dots, t_n \\quad \\{t_n\\}",
     explanation: {
       mr: "नैसर्गिक संख्यांप्रमाणे विशिष्ट क्रमाने मांडलेल्या संख्यांच्या समूहाला क्रमिका म्हणतात. वर्तुळ पॅटर्न (1, 3, 5, 7, ...) मध्ये दर वेळी +2, तर त्रिकोण पॅटर्न (5, 8, 11, ...) मध्ये दर वेळी +3 नवीन चिन्हे वाढतात!",
-      semi: "A sequence arranges numbers in a definite order at positions t_1, t_2, t_3, ... In textbook dot-patterns, circles add +2 L-tokens per column (1,3,5,7...) while triangles add +3.",
+      semi: "A sequence arranges numbers in a definite order at positions t₁, t₂, t₃, ... In textbook dot-patterns, circles add +2 L-tokens per stage (1,3,5,7...) while triangles add +3 U-tokens (5,8,11...).",
       en: "Every number in an ordered sequence sits at index 1, 2, 3, ..., n. Slide Terms Count above to watch each new +2 or +3 shell lock into place!",
     },
   },
@@ -223,8 +223,8 @@ export const ALG3_M1_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M1Mode })[] 
     formula:
       "\\begin{gathered} d = t_{n+1} - t_n = \\text{constant} \\\\ a,\\ a+d,\\ a+2d,\\ \\dots \\end{gathered}",
     explanation: {
-      mr: "दोन क्रमागत पदांमधील फरक (t_{n+1} − t_n) सर्वत्र स्थिर असेल, तर ती क्रमिका अंकगणिती श्रेढी (A.P.) असते. हा फरक d हा धन (+ve पायरी चढणारी), ऋण (−ve उतरणारी) किंवा शून्य (सपाट) असू शकतो.",
-      semi: "If (t_{n+1} − t_n) is identical at every step, it is the common difference d. Adjust sliders a and d above to switch between Ascending (d > 0), Descending (d < 0), and Constant (d = 0) staircases.",
+      mr: "दोन क्रमागत पदांमधील फरक (tₙ₊₁ − tₙ) सर्वत्र स्थिर असेल, तर ती क्रमिका अंकगणिती श्रेढी (A.P.) असते. हा फरक d हा धन (+ve पायरी चढणारी), ऋण (−ve उतरणारी) किंवा शून्य (सपाट) असू शकतो.",
+      semi: "If (tₙ₊₁ − tₙ) is identical at every step, it is the common difference d. Adjust sliders a and d above to switch between Ascending (d > 0), Descending (d < 0), and Constant (d = 0) staircases.",
       en: "With first term a and common difference d, the A.P. is a, a+d, a+2d, a+3d, ... Notice d can be positive, negative, or zero.",
     },
   },
@@ -232,15 +232,15 @@ export const ALG3_M1_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M1Mode })[] 
     id: "alg3-m1-c3",
     linkedMode: "ap-vs-gp",
     title: {
-      mr: "३. A.P. विरुद्ध G.P. (तारा आणि मीराची गोष्ट, पान ५७ व ६७)",
+      mr: "३. A.P. विरुद्ध G.P. (पान ५७ व तारा-मीरा पान ६७)",
       semi: "3. A.P. (+d) vs Geometric G.P. (×r) vs Non-A.P.",
       en: "3. Recognizing True A.P. vs Non-A.P. Sequences",
     },
     formula:
       "\\begin{gathered} \\text{A.P.: } t_{n+1}-t_n=d \\\\ \\text{G.P.: } \\frac{t_{n+1}}{t_n}=r \\end{gathered}",
     explanation: {
-      mr: "1, 1, 2, 2, 3, 3 मध्ये फरक कधी 0 तर कधी 1 येतो — त्यामुळे ही A.P. नाही! तसेच 2, 4, 8, 16 (मीराचा पगार) मध्ये गुणाकार (×2) होतो, तिला भूमिती श्रेढी (G.P.) म्हणतात.",
-      semi: "Always check ALL consecutive pairs! 1, 1, 2, 2, 3, 3 gives gaps 0, 1, 0 (unequal riser = NOT A.P.). 4, 16, 64 multiplies ×4 (G.P.), while 1³, 2³, 3³ is neither!",
+      mr: "1, 1, 2, 2, 3, 3 मध्ये फरक कधी 0 तर कधी 1 येतो — त्यामुळे ही A.P. नाही! तर पान ५७ (4, 16, 64; ×4) आणि पान ६७ मधील मीराचा पगार (10, 20, 40, 80...; ×2) या भूमिती श्रेढी (G.P.) आहेत.",
+      semi: "Check ALL pairs! 1, 1, 2, 2, 3, 3 gives gaps 0, 1, 0 (NOT A.P.). Meanwhile 4, 16, 64 (p.57, ×4) & Meera's salary 10, 20, 40, 80... (p.67, ×2 vs Tara's +100 A.P.) are G.P.s, while 1³, 2³, 3³ is neither!",
       en: "Switch datasets in the 3D comparison stage to spot constant risers (cyan bridges = A.P.) versus uneven red jump gaps (Not an A.P.).",
     },
   },
@@ -256,7 +256,7 @@ export const ALG3_M1_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M1Mode })[] 
       "\\begin{gathered} \\text{Arifa: } +100\\ (d>0) \\\\ \\text{Pranav: } -1000\\ (d<0) \\end{gathered}",
     explanation: {
       mr: "अरिफाची मासिक एकूण बचत (100, 200, ..., 1200) आणि प्रणवची उरलेली कर्ज रक्कम (10000, 9000, ..., 0) मर्यादित असल्याने त्या सांत (Finite) A.P. आहेत; तर 5 चा पाढा (5, 10, 15, ...) ही अनंत (Infinite) A.P. आहे.",
-      semi: "Slide Month 1–12 above: Arifa's savings climb steadily (+₹100/month, finite 12 terms) while Pranav's loan shrinks (−₹1000/month down to ₹0 at month 11).",
+      semi: "Slide Month 1–12 above: Arifa's savings climb (+₹100/mo, finite 12 terms) & Pranav's loan shrinks (−₹1000/mo to ₹0, finite 11 terms); multiples of 5 (5, 10, 15, ...) form an Infinite A.P.!",
       en: "A bounded number of terms forms a Finite A.P. (Arifa & Pranav); endless sequences like multiples of 5 form an Infinite A.P.",
     },
   },
@@ -289,17 +289,17 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
       },
       {
         hint: {
-          mr: "(2) 5/2−2 = 1/2, 3−5/2 = 1/2, 7/2−3 = 1/2 ⇒ A.P., d = 1/2. (टीप: इंग्लिश पुस्तकात 7/2 ऐवजी 7/3 अशी छपाईची चूक आहे — 7/3 घेतल्यास A.P. होत नाही.)",
-          semi: "(2) 5/2−2 = 1/2, 3−5/2 = 1/2, 7/2−3 = 1/2 ⇒ A.P. with d = 1/2! (Note: English print says 7/3 by typo; literally with 7/3 it is NOT A.P.)",
-          en: "(2) Constant diff 1/2 for 2, 5/2, 3, 7/2 ⇒ A.P., d = 1/2 (English edition prints typo 7/3).",
+          mr: "(2) 5/2−2 = 1/2, 3−5/2 = 1/2, 7/2−3 = 1/2 ⇒ A.P., d = 1/2. (टीप: इंग्लिश पुस्तकात 7/2 ऐवजी 7/3 अशी छपाईची चूक आहे.)",
+          semi: "(2) 5/2−2 = 1/2, 3−5/2 = 1/2, 7/2−3 = 1/2 ⇒ A.P., d = 1/2 (English book prints typo 7/3; with 7/3 it wouldn't be A.P.).",
+          en: "(2) Using 7/2 (Marathi/corrected edition), constant d = 1/2 ⇒ A.P. (English print typo 7/3).",
         },
         latex: "(2)\\ \\frac{5}{2}-2 = 3-\\frac{5}{2} = \\frac{7}{2}-3 = \\frac{1}{2}",
       },
       {
         hint: {
-          mr: "(3) −6 − (−10) = 4, −2 − (−6) = 4, 2 − (−2) = 4 ⇒ A.P., d = 4. (4) 0.33 − 0.3 = 0.03 पण 0.333 − 0.33 = 0.003 (किंवा 0.0333−0.33) ≠ 0.03 ⇒ A.P. नाही!",
-          semi: "(3) −6−(−10)=4, −2−(−6)=4, 2−(−2)=4 ⇒ A.P., d=4. (4) 0.33−0.3=0.03 vs 0.0333−0.33=−0.2967 (unequal) ⇒ NOT A.P.!",
-          en: "(3) Difference is +4 ⇒ A.P., d = 4. (4) Consecutive differences are unequal ⇒ NOT an A.P.",
+          mr: "(3) −6 − (−10) = 4, −2 − (−6) = 4, 2 − (−2) = 4 ⇒ A.P., d = 4. (4) 0.33 − 0.3 = 0.03 पण 0.333 − 0.33 = 0.003 (≠ 0.03) ⇒ A.P. नाही!",
+          semi: "(3) −6−(−10)=4, −2−(−6)=4, 2−(−2)=4 ⇒ A.P., d=4. (4) 0.33−0.3=0.03 vs 0.333−0.33=0.003 (unequal) ⇒ NOT A.P.!",
+          en: "(3) Constant difference +4 ⇒ A.P., d = 4. (4) 0.33 − 0.3 = 0.03 ≠ 0.333 − 0.33 = 0.003 ⇒ NOT A.P.",
         },
         latex:
           "\\begin{gathered} (3)\\ -6 - (-10) = 4 \\\\ \\implies \\text{A.P. } (d = 4) \\\\ (4)\\ 0.33 - 0.3 \\neq t_3 - t_2 \\\\ \\implies \\text{Not an A.P.} \\end{gathered}",
@@ -346,7 +346,7 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
           en: "(7) Step difference = √2 ⇒ A.P. (8) Difference = 5 ⇒ A.P.",
         },
         latex:
-          "\\begin{gathered} (7)\\ d = \\sqrt{2} \\implies \\text{A.P.} \\\\ (8)\\ d = 5 \\implies \\text{A.P.} \\end{gathered}",
+          "\\begin{gathered} (7)\\ (3+\\sqrt{2})-3 = \\sqrt{2} \\implies \\text{A.P.} \\\\ (8)\\ 132-127 = 5 \\implies \\text{A.P.} \\end{gathered}",
       },
     ],
     answerLatex:
@@ -368,8 +368,8 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "सूत्र: t_1 = a, t_2 = t_1 + d, t_3 = t_2 + d, t_4 = t_3 + d. (1) 10, 15, 20, 25; (2) −3, −3, −3, −3.",
-          semi: "Use t_1=a, t_{k+1} = t_k + d. (1) 10, 15, 20, 25; (2) −3, −3, −3, −3.",
+          mr: "सूत्र: t₁ = a, t₂ = t₁ + d, t₃ = t₂ + d, t₄ = t₃ + d. (1) 10, 15, 20, 25; (2) −3, −3, −3, −3.",
+          semi: "Use t₁=a, tₖ₊₁ = tₖ + d. (1) 10, 15, 20, 25; (2) −3, −3, −3, −3.",
           en: "Keep adding d repeatedly to get terms (1) and (2).",
         },
         latex:
@@ -377,7 +377,7 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
       },
       {
         hint: {
-          mr: "(3) t_1=−7, t_2=−7+1/2=−13/2 (−6.5), t_3=−6, t_4=−11/2 (−5.5). (4) t_1=−1.25, t_2=1.75, t_3=4.75, t_4=7.75.",
+          mr: "(3) t₁=−7, t₂=−7+1/2=−13/2 (−6.5), t₃=−6, t₄=−11/2 (−5.5). (4) t₁=−1.25, t₂=1.75, t₃=4.75, t₄=7.75.",
           semi: "(3) −7 + 1/2 = −13/2, −6, −11/2. (4) −1.25, 1.75, 4.75, 7.75.",
           en: "Add fractional d = 1/2 in (3) and d = 3 in (4).",
         },
@@ -395,7 +395,7 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} (1)\\ 10, 15, 20, \\dots \\\\ (2)\\ -3, -3, -3, \\dots \\\\ (3)\\ -7, -6.5, -6, \\dots \\\\ (4)\\ -1.25, 1.75, 4.75, \\dots \\\\ (5)\\ 6, 3, 0, \\dots \\\\ (6)\\ -19, -23, -27, \\dots \\end{gathered}",
+      "\\begin{gathered} (1)\\ 10, 15, 20, 25 \\\\ (2)\\ -3, -3, -3, -3 \\\\ (3)\\ -7, -\\frac{13}{2}, -6, -\\frac{11}{2} \\\\ (4)\\ -1.25, 1.75, 4.75, 7.75 \\\\ (5)\\ 6, 3, 0, -3 \\\\ (6)\\ -19, -23, -27, -31 \\end{gathered}",
   },
   {
     id: "ps31-q3-all",
@@ -413,9 +413,9 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
     steps: [
       {
         hint: {
-          mr: "(1) a = t_1 = 5; d = 1 − 5 = −4. (2) a = 0.6; d = 0.9 − 0.6 = 0.3.",
+          mr: "(1) a = t₁ = 5; d = 1 − 5 = −4. (2) a = 0.6; d = 0.9 − 0.6 = 0.3.",
           semi: "(1) a = 5, d = 1 − 5 = −4. (2) a = 0.6, d = 0.9 − 0.6 = 0.3.",
-          en: "First term is t_1 and d = t_2 − t_1.",
+          en: "First term is t₁ and d = t₂ − t₁.",
         },
         latex:
           "\\begin{gathered} (1)\\ a = 5,\\quad d = 1 - 5 = -4 \\\\ (2)\\ a = 0.6,\\quad d = 0.9 - 0.6 = 0.3 \\end{gathered}",
@@ -447,12 +447,12 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
       en: "pp. 55–57 Textbook Patterns & Activities I–II Solutions.",
     },
     statementLatex:
-      "\\begin{gathered} \\text{Circles: } 1, 3, 5, 7, \\dots \\\\ \\text{Triangles: } 5, 8, 11, \\dots \\\\ \\text{Act. I(3): } -2, -6, -10, -14, \\dots \\end{gathered}",
+      "\\begin{gathered} \\text{Circles: } 1, 3, 5, 7, \\dots \\\\ \\text{Triangles: } 5, 8, 11, \\dots \\\\ \\text{Act. I (2): } 7, 7, 7, \\dots \\\\ \\text{Act. I (3): } -2, -6, -10, \\dots \\\\ \\text{Act. II (1–6): } +d,\\ \\times 4,\\ n^3 \\end{gathered}",
     steps: [
       {
         hint: {
           mr: "वर्तुळ संख्या (+2 वाढ): 1, 3, 5, 7, [9], [11], [13]. त्रिकोण संख्या (+3 वाढ): 5, 8, 11, [14], [17], [20], [23].",
-          semi: "Circles add +2: 9, 11, 13. Triangles add +3: 14, 17, 20, 23.",
+          semi: "Circles (+2): 9, 11, 13. Triangles (+3): 14, 17, 20, 23.",
           en: "Next circle counts: 9, 11, 13. Next triangle counts: 14, 17, 20, 23.",
         },
         latex:
@@ -460,15 +460,60 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
       },
       {
         hint: {
-          mr: "कृती I (p.56): (2) t_2=7, t_3=7; (3) t_2=−6, t_3=−10. कृती II (p.57): (1) 13, 16 (2) 30, 36 (3) 3, 3 (4) 256, 1024 (G.P.) (5) −3.",
-          semi: "Act I: (2) 7, 7; (3) −6, −10. Act II boxes: (1) 13, 16; (2) 30, 36; (3) 3, 3; (4) 256, 1024; (5) −3.",
-          en: "Sequence (1),(2),(3),(5) add constants (A.P.); (4) multiplies ×4 (G.P.); (6) cubes (neither).",
+          mr: "कृती I (p.56): (1) t₁=9, t₂=15, t₃=21; (2) t₁=7, t₂=7, t₃=7; (3) t₁=−2, t₂=−6, t₃=−10.",
+          semi: "Act. I (p.56): (1) t₁=9, t₂=15, t₃=21; (2) t₁=7, t₂=7, t₃=7; (3) t₁=−2, t₂=−6, t₃=−10.",
+          en: "Activity I labels terms t₁, t₂, t₃ for all three sequences.",
         },
         latex:
-          "\\begin{gathered} \\text{Act. II (1): } 10+3 = 13,\\ 16 \\\\ \\text{Act. II (2): } 30, 36 \\\\ (4)\\ 256, 1024\\ (\\times 4\\text{ G.P.}) \\end{gathered}",
+          "\\begin{gathered} \\text{Act. I(2): } t_1=7,\\ t_2=7,\\ t_3=7 \\\\ \\text{Act. I(3): } t_1=-2,\\ t_2=-6,\\ t_3=-10 \\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "कृती II (p.57): (1) 13, 16 (A.P. +3); (2) 30, 36 (A.P. +6); (3) 3, 3 (A.P. +0); (4) 256, 1024 (G.P. ×4); (5) −3, −3.5 (A.P. −0.5); (6) 4³=64, 5³=125 (नाही).",
+          semi: "Act. II (p.57): (1) 13,16 (+3); (2) 30,36 (+6); (3) 3,3 (+0); (4) 256,1024 (G.P.×4); (5) −3, −3.5 (−0.5); (6) 4³=64, 5³=125 (neither).",
+          en: "Act. II: (1),(2),(3),(5) are A.P. (+3,+6,0,−0.5); (4) is G.P. (256, 1024); (6) cubes 4³,5³ is neither.",
+        },
+        latex:
+          "\\begin{gathered} \\text{(1) }13,16 \\quad \\text{(2) }30,36 \\quad \\text{(3) }3,3 \\\\ \\text{(4) }256,1024\\ (\\times 4) \\\\ \\text{(5) }-3,\\ -3.5 \\quad \\text{(6) }4^3, 5^3 \\end{gathered}",
       },
     ],
-    answerLatex: "\\text{Patterns and Activities I–II Verified}",
+    answerLatex: "\\text{Patterns \\& Activities I–II Complete}",
+  },
+  {
+    id: "ex31-intro-aps",
+    code: "p.57–59 • Intro",
+    category: "examples",
+    marks: 2,
+    presetMode: "step-staircase",
+    prompt: {
+      mr: "पान ५७–५९ परिचय उदाहरणे व कृती: पुढील तीन पदे लिहा + सांत व अनंत श्रेढीचे एक उदाहरण द्या.",
+      semi: "pp. 57–59 Intro Sequences & Activity: Write next 3 terms (−ve, +ve, 0 diff) + Finite/Infinite A.P.",
+      en: "pp. 57–59 Intro Sequences (100,70...; −7,−4...; 4,4...) & Finite/Infinite Activity.",
+    },
+    statementLatex:
+      "\\begin{gathered} (1)\\ 100, 70, 40, 10, \\dots \\\\ (2)\\ -7, -4, -1, 2, \\dots \\\\ (3)\\ 4, 4, 4, \\dots \\end{gathered}",
+    steps: [
+      {
+        hint: {
+          mr: "(1) d = −30 (ऋण) ⇒ 10+(−30)=−20, −50, −80. (2) d = +3 (धन) ⇒ 5, 8, 11. (3) d = 0 ⇒ 4, 4, 4.",
+          semi: "(1) d = −30 ⇒ next 3: −20, −50, −80. (2) d = +3 ⇒ 5, 8, 11. (3) d = 0 ⇒ 4, 4, 4.",
+          en: "Next 3 terms highlight negative, positive, and zero common differences.",
+        },
+        latex:
+          "\\begin{gathered} (1)\\ -20, -50, -80\\ (d=-30) \\\\ (2)\\ 5, 8, 11\\ (d=+3) \\\\ (3)\\ 4, 4, 4\\ (d=0) \\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "पान ५९ कृती: सांत A.P. (Finite): 10, 20, 30, 40 (किंवा अरिफा/प्रणव उदा.); अनंत A.P. (Infinite): 5 ने विभाज्य संख्या 5, 10, 15, ...",
+          semi: "p.59 Activity: Finite A.P. e.g. 10, 20, 30, 40 (or Arifa/Pranav); Infinite A.P. e.g. 5, 10, 15, 20, ... (table of 5).",
+          en: "Finite ends after bounded terms; Infinite continues forever.",
+        },
+        latex:
+          "\\begin{gathered} \\text{Finite: } 10, 20, 30, 40 \\\\ \\text{Infinite: } 5, 10, 15, 20, \\dots \\end{gathered}",
+      },
+    ],
+    answerLatex:
+      "\\begin{gathered} (1)\\ -20,-50,-80 \\\\ (2)\\ 5,8,11 \\qquad (3)\\ 4,4,4 \\end{gathered}",
   },
   {
     id: "ex31-solved1",
@@ -488,16 +533,16 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
         hint: {
           mr: "(i) d = 7 स्थिर ⇒ A.P., पुढील दोन पदे 26+7 = 33 व 33+7 = 40. (ii) d = −4 स्थिर ⇒ A.P., पुढील दोन पदे −14 व −18.",
           semi: "(i) d = 7 ⇒ A.P., next terms 33, 40. (ii) d = −4 ⇒ A.P., next −14, −18.",
-          en: "Verify constant difference for (i) and (ii).",
+          en: "Verify t₂−t₁ = 12−5 = 7 = t₃−t₂ for (i), and d = −2−2 = −4 for (ii).",
         },
         latex:
-          "\\begin{gathered} \\text{(i) } d=7 \\implies 33, 40 \\\\ \\text{(ii) } d=-4 \\implies -14, -18 \\end{gathered}",
+          "\\begin{gathered} \\text{(i) } t_2-t_1 = 12-5 = 7 \\\\ t_3-t_2 = 19-12 = 7 \\implies 33, 40 \\\\ \\text{(ii) } d = -4 \\implies -14, -18 \\end{gathered}",
       },
       {
         hint: {
-          mr: "(iii) t_2−t_1 = 0 पण t_3−t_2 = 1 (0 ≠ 1) ⇒ फरक स्थिर नाही ⇒ A.P. नाही! (iv) d = −1 स्थिर ⇒ A.P., पुढील पदे −3/2 − 1 = −5/2 आणि −7/2.",
+          mr: "(iii) t₂−t₁ = 0 पण t₃−t₂ = 1 (0 ≠ 1) ⇒ फरक स्थिर नाही ⇒ A.P. नाही! (iv) d = −1 स्थिर ⇒ A.P., पुढील पदे −3/2 − 1 = −5/2 आणि −7/2.",
           semi: "(iii) 1−1=0 ≠ 2−1=1 ⇒ NOT an A.P. (iv) d = −1 ⇒ next two terms are −5/2 and −7/2.",
-          en: "(iii) fails constant difference test; (iv) steps by −1 to −5/2, −7/2.",
+          en: "(iii) fails constant difference test (0 ≠ 1); (iv) steps by −1 to −5/2, −7/2.",
         },
         latex:
           "\\begin{gathered} \\text{(iii) } t_3-t_2 \\neq t_2-t_1 \\implies \\text{Not A.P.} \\\\ \\text{(iv) } d=-1 \\implies -\\frac{5}{2},\\ -\\frac{7}{2} \\end{gathered}",
@@ -524,7 +569,7 @@ export const ALG3_M1_PROBLEMS: Alg3M1Problem[] = [
         hint: {
           mr: "(i) −3, −3+4=1, 5, 9. (ii) 200, 207, 214, 221.",
           semi: "(i) −3, 1, 5, 9. (ii) 200, 207, 214, 221.",
-          en: "Generate first 4 terms using t_k = t_{k-1} + d.",
+          en: "Generate first 4 terms using tₖ = tₖ₋₁ + d.",
         },
         latex:
           "\\begin{gathered} \\text{(i) } -3, 1, 5, 9, \\dots \\\\ \\text{(ii) } 200, 207, 214, 221, \\dots \\end{gathered}",
@@ -560,8 +605,8 @@ export const ALG3_M1_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation: {
-      mr: "d = t_2 − t_1 = −6 − (−10) = −6 + 10 = 4.",
-      semi: "d = t_2 − t_1 = −6 − (−10) = +4!",
+      mr: "d = t₂ − t₁ = −6 − (−10) = −6 + 10 = 4.",
+      semi: "d = t₂ − t₁ = −6 − (−10) = +4!",
       en: "Subtracting −10 from −6 gives −6 + 10 = 4.",
     },
   },
@@ -580,16 +625,16 @@ export const ALG3_M1_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 2,
     explanation: {
-      mr: "1, 1, 2, 2, 3, 3 मध्ये t_2−t_1 = 0 आणि t_3−t_2 = 1 असल्याने फरक स्थिर नाही.",
+      mr: "1, 1, 2, 2, 3, 3 मध्ये t₂−t₁ = 0 आणि t₃−t₂ = 1 असल्याने फरक स्थिर नाही.",
       semi: "In 1, 1, 2, 2, 3, 3, differences alternate between 0 and 1, so it is NOT constant!",
-      en: "t_2 − t_1 = 0 while t_3 − t_2 = 1, so consecutive differences are not equal.",
+      en: "t₂ − t₁ = 0 while t₃ − t₂ = 1, so consecutive differences are not equal.",
     },
   },
   {
     id: "alg3-m1-q3",
     question: {
       mr: "जर a = -7 आणि d = 1/2 तर अंकगणिती श्रेढीतील चौथे पद कोणते?",
-      semi: "If a = −7 and d = 1/2, what is the 4th term t_4?",
+      semi: "If a = −7 and d = 1/2, what is the 4th term t₄?",
       en: "Find the 4th term of an A.P. with a = −7 and d = 1/2:",
     },
     options: [
@@ -601,7 +646,7 @@ export const ALG3_M1_QUIZ: Alg3QuizQuestion[] = [
     correctIndex: 2,
     explanation: {
       mr: "−7, −13/2, −6, −11/2! म्हणून चौथे पद = −11/2.",
-      semi: "Terms: −7, −13/2, −6, −11/2. So t_4 = −11/2.",
+      semi: "Terms: −7, −13/2, −6, −11/2. So t₄ = −11/2.",
       en: "−7 + 3 × (1/2) = −7 + 1.5 = −5.5 = −11/2.",
     },
   },

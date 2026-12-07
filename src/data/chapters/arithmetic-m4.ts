@@ -33,7 +33,7 @@ export const ALG3_M4_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M4Mode })[] 
     explanation: {
       mr: "केंद्रे A व B आलटून-पालटून घेऊन 0.5, 1.0, 1.5, ... सेमी त्रिज्यांची अर्धवर्तुळे काढल्यास परिघ π/2, π, 3π/2, ... या अंकगणिती श्रेढीत मिळतात. 3D स्लायडर 1 ते 13 सरकवून वक्राची लांबी 143 सेमी कशी बनते ते पहा!",
       semi: "Alternating centers A and B with radii 0.5, 1.0, 1.5... creates arc lengths π/2, π, 3π/2... Slide k from 1 to 13 above to watch the spiral track grow cleanly to 143 cm!",
-      en: "Each semicircle has arc length π·r_k, forming an A.P. with a = d = π/2 whose 13-term sum is 143 cm.",
+      en: "Each semicircle has arc length π·rₖ, forming an A.P. with a = d = π/2 whose 13-term sum is 143 cm.",
     },
   },
   {
@@ -47,9 +47,9 @@ export const ALG3_M4_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M4Mode })[] 
     formula:
       "\\begin{gathered} t_{15} = 20 + 14(2) = 48 \\\\ S_{27} = 1242\\text{ seats} \\\\ S_{25} = 1+2+\\dots+25 = 325\\text{ trees} \\end{gathered}",
     explanation: {
-      mr: "नाट्यगृहात पहिल्या रांगेत 20 आणि प्रत्येक पुढील रांगेत +2 खुर्च्या आहेत (a=20, d=2). तर वृक्षारोपणात पहिल्या ओळीत 1, दुसऱ्यात 2 अशा 25 ओळी आहेत — दोन्ही प्रश्न S_n सूत्राने क्षणात सुटतात!",
-      semi: "Toggle Auditorium (20, 22, 24... seats per tier → t_15 = 48, total 1,242 seats) vs Tree Plantation (1, 2, 3...25 trees → 325 trees) in 3D!",
-      en: "Model stadium tiers and triangular rows directly with a, d, t_n, and S_n.",
+      mr: "नाट्यगृहात पहिल्या रांगेत 20 आणि प्रत्येक पुढील रांगेत +2 खुर्च्या आहेत (a=20, d=2). तर वृक्षारोपणात पहिल्या ओळीत 1, दुसऱ्यात 2 अशा 25 ओळी आहेत — दोन्ही प्रश्न Sₙ सूत्राने क्षणात सुटतात!",
+      semi: "Toggle Auditorium (20, 22, 24... seats per tier → t₁₅ = 48, total 1,242 seats) vs Tree Plantation (1, 2, 3...25 trees → 325 trees) in 3D!",
+      en: "Model stadium tiers and triangular rows directly with a, d, tₙ, and Sₙ.",
     },
   },
   {
@@ -63,7 +63,7 @@ export const ALG3_M4_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M4Mode })[] 
     formula:
       "\\begin{gathered} \\text{Loan } S_n=3,25,000 \\implies n=20\\ (\\neq \\tfrac{65}{3}) \\\\ \\text{Kargil: } -20,\\ -25,\\ -30,\\ -35,\\ -40,\\ -45^\\circ\\text{C} \\end{gathered}",
     explanation: {
-      mr: "कर्जफेडीच्या उदाहरणांत S_n वरून मिळणाऱ्या वर्गसमीकरणात n हा नेहमी नैसर्गिक संख्या असतो — म्हणून अजय शर्मासाठी 65/3 रद्द करून n = 20 महिने घेतला! तर कारगिलमध्ये Mon + Sat = Tue + Sat + 5 ⇒ d = −5°C!",
+      mr: "कर्जफेडीच्या उदाहरणांत Sₙ वरून मिळणाऱ्या वर्गसमीकरणात n हा नेहमी नैसर्गिक संख्या असतो — म्हणून अजय शर्मासाठी 65/3 रद्द करून n = 20 महिने घेतला! तर कारगिलमध्ये Mon + Sat = Tue + Sat + 5 ⇒ d = −5°C!",
       semi: "In loan payoffs, n must be a natural number (reject 21⅔ months → keep n=20!). In Kargil, Sat cancels from Mon+Sat = Tue+Sat+5, revealing d = −5°C!",
       en: "Verify positive-integer n constraints in loan repayments and cancel identical weekday terms in Kargil's A.P.",
     },
@@ -79,7 +79,7 @@ export const ALG3_M4_CONCEPTS: (Alg3ConceptStep & { linkedMode: Alg3M4Mode })[] 
     formula:
       "\\begin{gathered} 9,7,5,\\dots\\ \\cap\\ 24,21,18,\\dots \\implies n=16 \\\\ S_p = S_q \\implies S_{p+q} = 0 \\\\ m\\,t_m = n\\,t_n \\implies t_{m+n} = 0 \\end{gathered}",
     explanation: {
-      mr: "दोन वेगवेगळ्या श्रेढी (d = −2 आणि d = −3) एका विशिष्ट n = 16 वर −21 या एकाच किमतीत छेदतात! तसेच स्टार सिद्धतांमध्ये (p−q) वा (m−n) सामाईक काढून भागाकार केल्यास S_{p+q} = 0 व t_{m+n} = 0 सिद्ध होते.",
+      mr: "दोन वेगवेगळ्या श्रेढी (d = −2 आणि d = −3) एका विशिष्ट n = 16 वर −21 या एकाच किमतीत छेदतात! तसेच स्टार सिद्धतांमध्ये (p−q) वा (m−n) सामाईक काढून भागाकार केल्यास S(p+q) = 0 व t(m+n) = 0 सिद्ध होते.",
       semi: "Watch two descending A.P. lines intersect sharply at n = 16, y = −21 (PS3 Q5), and remember the (p−q) / (m−n) factoring step that cracks Q12★ and Q13★!",
       en: "Find where two linear A.P. sequences cross, and prove PS3 Q11★–Q13★ cleanly by factoring (p−q) or (m−n).",
     },
@@ -113,17 +113,17 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q2: एकूण परतफेड S_12 = 8000 + 1360 = ₹9360, n = 12, d = −40.",
-          semi: "Q2: Total paid S_12 = 9360, d = −40 ⇒ 9360 = 6[2a + 11(−40)] ⇒ 1560 = 2a − 440.",
-          en: "Q2: Solve S_12 = 9360 for initial instalment a.",
+          mr: "Q2: एकूण परतफेड S₁₂ = 8000 + 1360 = ₹9360, n = 12, d = −40.",
+          semi: "Q2: Total paid S₁₂ = 9360, d = −40 ⇒ 9360 = 6[2a + 11(−40)] ⇒ 1560 = 2a − 440.",
+          en: "Q2: Solve S₁₂ = 9360 for initial instalment a.",
         },
         latex:
           "\\begin{gathered} 9360 = \\frac{12}{2}[2a - 440] \\\\ 1560 = 2a - 440 \\implies a = 1000 \\end{gathered}",
       },
       {
         hint: {
-          mr: "Q2 शेवटचा हप्ता t_12 = a + 11d = 1000 + 11(−40) = 1000 − 440 = ₹560.",
-          semi: "Q2 Last instalment t_12 = 1000 − 440 = ₹560.",
+          mr: "Q2 शेवटचा हप्ता t₁₂ = a + 11d = 1000 + 11(−40) = 1000 − 440 = ₹560.",
+          semi: "Q2 Last instalment t₁₂ = 1000 − 440 = ₹560.",
           en: "Q2: First = ₹1000, last = ₹560.",
         },
         latex: "t_{12} = 1000 + 11(-40) = 560",
@@ -140,7 +140,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     presetMode: "auditorium-trees",
     prompt: {
       mr: "सरावसंच 3.4 प्रश्न 3 व 4: (3) सचिनची गुंतवणूक 5000, 7000, 9000... 12 वर्षांत एकूण; (4) नाट्यगृहात 27 रांगा (20, 22, 24... खुर्च्या) तर 15 व्या रांगेतील व एकूण खुर्च्या.",
-      semi: "Set 3.4 Q3 & Q4: (3) Sachin NSC 12-year total; (4) 27-row Auditorium (t_15 & total S_27 seats).",
+      semi: "Set 3.4 Q3 & Q4: (3) Sachin NSC 12-year total; (4) 27-row Auditorium (t₁₅ & total S₂₇ seats).",
       en: "Practice Set 3.4 Q3 & Q4: Investment sum & tiered auditorium.",
     },
     statementLatex:
@@ -148,8 +148,8 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q3: a = 5000, d = 2000, n = 12 ⇒ S_12 = 6[10,000 + 11×2000] = 6 × 32,000 = ₹1,92,000.",
-          semi: "Q3: S_12 = 6[10,000 + 22,000] = 6 × 32,000 = ₹1,92,000.",
+          mr: "Q3: a = 5000, d = 2000, n = 12 ⇒ S₁₂ = 6[10,000 + 11×2000] = 6 × 32,000 = ₹1,92,000.",
+          semi: "Q3: S₁₂ = 6[10,000 + 22,000] = 6 × 32,000 = ₹1,92,000.",
           en: "Q3: 12-year investment totals ₹1,92,000.",
         },
         latex:
@@ -157,16 +157,16 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q4: a = 20, d = 2 ⇒ 15 व्या रांगेत t_15 = 20 + 14(2) = 48 खुर्च्या.",
-          semi: "Q4: 15th row seats t_15 = 20 + 14(2) = 48 seats.",
-          en: "Q4: t_15 = 48 seats.",
+          mr: "Q4: a = 20, d = 2 ⇒ 15 व्या रांगेत t₁₅ = 20 + 14(2) = 48 खुर्च्या.",
+          semi: "Q4: 15th row seats t₁₅ = 20 + 14(2) = 48 seats.",
+          en: "Q4: t₁₅ = 48 seats.",
         },
         latex: "t_{15} = 20 + 14(2) = 48",
       },
       {
         hint: {
-          mr: "Q4 एकूण खुर्च्या S_27 = (27/2)[2(20) + 26(2)] = (27/2) × 92 = 27 × 46 = 1242 खुर्च्या.",
-          semi: "Q4: S_27 = (27/2)[40 + 52] = 27 × 46 = 1,242 seats.",
+          mr: "Q4 एकूण खुर्च्या S₂₇ = (27/2)[2(20) + 26(2)] = (27/2) × 92 = 27 × 46 = 1242 खुर्च्या.",
+          semi: "Q4: S₂₇ = (27/2)[40 + 52] = 27 × 46 = 1,242 seats.",
           en: "Q4: Total auditorium seats = 1,242.",
         },
         latex: "S_{27} = \\frac{27}{2}[40 + 52] = 27\\times 46 = 1242",
@@ -199,7 +199,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q5: बुधवार t_3 = a + 2d = −30 ⇒ a − 10 = −30 ⇒ a = −20°C (सोम). बाकी दिवस: −25°, (−30°), −35°, −40°, −45°C.",
+          mr: "Q5: बुधवार t₃ = a + 2d = −30 ⇒ a − 10 = −30 ⇒ a = −20°C (सोम). बाकी दिवस: −25°, (−30°), −35°, −40°, −45°C.",
           semi: "Q5: Wed = a + 2(−5) = −30 ⇒ Mon a = −20°C. Full week: −20°C, −25°C, (−30°C), −35°C, −40°C, −45°C.",
           en: "Q5 gives Mon = −20°C down to Sat = −45°C.",
         },
@@ -209,7 +209,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       {
         hint: {
           mr: "Q6: 1 + 2 + ... + 25 = 25(25 + 1)/2 = 25 × 13 = 325 झाडे.",
-          semi: "Q6: Triangular sum S_25 = 25 × 26 / 2 = 25 × 13 = 325 trees.",
+          semi: "Q6: Triangular sum S₂₅ = 25 × 26 / 2 = 25 × 13 = 325 trees.",
           en: "Q6: Total trees planted = 325.",
         },
         latex: "\\text{Q6: } S_{25} = \\frac{25\\times 26}{2} = 325\\text{ trees}",
@@ -232,20 +232,20 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       en: "Problem Set 3 Q1 (1–10 MCQs): All 10 official textbook MCQs.",
     },
     statementLatex:
-      "\\begin{gathered} (1)\\ d=4\\text{ (B)} \\\\ (2)\\ -2,-4,-6,-8\\text{ (C)} \\\\ (3)\\ 465\\text{ (B)} \\qquad (4)\\ a=28\\text{ (D)} \\\\ (5)\\ t_n=3.5\\text{ (B)} \\qquad (6)\\ t_{21}=137\\text{ (C)} \\\\ (7)\\ t_{18}-t_{13}=25\\text{ (C)} \\qquad (8)\\ 45\\text{ (A)} \\\\ (9)\\ -75\\text{ (A)} \\qquad (10)\\ n=38\\text{ (B)} \\end{gathered}",
+      "\\begin{gathered} (1)\\ -10,-6,-2,2\\dots\\Rightarrow d=4\\text{ (B)} \\\\ (2)\\ a=-2,d=-2:\\ -2,-4,-6,-8\\text{ (C)} \\\\ (3)\\ 1+2+\\dots+30 = 465\\text{ (B)} \\\\ (4)\\ t_7=4,d=-4\\Rightarrow a=28\\text{ (D)} \\\\ (5)\\ a=3.5,d=0\\Rightarrow t_n=3.5\\text{ (B)} \\\\ (6)\\ a=-3,d=7\\Rightarrow t_{21}=137\\text{ (C)} \\\\ (7)\\ d=5\\Rightarrow t_{18}-t_{13}=25\\text{ (C)} \\\\ (8)\\ 3+6+9+12+15 = 45\\text{ (A)} \\\\ (9)\\ a=15,d=-5\\Rightarrow S_{10}=-75\\text{ (A)} \\\\ (10)\\ a=1,l=20,S_n=399\\Rightarrow n=38\\text{ (B)} \\end{gathered}",
     steps: [
       {
         hint: {
-          mr: "(1) −6−(−10)=4 ⇒ (B). (2) −2, −4, −6, −8 ⇒ (C). (3) 30×31/2 = 465 ⇒ (B). (4) 4 = a+6(−4) ⇒ a=28 ⇒ (D). (5) d=0 ⇒ 3.5 ⇒ (B).",
-          semi: "(1) B (d=4), (2) C (-2,-4,-6,-8), (3) B (465), (4) D (28), (5) B (3.5).",
+          mr: "(1) −6−(−10)=4 ⇒ (B). (2) a=−2, d=−2 ⇒ −2, −4, −6, −8 ⇒ (C). (3) 30×31/2 = 465 ⇒ (B). (4) 4 = a+6(−4) ⇒ a=28 ⇒ (D). (5) d=0 ⇒ 3.5 ⇒ (B).",
+          semi: "(1) B (−6−(−10)=4), (2) C (−2,−4,−6,−8), (3) B (465), (4) D (28), (5) B (3.5).",
           en: "Verify MCQs (1) through (5).",
         },
         latex: "(1)\\text{B},\\ (2)\\text{C},\\ (3)\\text{B},\\ (4)\\text{D},\\ (5)\\text{B}",
       },
       {
         hint: {
-          mr: "(6) −3+20(7)=137 ⇒ (C). (7) 5×5=25 ⇒ (C). (8) 3+6+9+12+15=45 ⇒ (A). (9) 5[30−45]=−75 ⇒ (A). (10) 399=(n/2)(21) ⇒ n=38 ⇒ (B).",
-          semi: "(6) C (137), (7) C (25), (8) A (45), (9) A (-75), (10) B (38).",
+          mr: "(6) −3+20(7)=137 ⇒ (C). (7) t₁₈−t₁₃ = 5d = 25 ⇒ (C). (8) 3+6+9+12+15=45 ⇒ (A). (9) 5[30−45]=−75 ⇒ (A). (10) 399=(n/2)(1+20) ⇒ n=38 ⇒ (B).",
+          semi: "(6) C (137), (7) C (5d=25), (8) A (45), (9) A (−75), (10) B (n=38).",
           en: "Verify MCQs (6) through (10).",
         },
         latex: "(6)\\text{C},\\ (7)\\text{C},\\ (8)\\text{A},\\ (9)\\text{A},\\ (10)\\text{B}",
@@ -261,8 +261,8 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     marks: 4,
     presetMode: "ps3-proofs",
     prompt: {
-      mr: "संकीर्ण प्रश्नसंग्रह ३ प्रश्न 2, 3 व 4: (2) शेवटून चौथे पद; (3) t_10=46 व t_5+t_7=52 वरून A.P.; (4) t_4=−15, t_9=−30 वरून S_10.",
-      semi: "PS 3 Q2–Q4: (2) 4th from end in −11..49; (3) t_10=46, t_5+t_7=52 ⇒ A.P.; (4) t_4=−15, t_9=−30 ⇒ S_10.",
+      mr: "संकीर्ण प्रश्नसंग्रह ३ प्रश्न 2, 3 व 4: (2) शेवटून चौथे पद; (3) t₁₀=46 व t₅+t₇=52 वरून A.P.; (4) t₄=−15, t₉=−30 वरून S₁₀.",
+      semi: "PS 3 Q2–Q4: (2) 4th from end in −11..49; (3) t₁₀=46, t₅+t₇=52 ⇒ A.P.; (4) t₄=−15, t₉=−30 ⇒ S₁₀.",
       en: "Problem Set 3 Q2, Q3 & Q4 Solutions.",
     },
     statementLatex:
@@ -286,9 +286,9 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q4: a+3d=−15 आणि a+8d=−30 ⇒ 5d=−15 ⇒ d=−3, a=−6. म्हणून S_10 = 5[2(−6) + 9(−3)] = 5(−39) = −195.",
-          semi: "Q4: 5d = −15 ⇒ d = −3, a = −6. Then S_10 = 5[−12 − 27] = −195.",
-          en: "Q4: S_10 = −195.",
+          mr: "Q4: a+3d=−15 आणि a+8d=−30 ⇒ 5d=−15 ⇒ d=−3, a=−6. म्हणून S₁₀ = 5[2(−6) + 9(−3)] = 5(−39) = −195.",
+          semi: "Q4: 5d = −15 ⇒ d = −3, a = −6. Then S₁₀ = 5[−12 − 27] = −195.",
+          en: "Q4: S₁₀ = −195.",
         },
         latex: "\\text{Q4: } S_{10} = 5[-12 - 27] = -195",
       },
@@ -303,8 +303,8 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     marks: 4,
     presetMode: "ps3-proofs",
     prompt: {
-      mr: "संकीर्ण प्रश्नसंग्रह ३ प्रश्न 5, 6 व 7: (5) 9,7,5... व 24,21,18... समान n वे पद; (6) t_3+t_8=7 व t_7+t_14=−3 तर t_10; (7) a=−5, l=45, S_n=120 तर n व d.",
-      semi: "PS 3 Q5–Q7: (5) Equal nth term of two A.P.s; (6) t_10 from paired sums; (7) n and d from a=−5, l=45, S_n=120.",
+      mr: "संकीर्ण प्रश्नसंग्रह ३ प्रश्न 5, 6 व 7: (5) 9,7,5... व 24,21,18... समान n वे पद; (6) t₃+t₈=7 व t₇+t₁₄=−3 तर t₁₀; (7) a=−5, l=45, Sₙ=120 तर n व d.",
+      semi: "PS 3 Q5–Q7: (5) Equal nth term of two A.P.s; (6) t₁₀ from paired sums; (7) n and d from a=−5, l=45, Sₙ=120.",
       en: "Problem Set 3 Q5, Q6 & Q7 Solutions.",
     },
     statementLatex:
@@ -312,17 +312,17 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q5: 9 + (n−1)(−2) = 24 + (n−1)(−3) ⇒ 11 − 2n = 27 − 3n ⇒ n = 16, आणि समान पद t_16 = 11 − 32 = −21.",
-          semi: "Q5: 11 − 2n = 27 − 3n ⇒ n = 16, common term t_16 = −21.",
-          en: "Q5: n = 16 and t_16 = −21.",
+          mr: "Q5: 9 + (n−1)(−2) = 24 + (n−1)(−3) ⇒ 11 − 2n = 27 − 3n ⇒ n = 16, आणि समान पद t₁₆ = 11 − 32 = −21.",
+          semi: "Q5: 11 − 2n = 27 − 3n ⇒ n = 16, common term t₁₆ = −21.",
+          en: "Q5: n = 16 and t₁₆ = −21.",
         },
         latex: "\\text{Q5: } 11-2n = 27-3n \\implies n=16,\\ t_{16}=-21",
       },
       {
         hint: {
-          mr: "Q6: 2a+9d=7 व 2a+19d=−3 ⇒ 10d=−10 ⇒ d=−1, a=8 ⇒ t_10 = 8 + 9(−1) = −1.",
-          semi: "Q6: 10d = −10 ⇒ d = −1, a = 8 ⇒ t_10 = −1.",
-          en: "Q6: t_10 = −1.",
+          mr: "Q6: 2a+9d=7 व 2a+19d=−3 ⇒ 10d=−10 ⇒ d=−1, a=8 ⇒ t₁₀ = 8 + 9(−1) = −1.",
+          semi: "Q6: 10d = −10 ⇒ d = −1, a = 8 ⇒ t₁₀ = −1.",
+          en: "Q6: t₁₀ = −1.",
         },
         latex: "\\text{Q6: } 10d=-10 \\implies d=-1,\\ a=8 \\implies t_{10}=-1",
       },
@@ -363,9 +363,9 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q10: 37 पदांचे मधले पद t_19 = 225/3 = 75 (a+18d=75). शेवटच्या 3 चे मधले पद t_36 = 429/3 = 143 (a+35d=143). वजा करून 17d = 68 ⇒ d = 4, a = 3.",
-          semi: "Q10: Middle triple centers at t_19 = 225/3 = 75; last triple centers at t_36 = 429/3 = 143! Subtract: 17d = 68 ⇒ d = 4, a = 75 − 72 = 3.",
-          en: "Q10: t_19 = 75 and t_36 = 143 give d = 4, a = 3.",
+          mr: "Q10: 37 पदांचे मधले पद t₁₉ = 225/3 = 75 (a+18d=75). शेवटच्या 3 चे मधले पद t₃₆ = 429/3 = 143 (a+35d=143). वजा करून 17d = 68 ⇒ d = 4, a = 3.",
+          semi: "Q10: Middle triple centers at t₁₉ = 225/3 = 75; last triple centers at t₃₆ = 429/3 = 143! Subtract: 17d = 68 ⇒ d = 4, a = 75 − 72 = 3.",
+          en: "Q10: t₁₉ = 75 and t₃₆ = 143 give d = 4, a = 3.",
         },
         latex:
           "\\begin{gathered} \\text{Q10: } 17d = 143 - 75 = 68 \\\\ d = 4,\\ a = 3 \\implies 3, 7, 11, \\dots \\end{gathered}",
@@ -381,7 +381,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     marks: 4,
     presetMode: "ps3-proofs",
     prompt: {
-      mr: "संकीर्ण ३ स्टार सिद्धता (Q11★, Q12★, Q13★): (11★) पहिले पद a, दुसरे b, शेवटचे c बेरीज सिद्धता; (12★) S_p=S_q ⇒ S_{p+q}=0; (13★) m·t_m = n·t_n ⇒ t_{m+n}=0.",
+      mr: "संकीर्ण ३ स्टार सिद्धता (Q11★, Q12★, Q13★): (11★) पहिले पद a, दुसरे b, शेवटचे c बेरीज सिद्धता; (12★) S(p)=S(q) ⇒ S(p+q)=0; (13★) m·tₘ = n·tₙ ⇒ t(m+n)=0.",
       semi: "PS 3 Star Proofs (Q11★, Q12★, Q13★): Algebraic A.P. Identities (Board 4-Mark HOTS).",
       en: "Problem Set 3 Star Proofs Q11★, Q12★ & Q13★.",
     },
@@ -390,7 +390,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q11★: d = b−a, t_n = c ⇒ n−1 = (c−a)/(b−a) ⇒ n = (b+c−2a)/(b−a). मग S_n = (n/2)(a+c) सूत्रांत किंमत ठेवा.",
+          mr: "Q11★: d = b−a, tₙ = c ⇒ n−1 = (c−a)/(b−a) ⇒ n = (b+c−2a)/(b−a). मग Sₙ = (n/2)(a+c) सूत्रांत किंमत ठेवा.",
           semi: "Q11★: d = b−a ⇒ n = (c−a)/(b−a) + 1 = (b+c−2a)/(b−a). Multiply by (a+c)/2!",
           en: "Q11★ follows directly by expressing n in terms of a, b, c.",
         },
@@ -399,18 +399,18 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q12★: S_p − S_q = 0 ⇒ 2a(p−q) + d[p(p−1) − q(q−1)] = 0 ⇒ (p−q)[2a + (p+q−1)d] = 0. कारण p≠q, म्हणून 2a+(p+q−1)d = 0 ⇒ S_{p+q} = 0.",
-          semi: "Q12★: Factor out (p−q) ≠ 0 ⇒ 2a + (p+q−1)d = 0 ⇒ S_{p+q} = ((p+q)/2)·0 = 0!",
-          en: "Q12★: Divide by (p − q) to obtain the bracket of S_{p+q} = 0.",
+          mr: "Q12★: S(p) − S(q) = 0 ⇒ 2a(p−q) + d[p(p−1) − q(q−1)] = 0 ⇒ (p−q)[2a + (p+q−1)d] = 0. कारण p≠q, म्हणून 2a+(p+q−1)d = 0 ⇒ S(p+q) = 0.",
+          semi: "Q12★: Factor out (p−q) ≠ 0 ⇒ 2a + (p+q−1)d = 0 ⇒ S(p+q) = ((p+q)/2)·0 = 0!",
+          en: "Q12★: Divide by (p − q) to obtain the bracket of S(p+q) = 0.",
         },
         latex:
           "\\begin{gathered} 2a(p-q) + d(p-q)(p+q-1) = 0 \\\\ \\implies 2a+(p+q-1)d = 0 \\\\ \\implies S_{p+q} = 0 \\end{gathered}",
       },
       {
         hint: {
-          mr: "Q13★: m[a+(m−1)d] = n[a+(n−1)d] ⇒ (m−n)[a+(m+n−1)d] = 0. कारण m≠n, म्हणून a+(m+n−1)d = t_{m+n} = 0.",
-          semi: "Q13★: Factor (m−n) ≠ 0 ⇒ a + (m+n−1)d = 0 ⇒ t_{m+n} = 0!",
-          en: "Q13★: Cancelling (m − n) directly leaves t_{m+n} = 0.",
+          mr: "Q13★: m[a+(m−1)d] = n[a+(n−1)d] ⇒ (m−n)[a+(m+n−1)d] = 0. कारण m≠n, म्हणून a+(m+n−1)d = t(m+n) = 0.",
+          semi: "Q13★: Factor (m−n) ≠ 0 ⇒ a + (m+n−1)d = 0 ⇒ t(m+n) = 0!",
+          en: "Q13★: Cancelling (m − n) directly leaves t(m+n) = 0.",
         },
         latex:
           "\\begin{gathered} a(m-n) + d(m-n)(m+n-1) = 0 \\\\ \\implies a+(m+n-1)d = 0 \\\\ \\implies t_{m+n} = 0 \\end{gathered}",
@@ -443,8 +443,8 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
       {
         hint: {
-          mr: "यावरून d = [100], a = [100] ⇒ t_20 = [100] + (20−1)×[100] = [2000].",
-          semi: "With d = [100], a = [100]: t_20 = 100 + 19(100) = 2000!",
+          mr: "यावरून d = [100], a = [100] ⇒ t₂₀ = [100] + (20−1)×[100] = [2000].",
+          semi: "With d = [100], a = [100]: t₂₀ = 100 + 19(100) = 2000!",
           en: "Interest after 20 years = ₹2000.",
         },
         latex: "t_{20} = 100 + (20-1)\\times 100 = 2000",
@@ -470,11 +470,12 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Ex.(1): 4d = 100 ⇒ d = 25, a = 550; t_10 = 775 मिक्सर; S_7 = (7/2)(1100+150) = 4375 मिक्सर.",
-          semi: "Ex.(1): a = 550, d = 25, t_10 = 775 mixers, S_7 = 4,375 mixers.",
-          en: "Ex.(1) values computed directly.",
+          mr: "Ex.(1): t₃ = a+2d = 600 व t₇ = a+6d = 700 ⇒ वजा करून 4d = 100 ⇒ d = 25, a = 550; t₁₀ = 550+9(25) = 775 मिक्सर; S₇ = (7/2)[1100+150] = 4375 मिक्सर.",
+          semi: "Ex.(1): a+2d=600 & a+6d=700 ⇒ subtract: 4d=100 ⇒ d=25, a=550; t₁₀ = 775 mixers; S₇ = (7/2)(1250) = 4,375 mixers.",
+          en: "Ex.(1): Solve simultaneous equations to find a = 550, t₁₀ = 775, and S₇ = 4375.",
         },
-        latex: "\\text{Ex.(1): } a=550,\\ t_{10}=775,\\ S_7=4375",
+        latex:
+          "\\begin{gathered} a+2d=600,\\quad a+6d=700 \\\\ \\implies 4d=100 \\implies d=25,\\ a=550 \\\\ t_{10}=775,\\quad S_7=4375 \\end{gathered}",
       },
       {
         hint: {
@@ -482,19 +483,20 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
           semi: "Ex.(2): (n−20)(3n−65) = 0 ⇒ n = 20 months (reject 65/3).",
           en: "Ex.(2): Loan is cleared in 20 months.",
         },
-        latex: "\\text{Ex.(2): } (n-20)(3n-65)=0 \\implies n=20",
+        latex:
+          "\\begin{gathered} \\text{Ex.(2): } (n-20)(3n-65)=0 \\\\ \\implies n=20 \\end{gathered}",
       },
       {
         hint: {
-          mr: "Ex.(3): 200, 250, 300... ⇒ 1000 = 200 + (n−1)50 ⇒ n = 17 वा महिना; एकूण बचत S_17 = (17/2)(400+800) = ₹10,200.",
-          semi: "Ex.(3): ₹1000 in 17th month; S_17 = 17 × 600 = ₹10,200.",
+          mr: "Ex.(3): 200, 250, 300... ⇒ 1000 = 200 + (n−1)50 ⇒ n = 17 वा महिना; एकूण बचत S₁₇ = (17/2)(400+800) = ₹10,200.",
+          semi: "Ex.(3): ₹1000 in 17th month; S₁₇ = 17 × 600 = ₹10,200.",
           en: "Ex.(3): Month 17 and ₹10,200 total.",
         },
         latex: "\\text{Ex.(3): } n = 17,\\quad S_{17} = 10,200",
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Ex.(1): } 4375 \\qquad \\text{Ex.(2): } 20\\text{ mo} \\\\ \\text{Ex.(3): } n=17,\\ \\text{Rs. } 10,200 \\end{gathered}",
+      "\\begin{gathered} \\text{Ex.(1): } a=550,\\ t_{10}=775,\\ S_7=4375 \\\\ \\text{Ex.(2): } 20\\text{ mo} \\qquad \\text{Ex.(3): } n=17,\\ \\text{Rs. } 10,200 \\end{gathered}",
   },
   {
     id: "ex34-spiral-villages-salary",
@@ -512,15 +514,15 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Ex.(4): अर्धपरिघ P_k = πr_k ⇒ π/2, π, 3π/2, ... म्हणून a = d = π/2 ⇒ S_13 = (13/2)[π + 6π] = (13/2) × 7 × (22/7) = 143 सेमी!",
-          semi: "Ex.(4): S_13 = (13/2)[2(π/2) + 12(π/2)] = (13/2) × 7π = 13 × 11 = 143 cm!",
+          mr: "Ex.(4): अर्धपरिघ Pₖ = πrₖ ⇒ π/2, π, 3π/2, ... म्हणून a = d = π/2 ⇒ S₁₃ = (13/2)[π + 6π] = (13/2) × 7 × (22/7) = 143 सेमी!",
+          semi: "Ex.(4): S₁₃ = (13/2)[2(π/2) + 12(π/2)] = (13/2) × 7π = 13 × 11 = 143 cm!",
           en: "Ex.(4): Sum of 13 semicircle arc lengths = 143 cm.",
         },
         latex: "S_{13} = \\frac{13}{2}\\times 7\\times \\frac{22}{7} = 143\\text{ cm}",
       },
       {
         hint: {
-          mr: "Ex.(5): 2010 ते 2020 म्हणजे n = 11 ⇒ t_11 = 4000 + 10×400 = 8000 साक्षर लोक. Ex.(6): 2,50,000 = 1,80,000 + (n−1)10,000 ⇒ n = 8 वे वर्ष.",
+          mr: "Ex.(5): 2010 ते 2020 म्हणजे n = 11 ⇒ t₁₁ = 4000 + 10×400 = 8000 साक्षर लोक. Ex.(6): 2,50,000 = 1,80,000 + (n−1)10,000 ⇒ n = 8 वे वर्ष.",
           semi: "Ex.(5): n = 11 ⇒ 8,000 literate people. Ex.(6): (n−1)×10,000 = 70,000 ⇒ 8th year.",
           en: "Ex.(5) gives 8,000; Ex.(6) gives 8th year.",
         },
@@ -549,8 +551,8 @@ export const ALG3_M4_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation: {
-      mr: "2016 हे लीप वर्ष असल्याने n = 366 ⇒ S_366 = 183 × (20 + 365) = ₹70,455.",
-      semi: "2016 is a Leap Year (366 days)! S_366 = 183 × 385 = ₹70,455!",
+      mr: "2016 हे लीप वर्ष असल्याने n = 366 ⇒ S₃₆₆ = 183 × (20 + 365) = ₹70,455.",
+      semi: "2016 is a Leap Year (366 days)! S₃₆₆ = 183 × 385 = ₹70,455!",
       en: "With n = 366, (366/2)(20 + 365) = ₹70,455.",
     },
   },
@@ -569,8 +571,8 @@ export const ALG3_M4_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 2,
     explanation: {
-      mr: "S_13 = (13/2) × 7 × (22/7) = 13 × 11 = 143 सेमी.",
-      semi: "S_13 = (13/2) × 7π = 13 × 11 = 143 cm!",
+      mr: "S₁₃ = (13/2) × 7 × (22/7) = 13 × 11 = 143 सेमी.",
+      semi: "S₁₃ = (13/2) × 7π = 13 × 11 = 143 cm!",
       en: "(13/2) × 7 × (22/7) = 143 cm.",
     },
   },
@@ -589,7 +591,7 @@ export const ALG3_M4_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation: {
-      mr: "11 − 2n = 27 − 3n ⇒ n = 16 व t_16 = 11 − 32 = −21.",
+      mr: "11 − 2n = 27 − 3n ⇒ n = 16 व t₁₆ = 11 − 32 = −21.",
       semi: "11 − 2n = 27 − 3n ⇒ n = 16, where both equal −21!",
       en: "Both progressions pass through −21 at n = 16.",
     },
@@ -597,9 +599,9 @@ export const ALG3_M4_QUIZ: Alg3QuizQuestion[] = [
   {
     id: "alg3-m4-q4",
     question: {
-      mr: "एका A.P. साठी m·t_m = n·t_n (m ≠ n) असेल, तर t_{m+n} = ?",
+      mr: "एका A.P. साठी m·tₘ = n·tₙ (m ≠ n) असेल, तर t(m+n) = ?",
       semi: "If m times mth term equals n times nth term (m ≠ n), find (m+n)th term:",
-      en: "PS3 Q13★: If m·t_m = n·t_n (m ≠ n), what is t_{m+n}?",
+      en: "PS3 Q13★: If m·tₘ = n·tₙ (m ≠ n), what is t(m+n)?",
     },
     options: [
       { mr: "m + n", semi: "m + n", en: "m + n" },
@@ -609,9 +611,9 @@ export const ALG3_M4_QUIZ: Alg3QuizQuestion[] = [
     ],
     correctIndex: 3,
     explanation: {
-      mr: "(m − n)[a + (m + n − 1)d] = 0 ⇒ a + (m + n − 1)d = t_{m+n} = 0.",
-      semi: "Factoring (m−n) ≠ 0 proves t_{m+n} = 0 always!",
-      en: "t_{m+n} = 0 directly.",
+      mr: "(m − n)[a + (m + n − 1)d] = 0 ⇒ a + (m + n − 1)d = t(m+n) = 0.",
+      semi: "Factoring (m−n) ≠ 0 proves t(m+n) = 0 always!",
+      en: "t(m+n) = 0 directly.",
     },
   },
 ];

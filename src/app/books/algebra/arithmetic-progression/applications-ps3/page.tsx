@@ -156,7 +156,7 @@ export default function ApApplicationsPs3Page() {
               <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-extrabold text-sky-800 border border-sky-100">
                 <SlidersHorizontal className="h-3 w-3 shrink-0 text-sky-600" />
                 {mode === "spiral-semicircles"
-                  ? `k = ${spiralK} ⇒ S_${spiralK} = ${
+                  ? `k = ${spiralK} ⇒ S(${spiralK}) = ${
                       Math.round((((spiralK * (spiralK + 1)) / 4) * 22 / 7) * 10) / 10
                     } cm${spiralK === 13 ? " ✓" : ""}`
                   : mode === "auditorium-trees"
@@ -169,7 +169,11 @@ export default function ApApplicationsPs3Page() {
                         }`
                     : mode === "loan-kargil"
                       ? loanView === "kargil"
-                        ? `Kargil Mon..Sat (−5°C steps)`
+                        ? (() => {
+                            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+                            const d = Math.min(6, Math.max(1, loanStep));
+                            return `Kargil ${days[d - 1]}: ${-20 - (d - 1) * 5}°C (−5°C/day)`;
+                          })()
                         : `Ajay Month ${loanStep}/20 ⇒ ₹${(
                             (loanStep / 2) *
                             (61000 + (loanStep - 1) * -1500)
@@ -314,7 +318,7 @@ export default function ApApplicationsPs3Page() {
         {/* Audio Guide */}
         <AudioGuideCard
           src="/audio/algebra/ch3-m4-apps-ps3.mp3"
-          fallbackDuration="1:18"
+          fallbackDuration="1:06"
           title={t({
             mr: "उपयोजन (3.4) व संकीर्ण प्रश्नसंग्रह ३ (मराठी ऑडिओ गाईड)",
             semi: "Applications (3.4) & PS 3 (Marathi Audio Guide)",
@@ -427,7 +431,7 @@ export default function ApApplicationsPs3Page() {
                   disabled={step === 0}
                   onClick={() => handleSelectConcept(step - 1)}
                 >
-                  Prev
+                  {t({ mr: "मागे", semi: "Prev", en: "Prev" })}
                 </Button>
                 {step < ALG3_M4_CONCEPTS.length - 1 ? (
                   <Button
@@ -435,7 +439,7 @@ export default function ApApplicationsPs3Page() {
                     className="bg-sky-700 hover:bg-sky-800"
                     onClick={() => handleSelectConcept(step + 1)}
                   >
-                    Next Step
+                    {t({ mr: "पुढची पायरी", semi: "Next Step", en: "Next Step" })}
                   </Button>
                 ) : (
                   <Button
@@ -532,7 +536,7 @@ export default function ApApplicationsPs3Page() {
                 {revealedCount >= activeProblem.steps.length && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-center text-slate-950">
                     <p className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 mb-1">
-                      Final Answer
+                      {t({ mr: "अंतिम उत्तर", semi: "Final Answer", en: "Final Answer" })}
                     </p>
                     <MathFormula latex={activeProblem.answerLatex} display />
                   </div>
@@ -546,7 +550,7 @@ export default function ApApplicationsPs3Page() {
                     disabled={revealedCount <= 1}
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    Reset
+                    {t({ mr: "पुन्हा", semi: "Reset", en: "Reset" })}
                   </Button>
                   {revealedCount < activeProblem.steps.length ? (
                     <Button
@@ -555,7 +559,7 @@ export default function ApApplicationsPs3Page() {
                       onClick={() => setRevealedCount((c) => c + 1)}
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      Reveal Step ({revealedCount}/{activeProblem.steps.length})
+                      {t({ mr: "पुढची पायरी", semi: "Reveal Step", en: "Reveal Step" })} ({revealedCount}/{activeProblem.steps.length})
                     </Button>
                   ) : (
                     <Button
@@ -572,7 +576,7 @@ export default function ApApplicationsPs3Page() {
                         }
                       }}
                     >
-                      Next Problem →
+                      {t({ mr: "पुढचा प्रश्न →", semi: "Next Problem →", en: "Next Problem →" })}
                     </Button>
                   )}
                 </div>
@@ -653,7 +657,7 @@ export default function ApApplicationsPs3Page() {
                     setSelectedOption(null);
                   }}
                 >
-                  Prev
+                  {t({ mr: "मागे", semi: "Prev", en: "Prev" })}
                 </Button>
                 {quizIdx < ALG3_M4_QUIZ.length - 1 ? (
                   <Button
@@ -664,7 +668,7 @@ export default function ApApplicationsPs3Page() {
                       setSelectedOption(null);
                     }}
                   >
-                    Next Question
+                    {t({ mr: "पुढचा प्रश्न", semi: "Next Question", en: "Next Question" })}
                   </Button>
                 ) : (
                   <Link href="/books/algebra/arithmetic-progression/#challenge">

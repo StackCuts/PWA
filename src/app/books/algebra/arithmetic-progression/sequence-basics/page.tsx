@@ -169,11 +169,12 @@ export default function ApSequenceBasicsPage() {
               </span>
 
               {mode === "step-staircase" && (
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 flex-wrap">
                   {[
                     { label: "d>0", a: 2, d: 2 },
                     { label: "d<0", a: 8, d: -3 },
                     { label: "d=0", a: 4, d: 0 },
+                    { label: "-7,-4,-1...", a: -7, d: 3 },
                   ].map((p) => (
                     <button
                       key={p.label}
@@ -200,7 +201,7 @@ export default function ApSequenceBasicsPage() {
                   {[
                     { idx: 0, label: "A.P. (+3)" },
                     { idx: 1, label: "1,1,2,2 ✗" },
-                    { idx: 2, label: "G.P. (×2)" },
+                    { idx: 2, label: "Meera G.P. (×2)" },
                     { idx: 3, label: "Cubes n³" },
                   ].map((ds) => (
                     <button
@@ -321,7 +322,7 @@ export default function ApSequenceBasicsPage() {
         {/* Audio Explanation */}
         <AudioGuideCard
           src="/audio/algebra/ch3-m1-sequence-ap.mp3"
-          fallbackDuration="1:10"
+          fallbackDuration="1:12"
           title={t({
             mr: "क्रमिका व अंकगणिती श्रेढी (मराठी ऑडिओ गाईड)",
             semi: "Sequence & Common Diff d (Marathi Audio Guide)",
@@ -696,7 +697,7 @@ export default function ApSequenceBasicsPage() {
                   <Link href="/books/algebra/arithmetic-progression/nth-term/">
                     <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700">
                       {t({
-                        mr: "M2: n वे पद t_n →",
+                        mr: "M2: n वे पद tₙ →",
                         semi: "Next: M2 nth Term tn →",
                         en: "Next: Module 2 (nth Term) →",
                       })}

@@ -21,9 +21,9 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "alg3-sp-1",
       prompt: {
-        mr: "दिलेल्या A.P. साठी t_7 = 4, d = −4 तर a = ?",
-        semi: "For an A.P., t_7 = 4 and d = −4 ⇒ find a:",
-        en: "PS3 MCQ: If t_7 = 4 and d = −4, then first term a = ?",
+        mr: "दिलेल्या A.P. साठी t₇ = 4, d = −4 तर a = ?",
+        semi: "For an A.P., t₇ = 4 and d = −4 ⇒ find a:",
+        en: "PS3 MCQ: If t₇ = 4 and d = −4, then first term a = ?",
       },
       options: [
         { label: "28", correct: true },
@@ -33,15 +33,15 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
       ],
       hint: {
         mr: "4 = a + 6(−4) ⇒ a − 24 = 4 ⇒ a = 28!",
-        semi: "t_7 = a + 6d ⇒ 4 = a − 24 ⇒ a = 28!",
+        semi: "t₇ = a + 6d ⇒ 4 = a − 24 ⇒ a = 28!",
         en: "4 = a + 6(−4) gives a = 28.",
       },
     },
     {
       id: "alg3-sp-2",
       prompt: {
-        mr: "एका A.P. मध्ये a = 3.5, d = 0, n = 101 तर t_101 = ?",
-        semi: "If a = 3.5, d = 0, n = 101 ⇒ t_101 = ?",
+        mr: "एका A.P. मध्ये a = 3.5, d = 0, n = 101 तर t₁₀₁ = ?",
+        semi: "If a = 3.5, d = 0, n = 101 ⇒ t₁₀₁ = ?",
         en: "With a = 3.5 and d = 0, find the 101st term:",
       },
       options: [
@@ -70,17 +70,17 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
         { label: "17", correct: false },
       ],
       hint: {
-        mr: "a = −3, d = 4−(−3) = 7 ⇒ t_21 = −3 + 20×7 = 137!",
-        semi: "d = 4 − (−3) = 7; t_21 = −3 + 20(7) = 137!",
+        mr: "a = −3, d = 4−(−3) = 7 ⇒ t₂₁ = −3 + 20×7 = 137!",
+        semi: "d = 4 − (−3) = 7; t₂₁ = −3 + 20(7) = 137!",
         en: "−3 + 20 × 7 = 140 − 3 = 137.",
       },
     },
     {
       id: "alg3-sp-4",
       prompt: {
-        mr: "जर d = 5 असेल, तर t_18 − t_13 = ?",
-        semi: "If common difference d = 5, find t_18 − t_13:",
-        en: "For any A.P. with d = 5, what is t_18 − t_13?",
+        mr: "जर d = 5 असेल, तर t₁₈ − t₁₃ = ?",
+        semi: "If common difference d = 5, find t₁₈ − t₁₃:",
+        en: "For any A.P. with d = 5, what is t₁₈ − t₁₃?",
       },
       options: [
         { label: "25", correct: true },
@@ -89,9 +89,9 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
         { label: "30", correct: false },
       ],
       hint: {
-        mr: "t_18 − t_13 = (18 − 13)d = 5 × 5 = 25!",
+        mr: "t₁₈ − t₁₃ = (18 − 13)d = 5 × 5 = 25!",
         semi: "Gap of 5 steps: 5 × d = 5 × 5 = 25!",
-        en: "t_18 − t_13 = 5d = 25.",
+        en: "t₁₈ − t₁₃ = 5d = 25.",
       },
     },
     {
@@ -99,7 +99,7 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
       prompt: {
         mr: "पहिल्या 30 नैसर्गिक संख्यांची बेरीज (1 + 2 + ... + 30) = ?",
         semi: "Sum of first 30 natural numbers = ?",
-        en: "Compute S_30 of 1, 2, 3, ..., 30:",
+        en: "Compute S₃₀ of 1, 2, 3, ..., 30:",
       },
       options: [
         { label: "464", correct: false },
@@ -137,7 +137,7 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
       prompt: {
         mr: "15, 10, 5, ... या श्रेढीतील पहिल्या 10 पदांची बेरीज = ?",
         semi: "In A.P. 15, 10, 5, ..., sum of first 10 terms is:",
-        en: "Find S_10 for 15, 10, 5, ...",
+        en: "Find S₁₀ for 15, 10, 5, ...",
       },
       options: [
         { label: "-75", correct: true },
@@ -146,8 +146,8 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
         { label: "125", correct: false },
       ],
       hint: {
-        mr: "a=15, d=−5 ⇒ S_10 = 5[30 + 9(−5)] = 5 × (−15) = −75!",
-        semi: "S_10 = 5[30 − 45] = 5 × (−15) = −75!",
+        mr: "a=15, d=−5 ⇒ S₁₀ = 5[30 + 9(−5)] = 5 × (−15) = −75!",
+        semi: "S₁₀ = 5[30 − 45] = 5 × (−15) = −75!",
         en: "(10/2)[2(15) + 9(−5)] = 5(−15) = −75.",
       },
     },
@@ -155,8 +155,8 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
       id: "alg3-sp-8",
       prompt: {
         mr: "पहिले पद 1, शेवटचे पद 20 व सर्व पदांची बेरीज 399 तर n = ?",
-        semi: "First term = 1, last term = 20, S_n = 399 ⇒ n = ?",
-        en: "If t_1 = 1, t_n = 20 and S_n = 399, find n:",
+        semi: "First term = 1, last term = 20, Sₙ = 399 ⇒ n = ?",
+        en: "If t₁ = 1, tₙ = 20 and Sₙ = 399, find n:",
       },
       options: [
         { label: "42", correct: false },
@@ -192,9 +192,9 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "alg3-sp-10",
       prompt: {
-        mr: "पहिल्या 55 पदांची बेरीज S_55 = 3300 तर तिचे 28 वे पद (t_28) = ?",
-        semi: "If S_55 = 3300 for an A.P., find its middle 28th term t_28:",
-        en: "Set 3.3 Q6★: Given S_55 = 3300, what is t_28?",
+        mr: "पहिल्या 55 पदांची बेरीज S₅₅ = 3300 तर तिचे 28 वे पद (t₂₈) = ?",
+        semi: "If S₅₅ = 3300 for an A.P., find its middle 28th term t₂₈:",
+        en: "Set 3.3 Q6★: Given S₅₅ = 3300, what is t₂₈?",
       },
       options: [
         { label: "60", correct: true },
@@ -203,9 +203,9 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
         { label: "30", correct: false },
       ],
       hint: {
-        mr: "3300 = (55/2)[2a + 54d] = 55(a + 27d) = 55 × t_28 ⇒ t_28 = 3300/55 = 60!",
-        semi: "S_55 = 55(a + 27d) = 55 · t_28 ⇒ t_28 = 3300 / 55 = 60!",
-        en: "Since a + 27d = t_28, 55 · t_28 = 3300 ⇒ t_28 = 60.",
+        mr: "3300 = (55/2)[2a + 54d] = 55(a + 27d) = 55 × t₂₈ ⇒ t₂₈ = 3300/55 = 60!",
+        semi: "S₅₅ = 55(a + 27d) = 55 · t₂₈ ⇒ t₂₈ = 3300 / 55 = 60!",
+        en: "Since a + 27d = t₂₈, 55 · t₂₈ = 3300 ⇒ t₂₈ = 60.",
       },
     },
     {
@@ -222,7 +222,7 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
         { label: "2n − 1", correct: false },
       ],
       hint: {
-        mr: "S_n = (n/2)[1 + (2n−1)] = (n/2)(2n) = n²!",
+        mr: "Sₙ = (n/2)[1 + (2n−1)] = (n/2)(2n) = n²!",
         semi: "(n/2)[1 + 2n − 1] = n² (Even sum is n(n+1)).",
         en: "Average of 1 and (2n−1) is n, times n terms = n².",
       },
@@ -230,7 +230,7 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
     {
       id: "alg3-sp-12",
       prompt: {
-        mr: "100 ते 150 नाही तर 1 ते n नैसर्गिक संख्यांची बेरीज 36 असल्यास n = ?",
+        mr: "1 ते n नैसर्गिक संख्यांची बेरीज 36 असल्यास n = ?",
         semi: "If sum of 1 to n natural numbers is 36, find n:",
         en: "PS3 Q8: 1 + 2 + ... + n = 36 ⇒ n = ?",
       },
@@ -266,8 +266,8 @@ export const ALG_CH3_GAME_DECK: ChapterGameDeck = {
       id: "alg3-mr-2",
       title: {
         mr: "राउंड २: सरावसंच व नमुना ओळख",
-        semi: "Round 2: Consecutive Symmetry & S_n",
-        en: "Round 2: A.P. Choice Tricks & S_n",
+        semi: "Round 2: Consecutive Symmetry & Sₙ",
+        en: "Round 2: A.P. Choice Tricks & Sₙ",
       },
       pairs: [
         { id: "m2-a", left: "\\text{3 consecutive terms}", leftIsLatex: true, rightLatex: "a-d,\\ a,\\ a+d" },

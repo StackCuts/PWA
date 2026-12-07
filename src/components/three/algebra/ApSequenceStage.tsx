@@ -103,10 +103,10 @@ const COMPARE_DATASETS = [
     note: "Gaps: 0, 1, 0, 1 (Mismatch!)",
   },
   {
-    name: "G.P. Tara vs Meera (×2)",
-    terms: [1, 2, 4, 8, 16],
+    name: "Meera G.P. (×2)",
+    terms: [10, 20, 40, 80, 160],
     isAp: false,
-    note: "Multiplies ×2 (Meera G.P.)",
+    note: "Doubles each step (×2)",
   },
   {
     name: "Cubes 1³, 2³, 3³, 4³",
@@ -117,109 +117,127 @@ const COMPARE_DATASETS = [
 ];
 
 function PatternBlocksScene({ patternN }: { patternN: number }) {
-  // Textbook p.55-56: Left = L-circles 1,3,5,7,9,11; Right = U-triangles 5,8,11,14,17,20
+  // Textbook p.55-56: Left = L-shaped sphere clusters 1,3,5,7,9,11; Right = U-shaped triangle prisms 5,8,11,14,17,20
   const cols = useMemo(() => Array.from({ length: patternN }, (_, i) => i + 1), [patternN]);
+  const lStarts = useMemo(() => [-3.55, -3.26, -2.88, -2.41, -1.85, -1.2], []);
+  const uStarts = useMemo(() => [0.28, 0.65, 1.11, 1.65, 2.27, 2.98], []);
 
   return (
     <group>
-      {/* Left Pedestal: Circles 1, 3, 5, 7... */}
-      <RoundedBox args={[3.4, 0.14, 2.4]} radius={0.04} position={[-1.95, 0, 0]}>
+      {/* Left Pedestal: L-shaped Circles 1, 3, 5, 7, 9, 11 (+2 new corner tips) */}
+      <RoundedBox args={[3.55, 0.14, 2.4]} radius={0.04} position={[-2.05, 0, 0]}>
         <meshStandardMaterial color="#0c4a6e" roughness={0.5} />
       </RoundedBox>
       <FacePlate
-        text={`Circles: 1, 3, 5... (+2) | n=${patternN} -> ${2 * patternN - 1}`}
-        position={[-1.95, 2.55, 0.1]}
-        size={[3.1, 0.24]}
+        text={`L-Circles: 1, 3, 5... (+2) | n=${patternN} → ${2 * patternN - 1}`}
+        position={[-2.05, 2.85, 0.1]}
+        size={[3.15, 0.24]}
         bgColor="#0369a1"
         borderColor="#7dd3fc"
         fontPx={34}
       />
       {cols.map((k) => {
         const count = 2 * k - 1;
-        const xBase = -3.2 + (k - 1) * 0.52;
+        const x0 = lStarts[k - 1] ?? -1.2;
+        const step = 0.088;
         const isLatest = k === patternN;
+        const coords: { col: number; row: number; isTip: boolean }[] = [];
+        for (let r = 0; r < k; r++) {
+          coords.push({ col: 0, row: r, isTip: r === k - 1 && k > 1 });
+        }
+        for (let c = 1; c < k; c++) {
+          coords.push({ col: c, row: 0, isTip: c === k - 1 && k > 1 });
+        }
+        const centerX = x0 + ((k - 1) * step) / 2;
+        const topY = 0.14 + (k - 1) * step + 0.25;
+
         return (
-          <group key={`c-${k}`} position={[xBase, 0.12, 0]}>
-            {Array.from({ length: count }, (_, idx) => {
-              const isNewAdded = idx >= count - 2 && k > 1 && isLatest;
-              const yPos = 0.12 + idx * 0.2;
+          <group key={`c-${k}`}>
+            {coords.map((pt, idx) => {
+              const isNewAdded = isLatest && pt.isTip;
               return (
-                <mesh key={idx} position={[0, yPos, 0]}>
-                  <sphereGeometry args={[0.095, 16, 16]} />
+                <mesh
+                  key={idx}
+                  position={[x0 + pt.col * step, 0.14 + pt.row * step, 0]}
+                >
+                  <sphereGeometry args={[0.042, 14, 14]} />
                   <meshStandardMaterial
                     color={isNewAdded ? "#fbbf24" : isLatest ? "#38bdf8" : "#0ea5e9"}
                     emissive={isNewAdded ? "#b45309" : "#0369a1"}
-                    emissiveIntensity={isNewAdded ? 0.55 : 0.25}
+                    emissiveIntensity={isNewAdded ? 0.6 : 0.25}
                   />
                 </mesh>
               );
             })}
             <FacePlate
               text={`${count}`}
-              position={[0, 0.12 + count * 0.2 + 0.14, 0]}
-              size={[0.36, 0.18]}
+              position={[centerX, Math.max(0.62, topY), 0.12]}
+              size={[0.32, 0.17]}
               bgColor={isLatest ? "#92400e" : "#0f172a"}
               borderColor={isLatest ? "#fde047" : "#38bdf8"}
-              fontPx={40}
+              fontPx={38}
             />
           </group>
         );
       })}
 
-      {/* Right Pedestal: Triangles 5, 8, 11, 14... */}
-      <RoundedBox args={[3.4, 0.14, 2.4]} radius={0.04} position={[1.95, 0, 0]}>
+      {/* Right Pedestal: U-shaped Triangle Prisms 5, 8, 11, 14, 17, 20 (+3 each step) */}
+      <RoundedBox args={[3.55, 0.14, 2.4]} radius={0.04} position={[2.05, 0, 0]}>
         <meshStandardMaterial color="#064e3b" roughness={0.5} />
       </RoundedBox>
       <FacePlate
-        text={`Triangles: 5, 8, 11... (+3) | n=${patternN} -> ${3 * patternN + 2}`}
-        position={[1.95, 2.55, 0.1]}
-        size={[3.15, 0.24]}
+        text={`U-Triangles: 5, 8, 11... (+3) | n=${patternN} → ${3 * patternN + 2}`}
+        position={[2.05, 2.85, 0.1]}
+        size={[3.2, 0.24]}
         bgColor="#047857"
         borderColor="#6ee7b7"
         fontPx={34}
       />
       {cols.map((k) => {
         const count = 3 * k + 2;
-        const xBase = 0.72 + (k - 1) * 0.52;
-        const barH = count * 0.11;
+        const x0 = uStarts[k - 1] ?? 2.98;
+        const stepX = 0.068;
+        const stepY = 0.082;
         const isLatest = k === patternN;
-        const baseCount = Math.max(0, count - 3);
-        const baseH = baseCount * 0.11;
-        const capH = 3 * 0.11;
+        const tris: { col: number; row: number; isAdded: boolean }[] = [];
+        for (let r = 0; r <= k; r++) {
+          tris.push({ col: 0, row: r, isAdded: k > 1 && r === k });
+        }
+        for (let c = 1; c <= k; c++) {
+          tris.push({ col: c, row: 0, isAdded: k > 1 && c === k });
+        }
+        for (let r = 0; r <= k; r++) {
+          tris.push({ col: k + 1, row: r, isAdded: k > 1 && r === k });
+        }
+        const centerX = x0 + ((k + 1) * stepX) / 2;
+        const topY = 0.15 + k * stepY + 0.26;
+
         return (
-          <group key={`tr-${k}`} position={[xBase, 0.08, 0]}>
-            {k === 1 ? (
-              <mesh position={[0, barH / 2, 0]}>
-                <cylinderGeometry args={[0.16, 0.18, barH, 3]} />
-                <meshStandardMaterial
-                  color="#10b981"
-                  emissive="#047857"
-                  emissiveIntensity={0.28}
-                />
-              </mesh>
-            ) : (
-              <>
-                <mesh position={[0, baseH / 2, 0]}>
-                  <cylinderGeometry args={[0.16, 0.18, baseH, 3]} />
-                  <meshStandardMaterial color="#059669" roughness={0.35} />
-                </mesh>
-                <mesh position={[0, baseH + capH / 2 + 0.015, 0]}>
-                  <cylinderGeometry args={[0.16, 0.16, capH, 3]} />
+          <group key={`tr-${k}`}>
+            {tris.map((pt, idx) => {
+              const isNewAdded = isLatest && pt.isAdded;
+              return (
+                <mesh
+                  key={idx}
+                  position={[x0 + pt.col * stepX, 0.14 + pt.row * stepY, 0]}
+                  rotation={[Math.PI / 2, 0, 0]}
+                >
+                  <cylinderGeometry args={[0.036, 0.036, 0.055, 3]} />
                   <meshStandardMaterial
-                    color={isLatest ? "#fbbf24" : "#34d399"}
-                    emissive={isLatest ? "#d97706" : "#059669"}
-                    emissiveIntensity={isLatest ? 0.5 : 0.2}
+                    color={isNewAdded ? "#fbbf24" : isLatest ? "#34d399" : "#10b981"}
+                    emissive={isNewAdded ? "#b45309" : "#047857"}
+                    emissiveIntensity={isNewAdded ? 0.6 : 0.25}
                   />
                 </mesh>
-              </>
-            )}
+              );
+            })}
             <FacePlate
               text={`${count}`}
-              position={[0, barH + 0.19, 0]}
-              size={[0.38, 0.18]}
+              position={[centerX, Math.max(0.65, topY), 0.12]}
+              size={[0.34, 0.17]}
               bgColor={isLatest ? "#92400e" : "#064e3b"}
               borderColor={isLatest ? "#fde047" : "#6ee7b7"}
-              fontPx={40}
+              fontPx={38}
             />
           </group>
         );
@@ -237,10 +255,12 @@ function StepStaircaseScene({ apA, apD }: { apA: number; apD: number }) {
     () => Math.max(8, ...terms.map((v) => Math.abs(v))),
     [terms]
   );
-  const scale = 1.9 / maxAbs;
+  const scale = 1.65 / maxAbs;
+  const allNonPositive = useMemo(() => terms.every((v) => v <= 0), [terms]);
+  const groupY = allNonPositive ? 0.82 : 0;
 
   return (
-    <group>
+    <group position={[0, groupY, 0]}>
       {/* Zero reference plane */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[7.2, 2.2]} />
@@ -264,7 +284,7 @@ function StepStaircaseScene({ apA, apD }: { apA: number; apD: number }) {
         text={`a = ${apA}, d = ${apD >= 0 ? `+${apD}` : apD} (${
           apD > 0 ? "Ascending" : apD < 0 ? "Descending" : "Constant"
         })`}
-        position={[0, 2.55, 0]}
+        position={[0, 2.75 - groupY, 0]}
         size={[3.9, 0.25]}
         bgColor={apD > 0 ? "#0369a1" : apD < 0 ? "#9f1239" : "#854d0e"}
         borderColor={apD > 0 ? "#7dd3fc" : apD < 0 ? "#fda4af" : "#fde047"}
@@ -289,6 +309,10 @@ function StepStaircaseScene({ apA, apD }: { apA: number; apD: number }) {
 
         const nextVal = idx < 5 ? terms[idx + 1] : null;
         const nextTopY = nextVal !== null ? nextVal * scale : topY;
+        const riserY =
+          apD === 0
+            ? (val >= 0 ? topY + 0.52 : topY - 0.54)
+            : (topY + nextTopY) / 2 + (val >= 0 || nextVal! >= 0 ? 0.26 : -0.26);
 
         return (
           <group key={idx}>
@@ -301,8 +325,8 @@ function StepStaircaseScene({ apA, apD }: { apA: number; apD: number }) {
             </RoundedBox>
             <FacePlate
               text={`t${idx + 1}=${val}`}
-              position={[x, val >= 0 ? topY + 0.22 : topY - 0.24, 0.28]}
-              size={[0.84, 0.19]}
+              position={[x, val >= 0 ? topY + 0.22 : topY - 0.25, 0.28]}
+              size={[0.82, 0.19]}
               bgColor="#0f172a"
               borderColor={isPos ? "#7dd3fc" : isZero ? "#fde047" : "#fda4af"}
               fontPx={38}
@@ -321,12 +345,8 @@ function StepStaircaseScene({ apA, apD }: { apA: number; apD: number }) {
                 />
                 <FacePlate
                   text={apD >= 0 ? `+${apD}` : `${apD}`}
-                  position={[
-                    x + 0.5,
-                    (topY + nextTopY) / 2 + 0.16,
-                    0.22,
-                  ]}
-                  size={[0.42, 0.17]}
+                  position={[x + 0.5, riserY, 0.16]}
+                  size={[0.4, 0.17]}
                   bgColor="#1e293b"
                   borderColor={apD >= 0 ? "#34d399" : "#fda4af"}
                   fontPx={38}
@@ -349,8 +369,12 @@ function ApVsGpScene({
 }) {
   const ds = COMPARE_DATASETS[compareIdx] ?? COMPARE_DATASETS[0];
   const terms = ds.terms.slice(0, compareTerms);
+  const isCubes = compareIdx === 3;
   const maxVal = Math.max(8, ...terms);
-  const scale = 2.05 / maxVal;
+  const scaleH = (val: number) =>
+    isCubes
+      ? Math.max(0.24, (Math.sqrt(val) / Math.sqrt(maxVal)) * 2.05)
+      : Math.max(0.16, (val / maxVal) * 2.05);
 
   return (
     <group>
@@ -359,7 +383,7 @@ function ApVsGpScene({
       </RoundedBox>
       <FacePlate
         text={`${ds.name} — ${ds.note}`}
-        position={[0, 2.55, 0]}
+        position={[0, 2.68, 0]}
         size={[4.5, 0.25]}
         bgColor={ds.isAp ? "#065f46" : "#881337"}
         borderColor={ds.isAp ? "#6ee7b7" : "#fda4af"}
@@ -370,7 +394,7 @@ function ApVsGpScene({
         const spacing = 1.25;
         const startX = -((terms.length - 1) * spacing) / 2;
         const x = startX + idx * spacing;
-        const h = Math.max(0.14, val * scale);
+        const h = scaleH(val);
         const nextVal = idx < terms.length - 1 ? terms[idx + 1] : null;
         const diff = nextVal !== null ? nextVal - val : null;
         const firstDiff = terms.length > 1 ? terms[1] - terms[0] : 0;
@@ -397,16 +421,16 @@ function ApVsGpScene({
                 <Line
                   points={[
                     [x + 0.31, h, 0],
-                    [x + spacing - 0.31, Math.max(0.14, nextVal! * scale), 0],
+                    [x + spacing - 0.31, scaleH(nextVal!), 0],
                   ]}
                   color={isMismatch || !ds.isAp ? "#fb7185" : "#34d399"}
                   lineWidth={3}
                 />
                 <FacePlate
-                  text={diff >= 0 ? `+${diff}` : `${diff}`}
+                  text={compareIdx === 2 ? "×2" : diff >= 0 ? `+${diff}` : `${diff}`}
                   position={[
                     x + spacing / 2,
-                    ((h + Math.max(0.14, nextVal! * scale)) / 2) + 0.16,
+                    (h + scaleH(nextVal!)) / 2 + 0.16,
                     0.18,
                   ]}
                   size={[0.54, 0.18]}
@@ -503,12 +527,12 @@ function ArifaPranavScene({ ledgerMonth }: { ledgerMonth: number }) {
             </RoundedBox>
             {isCurrent && (
               <FacePlate
-                text={`M${m}: ₹${pranavVal}`}
+                text={val === 0 ? (m === 11 ? "M11: ₹0 ✓" : "Paid off (M11)") : `M${m}: ₹${pranavVal}`}
                 position={[x, pranavH + 0.22, 0.25]}
-                size={[1.1, 0.2]}
-                bgColor="#92400e"
-                borderColor="#fde047"
-                fontPx={36}
+                size={[1.25, 0.2]}
+                bgColor={val === 0 ? "#065f46" : "#92400e"}
+                borderColor={val === 0 ? "#6ee7b7" : "#fde047"}
+                fontPx={35}
               />
             )}
           </group>

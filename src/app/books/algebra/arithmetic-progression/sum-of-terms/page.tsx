@@ -33,6 +33,14 @@ import { cn } from "@/lib/utils";
 type DrawerTab = "concepts" | "sets" | "quiz";
 type FilterCat = "set33" | "examples";
 
+function toSub(val: number): string {
+  const map = "₀₁₂₃₄₅₆₇₈₉";
+  return String(val)
+    .split("")
+    .map((ch) => (ch >= "0" && ch <= "9" ? map[Number(ch)] : ch))
+    .join("");
+}
+
 export default function ApSumOfTermsPage() {
   const { t } = useLanguage();
   const [tab, setTab] = useState<DrawerTab>("concepts");
@@ -42,8 +50,9 @@ export default function ApSumOfTermsPage() {
   const [mergePct, setMergePct] = useState(75);
   const [tileN, setTileN] = useState(4);
   const [tileKind, setTileKind] = useState<"odd" | "even">("odd");
-  const [actStep, setActStep] = useState(34);
+  const [actStep, setActStep] = useState(17);
   const [symD, setSymD] = useState(5);
+  const [symPreset, setSymPreset] = useState<"q7" | "q6">("q7");
   const [step, setStep] = useState(0);
 
   const [category, setCategory] = useState<FilterCat>("set33");
@@ -90,9 +99,9 @@ export default function ApSumOfTermsPage() {
     <AppShell
       backHref="/books/algebra/arithmetic-progression/"
       title={t({
-        mr: "मॉड्यूल ३: गाऊस बेरीज S_n व सरावसंच 3.3",
-        semi: "Module 3: Sum of Terms Sn & Set 3.3",
-        en: "Module 3: Gauss Sum Sn & Set 3.3",
+        mr: "मॉड्यूल ३: गाऊस बेरीज Sₙ व सरावसंच 3.3",
+        semi: "Module 3: Sum of Terms Sₙ & Set 3.3",
+        en: "Module 3: Gauss Sum Sₙ & Set 3.3",
       })}
     >
       <div className="flex flex-col gap-3 p-3 sm:p-4">
@@ -107,6 +116,7 @@ export default function ApSumOfTermsPage() {
           tileKind={tileKind}
           actStep={actStep}
           symD={symD}
+          symPreset={symPreset}
         />
 
         {/* Mode Switcher + Always-Visible Interactive Sliders */}
@@ -153,14 +163,16 @@ export default function ApSumOfTermsPage() {
               <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-extrabold text-sky-800 border border-sky-100">
                 <SlidersHorizontal className="h-3 w-3 shrink-0 text-sky-600" />
                 {mode === "gauss-pairing"
-                  ? `2·S_${gaussN} = ${gaussN}×${gaussN + 1} ⇒ S_${gaussN} = ${(gaussN * (gaussN + 1)) / 2}`
+                  ? `2·S${toSub(gaussN)} = ${gaussN}×${gaussN + 1} ⇒ S${toSub(gaussN)} = ${(gaussN * (gaussN + 1)) / 2}`
                   : mode === "odd-even-tiles"
                     ? tileKind === "odd"
                       ? `Odd Square ${tileN}×${tileN} = ${tileN * tileN}`
                       : `Even Rect ${tileN}×${tileN + 1} = ${tileN * (tileN + 1)}`
                     : mode === "activity-flow"
-                      ? `n = ${actStep} ⇒ S_${actStep} = ${(actStep / 2) * (4 + actStep * 4)}`
-                      : `a = 9, d = ${symD} ⇒ (4, 9, 14) = 27`}
+                      ? `Pairs ${actStep}/17 (n=${actStep * 2}) ⇒ Sum = ${actStep * 140}`
+                      : symPreset === "q7"
+                        ? `a = 9, d = ${symD} ⇒ (${9 - symD}, 9, ${9 + symD}) = 27`
+                        : "Q6★: S₅₅ = 55×60 = 3300 ⇒ t₂₈ = 60"}
               </span>
 
               {mode === "odd-even-tiles" && (
@@ -178,6 +190,31 @@ export default function ApSumOfTermsPage() {
                       )}
                     >
                       {k === "odd" ? "Odd n²" : "Even n(n+1)"}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {mode === "consecutive-sym" && (
+                <div className="flex items-center gap-1">
+                  {(
+                    [
+                      { id: "q7", label: "Q7★ (a−d,a,a+d)" },
+                      { id: "q6", label: "Q6★ (S₅₅=3300)" },
+                    ] as const
+                  ).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setSymPreset(p.id)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        symPreset === p.id
+                          ? "bg-sky-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {p.label}
                     </button>
                   ))}
                 </div>
@@ -240,23 +277,23 @@ export default function ApSumOfTermsPage() {
             {mode === "activity-flow" && (
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="m3-act-step" className="shrink-0 text-slate-600">
-                  Count n (2..34)
+                  {t({ mr: "जोड्या (1..17)", semi: "Pairs (1..17)", en: "140-Pairs (1..17)" })}
                 </label>
                 <input
                   id="m3-act-step"
                   type="range"
-                  min={2}
-                  max={34}
-                  step={2}
+                  min={1}
+                  max={17}
+                  step={1}
                   value={actStep}
                   onChange={(e) => setActStep(Number(e.target.value))}
                   className="flex-1 accent-sky-700"
                 />
-                <span className="w-10 text-right tabular-nums">{actStep}</span>
+                <span className="w-16 text-right tabular-nums">{actStep}×140</span>
               </div>
             )}
 
-            {mode === "consecutive-sym" && (
+            {mode === "consecutive-sym" && symPreset === "q7" && (
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="m3-sym-d" className="shrink-0 text-slate-600">
                   Spread d (1..5)
@@ -283,11 +320,11 @@ export default function ApSumOfTermsPage() {
         {/* Audio Guide */}
         <AudioGuideCard
           src="/audio/algebra/ch3-m3-sum-gauss.mp3"
-          fallbackDuration="1:16"
+          fallbackDuration="1:07"
           title={t({
-            mr: "गाऊस बेरीज S_n व सरावसंच 3.3 (मराठी ऑडिओ गाईड)",
-            semi: "Gauss Sum Sn & Set 3.3 (Marathi Audio Guide)",
-            en: "Gauss Formula Sn & Set 3.3 (Marathi Voice Guide)",
+            mr: "गाऊस बेरीज Sₙ व सरावसंच 3.3 (मराठी ऑडिओ गाईड)",
+            semi: "Gauss Sum Sₙ & Set 3.3 (Marathi Audio Guide)",
+            en: "Gauss Formula Sₙ & Set 3.3 (Marathi Voice Guide)",
           })}
           idleSubtitle={t({
             mr: "गाऊस युक्ती, विषम-सम सूत्रे व स्टार प्रश्नांचे स्पष्टीकरण ऐका",
@@ -396,7 +433,7 @@ export default function ApSumOfTermsPage() {
                   disabled={step === 0}
                   onClick={() => handleSelectConcept(step - 1)}
                 >
-                  Prev
+                  {t({ mr: "मागे", semi: "Prev", en: "Prev" })}
                 </Button>
                 {step < ALG3_M3_CONCEPTS.length - 1 ? (
                   <Button
@@ -404,7 +441,7 @@ export default function ApSumOfTermsPage() {
                     className="bg-sky-700 hover:bg-sky-800"
                     onClick={() => handleSelectConcept(step + 1)}
                   >
-                    Next Step
+                    {t({ mr: "पुढची पायरी", semi: "Next Step", en: "Next Step" })}
                   </Button>
                 ) : (
                   <Button
@@ -500,7 +537,7 @@ export default function ApSumOfTermsPage() {
                 {revealedCount >= activeProblem.steps.length && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-center text-slate-950">
                     <p className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 mb-1">
-                      Final Answer
+                      {t({ mr: "अंतिम उत्तर", semi: "Final Answer", en: "Final Answer" })}
                     </p>
                     <MathFormula latex={activeProblem.answerLatex} display />
                   </div>
@@ -514,7 +551,7 @@ export default function ApSumOfTermsPage() {
                     disabled={revealedCount <= 1}
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    Reset
+                    {t({ mr: "पुन्हा", semi: "Reset", en: "Reset" })}
                   </Button>
                   {revealedCount < activeProblem.steps.length ? (
                     <Button
@@ -523,7 +560,7 @@ export default function ApSumOfTermsPage() {
                       onClick={() => setRevealedCount((c) => c + 1)}
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      Reveal Step ({revealedCount}/{activeProblem.steps.length})
+                      {t({ mr: "पुढची पायरी", semi: "Reveal Step", en: "Reveal Step" })} ({revealedCount}/{activeProblem.steps.length})
                     </Button>
                   ) : (
                     <Button
@@ -540,7 +577,7 @@ export default function ApSumOfTermsPage() {
                         }
                       }}
                     >
-                      Next Problem →
+                      {t({ mr: "पुढचा प्रश्न →", semi: "Next Problem →", en: "Next Problem →" })}
                     </Button>
                   )}
                 </div>
@@ -621,7 +658,7 @@ export default function ApSumOfTermsPage() {
                     setSelectedOption(null);
                   }}
                 >
-                  Prev
+                  {t({ mr: "मागे", semi: "Prev", en: "Prev" })}
                 </Button>
                 {quizIdx < ALG3_M3_QUIZ.length - 1 ? (
                   <Button
@@ -632,7 +669,7 @@ export default function ApSumOfTermsPage() {
                       setSelectedOption(null);
                     }}
                   >
-                    Next Question
+                    {t({ mr: "पुढचा प्रश्न", semi: "Next Question", en: "Next Question" })}
                   </Button>
                 ) : (
                   <Link href="/books/algebra/arithmetic-progression/applications-ps3/">

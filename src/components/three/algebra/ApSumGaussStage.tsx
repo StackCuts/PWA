@@ -15,8 +15,9 @@ export interface ApSumGaussStageProps {
   mergePct: number;   // 0..100% folding inverted copy onto ascending staircase
   tileN: number;      // 1..6 for odd square / even rectangle
   tileKind: "odd" | "even";
-  actStep: number;    // 1..34 terms for between 1..140 ÷ 4
+  actStep: number;    // 1..17 symmetric pairs (sum = actStep * 140 up to 2380)
   symD: number;       // 1..5 for (a-d, a, a+d) balance
+  symPreset: "q7" | "q6";
 }
 
 function usePillTexture(
@@ -195,13 +196,9 @@ function OddEvenTilesView({
         Array.from({ length: totalCols }, (_, c) => {
           const x = (c - (totalCols - 1) / 2) * cell;
           const y = 0.22 + r * cell;
-          const layerIdx =
-            tileKind === "odd"
-              ? Math.max(r, c) + 1
-              : Math.max(r + 1, c);
           const isOuter =
             tileKind === "odd"
-              ? layerIdx === tileN
+              ? Math.max(r, c) + 1 === tileN
               : r === tileN - 1 || c === totalCols - 1;
 
           return (
@@ -230,67 +227,145 @@ function OddEvenTilesView({
   );
 }
 
-// Mode 3: Set 3.3 Q5 Between 1 & 140 ÷ 4 (4, 8, ..., 136 => n=34, S_34=2380)
+// Mode 3: Set 3.3 Q5 Between 1 & 140 ÷ 4 -> 17 symmetric pairs summing to 140 each (17 × 140 = 2380)
 function ActivityFlowView({ actStep }: { actStep: number }) {
-  // Show sample paired ends summing to 140
-  const pairs = [
-    { left: 4, right: 136 },
-    { left: 8, right: 132 },
-    { left: 12, right: 128 },
-    { left: 68, right: 72 },
-  ];
-  const progress = Math.min(1, actStep / 34);
+  const pairsCount = Math.min(17, Math.max(1, actStep));
+  const pairs = useMemo(
+    () =>
+      Array.from({ length: 17 }, (_, i) => {
+        const left = 4 * (i + 1);
+        return { idx: i + 1, left, right: 140 - left };
+      }),
+    []
+  );
+  const currentPair = pairs[pairsCount - 1];
 
   return (
     <group>
-      <RoundedBox args={[7.2, 0.12, 2.2]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[7.4, 0.12, 2.2]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`4, 8, ..., 136 | n = ${actStep}/34 | Partial S = ${
-          (actStep / 2) * (4 + actStep * 4)
+        text={`Pairs Lit: ${pairsCount}/17 (n=${pairsCount * 2}) ⇒ Sum = ${pairsCount}×140 = ${
+          pairsCount * 140
         }`}
-        position={[0, 2.55, 0]}
-        size={[5.2, 0.25]}
+        position={[0, 2.68, 0]}
+        size={[5.4, 0.25]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={34}
+        fontPx={33}
       />
 
       {pairs.map((p, idx) => {
-        const x = -2.25 + idx * 1.5;
-        const hL = (p.left / 140) * 2.0;
-        const hR = (p.right / 140) * 2.0;
-        const active = idx / 3 <= progress + 0.05;
+        const x = -3.2 + idx * 0.4;
+        const hL = (p.left / 140) * 1.85;
+        const hR = (p.right / 140) * 1.85;
+        const active = idx < pairsCount;
+        const isCurrent = idx === pairsCount - 1;
         return (
-          <group key={idx} position={[x, 0, 0]}>
-            <RoundedBox args={[0.62, hL, 0.56]} radius={0.04} position={[0, hL / 2, 0]}>
-              <meshStandardMaterial color={active ? "#0ea5e9" : "#334155"} />
+          <group key={p.idx} position={[x, 0, 0]}>
+            <RoundedBox args={[0.3, hL, 0.45]} radius={0.03} position={[0, hL / 2, 0]}>
+              <meshStandardMaterial
+                color={isCurrent ? "#38bdf8" : active ? "#0284c7" : "#334155"}
+                emissive={isCurrent ? "#0369a1" : "#000000"}
+                emissiveIntensity={isCurrent ? 0.35 : 0}
+              />
             </RoundedBox>
             <RoundedBox
-              args={[0.62, hR, 0.56]}
-              radius={0.04}
+              args={[0.3, hR, 0.45]}
+              radius={0.03}
               position={[0, hL + hR / 2 + 0.02, 0]}
             >
-              <meshStandardMaterial color={active ? "#fbbf24" : "#475569"} />
+              <meshStandardMaterial
+                color={isCurrent ? "#fde047" : active ? "#f59e0b" : "#475569"}
+                emissive={isCurrent ? "#b45309" : "#000000"}
+                emissiveIntensity={isCurrent ? 0.35 : 0}
+              />
             </RoundedBox>
-            <FacePlate
-              text={`${p.left}+${p.right}=140`}
-              position={[0, 2.18, 0.15]}
-              size={[1.15, 0.19]}
-              bgColor={active ? "#064e3b" : "#1e293b"}
-              borderColor={active ? "#6ee7b7" : "#475569"}
-              fontPx={34}
-            />
           </group>
         );
       })}
+
+      {/* Floating badge above active pair */}
+      <FacePlate
+        text={`Pair #${currentPair.idx}: ${currentPair.left}+${currentPair.right}=140`}
+        position={[Math.max(-2.1, Math.min(2.1, -3.2 + (pairsCount - 1) * 0.4)), 2.18, 0.22]}
+        size={[1.65, 0.2]}
+        bgColor="#064e3b"
+        borderColor="#6ee7b7"
+        fontPx={33}
+      />
     </group>
   );
 }
 
-// Mode 4: Symmetric Balance (a-d, a, a+d) + S_55 middle term t_28=60
-function ConsecutiveSymView({ symD }: { symD: number }) {
+// Mode 4: Symmetric Balance — Q7★ (a-d, a, a+d) OR Q6★ (S_55 = 3300 ⇒ middle t_28 = 60)
+function ConsecutiveSymView({
+  symD,
+  symPreset,
+}: {
+  symD: number;
+  symPreset: "q7" | "q6";
+}) {
+  if (symPreset === "q6") {
+    const q6Nodes = [
+      { label: "t1 = 60−27d", h: 0.72, color: "#0ea5e9" },
+      { label: "t14 = 60−14d", h: 0.96, color: "#0ea5e9" },
+      { label: "t28 = 60 ★", h: 1.25, color: "#10b981" },
+      { label: "t42 = 60+14d", h: 1.54, color: "#f59e0b" },
+      { label: "t55 = 60+27d", h: 1.78, color: "#f59e0b" },
+    ];
+    return (
+      <group>
+        <RoundedBox args={[6.4, 0.14, 1.4]} radius={0.04} position={[0, 0.25, 0]}>
+          <meshStandardMaterial color="#475569" roughness={0.4} />
+        </RoundedBox>
+        <mesh position={[0, 0.06, 0]}>
+          <coneGeometry args={[0.35, 0.35, 3]} />
+          <meshStandardMaterial color="#10b981" />
+        </mesh>
+
+        <FacePlate
+          text="Set 3.3 Q6★: S55 = 55 × t28 = 3300 ⇒ Middle t28 = 60"
+          position={[0, 2.68, 0]}
+          size={[5.35, 0.25]}
+          bgColor="#065f46"
+          borderColor="#6ee7b7"
+          fontPx={32}
+        />
+
+        {q6Nodes.map((nd, i) => {
+          const x = -2.4 + i * 1.2;
+          return (
+            <group key={nd.label} position={[x, 0.32, 0]}>
+              <RoundedBox args={[0.64, nd.h, 0.64]} radius={0.05} position={[0, nd.h / 2, 0]}>
+                <meshStandardMaterial color={nd.color} />
+              </RoundedBox>
+              <FacePlate
+                text={nd.label}
+                position={[0, nd.h + 0.22, 0]}
+                size={[1.08, 0.19]}
+                bgColor={i === 2 ? "#064e3b" : "#0f172a"}
+                borderColor={i === 2 ? "#6ee7b7" : "#fde047"}
+                fontPx={33}
+              />
+            </group>
+          );
+        })}
+
+        {/* Average line showing outer pairs pivot around t28 = 60 */}
+        <Line
+          points={[
+            [-2.4, 0.32 + 0.72, 0.42],
+            [2.4, 0.32 + 1.78, 0.42],
+          ]}
+          color="#34d399"
+          lineWidth={2.5}
+        />
+      </group>
+    );
+  }
+
   const a = 9;
   const terms = [a - symD, a, a + symD];
   const scale = 1.8 / 15;
@@ -308,7 +383,7 @@ function ConsecutiveSymView({ symD }: { symD: number }) {
 
       <FacePlate
         text={`(${a}−${symD}) + ${a} + (${a}+${symD}) = 3×${a} = 27   |   Set 3.3 Q7★`}
-        position={[0, 2.55, 0]}
+        position={[0, 2.64, 0]}
         size={[5.1, 0.25]}
         bgColor="#1e1b4b"
         borderColor="#a5b4fc"
@@ -350,6 +425,14 @@ function ConsecutiveSymView({ symD }: { symD: number }) {
         color="#34d399"
         lineWidth={2.5}
       />
+      <FacePlate
+        text={`(−${symD}) + (+${symD}) = 0`}
+        position={[0, 0.32 + terms[1] * scale + 0.56, 0.45]}
+        size={[1.55, 0.18]}
+        bgColor="#065f46"
+        borderColor="#6ee7b7"
+        fontPx={33}
+      />
     </group>
   );
 }
@@ -362,6 +445,7 @@ function ApSumGaussInner({
   tileKind,
   actStep,
   symD,
+  symPreset,
   controlsRef,
 }: ApSumGaussStageProps & {
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
@@ -388,6 +472,7 @@ function ApSumGaussInner({
     tileKind,
     actStep,
     symD,
+    symPreset,
     invalidate,
   ]);
 
@@ -408,7 +493,7 @@ function ApSumGaussInner({
         <ActivityFlowView actStep={actStep} />
       )}
       {mode === "consecutive-sym" && (
-        <ConsecutiveSymView symD={symD} />
+        <ConsecutiveSymView symD={symD} symPreset={symPreset} />
       )}
 
       <StageOrbitControls
@@ -431,8 +516,10 @@ export function ApSumGaussStage(props: ApSumGaussStageProps) {
           ? `Odd Square n=${props.tileN} ⇒ ${props.tileN * props.tileN}`
           : `Even Rect ${props.tileN}×${props.tileN + 1} ⇒ ${props.tileN * (props.tileN + 1)}`
         : props.mode === "activity-flow"
-          ? `4,8,...,136 (n=${props.actStep}) ⇒ S=${(props.actStep / 2) * (4 + props.actStep * 4)}`
-          : `Symmetric Balance (a=9, d=${props.symD})`;
+          ? `Pairs ${props.actStep}/17 (n=${props.actStep * 2}) ⇒ S=${props.actStep * 140}`
+          : props.symPreset === "q6"
+            ? "Q6★: S55 = 55×60 = 3300 ⇒ t28 = 60"
+            : `Symmetric Balance (a=9, d=${props.symD})`;
 
   return (
     <StageViewportShell

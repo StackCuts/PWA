@@ -755,7 +755,7 @@ export default function PracticePage() {
                         })}
                       </h2>
                       <p className="truncate text-xs text-slate-500">
-                        t_n = a+(n−1)d, Gauss S_n, n² Odd Sum &amp; Symmetric Choices
+                        tₙ = a+(n−1)d, Gauss Sₙ, n² Odd Sum &amp; Symmetric Choices
                       </p>
                     </div>
                   </div>

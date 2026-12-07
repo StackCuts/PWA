@@ -146,7 +146,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "constructions" ||
                             ch.id === "coordinate-geometry" ||
                             ch.id === "linear-equations" ||
-                            ch.id === "quadratic-equations"
+                            ch.id === "quadratic-equations" ||
+                            ch.id === "arithmetic-progression"
                               ? "4 Modules + Game"
                               : "3D Demo Live"}
                           </Badge>
@@ -161,7 +162,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "trigonometry" ||
                             ch.id === "mensuration" ||
                             ch.id === "linear-equations" ||
-                            ch.id === "quadratic-equations") &&
+                            ch.id === "quadratic-equations" ||
+                            ch.id === "arithmetic-progression") &&
                             (() => {
                               const sum = getChapterSummary(
                                 ch.id === "coordinate-geometry"

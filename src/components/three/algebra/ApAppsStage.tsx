@@ -88,7 +88,8 @@ function FacePlate({
 
 // Mode 1: 13-Semicircle Alternating-Center (A & B) Spiral Track (p.76 Ex.4)
 function SpiralSemicirclesView({ spiralK }: { spiralK: number }) {
-  const scale = 0.28; // fits 13 radii nicely on screen
+  const scale = 0.235; // lowered & scaled cleanly so k=13 clears banner at y=2.82
+  const yAxis = 0.8;
   const arcs = useMemo(() => {
     const out: { pts: [number, number, number][]; color: string }[] = [];
     const palette = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6"];
@@ -102,7 +103,7 @@ function SpiralSemicirclesView({ spiralK }: { spiralK: number }) {
         const theta = isOdd
           ? (s / segs) * Math.PI
           : Math.PI + (s / segs) * Math.PI;
-        pts.push([cx + r * Math.cos(theta), 1.0 + r * Math.sin(theta), 0]);
+        pts.push([cx + r * Math.cos(theta), yAxis + r * Math.sin(theta), 0]);
       }
       out.push({ pts, color: palette[(k - 1) % palette.length] });
     }
@@ -117,25 +118,41 @@ function SpiralSemicirclesView({ spiralK }: { spiralK: number }) {
     <group>
       <Line
         points={[
-          [-3.2, 1.0, 0],
-          [3.2, 1.0, 0],
+          [-3.2, yAxis, 0],
+          [3.2, yAxis, 0],
         ]}
         color="#475569"
         lineWidth={2}
       />
-      <mesh position={[0, 1.0, 0]}>
-        <sphereGeometry args={[0.07, 12, 12]} />
+      <mesh position={[0, yAxis, 0]}>
+        <sphereGeometry args={[0.065, 12, 12]} />
         <meshStandardMaterial color="#fde047" />
       </mesh>
-      <mesh position={[0.5 * scale, 1.0, 0]}>
-        <sphereGeometry args={[0.07, 12, 12]} />
+      <FacePlate
+        text="A"
+        position={[-0.14, yAxis - 0.16, 0.1]}
+        size={[0.22, 0.14]}
+        bgColor="#78350f"
+        borderColor="#fde047"
+        fontPx={34}
+      />
+      <mesh position={[0.5 * scale, yAxis, 0]}>
+        <sphereGeometry args={[0.065, 12, 12]} />
         <meshStandardMaterial color="#38bdf8" />
       </mesh>
+      <FacePlate
+        text="B"
+        position={[0.5 * scale + 0.14, yAxis - 0.16, 0.1]}
+        size={[0.22, 0.14]}
+        bgColor="#0369a1"
+        borderColor="#7dd3fc"
+        fontPx={34}
+      />
       <FacePlate
         text={`Semicircles k=${spiralK}/13 | Total = ${totalCm} cm${
           spiralK === 13 ? " (143 cm ✓)" : ""
         }`}
-        position={[0, 2.75, 0]}
+        position={[0, 2.82, 0]}
         size={[5.1, 0.25]}
         bgColor={spiralK === 13 ? "#065f46" : "#0369a1"}
         borderColor={spiralK === 13 ? "#6ee7b7" : "#7dd3fc"}
@@ -148,7 +165,7 @@ function SpiralSemicirclesView({ spiralK }: { spiralK: number }) {
   );
 }
 
-// Mode 2: Sloped 27-Row Auditorium OR 25-Row Triangular Tree Plantation
+// Mode 2: Sloped 27-Row Auditorium OR 25-Row Triangular Tree Plantation (with discrete pine trees)
 function AuditoriumTreesView({
   venueType,
   venueRows,
@@ -181,8 +198,8 @@ function AuditoriumTreesView({
       <FacePlate
         text={
           venueType === "auditorium"
-            ? `Row ${clamped}/27: ${seatsAtR} seats | Total S_${clamped} = ${sumAll}`
-            : `Row ${clamped}/25: ${clamped} trees | Total S_${clamped} = ${sumAll}`
+            ? `Row ${clamped}/27: ${seatsAtR} seats | Total S(${clamped}) = ${sumAll}`
+            : `Row ${clamped}/25: ${clamped} trees | Total S(${clamped}) = ${sumAll}`
         }
         position={[0, 2.7, 0]}
         size={[5.1, 0.25]}
@@ -200,6 +217,41 @@ function AuditoriumTreesView({
             : r / 25;
         const w = Math.max(0.45, widthRatio * 5.6);
         const isLast = idx === rowsToShow.length - 1;
+
+        if (venueType === "trees") {
+          const treeSlots = Math.max(1, Math.min(13, Math.round((r / 25) * 13)));
+          const spread = Math.max(0.32, (r / 25) * 5.2);
+          return (
+            <group key={r} position={[0, y, z]}>
+              <RoundedBox args={[spread + 0.35, 0.06, 0.2]} radius={0.02} position={[0, 0.03, 0]}>
+                <meshStandardMaterial color="#3f2e21" />
+              </RoundedBox>
+              {Array.from({ length: treeSlots }, (_, ti) => {
+                const tx =
+                  treeSlots === 1
+                    ? 0
+                    : -spread / 2 + (ti / (treeSlots - 1)) * spread;
+                return (
+                  <group key={ti} position={[tx, 0.06, 0]}>
+                    <mesh position={[0, 0.07, 0]}>
+                      <cylinderGeometry args={[0.024, 0.032, 0.14, 8]} />
+                      <meshStandardMaterial color="#78350f" />
+                    </mesh>
+                    <mesh position={[0, 0.23, 0]}>
+                      <coneGeometry args={[0.11, 0.28, 7]} />
+                      <meshStandardMaterial
+                        color={isLast ? "#fbbf24" : "#10b981"}
+                        emissive={isLast ? "#b45309" : "#047857"}
+                        emissiveIntensity={isLast ? 0.35 : 0.18}
+                      />
+                    </mesh>
+                  </group>
+                );
+              })}
+            </group>
+          );
+        }
+
         return (
           <RoundedBox
             key={r}
@@ -208,13 +260,7 @@ function AuditoriumTreesView({
             position={[0, y + 0.08, z]}
           >
             <meshStandardMaterial
-              color={
-                isLast
-                  ? "#fbbf24"
-                  : venueType === "auditorium"
-                    ? "#0ea5e9"
-                    : "#10b981"
-              }
+              color={isLast ? "#fbbf24" : "#0ea5e9"}
             />
           </RoundedBox>
         );
@@ -279,7 +325,11 @@ function LoanKargilView({
   const m = Math.min(20, Math.max(1, loanStep));
   const cumulative = (m / 2) * (61000 + (m - 1) * -1500);
   const paidThisMonth = 30500 + (m - 1) * -1500;
-  const visible = [1, 5, 10, 15, m].filter((v, idx, a) => a.indexOf(v) === idx);
+  const visible = [1, 5, 10, 15, m]
+    .filter((v, idx, a) => a.indexOf(v) === idx)
+    .sort((a, b) => a - b);
+  const spacing = 1.15;
+  const startX = -((visible.length - 1) * spacing) / 2;
 
   return (
     <group>
@@ -287,7 +337,7 @@ function LoanKargilView({
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`Month ${m}/20: Paid ₹${paidThisMonth} | Total = ₹${cumulative.toLocaleString("en-IN")}`}
+        text={`Month ${m}/20: Paid ₹${paidThisMonth.toLocaleString("en-IN")} | Total = ₹${cumulative.toLocaleString("en-IN")}`}
         position={[0, 2.58, 0]}
         size={[5.4, 0.25]}
         bgColor={cumulative === 325000 ? "#065f46" : "#92400e"}
@@ -297,7 +347,7 @@ function LoanKargilView({
       {visible.map((mo, idx) => {
         const pay = 30500 - (mo - 1) * 1500;
         const h = Math.max(0.18, (pay / 30500) * 1.9);
-        const x = -2.2 + idx * 1.1;
+        const x = startX + idx * spacing;
         const isCurrent = mo === m;
         return (
           <group key={mo} position={[x, 0, 0]}>
@@ -307,12 +357,12 @@ function LoanKargilView({
               />
             </RoundedBox>
             <FacePlate
-              text={`M${mo}: ${pay}`}
+              text={`M${mo}: ₹${pay.toLocaleString("en-IN")}`}
               position={[0, h + 0.22, 0]}
-              size={[0.92, 0.19]}
+              size={[1.02, 0.19]}
               bgColor="#0f172a"
               borderColor={isCurrent ? "#6ee7b7" : "#fbbf24"}
-              fontPx={34}
+              fontPx={32}
             />
           </group>
         );

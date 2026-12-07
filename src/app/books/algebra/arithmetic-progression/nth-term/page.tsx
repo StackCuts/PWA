@@ -47,6 +47,7 @@ export default function ApNthTermPage() {
   const [divMode, setDivMode] = useState(1);
   const [divPct, setDivPct] = useState(100);
   const [bridgePct, setBridgePct] = useState(65);
+  const [bridgePreset, setBridgePreset] = useState(0);
   const [step, setStep] = useState(0);
 
   // Set 3.2 + Examples
@@ -114,6 +115,7 @@ export default function ApNthTermPage() {
           divMode={divMode}
           divPct={divPct}
           bridgePct={bridgePct}
+          bridgePreset={bridgePreset}
         />
 
         {/* Mode Switcher + Always-Visible Interactive Sliders */}
@@ -165,28 +167,32 @@ export default function ApNthTermPage() {
                     }`
                   : mode === "jump-arcs"
                     ? jumpPreset === 2
-                      ? "Check 61 ⇒ n = 59/3 ∉ N (Not in 5,8,11...)"
+                      ? "Check 61 ⇒ n = 59/3 ∉ N (Between t₁₉=59 & t₂₀=62)"
                       : jumpPreset === 1
                         ? `Kabir Age ${jumpN} ⇒ ${70 + (jumpN - 1) * 10} cm`
-                        : `t${jumpN} = 5 + (${jumpN}−1)×3 = ${5 + (jumpN - 1) * 3}`
+                        : `t(${jumpN}) = 5 + (${jumpN}−1)×3 = ${5 + (jumpN - 1) * 3}${
+                            jumpN === 30 ? " (92 ✓)" : ""
+                          }`
                     : mode === "divisibility-grid"
-                      ? `Range Reveal: ${divPct}%`
-                      : `2-Term Bridge Progress: ${bridgePct}%`}
+                      ? `Range Scan: ${divPct}%`
+                      : bridgePreset === 1
+                        ? `3.2 Q7 Bridge (t₁₁=16, t₂₁=29): ${bridgePct}%`
+                        : `Ex.(5) Bridge (t₁₀=25, t₁₈=41): ${bridgePct}%`}
               </span>
 
               {mode === "jump-arcs" && (
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 flex-wrap">
                   {[
-                    { idx: 0, label: "5,8,11..." },
-                    { idx: 1, label: "Kabir 15y" },
-                    { idx: 2, label: "61 Test ✗" },
+                    { idx: 0, label: "n=30 (92✓)", nVal: 30 },
+                    { idx: 1, label: "Kabir 15y", nVal: 15 },
+                    { idx: 2, label: "61 Test ✗", nVal: 20 },
                   ].map((p) => (
                     <button
                       key={p.idx}
                       type="button"
                       onClick={() => {
                         setJumpPreset(p.idx);
-                        if (p.idx === 1) setJumpN(15);
+                        setJumpN(p.nVal);
                       }}
                       className={cn(
                         "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
@@ -196,6 +202,29 @@ export default function ApNthTermPage() {
                       )}
                     >
                       {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {mode === "simultaneous-ap" && (
+                <div className="flex items-center gap-1">
+                  {[
+                    { idx: 0, label: "Ex.5 (t₃₈=81)" },
+                    { idx: 1, label: "3.2 Q7 (t₄₁=55)" },
+                  ].map((b) => (
+                    <button
+                      key={b.idx}
+                      type="button"
+                      onClick={() => setBridgePreset(b.idx)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        bridgePreset === b.idx
+                          ? "bg-sky-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                      )}
+                    >
+                      {b.label}
                     </button>
                   ))}
                 </div>
@@ -235,7 +264,7 @@ export default function ApNthTermPage() {
                   <input
                     id="m2-base-a"
                     type="range"
-                    min={1}
+                    min={-4}
                     max={8}
                     step={1}
                     value={baseA}
@@ -285,7 +314,7 @@ export default function ApNthTermPage() {
                   id="m2-jump-n"
                   type="range"
                   min={1}
-                  max={15}
+                  max={30}
                   step={1}
                   value={jumpN}
                   onChange={(e) => setJumpN(Number(e.target.value))}
@@ -338,14 +367,14 @@ export default function ApNthTermPage() {
         {/* Audio Explanation */}
         <AudioGuideCard
           src="/audio/algebra/ch3-m2-nth-term.mp3"
-          fallbackDuration="1:14"
+          fallbackDuration="1:07"
           title={t({
             mr: "अंकगणिती श्रेढीचे n वे पद (मराठी ऑडिओ गाईड)",
             semi: "nth Term Formula tn (Marathi Audio Guide)",
             en: "nth Term Formula & Set 3.2 (Marathi Voice Guide)",
           })}
           idleSubtitle={t({
-            mr: "t_n = a + (n−1)d, विभाज्यता व सरावसंच 3.2 ऐका",
+            mr: "tₙ = a + (n−1)d, विभाज्यता व सरावसंच 3.2 ऐका",
             semi: "Tap to hear tn = a+(n−1)d & divisibility tricks",
             en: "Tap to play Marathi voice guide for Module 2",
           })}
@@ -451,7 +480,7 @@ export default function ApNthTermPage() {
                   disabled={step === 0}
                   onClick={() => handleSelectConcept(step - 1)}
                 >
-                  Prev
+                  {t({ mr: "मागे", semi: "Prev", en: "Previous" })}
                 </Button>
                 {step < ALG3_M2_CONCEPTS.length - 1 ? (
                   <Button
@@ -459,7 +488,7 @@ export default function ApNthTermPage() {
                     className="bg-sky-700 hover:bg-sky-800"
                     onClick={() => handleSelectConcept(step + 1)}
                   >
-                    Next Step
+                    {t({ mr: "पुढे", semi: "Next", en: "Next Step" })}
                   </Button>
                 ) : (
                   <Button
@@ -578,7 +607,11 @@ export default function ApNthTermPage() {
                       onClick={() => setRevealedCount((c) => c + 1)}
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      Reveal Step ({revealedCount}/{activeProblem.steps.length})
+                      {t({
+                        mr: `पुढील पायरी (${revealedCount}/${activeProblem.steps.length})`,
+                        semi: `Reveal Next Step (${revealedCount}/${activeProblem.steps.length})`,
+                        en: `Next Step (${revealedCount}/${activeProblem.steps.length})`,
+                      })}
                     </Button>
                   ) : (
                     <Button
@@ -595,7 +628,7 @@ export default function ApNthTermPage() {
                         }
                       }}
                     >
-                      Next Problem →
+                      {t({ mr: "पुढचा प्रश्न →", semi: "Next Problem →", en: "Next Problem →" })}
                     </Button>
                   )}
                 </div>

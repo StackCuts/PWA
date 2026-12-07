@@ -62,7 +62,7 @@ export function ApStoryIntro() {
                 <path d="M 171 78 Q 200 52 224 57" fill="none" stroke="#fde047" strokeWidth="2" markerEnd="url(#ap-arrow)" />
                 <text x="196" y="52" fill="#fde047" fontSize="10" fontWeight="bold" textAnchor="middle">+d</text>
                 <rect x="266" y="66" width="114" height="78" rx="10" fill="#0f172a" fillOpacity="0.8" stroke="#7dd3fc" strokeWidth="2" />
-                <text x="323" y="94" fill="#7dd3fc" fontSize="11" fontWeight="bold" textAnchor="middle">d = t(n+1) − t(n)</text>
+                <text x="323" y="94" fill="#7dd3fc" fontSize="11" fontWeight="bold" textAnchor="middle">d = tₙ₊₁ − tₙ</text>
                 <text x="323" y="114" fill="#6ee7b7" fontSize="10" fontWeight="bold" textAnchor="middle">+ve / −ve / Zero</text>
                 <text x="323" y="132" fill="#cbd5e1" fontSize="9.5" fontWeight="bold" textAnchor="middle">Set 3.1 • Sequence</text>
               </g>
@@ -77,9 +77,9 @@ export function ApStoryIntro() {
                 <line x1="42" y1="108" x2="180" y2="108" stroke="#475569" strokeWidth="1.5" />
                 <text x="111" y="128" fill="#34d399" fontSize="11.5" fontWeight="bold" textAnchor="middle">2S = 100 × 101 ⇒ 5050</text>
                 <rect x="208" y="50" width="166" height="96" rx="10" fill="#1e1b4b" fillOpacity="0.85" stroke="#818cf8" strokeWidth="2" />
-                <text x="291" y="78" fill="#fde047" fontSize="11.5" fontWeight="bold" textAnchor="middle">t_n = a + (n − 1)d</text>
-                <text x="291" y="103" fill="#e0e7ff" fontSize="10.5" fontWeight="bold" textAnchor="middle">S_n = (n/2)[2a + (n−1)d]</text>
-                <text x="291" y="126" fill="#6ee7b7" fontSize="10.5" fontWeight="bold" textAnchor="middle">S_n = (n/2)[t_1 + t_n]</text>
+                <text x="291" y="78" fill="#fde047" fontSize="11.5" fontWeight="bold" textAnchor="middle">tₙ = a + (n − 1)d</text>
+                <text x="291" y="103" fill="#e0e7ff" fontSize="10.5" fontWeight="bold" textAnchor="middle">Sₙ = (n/2)[2a + (n−1)d]</text>
+                <text x="291" y="126" fill="#6ee7b7" fontSize="10.5" fontWeight="bold" textAnchor="middle">Sₙ = (n/2)[t₁ + tₙ]</text>
                 <text x="200" y="174" fill="#cbd5e1" fontSize="10" fontWeight="bold" textAnchor="middle">Sets 3.2 &amp; 3.3 • Direct Jump &amp; Gauss Doubling</text>
               </g>
             )}
