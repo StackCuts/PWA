@@ -117,11 +117,11 @@ export const ALGEBRA_CH4_STORY_SLIDES: {
       en: "Compare two companies by calculating true Rate of Return (RoR) rather than raw dividend percentage alone.",
     },
     ctaLabel: {
-      mr: "60s चॅलेंज गेम खेळा",
-      semi: "Play 60s Finance Sprint",
-      en: "Play 60s Game Arena",
+      mr: "M3: शेअर्स व लाभांश (4.3)",
+      semi: "Launch M3 Shares 3D",
+      en: "Start M3: Shares & RoR",
     },
-    ctaHref: "/books/algebra/financial-planning/#challenge",
+    ctaHref: "/books/algebra/financial-planning/shares-dividend/",
   },
   {
     id: "alg4-story-4",
@@ -195,11 +195,11 @@ export const ALGEBRA_CH4_MODULES: AlgCh4ModuleMeta[] = [
     subtitle: {
       mr: "BSE/NSE, प्रीमियम/अवमूल्य, FV वर लाभांश व सरावसंच 4.3",
       semi: "Dividend-on-FV Laser Lock, Portfolio & Set 4.3",
-      en: "Set 4.3 Complete Solutions (Coming Soon)",
+      en: "BSE/NSE, FV vs MV, Dividend & All Set 4.3 Solutions",
     },
     pagesRef: "Pages 97–103 • Set 4.3",
-    href: "/books/algebra/financial-planning/#challenge",
-    isReady: false,
+    href: "/books/algebra/financial-planning/shares-dividend/",
+    isReady: true,
   },
   {
     id: "brokerage-mf-ps4b",

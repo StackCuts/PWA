@@ -84,7 +84,7 @@ const CHAPTER_MODULES_MAP: Record<LiveChapterId, LiveModuleId[]> = {
   "financial-planning": ["alg4-m1", "alg4-m2", "alg4-m3", "alg4-m4"],
 };
 
-export const LIVE_MODULES_TOTAL = 42;
+export const LIVE_MODULES_TOTAL = 43;
 
 export interface LastVisitedLesson {
   moduleId: LiveModuleId;

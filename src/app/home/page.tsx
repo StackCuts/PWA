@@ -612,14 +612,14 @@ export default function HomePage() {
                         ? `Best: ${alg4Best} pts`
                         : alg4Sum.completedCount > 0
                           ? `${alg4Sum.completedCount}/4 Done`
-                          : "M1–M2 + Game"}
+                          : "M1–M3 + Game"}
                     </Badge>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "GST व कर बीजक (4.1), साखळी व ITC (4.2, 4A) + 60s गेम",
-                      semi: "3D GST Funnel (4.1), Trading Chain ITC (4.2, 4A) + Game",
-                      en: "M1: GST Invoice + M2: Trading Chain & PS 4A + Game",
+                      mr: "GST (4.1), साखळी ITC (4.2, 4A), शेअर्स व RoR (4.3) + 60s गेम",
+                      semi: "3D GST (4.1), ITC & 4A (4.2), Shares & Dividend (4.3) + Game",
+                      en: "M1 GST + M2 ITC & 4A + M3 Shares & RoR + Game",
                     })}
                   </p>
                 </div>

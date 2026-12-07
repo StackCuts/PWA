@@ -110,44 +110,70 @@ function WatchChainView({
         ? cfg.net[0] + cfg.net[1]
         : cfg.net[0] + cfg.net[1] + cfg.net[2];
   const totalTax = cfg.gst[2];
-  const cgstFill = Math.max(0.08, (cumGovtTax / totalTax) * 0.95);
+  const cgstFill = Math.max(0.14, (cumGovtTax / totalTax) * 0.72);
   const sgstFill = cgstFill;
 
   const nodes = [
-    { label: "Mfg", price: `₹${cfg.prices[0]}`, net: `+₹${cfg.net[0]}`, kind: "B2B", x: -2.4 },
-    { label: "Whol", price: `₹${cfg.prices[1]}`, net: `+₹${cfg.net[1]}`, kind: "B2B", x: -0.8 },
-    { label: "Retail", price: `₹${cfg.prices[2]}`, net: `+₹${cfg.net[2]}`, kind: "B2C", x: 0.8 },
-    { label: "Buyer", price: `₹${cfg.userPays}`, net: `Tax ₹${totalTax}`, kind: "End", x: 2.4 },
+    { label: "Mfg", price: `₹${cfg.prices[0]}`, net: `+₹${cfg.net[0]}`, kind: "B2B", x: -2.04 },
+    { label: "Whol", price: `₹${cfg.prices[1]}`, net: `+₹${cfg.net[1]}`, kind: "B2B", x: -0.68 },
+    { label: "Retail", price: `₹${cfg.prices[2]}`, net: `+₹${cfg.net[2]}`, kind: "B2C", x: 0.68 },
+    { label: "Buyer", price: `₹${cfg.userPays}`, net: `Tax ₹${totalTax}`, kind: "End", x: 2.04 },
   ];
 
   const crateX = nodes[Math.min(3, Math.max(0, chainStage - 1))].x;
 
   return (
     <group>
-      <RoundedBox args={[7.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[6.4, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`${cfg.name}: Govt Collected ₹${cumGovtTax} (CGST ₹${cumGovtTax / 2} + SGST ₹${cumGovtTax / 2})`}
-        position={[0, 2.8, 0]}
-        size={[5.35, 0.25]}
+        text={`${cfg.name}: Govt ₹${cumGovtTax} (${cumGovtTax / 2}+${cumGovtTax / 2})`}
+        position={[0, 2.64, 0]}
+        size={[4.85, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={32}
+        fontPx={46}
       />
 
       {/* Conveyor Line */}
       <Line
         points={[
-          [-2.4, 0.45, 0],
-          [2.4, 0.45, 0],
+          [-2.04, 0.42, 0],
+          [2.04, 0.42, 0],
         ]}
         color="#22d3ee"
         lineWidth={3}
       />
 
+      {/* 50/50 Tax Collector Bus Bar feeding CGST & SGST */}
+      <Line
+        points={[
+          [-2.04, 0.96, 0],
+          [0.95, 0.96, 0],
+        ]}
+        color="#34d399"
+        lineWidth={2}
+      />
+      <Line
+        points={[
+          [-0.95, 0.96, 0],
+          [-0.95, 1.18, 0],
+        ]}
+        color="#38bdf8"
+        lineWidth={2.5}
+      />
+      <Line
+        points={[
+          [0.95, 0.96, 0],
+          [0.95, 1.18, 0],
+        ]}
+        color="#fbbf24"
+        lineWidth={2.5}
+      />
+
       {/* Moving Goods Package Crate */}
-      <RoundedBox args={[0.38, 0.28, 0.38]} radius={0.04} position={[crateX, 0.65, 0.25]}>
+      <RoundedBox args={[0.34, 0.24, 0.34]} radius={0.04} position={[crateX, 0.56, -0.24]}>
         <meshStandardMaterial color="#fde047" emissive="#ca8a04" emissiveIntensity={0.45} />
       </RoundedBox>
 
@@ -157,7 +183,7 @@ function WatchChainView({
         const active = i + 1 === chainStage;
         return (
           <group key={nd.label} position={[nd.x, 0, 0]}>
-            <RoundedBox args={[0.92, 0.48, 0.85]} radius={0.05} position={[0, 0.24, 0]}>
+            <RoundedBox args={[0.92, 0.44, 0.82]} radius={0.05} position={[0, 0.22, 0]}>
               <meshStandardMaterial
                 color={
                   active
@@ -172,25 +198,25 @@ function WatchChainView({
             </RoundedBox>
             <FacePlate
               text={`${nd.label} (${nd.kind})`}
-              position={[0, 0.24, 0.46]}
-              size={[0.88, 0.19]}
+              position={[0, 0.26, 0.45]}
+              size={[1.08, 0.26]}
               bgColor="#0f172a"
               borderColor={active ? "#fde047" : "#38bdf8"}
-              fontPx={33}
+              fontPx={37}
             />
             <FacePlate
               text={`${nd.price} | ${nd.net}`}
-              position={[0, -0.26, 0.72]}
-              size={[1.28, 0.18]}
+              position={[0, 0.14, 1.06]}
+              size={[1.26, 0.27]}
               bgColor={visited ? "#064e3b" : "#1e293b"}
               borderColor={visited ? "#6ee7b7" : "#475569"}
-              fontPx={32}
+              fontPx={38}
             />
             {i < 3 && visited && (
               <Line
                 points={[
-                  [0, 0.48, 0],
-                  [nd.x < 0 ? -0.95 - nd.x : 0.95 - nd.x, 1.32, 0],
+                  [0, 0.44, 0],
+                  [0, 0.96, 0],
                 ]}
                 color="#34d399"
                 lineWidth={2}
@@ -201,30 +227,30 @@ function WatchChainView({
       })}
 
       {/* Twin Govt Treasury Tanks at Top Center */}
-      <group position={[-0.95, 1.32, 0]}>
+      <group position={[-0.95, 1.18, 0]}>
         <RoundedBox args={[1.3, cgstFill, 0.75]} radius={0.05} position={[0, cgstFill / 2, 0]}>
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
-          text={`CGST Treasury: ₹${cumGovtTax / 2}`}
-          position={[0, cgstFill + 0.2, 0.1]}
-          size={[1.7, 0.2]}
+          text={`CGST: ₹${cumGovtTax / 2}`}
+          position={[0, cgstFill + 0.22, 0.1]}
+          size={[1.65, 0.31]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={33}
+          fontPx={45}
         />
       </group>
-      <group position={[0.95, 1.32, 0]}>
+      <group position={[0.95, 1.18, 0]}>
         <RoundedBox args={[1.3, sgstFill, 0.75]} radius={0.05} position={[0, sgstFill / 2, 0]}>
           <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
-          text={`SGST Treasury: ₹${cumGovtTax / 2}`}
-          position={[0, sgstFill + 0.2, 0.1]}
-          size={[1.7, 0.2]}
+          text={`SGST: ₹${cumGovtTax / 2}`}
+          position={[0, sgstFill + 0.22, 0.1]}
+          size={[1.65, 0.31]}
           bgColor="#92400e"
           borderColor="#fde047"
-          fontPx={33}
+          fontPx={45}
         />
       </group>
     </group>
@@ -254,14 +280,14 @@ function ItcDeductorView({
       <FacePlate
         text={
           excess > 0
-            ? `Output ₹${outputTax} < ITC ₹${inputTax} ⇒ Pay ₹0 (Credit ₹${excess} Carried!)`
-            : `GST Payable = ₹${outputTax} − ₹${inputTax} = ₹${payable} (CGST ₹${payable / 2} + SGST ₹${payable / 2})`
+            ? `Out ₹${outputTax} < ITC ₹${inputTax} ⇒ Pay ₹0 (Credit ₹${excess})`
+            : `Payable = ₹${outputTax} − ₹${inputTax} = ₹${payable} (${payable / 2}+${payable / 2})`
         }
-        position={[0, 2.75, 0]}
-        size={[5.55, 0.25]}
+        position={[0, 2.45, 0]}
+        size={[5.05, 0.36]}
         bgColor={excess > 0 ? "#92400e" : "#065f46"}
         borderColor={excess > 0 ? "#fde047" : "#6ee7b7"}
-        fontPx={30}
+        fontPx={43}
       />
 
       {/* Output Collected Tank */}
@@ -271,21 +297,21 @@ function ItcDeductorView({
         </RoundedBox>
         <FacePlate
           text={`Output: ₹${outputTax.toLocaleString("en-IN")}`}
-          position={[0, outH + 0.24, 0.1]}
-          size={[1.65, 0.21]}
+          position={[0, outH + 0.28, 0.1]}
+          size={[1.65, 0.32]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={33}
+          fontPx={43}
         />
       </group>
 
       <FacePlate
         text="−"
         position={[-0.98, 0.85, 0.1]}
-        size={[0.38, 0.28]}
+        size={[0.46, 0.34]}
         bgColor="#1e293b"
         borderColor="#94a3b8"
-        fontPx={56}
+        fontPx={62}
       />
 
       {/* Input Tax Credit (ITC) Tank */}
@@ -294,22 +320,22 @@ function ItcDeductorView({
           <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.25} />
         </RoundedBox>
         <FacePlate
-          text={`ITC Paid: ₹${inputTax.toLocaleString("en-IN")}`}
-          position={[0, inH + 0.24, 0.1]}
-          size={[1.65, 0.21]}
+          text={`ITC: ₹${inputTax.toLocaleString("en-IN")}`}
+          position={[0, inH + 0.28, 0.1]}
+          size={[1.65, 0.32]}
           bgColor="#92400e"
           borderColor="#fde047"
-          fontPx={33}
+          fontPx={43}
         />
       </group>
 
       <FacePlate
         text="="
         position={[0.98, 0.85, 0.1]}
-        size={[0.38, 0.28]}
+        size={[0.46, 0.34]}
         bgColor="#1e293b"
         borderColor="#94a3b8"
-        fontPx={56}
+        fontPx={62}
       />
 
       {/* Payable Net Tank */}
@@ -323,11 +349,11 @@ function ItcDeductorView({
         </RoundedBox>
         <FacePlate
           text={payable === 0 ? "Cash Due: ₹0 ✓" : `Pay: ₹${payable.toLocaleString("en-IN")}`}
-          position={[0, payH + 0.24, 0.1]}
-          size={[1.65, 0.21]}
+          position={[0, payH + 0.28, 0.1]}
+          size={[1.65, 0.32]}
           bgColor={payable === 0 ? "#7c2d12" : "#065f46"}
           borderColor="#6ee7b7"
-          fontPx={33}
+          fontPx={43}
         />
       </group>
     </group>
@@ -355,12 +381,12 @@ function CompositionCompareView({
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`Quarterly Sales ₹${compSalesLakh}L | Composition ${rate}% = ₹${compTax.toLocaleString("en-IN")} (No ITC!)`}
-        position={[0, 2.75, 0]}
-        size={[5.45, 0.25]}
+        text={`Sales ₹${compSalesLakh}L | Comp ${rate}% = ₹${compTax.toLocaleString("en-IN")} (No ITC)`}
+        position={[0, 2.45, 0]}
+        size={[5.1, 0.36]}
         bgColor="#7c2d12"
         borderColor="#fdba74"
-        fontPx={31}
+        fontPx={44}
       />
 
       {/* Left: Regular Shop */}
@@ -369,20 +395,20 @@ function CompositionCompareView({
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.25} />
         </RoundedBox>
         <FacePlate
-          text={`Regular: Collects ${compType === "restaurant" ? 5 : 18}%`}
-          position={[0, regH + 0.24, 0.1]}
-          size={[2.3, 0.2]}
+          text={`Regular: ${compType === "restaurant" ? 5 : 18}%`}
+          position={[0, regH + 0.28, 0.1]}
+          size={[2.1, 0.32]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={32}
+          fontPx={44}
         />
         <FacePlate
-          text={`Tax Invoice • Claims ITC ✓ (₹${regOutTax.toLocaleString("en-IN")})`}
-          position={[0, -0.26, 0.72]}
-          size={[2.6, 0.19]}
+          text={`Tax Inv • ITC ✓ (₹${regOutTax.toLocaleString("en-IN")})`}
+          position={[0, 0.14, 1.05]}
+          size={[2.55, 0.28]}
           bgColor="#064e3b"
           borderColor="#6ee7b7"
-          fontPx={30}
+          fontPx={39}
         />
       </group>
 
@@ -392,20 +418,20 @@ function CompositionCompareView({
           <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
-          text={`Composition: Flat ${rate}% (${rate / 2}+${rate / 2})`}
-          position={[0, compH + 0.24, 0.1]}
-          size={[2.35, 0.2]}
+          text={`Comp: ${rate}% (${rate / 2}+${rate / 2})`}
+          position={[0, compH + 0.28, 0.1]}
+          size={[2.15, 0.32]}
           bgColor="#92400e"
           borderColor="#fde047"
-          fontPx={31}
+          fontPx={44}
         />
         <FacePlate
-          text="Bill of Supply • NO ITC ✗ • Same State"
-          position={[0, -0.26, 0.72]}
-          size={[2.65, 0.19]}
+          text="Bill of Supply • NO ITC (<1.5Cr)"
+          position={[0, 0.14, 1.05]}
+          size={[2.6, 0.28]}
           bgColor="#881337"
           borderColor="#fda4af"
-          fontPx={30}
+          fontPx={39}
         />
       </group>
     </group>
@@ -421,58 +447,58 @@ function IgstWaterfallView({ igstPct }: { igstPct: number }) {
 
   return (
     <group>
-      <RoundedBox args={[7.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[6.6, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
         text={
           t < 0.2
-            ? "Punjab→MH Purchase: ₹5,600 IGST Credit Ready"
+            ? "Punjab→MH: ₹5,600 IGST Credit Ready"
             : t < 0.6
-              ? `Step 2: ₹${cgstCleared} Clears CGST (IGST Liability = ₹0)`
-              : `Step 3: Remaining ₹${sgstCleared} Credit to SGST ⇒ Pay ₹${sgstCashDue} SGST ✓`
+              ? `Step 2: ₹${cgstCleared} Clears CGST (IGST = ₹0)`
+              : `Step 3: ₹${sgstCleared} to SGST ⇒ Pay ₹${sgstCashDue} SGST ✓`
         }
-        position={[0, 2.78, 0]}
-        size={[5.5, 0.25]}
+        position={[0, 2.45, 0]}
+        size={[5.05, 0.36]}
         bgColor={sgstCashDue === 1400 ? "#065f46" : "#4338ca"}
         borderColor={sgstCashDue === 1400 ? "#6ee7b7" : "#a5b4fc"}
-        fontPx={30}
+        fontPx={43}
       />
 
       {/* Source Tank: IGST Credit ₹5,600 */}
-      <group position={[-2.2, 0, 0]}>
-        <RoundedBox args={[1.1, 1.6, 0.9]} radius={0.06} position={[0, 0.8, 0]}>
+      <group position={[-2.0, 0, 0]}>
+        <RoundedBox args={[1.05, 1.6, 0.9]} radius={0.06} position={[0, 0.8, 0]}>
           <meshStandardMaterial color="#6366f1" emissive="#3730a3" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
           text="IGST Credit: ₹5,600"
-          position={[0, 1.85, 0.1]}
-          size={[1.6, 0.21]}
+          position={[0, 1.88, 0.1]}
+          size={[1.65, 0.32]}
           bgColor="#312e81"
           borderColor="#a5b4fc"
-          fontPx={32}
+          fontPx={42}
         />
       </group>
 
       {/* Priority Gate 1: IGST Output = 0 */}
       <group position={[-0.45, 0, 0]}>
-        <RoundedBox args={[0.85, 0.2, 0.85]} radius={0.04} position={[0, 0.1, 0]}>
+        <RoundedBox args={[0.82, 0.2, 0.85]} radius={0.04} position={[0, 0.1, 0]}>
           <meshStandardMaterial color="#334155" />
         </RoundedBox>
         <FacePlate
           text="1st IGST: ₹0"
-          position={[0, 0.45, 0.1]}
-          size={[1.15, 0.19]}
+          position={[0, 0.5, 0.1]}
+          size={[1.18, 0.29]}
           bgColor="#1e293b"
           borderColor="#64748b"
-          fontPx={31}
+          fontPx={41}
         />
       </group>
 
       {/* Priority Gate 2: CGST Output = ₹3,500 */}
-      <group position={[0.95, 0, 0]}>
+      <group position={[0.9, 0, 0]}>
         <RoundedBox
-          args={[0.92, 0.25 + (cgstCleared / 3500) * 1.1, 0.85]}
+          args={[0.88, 0.25 + (cgstCleared / 3500) * 1.1, 0.85]}
           radius={0.05}
           position={[0, (0.25 + (cgstCleared / 3500) * 1.1) / 2, 0]}
         >
@@ -480,18 +506,18 @@ function IgstWaterfallView({ igstPct }: { igstPct: number }) {
         </RoundedBox>
         <FacePlate
           text={`2nd CGST: −₹${cgstCleared}`}
-          position={[0, 1.62, 0.1]}
-          size={[1.45, 0.2]}
+          position={[0, 1.66, 0.1]}
+          size={[1.5, 0.3]}
           bgColor={cgstCleared >= 3500 ? "#065f46" : "#0369a1"}
           borderColor="#6ee7b7"
-          fontPx={31}
+          fontPx={41}
         />
       </group>
 
       {/* Priority Gate 3: SGST Output = ₹3,500 (₹2,100 credit + ₹1,400 Cash!) */}
-      <group position={[2.45, 0, 0]}>
+      <group position={[2.25, 0, 0]}>
         <RoundedBox
-          args={[0.92, 0.25 + (sgstCleared / 3500) * 1.1, 0.85]}
+          args={[0.88, 0.25 + (sgstCleared / 3500) * 1.1, 0.85]}
           radius={0.05}
           position={[0, (0.25 + (sgstCleared / 3500) * 1.1) / 2, 0]}
         >
@@ -499,20 +525,20 @@ function IgstWaterfallView({ igstPct }: { igstPct: number }) {
         </RoundedBox>
         <FacePlate
           text={`3rd SGST Due: ₹${sgstCashDue}`}
-          position={[0, 1.62, 0.1]}
-          size={[1.5, 0.2]}
+          position={[0, 1.66, 0.1]}
+          size={[1.55, 0.3]}
           bgColor={sgstCashDue === 1400 ? "#065f46" : "#92400e"}
           borderColor="#fde047"
-          fontPx={31}
+          fontPx={41}
         />
       </group>
 
       {/* Flow Lines */}
       <Line
         points={[
-          [-1.65, 1.2, 0],
-          [0.95, 1.2, 0],
-          [2.45, 0.9, 0],
+          [-1.5, 1.2, 0],
+          [0.9, 1.2, 0],
+          [2.25, 0.9, 0],
         ]}
         color="#38bdf8"
         lineWidth={3}
@@ -539,7 +565,7 @@ function FpTradingChainInner({
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(0.1, 2.05, 6.9);
+    controls.object.position.set(0.1, 2.05, 8.0);
     controls.target.set(0, 0.85, 0);
     controls.update();
     controls.saveState();
@@ -617,7 +643,7 @@ export function FpTradingChainStage(props: FpTradingChainStageProps) {
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}
         dpr={[1, 2]}
-        camera={{ position: [0.1, 2.05, 6.9], fov: 44 }}
+        camera={{ position: [0.1, 2.05, 8.0], fov: 44 }}
       >
         <FpTradingChainInner {...props} controlsRef={controlsRef} />
       </Canvas>

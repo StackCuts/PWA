@@ -117,9 +117,9 @@ export const SSC_BOOKS: BookMeta[] = [
           en: "Financial Planning",
         },
         subtitle: {
-          mr: "GST व कर बीजक (4.1), व्यवसाय साखळी व ITC (4.2, 4A) + गेम",
-          semi: "3D GST Funnel (4.1), Trading Chain ITC & PS 4A (4.2) + Game",
-          en: "M1 GST & Invoice + M2 Trading Chain & PS 4A + 60s Game",
+          mr: "GST व बीजक (4.1), साखळी व ITC (4.2, 4A), शेअर्स व RoR (4.3) + गेम",
+          semi: "3D GST Funnel (4.1), Chain ITC (4.2, 4A), Shares Dividend (4.3) + Game",
+          en: "M1 GST + M2 Trading Chain & 4A + M3 Shares & RoR + Game",
         },
         topicsCount: 4,
         sizeMb: "1.6 MB",

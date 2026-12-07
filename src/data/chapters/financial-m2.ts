@@ -149,9 +149,9 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
       {
         hint: {
-          mr: "अकबरी ब्रदर्स: देय GST = 4500 − 4100 = ₹400 ⇒ CGST = ₹200 व SGST = ₹200.",
-          semi: "Stage 2 (Akbari Bros): GST payable = 4500 − 4100 = ₹400 ⇒ CGST = ₹200, SGST = ₹200.",
-          en: "Akbari Bros pays ₹400 total (₹200 CGST + ₹200 SGST).",
+          mr: "अकबरी ब्रदर्स: देय GST = 4500 − 4100 = ₹400 ⇒ CGST = ₹200 व SGST = ₹200. (टीप: मयंक फूड कॉर्नरने फक्त खरेदीवर ₹4,500 भरले आहेत; पुढील विक्री दिलेली नाही.)",
+          semi: "Stage 2 (Akbari Bros): GST payable = 4500 − 4100 = ₹400 ⇒ CGST = ₹200, SGST = ₹200. (Mayank only paid ₹4,500 on purchase; no onward sale is given.)",
+          en: "Akbari Bros pays ₹400 total (₹200 CGST + ₹200 SGST); Mayank is the buyer with no resale stated.",
         },
         latex:
           "\\begin{gathered} \\text{Akbari GST} = 4500 - 4100 = 400 \\\\ \\text{CGST} = \\text{SGST} = \\text{Rs.\\ }200 \\end{gathered}",
@@ -375,9 +375,9 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
       {
         hint: {
-          mr: "Q3: करपात्र = 1000−50 = ₹950 ⇒ 5% GST = ₹47.50 ⇒ ड्रेसची किंमत = ₹997.50. Q4: सुरत-राजकोट दोन्ही गुजरातमध्ये ⇒ 5% × 2,50,000 = ₹12,500.",
-          semi: "Q3: Taxable = ₹950 + 5% (₹47.50) = ₹997.50. Q4: Both in Gujarat ⇒ 5% × 2,50,000 = ₹12,500!",
-          en: "Q3 gives ₹997.50; Q4 gives ₹12,500.",
+          mr: "Q3: करपात्र = 1000−50 = ₹950 ⇒ 5% GST = ₹47.50 ⇒ ड्रेसची किंमत = ₹997.50. Q4: सुरत-राजकोट दोन्ही गुजरातमध्ये ⇒ 5% × 2,50,000 = ₹12,500 (CGST ₹6,250 + SGST ₹6,250).",
+          semi: "Q3: Taxable = ₹950 + 5% (₹47.50) = ₹997.50. Q4: Both in Gujarat ⇒ 5% × 2,50,000 = ₹12,500 (CGST = SGST = ₹6,250)!",
+          en: "Q3 gives ₹997.50; Q4 gives ₹12,500 (CGST ₹6,250 + SGST ₹6,250).",
         },
         latex:
           "\\begin{gathered} \\text{Q3: } 950 + 47.50 = \\text{Rs.\\ }997.50 \\\\ \\text{Q4: } 0.05\\times 250000 = \\text{Rs.\\ }12,500 \\end{gathered}",
@@ -446,9 +446,9 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q8★ ठोक व्यापारी: ITC = ₹27,000, Output = ₹32,400 (CGST 16,200 + SGST 16,200) ⇒ देय = ₹5,400 (₹2,700 + ₹2,700).",
-          semi: "Q8★ Wholesaler: Invoice ₹32,400 (16,200 each); Payable = 32,400 − 27,000 = ₹5,400 (CGST ₹2,700 + SGST ₹2,700).",
-          en: "Q8★ Wholesaler pays ₹2,700 CGST + ₹2,700 SGST.",
+          mr: "Q8★ ठोक व्यापारी: खरेदी कर (ITC) = 18% × 1.5L = ₹27,000; विक्री कर बीजक = ₹32,400 (CGST ₹16,200 + SGST ₹16,200) ⇒ देय = ₹5,400 (₹2,700 + ₹2,700).",
+          semi: "Q8★ Wholesaler: Purchase tax (ITC) = ₹27,000; Sale Invoice = ₹32,400 (16,200 each); Payable = 32,400 − 27,000 = ₹5,400 (CGST ₹2,700 + SGST ₹2,700).",
+          en: "Q8★ Wholesaler invoice shows ₹16,200 each; pays ₹2,700 CGST + ₹2,700 SGST.",
         },
         latex:
           "\\begin{gathered} \\text{Q8 Whol Inv: }16200+16200 \\\\ \\text{Pay: }2700+2700=\\text{Rs.\\ }5,400 \\end{gathered}",

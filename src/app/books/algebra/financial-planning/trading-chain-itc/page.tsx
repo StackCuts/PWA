@@ -10,7 +10,7 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
-  Trophy,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -103,8 +103,11 @@ export default function FpTradingChainItcPage() {
     }
     if (mode === "itc-deductor") {
       const payable = Math.max(0, outputTax - inputTax);
+      if (outputTax === inputTax) {
+        return `Out ₹${outputTax.toLocaleString("en-IN")} = ITC ⇒ Pay ₹0 ✓`;
+      }
       return outputTax < inputTax
-        ? `Excess ITC ₹${inputTax - outputTax} ⇒ Pay ₹0`
+        ? `Excess ITC ₹${inputTax - outputTax} ⇒ Pay ₹0 (Carried)`
         : `Out ₹${outputTax.toLocaleString("en-IN")} − ITC ₹${inputTax.toLocaleString("en-IN")} = ₹${payable.toLocaleString("en-IN")}`;
     }
     if (mode === "composition-compare") {
@@ -112,7 +115,11 @@ export default function FpTradingChainItcPage() {
       const tax = compSalesLakh * 1000 * rate;
       return `Sales ₹${compSalesLakh}L @${rate}% = ₹${tax.toLocaleString("en-IN")} (No ITC)`;
     }
-    return `IGST ₹5,600 Set-Off (${igstPct}%) ⇒ SGST Due ₹${igstPct >= 95 ? "1,400" : "…"}`;
+    const tVal = igstPct / 100;
+    const cgstCleared = Math.round(Math.min(1, Math.max(0, (tVal - 0.15) / 0.4)) * 3500);
+    const sgstCleared = Math.round(Math.min(1, Math.max(0, (tVal - 0.55) / 0.45)) * 2100);
+    const sgstCashDue = 3500 - sgstCleared;
+    return `IGST ₹5,600 (${igstPct}%) ⇒ CGST −₹${cgstCleared} | SGST Due ₹${sgstCashDue.toLocaleString("en-IN")}`;
   })();
 
   return (
@@ -212,7 +219,8 @@ export default function FpTradingChainItcPage() {
                     { idx: 0, label: "Ex.1 Rohit", out: 8000, inp: 6500 },
                     { idx: 1, label: "Ex.2 Jay", out: 1800, inp: 1440 },
                     { idx: 2, label: "Ex.3 Incl.", out: 1525, inp: 1220 },
-                    { idx: 3, label: "Out < ITC", out: 3500, inp: 4200 },
+                    { idx: 3, label: "Out = ITC", out: 5000, inp: 5000 },
+                    { idx: 4, label: "Out < ITC", out: 3500, inp: 4200 },
                   ].map((pr) => (
                     <button
                       key={pr.idx}
@@ -706,13 +714,13 @@ export default function FpTradingChainItcPage() {
                     {t({ mr: "पुढचा प्रश्न", semi: "Next Question", en: "Next Question" })}
                   </Button>
                 ) : (
-                  <Link href="/books/algebra/financial-planning/#challenge">
+                  <Link href="/books/algebra/financial-planning/shares-dividend/">
                     <Button size="sm" className="bg-cyan-700 hover:bg-cyan-800">
-                      <Trophy className="h-3.5 w-3.5" />
+                      <Sparkles className="h-3.5 w-3.5" />
                       {t({
-                        mr: "प्रकरण ४ चॅलेंज खेळा →",
-                        semi: "Play Ch. 4 Challenge →",
-                        en: "Play Ch. 4 Challenge →",
+                        mr: "पुढे: M3 शेअर्स व लाभांश →",
+                        semi: "Next: M3 Shares & RoR →",
+                        en: "Next: M3 Shares & RoR →",
                       })}
                     </Button>
                   </Link>
