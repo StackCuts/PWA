@@ -1,6 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const subscribeHash = (cb: () => void) => {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+};
+const getHashSnapshot = () => window.location.hash === "#formulas";
+const getServerHashSnapshot = () => false;
 import Link from "next/link";
 import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -25,7 +32,13 @@ const ALG4_PROGRESS_MAP: Record<string, LiveModuleId> = {
 export default function FinancialPlanningHubPage() {
   const { t } = useLanguage();
   const { completedModules, visitedModules, getChapterSummary } = useProgress();
-  const [showCheatSheet, setShowCheatSheet] = useState(false);
+  const isFormulasHash = useSyncExternalStore(
+    subscribeHash,
+    getHashSnapshot,
+    getServerHashSnapshot
+  );
+  const [cheatSheetOverride, setCheatSheetOverride] = useState<boolean | null>(null);
+  const showCheatSheet = cheatSheetOverride ?? isFormulasHash;
   const sum = getChapterSummary("financial-planning");
 
   return (
@@ -178,7 +191,7 @@ export default function FinancialPlanningHubPage() {
             <CardContent className="p-3.5">
               <button
                 type="button"
-                onClick={() => setShowCheatSheet((v) => !v)}
+                onClick={() => setCheatSheetOverride(!(cheatSheetOverride ?? isFormulasHash))}
                 className="flex w-full items-center justify-between gap-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -225,7 +238,7 @@ export default function FinancialPlanningHubPage() {
                       Trading Chain &amp; ITC
                     </p>
                     <MathFormula
-                      latex="\begin{gathered} \text{GST Payable} = \text{Output Tax} - \text{ITC} \\ \text{Payable CGST} = \text{SGST} = \frac{\text{Payable}}{2} \end{gathered}"
+                      latex="\begin{gathered} \text{Payable} = \text{Output Tax} - \text{ITC} \\ \text{CGST} = \text{SGST} = \frac{\text{Payable}}{2} \end{gathered}"
                       display
                     />
                   </div>

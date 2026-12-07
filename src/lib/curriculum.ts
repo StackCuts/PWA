@@ -41,9 +41,9 @@ export const SSC_BOOKS: BookMeta[] = [
     },
     shortTitle: "Algebra",
     description: {
-      mr: "आलेख, वर्गसमीकरणे, संभाव्यता आणि सांख्यिकी",
-      semi: "Linear Graphs, Quadratic Equations, Probability & Statistics",
-      en: "Graphs, Equations, Financial Planning, Probability & Statistics",
+      mr: "आलेख, वर्गसमीकरणे, अंकगणिती श्रेढी, अर्थनियोजन, संभाव्यता व सांख्यिकी",
+      semi: "Linear Graphs, Quadratics, A.P., Financial Planning, Probability & Stats",
+      en: "Graphs, Equations, A.P., Financial Planning, Probability & Statistics",
     },
     gradient: "from-indigo-700 via-blue-700 to-sky-600",
     badgeBg: "bg-indigo-100 text-indigo-800",

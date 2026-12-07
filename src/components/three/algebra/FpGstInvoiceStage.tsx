@@ -91,16 +91,17 @@ function FacePlate({
 }
 
 const LEGACY_TAXES = [
-  { name: "Excise", x: -2.6, y: 2.15, z: 0.35, color: "#f43f5e" },
-  { name: "VAT", x: -1.45, y: 2.25, z: -0.35, color: "#fb923c" },
-  { name: "Service Tax", x: -0.3, y: 2.3, z: 0.45, color: "#a855f7" },
-  { name: "CST", x: 0.9, y: 2.25, z: -0.35, color: "#ec4899" },
-  { name: "Custom", x: 2.25, y: 2.15, z: 0.3, color: "#eab308" },
-  { name: "Octroi", x: -2.15, y: 1.65, z: -0.25, color: "#f97316" },
-  { name: "Entertainment", x: -0.9, y: 1.72, z: 0.3, color: "#e11d48" },
-  { name: "Luxury", x: 0.35, y: 1.75, z: -0.3, color: "#8b5cf6" },
-  { name: "CVD", x: 1.5, y: 1.7, z: 0.35, color: "#d97706" },
-  { name: "SAD + Cess", x: 2.6, y: 1.62, z: -0.25, color: "#dc2626" },
+  { name: "Excise", x: -2.1, y: 2.12, z: 0.3, color: "#f43f5e" },
+  { name: "VAT", x: -1.15, y: 2.22, z: -0.3, color: "#fb923c" },
+  { name: "Service Tax", x: -0.2, y: 2.28, z: 0.4, color: "#a855f7" },
+  { name: "CST", x: 0.85, y: 2.22, z: -0.3, color: "#ec4899" },
+  { name: "Custom", x: 1.95, y: 2.12, z: 0.25, color: "#eab308" },
+  { name: "Octroi", x: -1.9, y: 1.64, z: -0.22, color: "#f97316" },
+  { name: "Entertain", x: -0.85, y: 1.72, z: 0.28, color: "#e11d48" },
+  { name: "Luxury", x: 0.25, y: 1.75, z: -0.25, color: "#8b5cf6" },
+  { name: "CVD", x: 1.25, y: 1.7, z: 0.3, color: "#d97706" },
+  { name: "SAD", x: 2.1, y: 1.62, z: -0.22, color: "#dc2626" },
+  { name: "Cess", x: 0.0, y: 1.38, z: 0.52, color: "#ef4444" },
 ];
 
 // Mode 1: p.81 "One Nation, One Tax" Collector Funnel
@@ -112,18 +113,18 @@ function SubsumedFunnelView({ unifyPct }: { unifyPct: number }) {
       <FacePlate
         text={
           t >= 0.95
-            ? "10+ Legacy Taxes Unified → 1 GST (CGST + SGST) ✓"
-            : `Pre-GST Consolidation (${unifyPct}%): 10 Taxes Entering Funnel`
+            ? "11 Legacy Taxes Unified → 1 GST (CGST + SGST) ✓"
+            : `Pre-GST Consolidation (${unifyPct}%): 11 Taxes Entering Funnel`
         }
-        position={[0, 2.82, 0]}
-        size={[5.35, 0.25]}
+        position={[0, 2.72, 0]}
+        size={[5.15, 0.3]}
         bgColor={t >= 0.95 ? "#065f46" : "#0e7490"}
         borderColor={t >= 0.95 ? "#6ee7b7" : "#67e8f9"}
-        fontPx={32}
+        fontPx={38}
       />
 
       {/* Base Platform */}
-      <RoundedBox args={[6.8, 0.12, 2.8]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.5]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
 
@@ -194,10 +195,10 @@ function SubsumedFunnelView({ unifyPct }: { unifyPct: number }) {
               <FacePlate
                 text={tax.name}
                 position={[0, 0.2, 0.12]}
-                size={[0.85, 0.17]}
+                size={[0.78, 0.2]}
                 bgColor="#1e293b"
                 borderColor={tax.color}
-                fontPx={idx % 2 === 0 ? 34 : 32}
+                fontPx={idx % 2 === 0 ? 36 : 34}
               />
             )}
           </group>
@@ -284,30 +285,30 @@ function GstinScannerView({
       />
 
       {/* 3D Trader Card Backdrop */}
-      <RoundedBox args={[6.9, 1.55, 0.16]} radius={0.08} position={[0, 0.95, -0.14]}>
+      <RoundedBox args={[5.5, 1.5, 0.16]} radius={0.08} position={[0, 0.95, -0.14]}>
         <meshStandardMaterial color="#0f172a" roughness={0.45} metalness={0.25} />
       </RoundedBox>
       <FacePlate
-        text="15-Character GST Identification Number (Mandatory Turnover > ₹20 Lakh)"
-        position={[0, 1.52, 0.02]}
-        size={[5.6, 0.19]}
+        text="15-Char GSTIN (Mandatory Above ₹20 Lakh Turnover)"
+        position={[0, 1.5, 0.02]}
+        size={[4.95, 0.24]}
         bgColor="#1e293b"
         borderColor="#475569"
-        fontPx={30}
+        fontPx={34}
       />
 
       {/* 15 Individual Character Tiles */}
       {chars.map((ch, idx) => {
         const z = getZone(idx);
         const active = z === gstinZone;
-        const x = -2.94 + idx * 0.42;
-        const y = active ? 1.08 : 0.9;
-        const tileZ = active ? 0.22 : 0.04;
+        const x = -2.38 + idx * 0.34;
+        const y = active ? 1.06 : 0.9;
+        const tileZ = active ? 0.2 : 0.04;
         const col = zoneColors[z];
 
         return (
           <group key={`${idx}-${ch}`} position={[x, y, tileZ]}>
-            <RoundedBox args={[0.37, 0.56, 0.12]} radius={0.04}>
+            <RoundedBox args={[0.3, 0.5, 0.12]} radius={0.04}>
               <meshStandardMaterial
                 color={active ? col : "#1e293b"}
                 emissive={active ? col : "#000000"}
@@ -317,7 +318,7 @@ function GstinScannerView({
             <FacePlate
               text={ch}
               position={[0, 0, 0.08]}
-              size={[0.34, 0.46]}
+              size={[0.28, 0.4]}
               bgColor={active ? col : "#1e293b"}
               borderColor={active ? "#fde047" : col}
               fontPx={62}
@@ -328,20 +329,20 @@ function GstinScannerView({
 
       {/* Bottom Code Comparison: Goods HSN vs Service SAC */}
       <FacePlate
-        text="Goods Bill → HSN Code (e.g. 210690 Pedhe)"
-        position={[-1.7, 0.12, 0.1]}
-        size={[3.1, 0.22]}
+        text="Goods → HSN (210690)"
+        position={[-1.25, 0.14, 0.1]}
+        size={[2.35, 0.28]}
         bgColor="#0369a1"
         borderColor="#7dd3fc"
-        fontPx={32}
+        fontPx={38}
       />
       <FacePlate
-        text="Service Bill → SAC Code (e.g. 9961–9963 Food)"
-        position={[1.7, 0.12, 0.1]}
-        size={[3.1, 0.22]}
+        text="Service → SAC (9961–63)"
+        position={[1.25, 0.14, 0.1]}
+        size={[2.35, 0.28]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={31}
+        fontPx={38}
       />
     </group>
   );
@@ -399,7 +400,7 @@ function InvoiceStackView({
 
   return (
     <group>
-      <RoundedBox args={[6.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
@@ -408,31 +409,31 @@ function InvoiceStackView({
             ? `Reverse Tax: Taxable/Total = 100/${100 + effectiveGst} ⇒ ₹${taxable.toLocaleString("en-IN")} + ₹${totalGst.toLocaleString("en-IN")} GST`
             : `Taxable ₹${taxable.toLocaleString("en-IN")} + GST ${effectiveGst}% (₹${totalGst.toLocaleString("en-IN")}) = ₹${grandTotal.toLocaleString("en-IN")}`
         }
-        position={[0, 2.75, 0]}
-        size={[5.4, 0.25]}
+        position={[0, 2.68, 0]}
+        size={[5.15, 0.3]}
         bgColor={isReverse ? "#7c2d12" : "#065f46"}
         borderColor={isReverse ? "#fdba74" : "#6ee7b7"}
-        fontPx={31}
+        fontPx={36}
       />
 
       {/* Central Stacked Price Pillar */}
-      <group position={[-0.75, 0, 0]}>
+      <group position={[-0.6, 0, 0]}>
         {/* Base Taxable Emerald Block */}
-        <RoundedBox args={[1.45, baseH, 1.1]} radius={0.06} position={[0, baseH / 2, 0]}>
+        <RoundedBox args={[1.3, baseH, 1.05]} radius={0.06} position={[0, baseH / 2, 0]}>
           <meshStandardMaterial color="#10b981" emissive="#047857" emissiveIntensity={0.22} />
         </RoundedBox>
         <FacePlate
           text={`Taxable (100%): ₹${taxable.toLocaleString("en-IN")}`}
-          position={[1.95, baseH / 2, 0.1]}
-          size={[2.35, 0.24]}
+          position={[1.82, baseH / 2, 0.1]}
+          size={[2.25, 0.28]}
           bgColor="#064e3b"
           borderColor="#6ee7b7"
-          fontPx={34}
+          fontPx={38}
         />
 
         {/* CGST Cap */}
         <RoundedBox
-          args={[1.45, cgstH, 1.1]}
+          args={[1.3, cgstH, 1.05]}
           radius={0.05}
           position={[0, cgstCenterY, 0]}
         >
@@ -440,16 +441,16 @@ function InvoiceStackView({
         </RoundedBox>
         <FacePlate
           text={`CGST (${effectiveGst / 2}%): ₹${cgst.toLocaleString("en-IN")}`}
-          position={[1.95, cgstLabelY, 0.1]}
-          size={[2.35, 0.21]}
+          position={[1.82, cgstLabelY, 0.1]}
+          size={[2.25, 0.26]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={33}
+          fontPx={38}
         />
 
         {/* SGST Cap */}
         <RoundedBox
-          args={[1.45, sgstH, 1.1]}
+          args={[1.3, sgstH, 1.05]}
           radius={0.05}
           position={[0, sgstCenterY, 0]}
         >
@@ -457,32 +458,32 @@ function InvoiceStackView({
         </RoundedBox>
         <FacePlate
           text={`SGST (${effectiveGst / 2}%): ₹${sgst.toLocaleString("en-IN")}`}
-          position={[1.95, sgstLabelY, 0.1]}
-          size={[2.35, 0.21]}
+          position={[1.82, sgstLabelY, 0.1]}
+          size={[2.25, 0.26]}
           bgColor="#92400e"
           borderColor="#fde047"
-          fontPx={33}
+          fontPx={38}
         />
 
         {/* Ghost Outline when Discount > 0 or Reverse Peel > 0 */}
         {effectiveDisc > 0 && (
           <FacePlate
-            text={`−${effectiveDisc}% Disc Before GST!`}
-            position={[-1.45, baseH / 2, 0.15]}
-            size={[1.85, 0.21]}
+            text={`−${effectiveDisc}% Disc First!`}
+            position={[-1.08, baseH / 2, 0.15]}
+            size={[1.55, 0.26]}
             bgColor="#881337"
             borderColor="#fda4af"
-            fontPx={32}
+            fontPx={36}
           />
         )}
         {isReverse && (
           <FacePlate
-            text={`Div by ${100 + effectiveGst} (NOT −${effectiveGst}%)`}
-            position={[-1.45, baseH + peelOffset + 0.2, 0.15]}
-            size={[1.95, 0.21]}
+            text={`÷ ${100 + effectiveGst} (NOT −${effectiveGst}%)`}
+            position={[-1.08, baseH + peelOffset + 0.2, 0.15]}
+            size={[1.65, 0.26]}
             bgColor="#7c2d12"
             borderColor="#fdba74"
-            fontPx={32}
+            fontPx={36}
           />
         )}
       </group>
@@ -505,25 +506,25 @@ function SlabShelfView({ activeSlabIdx }: { activeSlabIdx: number }) {
 
   return (
     <group>
-      <RoundedBox args={[7.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
         text={`${active.title}: ${active.items} (On ₹1000 ⇒ ₹${sampleTax / 2}+₹${sampleTax / 2})`}
-        position={[0, 2.75, 0]}
-        size={[5.45, 0.25]}
+        position={[0, 2.68, 0]}
+        size={[4.85, 0.32]}
         bgColor="#0f172a"
         borderColor={active.color}
-        fontPx={30}
+        fontPx={34}
       />
 
       {SLAB_SHELVES.map((s, idx) => {
-        const x = -2.4 + idx * 1.2;
-        const h = 0.45 + idx * 0.36;
+        const x = -1.8 + idx * 0.9;
+        const h = 0.42 + idx * 0.34;
         const isLit = idx === activeSlabIdx;
         return (
           <group key={s.rate} position={[x, 0, 0]}>
-            <RoundedBox args={[0.88, h, 0.85]} radius={0.06} position={[0, h / 2, 0]}>
+            <RoundedBox args={[0.72, h, 0.8]} radius={0.06} position={[0, h / 2, 0]}>
               <meshStandardMaterial
                 color={isLit ? s.color : "#334155"}
                 emissive={isLit ? s.color : "#000000"}
@@ -532,8 +533,8 @@ function SlabShelfView({ activeSlabIdx }: { activeSlabIdx: number }) {
             </RoundedBox>
             <FacePlate
               text={`${s.rate}%`}
-              position={[0, h + 0.22, 0]}
-              size={[0.68, 0.22]}
+              position={[0, h + 0.24, 0]}
+              size={[0.74, 0.27]}
               bgColor={isLit ? "#0f172a" : "#1e293b"}
               borderColor={isLit ? "#fde047" : s.color}
               fontPx={46}
@@ -545,11 +546,11 @@ function SlabShelfView({ activeSlabIdx }: { activeSlabIdx: number }) {
       {/* Excluded Note */}
       <FacePlate
         text="Outside GST: Electricity, Petrol, Diesel"
-        position={[0, -0.28, 0.85]}
-        size={[3.5, 0.2]}
+        position={[0, 0.14, 1.05]}
+        size={[3.5, 0.28]}
         bgColor="#881337"
         borderColor="#fda4af"
-        fontPx={34}
+        fontPx={39}
       />
     </group>
   );
@@ -570,16 +571,22 @@ function FpGstInvoiceInner({
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
 }) {
   const invalidate = useThree((s) => s.invalidate);
+  const gl = useThree((s) => s.gl);
+  const prevModeRef = useRef(mode);
 
   useEffect(() => {
+    if (prevModeRef.current === mode) return;
+    prevModeRef.current = mode;
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(0.1, 2.05, 6.8);
+    const rawAspect = gl.domElement.clientWidth / Math.max(1, gl.domElement.clientHeight);
+    const pf = rawAspect < 0.92 ? Number((0.96 / Math.max(0.4, rawAspect)).toFixed(2)) : 1;
+    controls.object.position.set(0.1 * pf, 0.9 + 1.15 * pf, 7.8 * pf);
     controls.target.set(0, 0.9, 0);
     controls.update();
     controls.saveState();
     invalidate();
-  }, [mode, controlsRef, invalidate]);
+  }, [mode, controlsRef, invalidate, gl]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => invalidate());
@@ -620,7 +627,7 @@ function FpGstInvoiceInner({
       <StageOrbitControls
         ref={controlsRef}
         minDistance={2.2}
-        maxDistance={13}
+        maxDistance={26}
         maxPolarAngle={Math.PI * 0.56}
       />
     </>
@@ -655,7 +662,7 @@ export function FpGstInvoiceStage(props: FpGstInvoiceStageProps) {
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}
         dpr={[1, 2]}
-        camera={{ position: [0.1, 2.05, 6.8], fov: 44 }}
+        camera={{ position: [0.1, 2.05, 7.8], fov: 44 }}
       >
         <FpGstInvoiceInner {...props} controlsRef={controlsRef} />
       </Canvas>

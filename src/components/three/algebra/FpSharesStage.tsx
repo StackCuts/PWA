@@ -93,16 +93,17 @@ function FacePlate({
 function FvMvMeterView({ fv, mv }: { fv: number; mv: number }) {
   const diff = mv - fv;
   const maxVal = Math.max(120, fv, mv);
-  const fvH = Math.max(0.28, (fv / maxVal) * 1.9);
-  const mvH = Math.max(0.24, (mv / maxVal) * 1.9);
+  const fvH = Math.max(0.28, (fv / maxVal) * 1.68);
+  const mvH = Math.max(0.24, (mv / maxVal) * 1.68);
   const status = diff > 0 ? "PREMIUM" : diff < 0 ? "DISCOUNT" : "AT PAR";
   const statusColor =
     diff > 0 ? "#10b981" : diff < 0 ? "#f43f5e" : "#38bdf8";
   const bannerBg = diff > 0 ? "#065f46" : diff < 0 ? "#881337" : "#0369a1";
+  const centerY = Math.max(0.85, Math.max(fvH, mvH) * 0.55 + 0.35);
 
   return (
     <group>
-      <RoundedBox args={[6.4, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
 
@@ -114,75 +115,75 @@ function FvMvMeterView({ fv, mv }: { fv: number; mv: number }) {
               ? `MV ₹${mv} < FV ₹${fv} ⇒ Discount ₹${Math.abs(diff)} ▼`
               : `MV ₹${mv} = FV ₹${fv} ⇒ At Par (=)`
         }
-        position={[0, 2.42, 0]}
-        size={[4.95, 0.38]}
+        position={[0, 2.62, 0]}
+        size={[4.95, 0.36]}
         bgColor={bannerBg}
         borderColor="#e2e8f0"
         fontPx={46}
       />
 
       {/* Left: Engraved Gold Share Certificate (Fixed FV) */}
-      <group position={[-1.55, 0, 0]}>
-        <RoundedBox args={[1.35, fvH, 0.9]} radius={0.06} position={[0, fvH / 2, 0]}>
+      <group position={[-1.5, 0, 0]}>
+        <RoundedBox args={[1.3, fvH, 0.85]} radius={0.06} position={[0, fvH / 2, 0]}>
           <meshStandardMaterial color="#f59e0b" emissive="#92400e" emissiveIntensity={0.28} />
         </RoundedBox>
         <FacePlate
           text={`Cert FV: ₹${fv}`}
-          position={[0, fvH + 0.28, 0.1]}
-          size={[1.75, 0.34]}
+          position={[0, fvH + 0.26, 0.1]}
+          size={[1.7, 0.32]}
           bgColor="#78350f"
           borderColor="#fde047"
-          fontPx={46}
+          fontPx={45}
         />
         <FacePlate
           text="Printed (Locked)"
           position={[0, 0.14, 1.05]}
-          size={[1.85, 0.3]}
+          size={[1.8, 0.28]}
           bgColor="#1e293b"
           borderColor="#fde047"
-          fontPx={42}
+          fontPx={41}
         />
       </group>
 
       {/* Center Trend Arrow / Equals Signifier */}
-      <group position={[0, Math.max(fvH, mvH) * 0.55 + 0.3, 0]}>
+      <group position={[0, centerY, 0]}>
         {diff !== 0 ? (
           <mesh rotation={[0, 0, diff > 0 ? 0 : Math.PI]}>
-            <coneGeometry args={[0.26, 0.52, 16]} />
+            <coneGeometry args={[0.24, 0.46, 16]} />
             <meshStandardMaterial color={statusColor} emissive={statusColor} emissiveIntensity={0.35} />
           </mesh>
         ) : (
-          <RoundedBox args={[0.55, 0.16, 0.25]} radius={0.04}>
+          <RoundedBox args={[0.52, 0.15, 0.24]} radius={0.04}>
             <meshStandardMaterial color="#38bdf8" emissive="#0369a1" emissiveIntensity={0.35} />
           </RoundedBox>
         )}
         <FacePlate
           text={diff === 0 ? "AT PAR" : `${status} ₹${Math.abs(diff)}`}
-          position={[0, -0.52, 0.15]}
-          size={[1.45, 0.3]}
+          position={[0, -0.42, 0.15]}
+          size={[1.4, 0.29]}
           bgColor="#0f172a"
           borderColor={statusColor}
-          fontPx={42}
+          fontPx={41}
         />
       </group>
 
       {/* Right: Stock Market Ticker Tower (Live MV) */}
-      <group position={[1.55, 0, 0]}>
-        <RoundedBox args={[1.35, mvH, 0.9]} radius={0.06} position={[0, mvH / 2, 0]}>
+      <group position={[1.5, 0, 0]}>
+        <RoundedBox args={[1.3, mvH, 0.85]} radius={0.06} position={[0, mvH / 2, 0]}>
           <meshStandardMaterial color={statusColor} emissive={bannerBg} emissiveIntensity={0.32} />
         </RoundedBox>
         <FacePlate
           text={`Market MV: ₹${mv}`}
-          position={[0, mvH + 0.28, 0.1]}
-          size={[1.85, 0.34]}
+          position={[0, mvH + 0.26, 0.1]}
+          size={[1.78, 0.32]}
           bgColor={bannerBg}
           borderColor="#e2e8f0"
-          fontPx={46}
+          fontPx={45}
         />
         <FacePlate
           text="Live Price (BSE/NSE)"
           position={[0, 0.14, 1.05]}
-          size={[1.95, 0.3]}
+          size={[1.85, 0.28]}
           bgColor="#1e293b"
           borderColor={statusColor}
           fontPx={40}
@@ -205,44 +206,44 @@ function DividendFvLockView({
   const divPerShare = +((fv * divRate) / 100).toFixed(2);
   const ror = +((divPerShare / Math.max(1, mv)) * 100).toFixed(2);
   const maxRef = Math.max(150, fv, mv);
-  const fvH = Math.max(0.32, (fv / maxRef) * 1.85);
-  const mvH = Math.max(0.28, (mv / maxRef) * 1.85);
+  const fvH = Math.max(0.32, (fv / maxRef) * 1.66);
+  const mvH = Math.max(0.28, (mv / maxRef) * 1.66);
   const stackCoins = Math.max(1, Math.min(6, Math.round(divPerShare / 5)));
 
   return (
     <group>
-      <RoundedBox args={[6.6, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
 
       <FacePlate
         text={`Div = ${divRate}% of FV ₹${fv} = ₹${divPerShare}/sh | RoR = ${ror}%`}
-        position={[0, 2.42, 0]}
-        size={[5.05, 0.38]}
+        position={[0, 2.62, 0]}
+        size={[5.05, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={45}
+        fontPx={44}
       />
 
       {/* Left: Face Value Anchor */}
-      <group position={[-1.82, 0, 0]}>
-        <RoundedBox args={[1.05, fvH, 0.85]} radius={0.05} position={[0, fvH / 2, 0]}>
+      <group position={[-1.78, 0, 0]}>
+        <RoundedBox args={[1.0, fvH, 0.82]} radius={0.05} position={[0, fvH / 2, 0]}>
           <meshStandardMaterial color="#f59e0b" emissive="#92400e" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
           text={`FV ₹${fv} (Lock)`}
-          position={[0, fvH + 0.28, 0.1]}
-          size={[1.55, 0.32]}
+          position={[0, fvH + 0.26, 0.1]}
+          size={[1.5, 0.31]}
           bgColor="#78350f"
           borderColor="#fde047"
-          fontPx={44}
+          fontPx={43}
         />
       </group>
 
       {/* Golden Laser Beam Locking Dividend to FV */}
       <Line
         points={[
-          [-1.3, fvH * 0.65, 0],
+          [-1.28, fvH * 0.65, 0],
           [-0.08, stackCoins * 0.14 + 0.18, 0],
         ]}
         color="#fde047"
@@ -259,39 +260,39 @@ function DividendFvLockView({
         ))}
         <FacePlate
           text={`Div = ₹${divPerShare}/sh`}
-          position={[0, stackCoins * 0.17 + 0.38, 0.1]}
-          size={[1.55, 0.32]}
+          position={[0, stackCoins * 0.17 + 0.36, 0.1]}
+          size={[1.5, 0.31]}
           bgColor="#92400e"
           borderColor="#fde047"
-          fontPx={44}
+          fontPx={43}
         />
         <FacePlate
           text="Always on FV!"
           position={[0, 0.14, 1.05]}
-          size={[1.5, 0.28]}
+          size={[1.45, 0.28]}
           bgColor="#78350f"
           borderColor="#fde047"
-          fontPx={40}
+          fontPx={39}
         />
       </group>
 
       {/* Right: MV Cost Pillar (Only Investment Moves When MV Changes) */}
-      <group position={[1.82, 0, 0]}>
-        <RoundedBox args={[1.05, mvH, 0.85]} radius={0.05} position={[0, mvH / 2, 0]}>
+      <group position={[1.78, 0, 0]}>
+        <RoundedBox args={[1.0, mvH, 0.82]} radius={0.05} position={[0, mvH / 2, 0]}>
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.3} />
         </RoundedBox>
         <FacePlate
           text={`MV ₹${mv} | RoR ${ror}%`}
-          position={[0, mvH + 0.28, 0.1]}
-          size={[1.65, 0.32]}
+          position={[0, mvH + 0.26, 0.1]}
+          size={[1.6, 0.31]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={42}
+          fontPx={41}
         />
         <FacePlate
           text="Invest = n × MV"
           position={[0, 0.14, 1.05]}
-          size={[1.62, 0.28]}
+          size={[1.58, 0.28]}
           bgColor="#0f172a"
           borderColor="#38bdf8"
           fontPx={39}
@@ -335,25 +336,25 @@ function PortfolioSkylineView({
 
   return (
     <group>
-      <RoundedBox args={[6.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
         text={`${pf.name} Total = ₹${pf.total.toLocaleString("en-IN")}`}
-        position={[0, 2.42, 0]}
-        size={[4.85, 0.38]}
+        position={[0, 2.62, 0]}
+        size={[4.85, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
         fontPx={46}
       />
 
       {pf.companies.map((co, i) => {
-        const x = (i - 1) * 1.75;
-        const h = Math.max(0.32, (co.amt / maxAmt) * 1.85);
+        const x = (i - 1) * 1.72;
+        const h = Math.max(0.32, (co.amt / maxAmt) * 1.66);
         const lit = focusCo === 0 || focusCo === i + 1;
         return (
           <group key={co.code} position={[x, 0, 0]}>
-            <RoundedBox args={[1.05, h, 0.85]} radius={0.05} position={[0, h / 2, 0]}>
+            <RoundedBox args={[1.0, h, 0.82]} radius={0.05} position={[0, h / 2, 0]}>
               <meshStandardMaterial
                 color={lit ? co.color : "#334155"}
                 emissive={lit ? co.color : "#000000"}
@@ -362,8 +363,8 @@ function PortfolioSkylineView({
             </RoundedBox>
             <FacePlate
               text={`${co.code}: ₹${co.amt.toLocaleString("en-IN")}`}
-              position={[0, h + 0.28, 0.1]}
-              size={[1.65, 0.32]}
+              position={[0, h + 0.26, 0.1]}
+              size={[1.6, 0.31]}
               bgColor={lit ? "#0f172a" : "#1e293b"}
               borderColor={lit ? co.color : "#64748b"}
               fontPx={42}
@@ -371,7 +372,7 @@ function PortfolioSkylineView({
             <FacePlate
               text={co.detail}
               position={[0, 0.14, 1.05]}
-              size={[1.55, 0.28]}
+              size={[1.5, 0.28]}
               bgColor="#1e293b"
               borderColor={co.color}
               fontPx={40}
@@ -398,35 +399,35 @@ function RorDuelView({
   const rorA = +((compADiv / Math.max(1, compAMv)) * 100).toFixed(2);
   const rorB = +((compBDiv / Math.max(1, compBMv)) * 100).toFixed(2);
   const maxRor = Math.max(20, rorA, rorB);
-  const hA = Math.max(0.28, (rorA / maxRor) * 1.9);
-  const hB = Math.max(0.28, (rorB / maxRor) * 1.9);
+  const hA = Math.max(0.28, (rorA / maxRor) * 1.66);
+  const hB = Math.max(0.28, (rorB / maxRor) * 1.66);
   const aWins = rorA > rorB;
   const bWins = rorB > rorA;
 
   return (
     <group>
-      <RoundedBox args={[6.4, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
 
       <FacePlate
         text={
           aWins
-            ? `Co. A Wins (${rorA}% vs ${rorB}%) — Higher RoR!`
+            ? `Same FV ₹100: Co. A Wins (${rorA}% vs ${rorB}%)!`
             : bWins
-              ? `Co. B Wins (${rorB}% vs ${rorA}%) — Higher RoR!`
-              : `Tie! Both Yield ${rorA}% Rate of Return`
+              ? `Same FV ₹100: Co. B Wins (${rorB}% vs ${rorA}%)!`
+              : `Same FV ₹100: Tie! Both Yield ${rorA}%`
         }
-        position={[0, 2.42, 0]}
-        size={[4.95, 0.38]}
+        position={[0, 2.62, 0]}
+        size={[4.95, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={46}
+        fontPx={44}
       />
 
       {/* Company A */}
-      <group position={[-1.55, 0, 0]}>
-        <RoundedBox args={[1.3, hA, 0.9]} radius={0.06} position={[0, hA / 2, 0]}>
+      <group position={[-1.48, 0, 0]}>
+        <RoundedBox args={[1.22, hA, 0.85]} radius={0.06} position={[0, hA / 2, 0]}>
           <meshStandardMaterial
             color={aWins ? "#10b981" : "#0ea5e9"}
             emissive={aWins ? "#047857" : "#0369a1"}
@@ -435,16 +436,16 @@ function RorDuelView({
         </RoundedBox>
         <FacePlate
           text={`Co. A: ${rorA}%${aWins ? " ★" : ""}`}
-          position={[0, hA + 0.28, 0.1]}
-          size={[1.8, 0.34]}
+          position={[0, hA + 0.26, 0.1]}
+          size={[1.72, 0.32]}
           bgColor={aWins ? "#065f46" : "#0369a1"}
           borderColor={aWins ? "#6ee7b7" : "#7dd3fc"}
-          fontPx={45}
+          fontPx={43}
         />
         <FacePlate
           text={`${compADiv}% @ MV ₹${compAMv}`}
           position={[0, 0.14, 1.05]}
-          size={[1.85, 0.28]}
+          size={[1.75, 0.28]}
           bgColor="#1e293b"
           borderColor="#7dd3fc"
           fontPx={40}
@@ -453,16 +454,16 @@ function RorDuelView({
 
       <FacePlate
         text="VS"
-        position={[0, 0.95, 0.1]}
-        size={[0.62, 0.34]}
+        position={[0, 0.9, 0.1]}
+        size={[0.6, 0.32]}
         bgColor="#1e293b"
         borderColor="#94a3b8"
-        fontPx={46}
+        fontPx={45}
       />
 
       {/* Company B */}
-      <group position={[1.55, 0, 0]}>
-        <RoundedBox args={[1.3, hB, 0.9]} radius={0.06} position={[0, hB / 2, 0]}>
+      <group position={[1.48, 0, 0]}>
+        <RoundedBox args={[1.22, hB, 0.85]} radius={0.06} position={[0, hB / 2, 0]}>
           <meshStandardMaterial
             color={bWins ? "#10b981" : "#f59e0b"}
             emissive={bWins ? "#047857" : "#92400e"}
@@ -471,16 +472,16 @@ function RorDuelView({
         </RoundedBox>
         <FacePlate
           text={`Co. B: ${rorB}%${bWins ? " ★" : ""}`}
-          position={[0, hB + 0.28, 0.1]}
-          size={[1.8, 0.34]}
+          position={[0, hB + 0.26, 0.1]}
+          size={[1.72, 0.32]}
           bgColor={bWins ? "#065f46" : "#92400e"}
           borderColor={bWins ? "#6ee7b7" : "#fde047"}
-          fontPx={45}
+          fontPx={43}
         />
         <FacePlate
           text={`${compBDiv}% @ MV ₹${compBMv}`}
           position={[0, 0.14, 1.05]}
-          size={[1.85, 0.28]}
+          size={[1.75, 0.28]}
           bgColor="#1e293b"
           borderColor="#fde047"
           fontPx={40}
@@ -506,16 +507,22 @@ function FpSharesInner({
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
 }) {
   const invalidate = useThree((s) => s.invalidate);
+  const gl = useThree((s) => s.gl);
+  const prevModeRef = useRef(mode);
 
   useEffect(() => {
+    if (prevModeRef.current === mode) return;
+    prevModeRef.current = mode;
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(0.1, 2.05, 8.0);
+    const rawAspect = gl.domElement.clientWidth / Math.max(1, gl.domElement.clientHeight);
+    const pf = rawAspect < 0.92 ? Number((0.96 / Math.max(0.4, rawAspect)).toFixed(2)) : 1;
+    controls.object.position.set(0.1 * pf, 0.85 + 1.2 * pf, 8.2 * pf);
     controls.target.set(0, 0.85, 0);
     controls.update();
     controls.saveState();
     invalidate();
-  }, [mode, controlsRef, invalidate]);
+  }, [mode, controlsRef, invalidate, gl]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => invalidate());
@@ -548,7 +555,7 @@ function FpSharesInner({
       <StageOrbitControls
         ref={controlsRef}
         minDistance={2.2}
-        maxDistance={13}
+        maxDistance={26}
         maxPolarAngle={Math.PI * 0.56}
       />
     </>
@@ -581,7 +588,7 @@ export function FpSharesStage(props: FpSharesStageProps) {
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}
         dpr={[1, 2]}
-        camera={{ position: [0.1, 2.05, 8.0], fov: 44 }}
+        camera={{ position: [0.1, 2.05, 8.2], fov: 44 }}
       >
         <FpSharesInner {...props} controlsRef={controlsRef} />
       </Canvas>

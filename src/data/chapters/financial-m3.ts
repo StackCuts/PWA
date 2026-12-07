@@ -31,9 +31,9 @@ export const FP_M3_CONCEPTS: (FpConceptStep & { linkedMode: FpM3Mode })[] = [
     formula:
       "\\begin{gathered} \\text{MV} > \\text{FV} \\implies \\text{Premium} \\\\ \\text{MV} = \\text{FV} \\implies \\text{At Par} \\\\ \\text{MV} < \\text{FV} \\implies \\text{Discount} \\end{gathered}",
     explanation: {
-      mr: "कंपनीच्या भागभांडवलाचा लहानातील लहान भाग म्हणजे ‘शेअर’. प्रमाणपत्रावरील किंमत म्हणजे दर्शनी किंमत (FV / सममूल्य), तर बाजारातील खरेदी-विक्रीची किंमत म्हणजे बाजारभाव (MV). BSE (SENSEX: 30 शेअर्स, 1986) व NSE (NIFTY: 50 शेअर्स) हे भारताचे मुख्य शेअर बाजार आहेत. MV > FV ⇒ अधिमूल्य (▲), MV = FV ⇒ सममूल्य, MV < FV ⇒ अवमूल्य (▼).",
-      semi: "Share is the smallest unit of company capital. Printed value = Face Value (FV); live trading price = Market Value (MV). India's main indices: BSE SENSEX (30 stocks) & NSE NIFTY (50 stocks). ▲ MV > FV is Premium; = At Par; ▼ MV < FV is Discount!",
-      en: "Compare Market Value (MV) with printed Face Value (FV) to classify shares as Premium, At Par, or Discount.",
+      mr: "भारतीय कंपनी कायदा 1956 नुसार प्रवर्तक (Promoters) लिमिटेड कंपनी स्थापतात; तिच्या भांडवलाच्या लहान भागाला ‘शेअर’ व मालकास ‘भागधारक’ (शेअर सर्टिफिकेट धारक) म्हणतात. प्रमाणपत्रावरील किंमत म्हणजे दर्शनी किंमत (FV), तर सूचीबद्ध (Listed) शेअर बाजारातील किंमत म्हणजे बाजारभाव (MV). BSE (SENSEX: 30 शेअर्स, 1-1-1986) व NSE (NIFTY: 50 शेअर्स) हे मुख्य बाजार आहेत (▲ भाववाढ, ▼ भावघट दर्शवते). MV > FV ⇒ अधिमूल्य, MV = FV ⇒ सममूल्य, MV < FV ⇒ अवमूल्य.",
+      semi: "Promoters register a Limited Company under the Indian Companies Act, 1956. Capital is split into equal Shares owned by Shareholders (with a Share Certificate). Printed value = Face Value (FV); live listed price = Market Value (MV). BSE SENSEX (30 stocks, 1-1-1986) & NSE NIFTY (50 stocks) lead India (▲ price up, ▼ price down). MV > FV is Premium, = At Par, < Discount!",
+      en: "Promoters form Limited Companies under the Companies Act, 1956; BSE SENSEX (30 stocks, 1-1-1986) and NSE NIFTY (50 stocks) track listed market prices (MV) against printed Face Value (FV).",
     },
   },
   {
@@ -42,14 +42,14 @@ export const FP_M3_CONCEPTS: (FpConceptStep & { linkedMode: FpM3Mode })[] = [
     title: {
       mr: "२. सुवर्ण नियम: गुंतवणूक MV वर, पण लाभांश फक्त FV वर! (पान ९९–१००)",
       semi: "2. Golden Rule: Investment Uses MV, Dividend Locks to FV!",
-      en: "2. Sum Invested (MV) vs Annual Dividend (Always on FV)",
+      en: "2. Sum Invested (MV) vs Tax-Free Dividend (Always on FV)",
     },
     formula:
       "\\begin{gathered} \\text{Invested} = n \\times \\text{MV} \\\\ \\text{Shares }(n) = \\frac{\\text{Invested}}{\\text{MV}} \\\\ \\text{Div/share} = \\text{FV}\\times\\frac{\\text{Div}\\%}{100} \\end{gathered}",
     explanation: {
-      mr: "शेअर घेताना आपण ‘बाजारभाव (MV)’ मोजतो (म्हणून एकूण गुंतवणूक = शेअर्स × MV). परंतु कंपनी नफ्यातून देत असलेला ‘लाभांश (Dividend)’ हा नेहमी दर्शनी किमतीवरच (FV) मोजतात, बाजारभावावर कधीही नाही! वरच्या 3D मॉडेलमध्ये MV स्लायडर बदलून पहा: गुंतवणूक बदलते, पण लाभांशाचे नाणे FV लाच लॉक राहते!",
-      semi: "You buy shares at MV (Sum Invested = n × MV), but company dividend is ALWAYS calculated on Face Value (FV), NEVER on MV! Drag the MV slider in 3D above to watch Cost move while Dividend locks to FV!",
-      en: "Sum invested depends on MV, whereas dividend per share strictly equals Dividend % of Face Value (FV).",
+      mr: "शेअर घेताना आपण ‘बाजारभाव (MV)’ मोजतो (म्हणून एकूण गुंतवणूक = शेअर्स × MV). परंतु कंपनी नफ्यातून देत असलेला करमुक्त ‘लाभांश (Dividend)’ नेहमी दर्शनी किमतीवरच (FV) मोजतात, बाजारभावावर कधीही नाही! वरच्या 3D मॉडेलमध्ये MV स्लायडर बदलून पहा: गुंतवणूक बदलते, पण लाभांशाचे नाणे FV लाच लॉक राहते!",
+      semi: "You buy shares at MV (Sum Invested = n × MV), but annual tax-free Dividend is ALWAYS calculated on Face Value (FV), NEVER on MV! Drag the MV slider above to watch Cost move while Dividend locks to FV!",
+      en: "Sum invested uses live Market Value (n × MV), whereas tax-free annual dividend per share is always reckoned strictly on Face Value (FV).",
     },
   },
   {
@@ -65,7 +65,7 @@ export const FP_M3_CONCEPTS: (FpConceptStep & { linkedMode: FpM3Mode })[] = [
     explanation: {
       mr: "नील (उदा. ४) किंवा जोसेफ (4.3 Q3) यांच्याप्रमाणे एकाहून अधिक कंपन्यांत गुंतवणूक असल्यास प्रत्येक कंपनीचा अचूक बाजारभाव (MV = FV + अधिमूल्य किंवा FV − अवमूल्य) काढून त्यास शेअर्सच्या संख्येने गुणा व सर्व गुंतवणुकांची बेरीज करा.",
       semi: "For portfolios across Companies A, B & C, first find each company's MV (FV + Premium or FV − Discount), multiply by its share count, and add all amounts together.",
-      en: "Determine each company's MV cleanly before multiplying by share counts and summing.",
+      en: "Compute each company's MV (adding Premium or subtracting Discount from FV), multiply by its shares, and sum across the portfolio.",
     },
   },
   {
@@ -79,9 +79,9 @@ export const FP_M3_CONCEPTS: (FpConceptStep & { linkedMode: FpM3Mode })[] = [
     formula:
       "\\begin{gathered} \\text{RoR} = \\frac{\\text{Total Dividend}}{\\text{Sum Invested}}\\times 100 \\\\ \\text{1 Share: } \\frac{\\text{Div/share}}{\\text{MV}}\\times 100 \\end{gathered}",
     explanation: {
-      mr: "प्रत्यक्ष मोजलेल्या पैशांवर (MV) वर्षभरात किती टक्के नफा मिळाला म्हणजे परताव्याचा दर (RoR). दोन कंपन्यांची तुलना करताना केवळ लाभांश % न पाहता RoR काढा! उदा. 16% लाभांश व MV ₹80 (RoR = 20%) हे 20% लाभांश व MV ₹120 (RoR = 16.67%) पेक्षा जास्त फायदेशीर आहे!",
-      semi: "Rate of Return measures actual yield on your invested MV! Never judge by Dividend % alone: 16% at MV ₹80 gives RoR = 20%, beating 20% at MV ₹120 (16.67%)!",
-      en: "Always compare Rate of Return (Dividend Income / Sum Invested × 100) to judge which share is more profitable.",
+      mr: "प्रत्यक्ष मोजलेल्या पैशांवर (MV) वर्षभरात किती टक्के नफा मिळाला म्हणजे परताव्याचा दर (RoR). दोन कंपन्यांची तुलना करताना केवळ लाभांश % न पाहता RoR काढा! उदा. समान FV असताना 16% लाभांश व MV ₹80 (RoR = 20%) हे 20% लाभांश व MV ₹120 (RoR = 16.67%) पेक्षा जास्त फायदेशीर आहे!",
+      semi: "Rate of Return measures actual yield on your invested MV! Never judge by Dividend % alone: for equal FV, 16% at MV ₹80 gives RoR = 20%, beating 20% at MV ₹120 (16.67%)!",
+      en: "Compare investments accurately by computing Rate of Return (Dividend Income / Sum Invested × 100) rather than raw dividend rate alone.",
     },
   },
 ];

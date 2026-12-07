@@ -122,7 +122,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q1: Rs.\\ }22,000 \\\\ \\text{Q2: ITC Rs.\\ }12,500,\\ \\text{Payable Rs.\\ }2,250 \\end{gathered}",
+      "\\begin{gathered} \\text{Q1: Rs.\\ }22,000 \\\\ \\text{Q2: ITC Rs.\\ }12,500 \\\\ \\text{Payable = Rs.\\ }2,250 \\end{gathered}",
   },
   {
     id: "ps42-q3-amir",
@@ -208,25 +208,25 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       en: "Practice Set 4.2 Q6 (B2C Invoice) & Q7 (B2B Invoice).",
     },
     statementLatex:
-      "\\begin{gathered} \\text{Q6 (B2C): } 200\\ (12\\%) + 750\\ (18\\%) \\\\ \\text{Q7 (B2B): } 100\\times 20 + 50\\times 100\\ (12\\%) \\end{gathered}",
+      "\\begin{gathered} \\text{Q6 (B2C): }200(12\\%)+750(18\\%) \\\\ \\text{Q7: }100\\times 20+50\\times 100\\ (12\\%) \\end{gathered}",
     steps: [
       {
         hint: {
-          mr: "Q6 (B2C): बॅटरी = ₹200 + ₹12 + ₹12 = ₹224; हेडफोन = ₹750 + ₹67.50 + ₹67.50 = ₹885 ⇒ एकूण B2C बिल = ₹1,109 (करपात्र ₹950 + CGST ₹79.50 + SGST ₹79.50).",
-          semi: "Q6 (B2C): Battery 200+12+12=224; Headphone 750+67.50+67.50=885 ⇒ Grand Total = ₹1,109 (Tax ₹159).",
-          en: "Q6 B2C Invoice totals ₹1,109.",
+          mr: "Q6 (B2C): पुरवठादार नाव, पत्ता, राज्य, तारीख, बीजक क्र. व GSTIN नोंदवा. बॅटरी = ₹200 (+12+12=₹224); हेडफोन = ₹750 (+67.50+67.50=₹885) ⇒ एकूण B2C बिल = ₹1,109 (CGST=SGST=₹79.50).",
+          semi: "Q6 (B2C Header: Supplier, Address, State, Date, Invoice No., GSTIN): Battery ₹224 + Headphone ₹885 ⇒ Grand Total = ₹1,109 (CGST = SGST = ₹79.50).",
+          en: "Fill B2C header fields; Q6 invoice totals ₹1,109.",
         },
         latex:
           "\\begin{gathered} \\text{Q6: } 224 + 885 = \\text{Rs.\\ }1,109 \\\\ (\\text{CGST}=\\text{SGST}=\\text{Rs.\\ }79.50) \\end{gathered}",
       },
       {
         hint: {
-          mr: "Q7 (B2B): पेन्सिल बॉक्स = 100×20 = ₹2,000 (+₹120+₹120 = ₹2,240); पझल्स = 50×100 = ₹5,000 (+₹300+₹300 = ₹5,600) ⇒ एकूण B2B बिल = ₹7,840.",
-          semi: "Q7 (B2B): Boxes ₹2,000 (+240) + Puzzles ₹5,000 (+600) ⇒ Taxable ₹7,000 + CGST ₹420 + SGST ₹420 = ₹7,840!",
-          en: "Q7 B2B Invoice totals ₹7,840.",
+          mr: "Q7 (B2B): पुरवठादार व प्राप्तकर्ता दोन्हीचे GSTIN/पत्ता नोंदवा! पेन्सिल बॉक्स = ₹2,000 (+120+120=₹2,240); पझल्स = ₹5,000 (+300+300=₹5,600) ⇒ एकूण B2B बिल = ₹7,840.",
+          semi: "Q7 (B2B Header: both Supplier & Recipient GSTIN): Boxes ₹2,000 (+240) + Puzzles ₹5,000 (+600) ⇒ Taxable ₹7,000 + CGST ₹420 + SGST ₹420 = ₹7,840!",
+          en: "Include both GSTIN headers; Q7 B2B invoice totals ₹7,840.",
         },
         latex:
-          "\\begin{gathered} \\text{Q7 Taxable}=2000+5000=7000 \\\\ \\text{Grand Total} = 7000 + 840 = \\text{Rs.\\ }7,840 \\end{gathered}",
+          "\\begin{gathered} \\text{Q7 Taxable}=2000+5000=7000 \\\\ \\text{Total}=7000+840=\\text{Rs.\\ }7,840 \\end{gathered}",
       },
     ],
     answerLatex:
@@ -246,7 +246,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       en: "Textbook Ex. (1)–(3): Direct ITC vs GST-Inclusive Purchase & Sale.",
     },
     statementLatex:
-      "\\begin{gathered} \\text{Ex.(1): In }6500,\\ \\text{Out }8000 \\\\ \\text{Ex.(2): Taxable }8000\\to 10000\\ (18\\%) \\\\ \\text{Ex.(3): With GST }8000\\to 10000 \\end{gathered}",
+      "\\begin{gathered} \\text{Ex.(1): In }6500,\\ \\text{Out }8000 \\\\ \\text{Ex.(2): }8000\\to 10000\\ (18\\%) \\\\ \\text{Ex.(3): Incl. }8000\\to 10000 \\end{gathered}",
     steps: [
       {
         hint: {
@@ -255,7 +255,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
           en: "Ex.(1) gives ₹750 each; Ex.(2) gives ₹180 each.",
         },
         latex:
-          "\\begin{gathered} \\text{Ex.(1): CGST}=\\text{SGST}=\\text{Rs.\\ }750 \\\\ \\text{Ex.(2): } 1800-1440=360 \\implies \\text{Rs.\\ }180 \\end{gathered}",
+          "\\begin{gathered} \\text{Ex.(1): CGST}=\\text{SGST}=\\text{Rs.\\ }750 \\\\ \\text{Ex.(2): } 1800-1440=360 \\\\ \\implies \\text{CGST}=\\text{SGST}=\\text{Rs.\\ }180 \\end{gathered}",
       },
       {
         hint: {
@@ -337,7 +337,8 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
           semi: "(1) C (0% essential), (2) B (CGST within state), (3) D (1st July 2017).",
           en: "MCQs (1)–(3): C, B, D.",
         },
-        latex: "\\text{(1) C (0\\%),\\ (2) B (CGST),\\ (3) D (1 Jul 2017)}",
+        latex:
+          "\\begin{gathered} \\text{(1) C (0\\%),\\ (2) B (CGST)} \\\\ \\text{(3) D (1 Jul 2017)} \\end{gathered}",
       },
       {
         hint: {
@@ -406,7 +407,8 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
           semi: "Q5: ITC = ₹4,250, Output = ₹4,500 ⇒ GST payable = ₹250.",
           en: "Q5: ₹4,500 − ₹4,250 = ₹250.",
         },
-        latex: "\\text{Q5: ITC}=4250,\\ \\text{Payable}=\\text{Rs.\\ }250",
+        latex:
+          "\\begin{gathered} \\text{Q5: ITC}=4250 \\\\ \\text{Payable}=\\text{Rs.\\ }250 \\end{gathered}",
       },
       {
         hint: {
@@ -428,7 +430,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q5: Rs.\\ }250 \\quad | \\quad \\text{Q6: Rs.\\ }5,030\\text{ each} \\\\ \\text{Q7: Taxbl }75,000\\ (4500+4500) \\end{gathered}",
+      "\\begin{gathered} \\text{Q5: Rs.\\ }250,\\ \\text{Q6: Rs.\\ }5,030\\text{ ea.} \\\\ \\text{Q7: Taxbl }75,000\\ (4500+4500) \\end{gathered}",
   },
   {
     id: "ps4a-q8-q9-star",
@@ -473,7 +475,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q8}\\star:\\ \\text{Whol }2700,\\ \\text{Ret }3600\\text{ each} \\\\ \\text{Q9}\\star:\\ \\text{Payable Rs.\\ }392\\text{ each} \\end{gathered}",
+      "\\begin{gathered} \\text{Q8}\\star:\\ \\text{Whol }2700,\\ \\text{Ret }3600 \\\\ \\text{Q9}\\star:\\ \\text{Payable Rs.\\ }392\\text{ each} \\end{gathered}",
   },
   {
     id: "ps4a-q10-star",
@@ -491,8 +493,17 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
     steps: [
       {
         hint: {
-          mr: "(1) देय कर विवरण: ठोक व्यापारी ₹600 (300+300); वितरक = 720−600 = ₹120 (60+60); रिटेलर = 780−720 = ₹60 (30+30); एकूण भरणा = ₹780 (CGST ₹390 + SGST ₹390).",
-          semi: "(1) Statement: Wholesaler ₹600 (300+300); Distributor ₹120 (60+60); Retailer ₹60 (30+30); Total = ₹780 (390+390).",
+          mr: "कर बीजक I, II, III: बीजक I (₹5,000) = CGST ₹300 + SGST ₹300 (₹600); बीजक II (₹6,000) = ₹360 + ₹360 (₹720); बीजक III (₹6,500) = ₹390 + ₹390 (₹780).",
+          semi: "Tax Invoices: Invoice I (₹5k) = ₹600 (300+300); Invoice II (₹6k) = ₹720 (360+360); Invoice III (₹6.5k) = ₹780 (390+390)!",
+          en: "Tax Invoices I, II & III carry ₹600, ₹720 & ₹780 total GST respectively.",
+        },
+        latex:
+          "\\begin{gathered} \\text{Inv I: }300+300,\\ \\text{II: }360+360 \\\\ \\text{Inv III: }390+390=\\text{Rs.\\ }780 \\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "(1) देय कर विवरण: ठोक/उत्पादक ₹600 (300+300); वितरक = 720−600 = ₹120 (60+60); रिटेलर = 780−720 = ₹60 (30+30); एकूण भरणा = ₹780 (CGST ₹390 + SGST ₹390).",
+          semi: "(1) Payable Statement: Wholesaler ₹600 (300+300); Distributor ₹120 (60+60); Retailer ₹60 (30+30); Total = ₹780 (390+390).",
           en: "Statement of payable GST: 600 + 120 + 60 = ₹780.",
         },
         latex:

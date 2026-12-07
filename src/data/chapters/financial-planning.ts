@@ -230,7 +230,7 @@ export const FP_M1_CONCEPTS: (FpConceptStep & { linkedMode: FpM1Mode })[] = [
       en: "1. Introduction to Goods & Services Tax (GST)",
     },
     formula:
-      "\\begin{gathered} \\text{Excise + VAT + Service + CST + \\dots} \\\\ \\implies \\text{Unified GST (1 July 2017)} \\\\ \\text{GST Rate} = \\text{CGST Rate} + \\text{SGST Rate} \\end{gathered}",
+      "\\begin{gathered} \\text{Excise+VAT+Service+CST+\\dots} \\\\ \\implies \\text{Unified GST (1 Jul 2017)} \\\\ \\text{GST\\%}=\\text{CGST\\%}+\\text{SGST\\%} \\end{gathered}",
     explanation: {
       mr: "१ जुलै २०१७ पूर्वी राज्यागणिक Excise, VAT, Custom, Octroi, Entertainment, Service Tax असे अनेक कर होते. ते सर्व रद्द करून वस्तू व सेवांच्या खरेदी-विक्रीवर ‘GST’ ही एकच करप्रणाली लागू झाली. प्रत्येक व्यवहारात CGST (केंद्र) = SGST (राज्य) समान असतो (केंद्रशासित प्रदेशांत SGST ऐवजी UTGST).",
       semi: "Since 1 July 2017, 10+ fragmented indirect taxes merged into GST! Inside any state, tax splits strictly 50–50 into CGST (Central Govt) and SGST (State Govt; UTGST in Union Territories). Slide Unify % above!",
@@ -278,7 +278,7 @@ export const FP_M1_CONCEPTS: (FpConceptStep & { linkedMode: FpM1Mode })[] = [
       en: "4. Official GST Rate Slabs & Excluded Items",
     },
     formula:
-      "\\begin{gathered} 0\\%\\ (\\text{Zero}) \\to 5\\%\\ (\\text{Low}) \\to 12\\%\\ (\\text{Std I}) \\\\ 18\\%\\ (\\text{Most}) \\to 28\\%\\ (\\text{Luxury}) \\end{gathered}",
+      "\\begin{gathered} 0\\%\\to 5\\%\\to 12\\% \\\\ 18\\%\\ (\\text{Most})\\to 28\\%\\ (\\text{Luxury}) \\end{gathered}",
     explanation: {
       mr: "अन्नधान्य, फळे, दूध, मीठ, शिक्षण-आरोग्य यांवर 0%; LPG सिलिंडर, चहा, रेल्वे/बस वर 5%; लोणी, तूप, मोबाईल वर 12%; संगणक, कुरिअर, ब्रोकरेज वर 18% (सर्वाधिक वस्तू); तर AC, वॉशिंग मशीन, कार, ५-स्टार हॉटेल वर 28% GST असतो. वीज, पेट्रोल व डीझेल GST च्या कक्षेत नाहीत!",
       semi: "Slide through all 5 supermarket shelves above! Remember: most electronics/services fall in 18% (9%+9%), daily essentials in 0%–5%, luxury AC/washing machines in 28%, while Electricity, Petrol & Diesel are outside GST!",
@@ -337,7 +337,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
       en: "Practice Set 4.1 Q3 & Q4: Multi-unit Paint Tax & Wrist Watch Belt Price.",
     },
     statementLatex:
-      "\\begin{gathered} \\text{Q3: } 2\\text{ tins}\\times\\text{Rs.\\ }2800,\\ \\text{GST}=28\\% \\\\ \\text{Q4: Taxable}=\\text{Rs.\\ }586,\\ \\text{GST}=18\\% \\end{gathered}",
+      "\\begin{gathered} \\text{Q3: } 2\\times\\text{Rs.\\ }2800,\\ 28\\% \\\\ \\text{Q4: Taxable}=\\text{Rs.\\ }586,\\ 18\\% \\end{gathered}",
     steps: [
       {
         hint: {
@@ -409,7 +409,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
       en: "Practice Set 4.1 Q6: Complete 6-Part Reverse GST on ₹51,200 AC.",
     },
     statementLatex:
-      "\\begin{gathered} \\text{AC Total} = \\text{Rs.\\ }51,200,\\ \\text{CGST}=14\\% \\\\ \\text{Find (1)..(6) in Tax Invoice} \\end{gathered}",
+      "\\begin{gathered} \\text{AC Total} = \\text{Rs.\\ }51,200 \\\\ \\text{CGST}=14\\% \\implies \\text{(1)..(6)?} \\end{gathered}",
     steps: [
       {
         hint: {
@@ -472,7 +472,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
           en: "CGST = SGST = 14% of ₹38,000 = ₹5,320.",
         },
         latex:
-          "\\begin{gathered} \\text{CGST} = \\frac{14}{100}\\times 38000 = 5,320 \\\\ \\text{SGST} = 5,320,\\ \\text{Total GST} = 10,640 \\end{gathered}",
+          "\\begin{gathered} \\text{CGST} = \\frac{14}{100}\\times 38000 = 5,320 \\\\ \\text{SGST} = 5,320 \\\\ \\text{Total GST} = 10,640 \\end{gathered}",
       },
       {
         hint: {
@@ -558,7 +558,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Ex.(1): Rs.\\ }572.26\\ (\\text{GST Rs.\\ }27.26) \\\\ \\text{Ex.(2): Rate of GST} = 18\\% \\end{gathered}",
+      "\\begin{gathered} \\text{Ex.(1): Rs.\\ }572.26 \\\\ (\\text{GST Rs.\\ }27.26) \\\\ \\text{Ex.(2): GST Rate} = 18\\% \\end{gathered}",
   },
   {
     id: "ex41-solved-3",
@@ -581,7 +581,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
           en: "Compute discounted taxable value: ₹45,000.",
         },
         latex:
-          "\\begin{gathered} \\text{Discount} = 10\\%\\text{ of }50,000 = 5,000 \\\\ \\text{Taxable} = 50,000 - 5,000 = 45,000 \\end{gathered}",
+          "\\begin{gathered} \\text{Disc} = 10\\%\\times 50,000 = 5,000 \\\\ \\text{Taxable} = 50,000 - 5,000 = 45,000 \\end{gathered}",
       },
       {
         hint: {
@@ -590,7 +590,7 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
           en: "Add ₹4,050 CGST and ₹4,050 SGST to get ₹53,100.",
         },
         latex:
-          "\\begin{gathered} \\text{CGST} = \\frac{9}{100}\\times 45000 = 4050 \\\\ \\text{Total} = 45000 + 4050 + 4050 = 53,100 \\end{gathered}",
+          "\\begin{gathered} \\text{CGST} = \\frac{9}{100}\\times 45000 = 4050 \\\\ \\text{Total} = 45000+8100 = 53,100 \\end{gathered}",
       },
     ],
     answerLatex:
@@ -603,12 +603,12 @@ export const FP_M1_PROBLEMS: FpM1Problem[] = [
     marks: 2,
     presetMode: "slab-shelf",
     prompt: {
-      mr: "कृती III (पान ८५): तक्त्यातील सेवांचे SAC कोड व वस्तूंचे HSN कोड यांनुसार GST चे दर पूर्ण करा (परीक्षेत पाठ करण्याची गरज नाही, संदर्भासाठी).",
-      semi: "Activity III (p.85): Complete GST rates for Services (SAC) and Goods (HSN) from the slab chart.",
-      en: "Textbook p.85 Activity III: Service SAC & Goods HSN GST Rate Table.",
+      mr: "कृती I–III (पान ८४–८५): कृती I–II मध्ये दैनंदिन १० वस्तू व १० सेवांची नोंद करा; कृती III मधील खालील SAC व HSN कोडचे GST दर पूर्ण करा.",
+      semi: "Activities I–III (pp.84–85): Log 10 daily Goods (Act I) & 10 Services (Act II); complete GST rates for SAC Services & HSN Goods (Act III).",
+      en: "Textbook pp.84–85 Activities I–III: Daily Goods/Services & SAC/HSN Table.",
     },
     statementLatex:
-      "\\begin{gathered} \\text{SAC: Rail, Air, Forex, Broker} \\\\ \\text{HSN: Paint, Bearing, Speedo, Potato} \\end{gathered}",
+      "\\begin{gathered} \\text{SAC: Rail, Air, Forex, Broker} \\\\ \\text{HSN: Paint, Bearing, Potato} \\end{gathered}",
     steps: [
       {
         hint: {

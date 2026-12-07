@@ -76,9 +76,7 @@ export default function FpSharesDividendPage() {
     setCategory(nextCat);
     const first = FP_M3_PROBLEMS.find((p) => p.category === nextCat);
     if (first) {
-      setSelectedProblemId(first.id);
-      setRevealedCount(1);
-      setMode(first.presetMode);
+      handleSelectProblem(first.id);
     }
   };
 
@@ -88,7 +86,14 @@ export default function FpSharesDividendPage() {
     setRevealedCount(1);
     if (found) {
       setMode(found.presetMode);
-      if (id === "ps43-q2-amol") {
+      if (id === "ps43-q1-table") {
+        setFv(10);
+        setMv(5);
+      } else if (id === "ex43-sum-ror1") {
+        setFv(100);
+        setMv(120);
+        setDivRate(15);
+      } else if (id === "ps43-q2-amol") {
         setFv(100);
         setMv(80);
         setDivRate(20);
@@ -132,7 +137,10 @@ export default function FpSharesDividendPage() {
     }
     const rorA = +((compADiv / Math.max(1, compAMv)) * 100).toFixed(2);
     const rorB = +((compBDiv / Math.max(1, compBMv)) * 100).toFixed(2);
-    return `Co.A ${rorA}% vs Co.B ${rorB}% ⇒ ${rorA >= rorB ? "Co.A Better ✓" : "Co.B Better ✓"}`;
+    if (rorA === rorB) {
+      return `Same FV=₹100: Co.A ${rorA}% = Co.B ${rorB}% (Tie)`;
+    }
+    return `Same FV=₹100: A ${rorA}% vs B ${rorB}% ⇒ ${rorA > rorB ? "Co.A Better ✓" : "Co.B Better ✓"}`;
   })();
 
   return (
@@ -322,7 +330,7 @@ export default function FpSharesDividendPage() {
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[10px] text-slate-500">FV:</span>
-                  {[10, 25, 75, 100].map((v) => (
+                  {[2, 5, 10, 25, 75, 100].map((v) => (
                     <button
                       key={v}
                       type="button"
@@ -346,9 +354,9 @@ export default function FpSharesDividendPage() {
                     <input
                       id="m3-mv"
                       type="range"
-                      min={5}
+                      min={4}
                       max={200}
-                      step={5}
+                      step={1}
                       value={mv}
                       onChange={(e) => setMv(Number(e.target.value))}
                       className="flex-1 accent-cyan-700"
@@ -363,7 +371,7 @@ export default function FpSharesDividendPage() {
                         id="m3-div"
                         type="range"
                         min={5}
-                        max={40}
+                        max={60}
                         step={1}
                         value={divRate}
                         onChange={(e) => setDivRate(Number(e.target.value))}
@@ -631,8 +639,8 @@ export default function FpSharesDividendPage() {
             <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
               {(
                 [
-                  { id: "set43", label: "Set 4.3 (Q1–Q6)" },
-                  { id: "examples", label: "Solved Ex (pp.100–102)" },
+                  { id: "set43", label: t({ mr: "सरावसंच 4.3 (Q1–Q6)", semi: "Set 4.3 (Q1–Q6)", en: "Set 4.3 (Q1–Q6)" }) },
+                  { id: "examples", label: t({ mr: "सोडवलेली उदा. (100–102)", semi: "Solved Ex (pp.100–102)", en: "Solved Ex (pp.100–102)" }) },
                 ] as { id: FilterCat; label: string }[]
               ).map((cat) => (
                 <button
@@ -676,7 +684,7 @@ export default function FpSharesDividendPage() {
                     {activeProblem.code}
                   </span>
                   <Badge variant="outline" className="text-[10px]">
-                    {activeProblem.marks} Marks • Board Format
+                    {activeProblem.marks} {t({ mr: "गुण • बोर्ड फॉरमॅट", semi: "Marks • Board Format", en: "Marks • Board Format" })}
                   </Badge>
                 </div>
 
@@ -763,10 +771,10 @@ export default function FpSharesDividendPage() {
             <CardContent className="space-y-3 p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-cyan-700">
-                  Question {quizIdx + 1} / {FP_M3_QUIZ.length}
+                  {t({ mr: "प्रश्न", semi: "Question", en: "Question" })} {quizIdx + 1} / {FP_M3_QUIZ.length}
                 </span>
                 <Badge variant="outline" className="text-[10px]">
-                  Ch. 4 M3 Checkpoint
+                  {t({ mr: "प्र. ४ M3 तपासणी", semi: "Ch. 4 M3 Checkpoint", en: "Ch. 4 M3 Checkpoint" })}
                 </Badge>
               </div>
               <p className="text-sm font-bold text-slate-900">

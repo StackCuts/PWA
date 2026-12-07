@@ -79,9 +79,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
               <strong>{comingSoonNotice}</strong> —{" "}
               {book.id === "algebra"
                 ? t({
-                    mr: "हा धडा लवकरच येत आहे! तोपर्यंत बीजगणित प्रकरण १ ते ३ (सर्व १२ मॉड्यूल्स + गेम्स) मोफत पहा.",
-                    semi: "हा धडा लवकरच येत आहे! तोपर्यंत Algebra Ch. 1, 2 व Ch. 3 (A.P.) पहा.",
-                    en: "Coming soon! Explore Algebra Chapters 1, 2 & 3 live meanwhile.",
+                    mr: "हा धडा लवकरच येत आहे! तोपर्यंत बीजगणित प्रकरण १ ते ४ (सर्व १६ मॉड्यूल्स + गेम्स) मोफत पहा.",
+                    semi: "हा धडा लवकरच येत आहे! तोपर्यंत Algebra Ch. 1–4 (GST, Shares व इतर) पहा.",
+                    en: "Coming soon! Explore Algebra Chapters 1–4 (all 16 modules) live meanwhile.",
                   })
                 : t({
                     mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + ऑडिओ) मोफत पहा.",
@@ -92,12 +92,12 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             <Link
               href={
                 book.id === "algebra"
-                  ? "/books/algebra/arithmetic-progression/"
+                  ? "/books/algebra/financial-planning/"
                   : "/books/geometry/trigonometry/"
               }
               className="shrink-0 rounded-lg bg-amber-200/70 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-200"
             >
-              {book.id === "algebra" ? "Alg Ch. 3 →" : "Ch. 6 →"}
+              {book.id === "algebra" ? "Alg Ch. 4 →" : "Ch. 6 →"}
             </Link>
           </div>
         )}

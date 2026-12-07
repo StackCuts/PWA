@@ -75,9 +75,7 @@ export default function FpTradingChainItcPage() {
     setCategory(nextCat);
     const first = FP_M2_PROBLEMS.find((p) => p.category === nextCat);
     if (first) {
-      setSelectedProblemId(first.id);
-      setRevealedCount(1);
-      setMode(first.presetMode);
+      handleSelectProblem(first.id);
     }
   };
 
@@ -91,7 +89,17 @@ export default function FpTradingChainItcPage() {
         setChainPreset(2);
         setChainStage(4);
       } else if (id === "ex42-cycle-igst") {
+        setChainPreset(1);
+        setChainStage(4);
         setIgstPct(100);
+      } else if (id === "ex42-solved-1to3") {
+        setItcPreset(2);
+        setOutputTax(1525.42);
+        setInputTax(1220.34);
+      } else if (id === "ps42-q1-q2") {
+        setItcPreset(-1);
+        setOutputTax(14750);
+        setInputTax(12500);
       }
     }
   };
@@ -102,12 +110,13 @@ export default function FpTradingChainItcPage() {
       return `${names[chainPreset]} • Stage ${chainStage}/4`;
     }
     if (mode === "itc-deductor") {
-      const payable = Math.max(0, outputTax - inputTax);
-      if (outputTax === inputTax) {
+      const payable = +(Math.max(0, outputTax - inputTax)).toFixed(2);
+      const excess = +(Math.max(0, inputTax - outputTax)).toFixed(2);
+      if (Math.abs(outputTax - inputTax) < 0.005) {
         return `Out ₹${outputTax.toLocaleString("en-IN")} = ITC ⇒ Pay ₹0 ✓`;
       }
-      return outputTax < inputTax
-        ? `Excess ITC ₹${inputTax - outputTax} ⇒ Pay ₹0 (Carried)`
+      return excess > 0
+        ? `Excess ITC ₹${excess.toLocaleString("en-IN")} ⇒ Pay ₹0 (Carried)`
         : `Out ₹${outputTax.toLocaleString("en-IN")} − ITC ₹${inputTax.toLocaleString("en-IN")} = ₹${payable.toLocaleString("en-IN")}`;
     }
     if (mode === "composition-compare") {
@@ -218,7 +227,7 @@ export default function FpTradingChainItcPage() {
                   {[
                     { idx: 0, label: "Ex.1 Rohit", out: 8000, inp: 6500 },
                     { idx: 1, label: "Ex.2 Jay", out: 1800, inp: 1440 },
-                    { idx: 2, label: "Ex.3 Incl.", out: 1525, inp: 1220 },
+                    { idx: 2, label: "Ex.3 Incl.", out: 1525.42, inp: 1220.34 },
                     { idx: 3, label: "Out = ITC", out: 5000, inp: 5000 },
                     { idx: 4, label: "Out < ITC", out: 3500, inp: 4200 },
                   ].map((pr) => (
@@ -293,10 +302,13 @@ export default function FpTradingChainItcPage() {
                     id="m2-out-tax"
                     type="range"
                     min={1000}
-                    max={10000}
+                    max={15000}
                     step={250}
                     value={outputTax}
-                    onChange={(e) => setOutputTax(Number(e.target.value))}
+                    onChange={(e) => {
+                      setItcPreset(-1);
+                      setOutputTax(Number(e.target.value));
+                    }}
                     className="flex-1 accent-cyan-700"
                   />
                 </div>
@@ -308,10 +320,13 @@ export default function FpTradingChainItcPage() {
                     id="m2-in-tax"
                     type="range"
                     min={500}
-                    max={9000}
+                    max={12500}
                     step={250}
                     value={inputTax}
-                    onChange={(e) => setInputTax(Number(e.target.value))}
+                    onChange={(e) => {
+                      setItcPreset(-1);
+                      setInputTax(Number(e.target.value));
+                    }}
                     className="flex-1 accent-cyan-700"
                   />
                 </div>

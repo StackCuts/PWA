@@ -88,6 +88,13 @@ function FacePlate({
   );
 }
 
+function fmtRupees(val: number) {
+  const rounded2 = Math.round(val * 100) / 100;
+  if (Math.abs(val - rounded2) > 0.0004) return val.toFixed(3);
+  if (Number.isInteger(rounded2)) return rounded2.toLocaleString("en-IN");
+  return rounded2.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 // Mode 1: Broker Toll Gate (Buy adds Brok + 18% GST; Sell subtracts Brok + 18% GST)
 function BrokerGateView({
   side,
@@ -100,21 +107,25 @@ function BrokerGateView({
   brokPct: number;
   includeGst: boolean;
 }) {
-  const brok = +((mv * brokPct) / 100).toFixed(3);
-  const gst = includeGst ? +(0.18 * brok).toFixed(3) : 0;
+  const brok = (mv * brokPct) / 100;
+  const gst = includeGst ? 0.18 * brok : 0;
   const totalPerShare =
-    side === "buy" ? +(mv + brok + gst).toFixed(3) : +(mv - brok - gst).toFixed(3);
+    side === "buy" ? mv + brok + gst : mv - brok - gst;
 
   const isBuy = side === "buy";
+  const mvBarH = 0.72 + Math.min(0.88, (mv / 300) * 0.88);
+  const brokBarH = 0.28 + (brokPct / 0.5) * 0.34;
+  const gstBarH = includeGst ? 0.24 + (brokPct / 0.5) * 0.16 : 0;
+  const resBarH = isBuy ? Math.min(1.75, mvBarH + brokBarH * 0.35 + gstBarH * 0.2) : Math.max(0.45, mvBarH - brokBarH * 0.3);
 
   return (
     <group>
-      <RoundedBox args={[6.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`${isBuy ? "BUY (B)" : "SELL (S)"}: MV ₹${mv} ${isBuy ? "+" : "−"} ₹${brok} Brok ${includeGst ? `${isBuy ? "+" : "−"} ₹${gst} GST` : ""} = ₹${totalPerShare}`}
-        position={[0, 2.48, 0]}
+        text={`${isBuy ? "BUY (B)" : "SELL (S)"}: MV ₹${mv} ${isBuy ? "+" : "−"} ₹${fmtRupees(brok)} Brok ${includeGst ? `${isBuy ? "+" : "−"} ₹${fmtRupees(gst)} GST` : ""} = ₹${fmtRupees(totalPerShare)}`}
+        position={[0, 2.6, 0]}
         size={[5.05, 0.36]}
         bgColor={isBuy ? "#065f46" : "#881337"}
         borderColor={isBuy ? "#6ee7b7" : "#fda4af"}
@@ -122,14 +133,14 @@ function BrokerGateView({
       />
 
       {/* Base Share MV Column */}
-      <group position={[-1.75, 0, 0]}>
-        <RoundedBox args={[1.1, 1.35, 0.85]} radius={0.05} position={[0, 0.675, 0]}>
+      <group position={[-1.72, 0, 0]}>
+        <RoundedBox args={[1.05, mvBarH, 0.82]} radius={0.05} position={[0, mvBarH / 2, 0]}>
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.28} />
         </RoundedBox>
         <FacePlate
           text={`Share MV: ₹${mv}`}
-          position={[0, 1.62, 0.1]}
-          size={[1.65, 0.32]}
+          position={[0, mvBarH + 0.26, 0.1]}
+          size={[1.6, 0.31]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
           fontPx={42}
@@ -137,7 +148,7 @@ function BrokerGateView({
         <FacePlate
           text="Brok Base (SEBI)"
           position={[0, 0.14, 1.05]}
-          size={[1.65, 0.28]}
+          size={[1.6, 0.28]}
           bgColor="#1e293b"
           borderColor="#38bdf8"
           fontPx={39}
@@ -146,56 +157,56 @@ function BrokerGateView({
 
       <FacePlate
         text={isBuy ? "+" : "−"}
-        position={[-0.85, 0.72, 0.1]}
-        size={[0.45, 0.32]}
+        position={[-0.84, 0.72, 0.1]}
+        size={[0.42, 0.3]}
         bgColor={isBuy ? "#065f46" : "#881337"}
         borderColor="#e2e8f0"
-        fontPx={58}
+        fontPx={56}
       />
 
       {/* Brokerage + 18% GST Gate */}
-      <group position={[0.05, 0, 0]}>
-        <RoundedBox args={[1.05, 0.52, 0.85]} radius={0.05} position={[0, 0.26, 0]}>
+      <group position={[0.04, 0, 0]}>
+        <RoundedBox args={[1.0, brokBarH, 0.82]} radius={0.05} position={[0, brokBarH / 2, 0]}>
           <meshStandardMaterial color="#f59e0b" emissive="#b45309" emissiveIntensity={0.28} />
         </RoundedBox>
         {includeGst && (
-          <RoundedBox args={[1.05, 0.28, 0.85]} radius={0.04} position={[0, 0.68, 0]}>
+          <RoundedBox args={[1.0, gstBarH, 0.82]} radius={0.04} position={[0, brokBarH + gstBarH / 2 + 0.03, 0]}>
             <meshStandardMaterial color="#8b5cf6" emissive="#5b21b6" emissiveIntensity={0.3} />
           </RoundedBox>
         )}
         <FacePlate
           text={`Brok ${brokPct}% + ${includeGst ? "18% GST" : "No GST"}`}
-          position={[0, includeGst ? 1.1 : 0.8, 0.1]}
-          size={[1.75, 0.3]}
+          position={[0, brokBarH + gstBarH + 0.3, 0.1]}
+          size={[1.72, 0.29]}
           bgColor="#78350f"
           borderColor="#fde047"
-          fontPx={39}
+          fontPx={38}
         />
         <FacePlate
-          text={`Fee: ₹${+(brok + gst).toFixed(3)}/sh`}
+          text={`Fee: ₹${fmtRupees(brok + gst)}/sh`}
           position={[0, 0.14, 1.05]}
-          size={[1.65, 0.28]}
+          size={[1.6, 0.28]}
           bgColor="#1e293b"
           borderColor="#fde047"
-          fontPx={39}
+          fontPx={38}
         />
       </group>
 
       <FacePlate
         text="="
-        position={[0.95, 0.72, 0.1]}
-        size={[0.45, 0.32]}
+        position={[0.92, 0.72, 0.1]}
+        size={[0.42, 0.3]}
         bgColor="#1e293b"
         borderColor="#94a3b8"
-        fontPx={58}
+        fontPx={56}
       />
 
       {/* Final Contract Price / Share */}
-      <group position={[1.85, 0, 0]}>
+      <group position={[1.76, 0, 0]}>
         <RoundedBox
-          args={[1.1, isBuy ? 1.58 : 1.12, 0.85]}
+          args={[1.05, resBarH, 0.82]}
           radius={0.05}
-          position={[0, isBuy ? 0.79 : 0.56, 0]}
+          position={[0, resBarH / 2, 0]}
         >
           <meshStandardMaterial
             color={isBuy ? "#10b981" : "#f43f5e"}
@@ -204,17 +215,17 @@ function BrokerGateView({
           />
         </RoundedBox>
         <FacePlate
-          text={`${isBuy ? "Pay" : "Net"} ₹${totalPerShare}`}
-          position={[0, (isBuy ? 1.58 : 1.12) + 0.28, 0.1]}
-          size={[1.65, 0.32]}
+          text={`${isBuy ? "Pay" : "Net"} ₹${fmtRupees(totalPerShare)}`}
+          position={[0, resBarH + 0.26, 0.1]}
+          size={[1.6, 0.31]}
           bgColor={isBuy ? "#065f46" : "#881337"}
           borderColor="#e2e8f0"
-          fontPx={42}
+          fontPx={41}
         />
         <FacePlate
           text="Contract Note (1 sh)"
           position={[0, 0.14, 1.05]}
-          size={[1.65, 0.28]}
+          size={[1.62, 0.28]}
           bgColor="#1e293b"
           borderColor={isBuy ? "#6ee7b7" : "#fda4af"}
           fontPx={38}
@@ -247,7 +258,7 @@ function ProfitBalanceView({
     },
     {
       name: "Mita (4B Q6)",
-      outlay: 10200,
+      outlay: 10210.2,
       sale: 11268.72,
       div: 0,
     },
@@ -263,18 +274,18 @@ function ProfitBalanceView({
   const diff = +(income - cfg.outlay).toFixed(2);
   const isGain = diff >= 0;
   const maxRef = Math.max(cfg.outlay, income, 1);
-  const outH = Math.max(0.35, (cfg.outlay / maxRef) * 1.75);
-  const saleH = Math.max(0.28, (cfg.sale / maxRef) * 1.75);
-  const divH = cfg.div > 0 ? Math.max(0.14, (cfg.div / maxRef) * 1.75) : 0;
+  const outH = Math.max(0.35, (cfg.outlay / maxRef) * 1.66);
+  const saleH = Math.max(0.28, (cfg.sale / maxRef) * 1.66);
+  const divH = cfg.div > 0 ? Math.max(0.14, (cfg.div / maxRef) * 1.66) : 0;
 
   return (
     <group>
-      <RoundedBox args={[6.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`${cfg.name}: ${isGain ? `PROFIT +₹${diff}` : `LOSS −₹${Math.abs(diff)}`}`}
-        position={[0, 2.48, 0]}
+        text={`${cfg.name}: ${isGain ? `PROFIT +₹${fmtRupees(diff)}` : `LOSS −₹${fmtRupees(Math.abs(diff))}`}`}
+        position={[0, 2.6, 0]}
         size={[4.95, 0.36]}
         bgColor={isGain ? "#065f46" : "#881337"}
         borderColor={isGain ? "#6ee7b7" : "#fda4af"}
@@ -282,22 +293,22 @@ function ProfitBalanceView({
       />
 
       {/* Left Pillar: Total Buy Outlay */}
-      <group position={[-1.45, 0, 0]}>
-        <RoundedBox args={[1.25, outH, 0.85]} radius={0.05} position={[0, outH / 2, 0]}>
+      <group position={[-1.4, 0, 0]}>
+        <RoundedBox args={[1.2, outH, 0.85]} radius={0.05} position={[0, outH / 2, 0]}>
           <meshStandardMaterial color="#f43f5e" emissive="#9f1239" emissiveIntensity={0.25} />
         </RoundedBox>
         <FacePlate
-          text={`Outlay: ₹${cfg.outlay.toLocaleString("en-IN")}`}
-          position={[0, outH + 0.28, 0.1]}
-          size={[1.95, 0.32]}
+          text={`Outlay: ₹${fmtRupees(cfg.outlay)}`}
+          position={[0, outH + 0.26, 0.1]}
+          size={[1.85, 0.31]}
           bgColor="#881337"
           borderColor="#fda4af"
-          fontPx={41}
+          fontPx={40}
         />
         <FacePlate
           text="Buy + Brok"
           position={[0, 0.14, 1.05]}
-          size={[1.5, 0.28]}
+          size={[1.45, 0.28]}
           bgColor="#1e293b"
           borderColor="#fda4af"
           fontPx={40}
@@ -306,22 +317,22 @@ function ProfitBalanceView({
 
       {/* Center P/L Pill */}
       <FacePlate
-        text={isGain ? `+₹${diff}` : `−₹${Math.abs(diff)}`}
-        position={[0, 0.95, 0.1]}
-        size={[1.3, 0.32]}
+        text={isGain ? `+₹${fmtRupees(diff)}` : `−₹${fmtRupees(Math.abs(diff))}`}
+        position={[0, 0.92, 0.1]}
+        size={[1.25, 0.31]}
         bgColor={isGain ? "#065f46" : "#881337"}
         borderColor="#fde047"
-        fontPx={43}
+        fontPx={42}
       />
 
       {/* Right Pillar: Net Sale + Golden Dividend Cap */}
-      <group position={[1.45, 0, 0]}>
-        <RoundedBox args={[1.25, saleH, 0.85]} radius={0.05} position={[0, saleH / 2, 0]}>
+      <group position={[1.4, 0, 0]}>
+        <RoundedBox args={[1.2, saleH, 0.85]} radius={0.05} position={[0, saleH / 2, 0]}>
           <meshStandardMaterial color="#0ea5e9" emissive="#0369a1" emissiveIntensity={0.25} />
         </RoundedBox>
         {divH > 0 && (
           <RoundedBox
-            args={[1.25, divH, 0.85]}
+            args={[1.2, divH, 0.85]}
             radius={0.04}
             position={[0, saleH + divH / 2 + 0.02, 0]}
           >
@@ -329,20 +340,20 @@ function ProfitBalanceView({
           </RoundedBox>
         )}
         <FacePlate
-          text={`Income: ₹${income.toLocaleString("en-IN")}`}
-          position={[0, saleH + divH + 0.28, 0.1]}
-          size={[1.95, 0.32]}
+          text={`Income: ₹${fmtRupees(income)}`}
+          position={[0, saleH + divH + 0.26, 0.1]}
+          size={[1.85, 0.31]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={41}
+          fontPx={40}
         />
         <FacePlate
           text={cfg.div > 0 ? `Sale + Div ₹${cfg.div}` : "Net Sale Proceeds"}
           position={[0, 0.14, 1.05]}
-          size={[1.75, 0.28]}
+          size={[1.7, 0.28]}
           bgColor="#1e293b"
           borderColor="#fde047"
-          fontPx={39}
+          fontPx={38}
         />
       </group>
     </group>
@@ -357,56 +368,56 @@ function MfNavSlicerView({
   nav: number;
   investAmt: number;
 }) {
-  const units = +(investAmt / Math.max(1, nav)).toFixed(1);
-  const poolH = Math.max(0.42, (nav / 50) * 1.6);
-  const bars = Math.min(8, Math.max(2, Math.round(units / 200)));
+  const units = +(investAmt / Math.max(0.01, nav)).toFixed(1);
+  const poolH = Math.max(0.42, (nav / 50) * 1.55);
+  const bars = Math.min(8, Math.max(1, Math.round(units / 100)));
 
   return (
     <group>
-      <RoundedBox args={[6.2, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
-        text={`₹${investAmt.toLocaleString("en-IN")} ÷ NAV ₹${nav} = ${units} Mutual Fund Units`}
-        position={[0, 2.48, 0]}
-        size={[5.05, 0.36]}
+        text={`₹${investAmt.toLocaleString("en-IN")} ÷ NAV ₹${fmtRupees(nav)} = ${units} Units`}
+        position={[0, 2.6, 0]}
+        size={[5.0, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
         fontPx={42}
       />
 
       {/* Left: Diversified AMC Pool (Equity + Debt + Balanced) */}
-      <group position={[-1.6, 0, 0]}>
-        <RoundedBox args={[1.35, poolH * 0.45, 0.9]} radius={0.04} position={[0, poolH * 0.225, 0]}>
+      <group position={[-1.48, 0, 0]}>
+        <RoundedBox args={[1.3, poolH * 0.45, 0.85]} radius={0.04} position={[0, poolH * 0.225, 0]}>
           <meshStandardMaterial color="#0ea5e9" />
         </RoundedBox>
-        <RoundedBox args={[1.35, poolH * 0.35, 0.9]} radius={0.04} position={[0, poolH * 0.625, 0]}>
+        <RoundedBox args={[1.3, poolH * 0.35, 0.85]} radius={0.04} position={[0, poolH * 0.625, 0]}>
           <meshStandardMaterial color="#10b981" />
         </RoundedBox>
-        <RoundedBox args={[1.35, poolH * 0.2, 0.9]} radius={0.04} position={[0, poolH * 0.9, 0]}>
+        <RoundedBox args={[1.3, poolH * 0.2, 0.85]} radius={0.04} position={[0, poolH * 0.9, 0]}>
           <meshStandardMaterial color="#f59e0b" />
         </RoundedBox>
         <FacePlate
-          text={`AMC Pool | NAV ₹${nav}`}
-          position={[0, poolH + 0.28, 0.1]}
-          size={[1.85, 0.32]}
+          text={`AMC Pool | NAV ₹${fmtRupees(nav)}`}
+          position={[0, poolH + 0.26, 0.1]}
+          size={[1.8, 0.31]}
           bgColor="#0369a1"
           borderColor="#7dd3fc"
-          fontPx={41}
+          fontPx={40}
         />
         <FacePlate
           text="Equity + Debt + Bal"
           position={[0, 0.14, 1.05]}
-          size={[1.75, 0.28]}
+          size={[1.7, 0.28]}
           bgColor="#1e293b"
           borderColor="#6ee7b7"
-          fontPx={39}
+          fontPx={38}
         />
       </group>
 
       <Line
         points={[
-          [-0.9, poolH * 0.55, 0],
+          [-0.8, poolH * 0.55, 0],
           [0.35, 0.55, 0],
         ]}
         color="#38bdf8"
@@ -423,7 +434,7 @@ function MfNavSlicerView({
               key={idx}
               args={[0.42, 0.42, 0.42]}
               radius={0.05}
-              position={[(col - 1.5) * 0.52, 0.24 + row * 0.48, 0]}
+              position={[(col - 1.5) * 0.5, 0.24 + row * 0.48, 0]}
             >
               <meshStandardMaterial color="#10b981" emissive="#047857" emissiveIntensity={0.28} />
             </RoundedBox>
@@ -432,7 +443,7 @@ function MfNavSlicerView({
         <FacePlate
           text={`${units} Units`}
           position={[0, (bars > 4 ? 1.15 : 0.72) + 0.28, 0.1]}
-          size={[1.55, 0.32]}
+          size={[1.5, 0.31]}
           bgColor="#065f46"
           borderColor="#6ee7b7"
           fontPx={43}
@@ -440,7 +451,7 @@ function MfNavSlicerView({
         <FacePlate
           text="80C Tax Save (ELSS)"
           position={[0, 0.14, 1.05]}
-          size={[1.85, 0.28]}
+          size={[1.75, 0.28]}
           bgColor="#1e293b"
           borderColor="#fde047"
           fontPx={38}
@@ -453,33 +464,33 @@ function MfNavSlicerView({
 // Mode 4: SIP 6-Month NAV Wave (Fixed Rupee SIP Buys More Units on Dips!)
 function SipWaveView({ sipMonthly }: { sipMonthly: number }) {
   const navs = [25, 20, 12.5, 20, 25, 40];
-  const months = ["M1", "M2", "M3 Dip", "M4", "M5", "M6 Peak"];
+  const months = ["M1", "M2", "Dip", "M4", "M5", "Peak"];
   const unitsPerMonth = navs.map((n) => +(sipMonthly / n).toFixed(1));
   const totalUnits = +unitsPerMonth.reduce((a, b) => a + b, 0).toFixed(1);
   const maxUnits = Math.max(...unitsPerMonth);
 
   return (
     <group>
-      <RoundedBox args={[6.4, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.8, 0.12, 2.4]} radius={0.04} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} />
       </RoundedBox>
       <FacePlate
         text={`SIP ₹${sipMonthly}/mo × 6 = ${totalUnits} Total Units (More Units on Dip!)`}
-        position={[0, 2.48, 0]}
-        size={[5.15, 0.36]}
+        position={[0, 2.6, 0]}
+        size={[5.05, 0.36]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
         fontPx={40}
       />
 
       {navs.map((nv, i) => {
-        const x = (i - 2.5) * 0.88;
+        const x = (i - 2.5) * 0.84;
         const u = unitsPerMonth[i];
-        const barH = Math.max(0.28, (u / maxUnits) * 1.7);
+        const barH = Math.max(0.28, (u / maxUnits) * 1.66);
         const isDip = nv === 12.5;
         return (
           <group key={months[i]} position={[x, 0, 0]}>
-            <RoundedBox args={[0.56, barH, 0.65]} radius={0.05} position={[0, barH / 2, 0]}>
+            <RoundedBox args={[0.54, barH, 0.62]} radius={0.05} position={[0, barH / 2, 0]}>
               <meshStandardMaterial
                 color={isDip ? "#10b981" : "#0ea5e9"}
                 emissive={isDip ? "#047857" : "#0369a1"}
@@ -487,20 +498,20 @@ function SipWaveView({ sipMonthly }: { sipMonthly: number }) {
               />
             </RoundedBox>
             <FacePlate
-              text={`${u}u`}
-              position={[0, barH + 0.25, 0.1]}
-              size={[0.8, 0.28]}
+              text={`${months[i]}: ${u}u`}
+              position={[0, barH + 0.24, 0.1]}
+              size={[0.78, 0.27]}
               bgColor={isDip ? "#065f46" : "#0369a1"}
               borderColor={isDip ? "#fde047" : "#7dd3fc"}
-              fontPx={41}
+              fontPx={37}
             />
             <FacePlate
               text={`₹${nv}`}
               position={[0, 0.14, 1.02]}
-              size={[0.78, 0.26]}
+              size={[0.74, 0.26]}
               bgColor="#1e293b"
               borderColor={isDip ? "#6ee7b7" : "#475569"}
-              fontPx={39}
+              fontPx={38}
             />
           </group>
         );
@@ -524,16 +535,22 @@ function FpBrokerageMfInner({
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
 }) {
   const invalidate = useThree((s) => s.invalidate);
+  const gl = useThree((s) => s.gl);
+  const prevModeRef = useRef(mode);
 
   useEffect(() => {
+    if (prevModeRef.current === mode) return;
+    prevModeRef.current = mode;
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.object.position.set(0.1, 2.05, 8.0);
+    const rawAspect = gl.domElement.clientWidth / Math.max(1, gl.domElement.clientHeight);
+    const pf = rawAspect < 0.92 ? Number((0.96 / Math.max(0.4, rawAspect)).toFixed(2)) : 1;
+    controls.object.position.set(0.1 * pf, 0.85 + 1.2 * pf, 8.2 * pf);
     controls.target.set(0, 0.85, 0);
     controls.update();
     controls.saveState();
     invalidate();
-  }, [mode, controlsRef, invalidate]);
+  }, [mode, controlsRef, invalidate, gl]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => invalidate());
@@ -566,7 +583,7 @@ function FpBrokerageMfInner({
       <StageOrbitControls
         ref={controlsRef}
         minDistance={2.2}
-        maxDistance={13}
+        maxDistance={26}
         maxPolarAngle={Math.PI * 0.56}
       />
     </>
@@ -599,7 +616,7 @@ export function FpBrokerageMfStage(props: FpBrokerageMfStageProps) {
         frameloop="demand"
         gl={{ preserveDrawingBuffer: true, antialias: true }}
         dpr={[1, 2]}
-        camera={{ position: [0.1, 2.05, 8.0], fov: 44 }}
+        camera={{ position: [0.1, 2.05, 8.2], fov: 44 }}
       >
         <FpBrokerageMfInner {...props} controlsRef={controlsRef} />
       </Canvas>

@@ -31,9 +31,9 @@ export const FP_M4_CONCEPTS: (FpConceptStep & { linkedMode: FpM4Mode })[] = [
     formula:
       "\\begin{gathered} \\text{Buy}=\\text{MV}+\\text{Brok}+18\\%\\text{ GST} \\\\ \\text{Sell}=\\text{MV}-\\text{Brok}-18\\%\\text{ GST} \\\\ \\text{Brok} \\propto \\text{MV}\\ (\\text{Never FV}) \\end{gathered}",
     explanation: {
-      mr: "दलाल SEBI (1992) अंतर्गत नोंदणीकृत असतात व दलाली नेहमी बाजारभावावर (MV) आकारतात; तसेच दलालीवर 18% GST (9% CGST + 9% SGST) लागतो. शेअर्स ठेवण्यासाठी Demat खाते (NSDL/CDSL अंतर्गत DP कडे) व खरेदी-विक्रीसाठी Trading खाते लागते. खरेदी करताना दलाली व GST मिळवतात, तर विक्री करताना वजा करतात!",
-      semi: "Brokers governed by SEBI charge brokerage strictly on Market Value (MV), plus 18% GST (9% CGST + 9% SGST) on that brokerage! You need a Demat account (NSDL/CDSL via DP) + Trading account. Rule: BUY adds Brokerage+GST; SELL subtracts them!",
-      en: "Brokerage applies to MV and carries 18% GST; purchase adds charges while sale deducts them.",
+      mr: "दलाल SEBI (1992) अंतर्गत नोंदणीकृत असतात व दलाली (SAC 997152) नेहमी बाजारभावावर (MV) आकारतात; तसेच दलालीवर 18% GST (9% CGST + 9% SGST) लागतो. शेअर्स ठेवण्यासाठी Demat खाते (NSDL/CDSL अंतर्गत DP कडे), खरेदी-विक्रीसाठी Trading खाते व पैशांसाठी बँकेचे सेव्हींग खाते जोडलेले असते. खरेदी करताना दलाली व GST मिळवतात, तर विक्री करताना वजा करतात!",
+      semi: "Brokers governed by SEBI (1992) charge brokerage (SAC 997152) on Market Value (MV) + 18% GST (9% CGST + 9% SGST)! You need Demat (NSDL/CDSL via DP) + Trading + linked Savings Bank accounts. BUY adds Brokerage+GST; SELL subtracts them!",
+      en: "SEBI-registered brokers levy brokerage (SAC 997152) on MV plus 18% GST across Demat, Trading, and linked Savings accounts.",
     },
   },
   {
@@ -63,9 +63,9 @@ export const FP_M4_CONCEPTS: (FpConceptStep & { linkedMode: FpM4Mode })[] = [
     formula:
       "\\begin{gathered} \\text{Fund Value}=\\text{NAV}\\times\\text{Units} \\\\ \\text{Units}=\\frac{\\text{Sum Invested}}{\\text{NAV}} \\\\ \\text{ELSS}\\implies\\text{Sec 80C Tax Save} \\end{gathered}",
     explanation: {
-      mr: "AMC (Asset Management Company) अनेक गुंतवणूकदारांचे पैसे एकत्र करून Equity, Debt व Balanced फंडांत विविधीकरणाने गुंतवतात, ज्यामुळे जोखीम कमी होते. शेअर्सऐवजी येथे ‘युनिट्स’ मिळतात आणि एका युनिटच्या बाजारकिमतीला NAV (Net Asset Value) म्हणतात. ELSS सारख्या फंडांत आयकर कलम 80C अंतर्गत करसवलत मिळते.",
-      semi: "An AMC pools investor funds across Equity, Debt & Balanced assets for lower diversified risk. Investors receive Units priced at Net Asset Value (NAV = Total Fund ÷ Total Units). ELSS funds also qualify for Sec 80C tax deduction!",
-      en: "NAV is the per-unit value of a diversified AMC fund; units equal Investment divided by NAV.",
+      mr: "AMC (असेट मॅनेजमेंट कंपनी) अनेक गुंतवणूकदारांचे पैसे एकत्र करून Equity, Debt व Balanced फंडांत विविधीकरणाने गुंतवतात, ज्यामुळे जोखीम कमी होते. शेअर्सऐवजी येथे ‘युनिट्स’ मिळतात आणि एका युनिटच्या बाजारकिमतीला नक्त मालमत्ता मूल्य (NAV = Net Asset Value) म्हणतात. ELSS सारख्या फंडांत आयकर कलम 80C अंतर्गत करसवलत मिळते.",
+      semi: "An Asset Management Company (AMC) pools funds across Equity, Debt & Balanced assets for lower diversified risk. Investors receive Units priced at Net Asset Value (NAV = नक्त मालमत्ता मूल्य = Total Fund ÷ Units). ELSS funds qualify for Sec 80C tax deduction!",
+      en: "Asset Management Companies (AMCs) pool investments into Equity, Debt & Balanced funds priced by NAV (Net Asset Value).",
     },
   },
   {
@@ -79,9 +79,9 @@ export const FP_M4_CONCEPTS: (FpConceptStep & { linkedMode: FpM4Mode })[] = [
     formula:
       "\\begin{gathered} \\text{Monthly SIP}=\\text{Fixed Rs.} \\\\ \\text{Low NAV} \\implies \\text{More Units} \\\\ \\text{Horizon}: 3\\text{--}15\\text{ Years} \\end{gathered}",
     explanation: {
-      mr: "एकदम मोठी रक्कम गुंतवण्याऐवजी दरमहा किंवा तिमाहीत ठराविक रक्कम (उदा. ₹500/महिना) म्युच्युअल फंडात गुंतवण्यास SIP म्हणतात. बाजाराचा NAV घसरल्यावर त्याच रकमेत जास्त युनिट्स मिळतात! किमान ३–५ वर्षे व उत्तम परताव्यासाठी १०–१५ वर्षे गुंतवणूक ठेवल्यास महागाईवर मात करून उत्तम लाभ मिळतो.",
-      semi: "Investing a fixed sum monthly/quarterly via SIP builds saving discipline and automatically buys MORE units whenever NAV dips! A 3–5 yr minimum (10–15 yr ideal) horizon smooths market volatility.",
-      en: "SIP spreads purchases over 3–15 years so fixed rupees buy more units during dips.",
+      mr: "एकदम मोठी रक्कम गुंतवण्याऐवजी दरमहा किंवा तिमाहीत ठराविक रक्कम (उदा. ₹500/महिना) म्युच्युअल फंडात गुंतवण्यास ‘नियमित आवर्ती गुंतवणूक योजना’ (SIP) म्हणतात. बाजाराचा NAV घसरल्यावर त्याच रकमेत जास्त युनिट्स मिळतात! किमान ३–५ वर्षे व उत्तम परताव्यासाठी १०–१५ वर्षे गुंतवणूक ठेवल्यास महागाईवर मात करून उत्तम लाभ मिळतो.",
+      semi: "Investing a fixed sum monthly/quarterly via Systematic Investment Plan (SIP / नियमित आवर्ती गुंतवणूक योजना) builds saving discipline and buys MORE units whenever NAV dips! A 3–5 yr minimum (10–15 yr ideal) horizon smooths volatility.",
+      en: "SIP (Systematic Investment Plan) spreads fixed investments over 3–15 years, buying more units during market dips.",
     },
   },
 ];
@@ -131,7 +131,7 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
     marks: 4,
     presetMode: "broker-gate",
     prompt: {
-      mr: "सरावसंच 4.4 प्रश्न 3 (करारपत्रक / Contract Note): (1) 100 B (MV ₹45, दलाली 0.2%, CGST/SGST 9% प्रत्येकी); (2) 75 S (MV ₹200, दलाली 0.2%, CGST/SGST 9% प्रत्येकी).",
+      mr: "सरावसंच 4.4 प्रश्न 3 (शेअर खरेदी-विक्रीचे विवरणपत्र / करारपत्रक): (1) 100 B (MV ₹45, दलाली 0.2%, CGST/SGST 9% प्रत्येकी); (2) 75 S (MV ₹200, दलाली 0.2%, CGST/SGST 9% प्रत्येकी).",
       semi: "Set 4.4 Q3 Contract Note (Brok 0.2%, 9% CGST + 9% SGST): Row 1: 100 B @ ₹45; Row 2: 75 S @ ₹200.",
       en: "Practice Set 4.4 Q3: Complete Buy & Sell Contract Note Rows.",
     },
@@ -202,7 +202,7 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
     marks: 4,
     presetMode: "profit-balance",
     prompt: {
-      mr: "सरावसंच 4.4 प्रश्न 5: मि. डिसोझा यांनी ₹50 FV चे 200 शेअर्स ₹100 अधिमूल्याने घेतले. 50% लाभांश घेतल्यावर 100 शेअर्स ₹10 अवमूल्याने व 100 शेअर्स ₹75 अधिमूल्याने विकले (प्रत्येक व्यवहारात ₹20 दलाली). नफा की तोटा?",
+      mr: "सरावसंच 4.4 प्रश्न 5: मिस्टर डीसोझा यांनी ₹50 FV चे 200 शेअर्स ₹100 अधिमूल्याने घेतले. 50% लाभांश घेतल्यावर 100 शेअर्स ₹10 अवमूल्याने व 100 शेअर्स ₹75 अधिमूल्याने विकले (प्रत्येक व्यवहारात ₹20 दलाली). नफा की तोटा?",
       semi: "Set 4.4 Q5: D'souza bought 200 shares (FV 50, Prem 100), got 50% Div, sold 100@Disc 10 & 100@Prem 75 (₹20 flat brok each trade). Gain or Loss?",
       en: "Practice Set 4.4 Q5: Mr. D'souza's Complete Trade Gain/Loss.",
     },
@@ -443,12 +443,12 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q6 (टीप: मीता यांनी ₹10,200 गुंतवून 102 शेअर्स घेतले ज्यात दलाली समाविष्ट किंवा निव्वळ किंमत = 10,200): विक्री = 60×125 + 42×90 = 7,500 + 3,780 = ₹11,280; 0.1% विक्री दलाली = ₹11.28 ⇒ निव्वळ नफा = 11,280 − 11.28 − 10,200 = ₹1,068.72!",
-          semi: "Q6 (Mita): Shares = 10,200÷100 = 102. Gross sale = 7,500 + 3,780 = ₹11,280. Sell brok (0.1%) = ₹11.28 ⇒ Profit = 11,268.72 − 10,200 = ₹1,068.72! (Note: Subtracting extra ₹10.20 buy brok gives ₹1,058.52).",
-          en: "Q6 Profit equals ₹1,068.72.",
+          mr: "Q6 (मीता अग्रवाल — खरेदी + विक्री दोन्हीवर 0.1% दलाली): शेअर्स = 10,200 ÷ 100 = 102; खरेदी दलाली (0.1% × 10,200) = ₹10.20 ⇒ एकूण खरेदी खर्च = ₹10,210.20. विक्री = 60×125 + 42×90 = ₹11,280 − 0.1% विक्री दलाली (₹11.28) = ₹11,268.72 ⇒ निव्वळ नफा = 11,268.72 − 10,210.20 = ₹1,058.52!",
+          semi: "Q6 (Mita — 0.1% brokerage on BOTH buy & sell): 102 shares; Buy outlay = 10,200 + 10.20 = ₹10,210.20. Net sale = (60×125 + 42×90) − 11.28 = ₹11,268.72 ⇒ Profit = 11,268.72 − 10,210.20 = ₹1,058.52!",
+          en: "Q6 Profit after both 0.1% buy and sell brokerages is ₹1,058.52.",
         },
         latex:
-          "\\begin{gathered} \\text{Sale}=7500+3780=11,280 \\\\ \\text{Profit}=11268.72-10200=1,068.72 \\end{gathered}",
+          "\\begin{gathered} \\text{Buy}=10200+10.20=10,210.20 \\\\ \\text{Sale}=11280-11.28=11,268.72 \\\\ \\text{Profit}=\\text{Rs.\\ }1,058.52 \\end{gathered}",
       },
       {
         hint: {
@@ -461,7 +461,7 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q6 Profit: Rs.\\ }1,068.72 \\\\ \\text{Q7: Company B (11.11\\%)} \\end{gathered}",
+      "\\begin{gathered} \\text{Q6 Profit: Rs.\\ }1,058.52 \\\\ \\text{Q7: Company B (11.11\\%)} \\end{gathered}",
   },
   {
     id: "ps4b-q8to10-star",
@@ -550,7 +550,8 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
           "\\begin{gathered} \\text{Profit}=191.18 \\\\ \\%=\\frac{191.18}{14534.52}\\times 100\\approx 1\\% \\end{gathered}",
       },
     ],
-    answerLatex: "\\text{Profit} \\approx 1\\%\\ (\\text{Rs.\\ }191.18)",
+    answerLatex:
+      "\\begin{gathered} \\text{Invested}=14,520\\ (14,534.52) \\\\ \\text{Profit} \\approx 1\\%\\ (\\text{Rs.\\ }191.18) \\end{gathered}",
   },
 ];
 

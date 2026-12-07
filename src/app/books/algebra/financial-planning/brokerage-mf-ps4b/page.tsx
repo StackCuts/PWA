@@ -75,9 +75,7 @@ export default function FpBrokerageMfPs4bPage() {
     setCategory(nextCat);
     const first = FP_M4_PROBLEMS.find((p) => p.category === nextCat);
     if (first) {
-      setSelectedProblemId(first.id);
-      setRevealedCount(1);
-      setMode(first.presetMode);
+      handleSelectProblem(first.id);
     }
   };
 
@@ -96,11 +94,39 @@ export default function FpBrokerageMfPs4bPage() {
         setTradePreset(2);
       } else if (id === "ps4b-q11-star") {
         setTradePreset(3);
+      } else if (id === "ps44-q1-q2") {
+        setSide("buy");
+        setMv(200);
+        setBrokPct(0.3);
+        setIncludeGst(false);
+      } else if (id === "ps44-q3-contract") {
+        setSide("buy");
+        setMv(45);
+        setBrokPct(0.2);
+        setIncludeGst(true);
       } else if (id === "ps44-q4-desai") {
         setSide("sell");
         setMv(50);
         setBrokPct(0.2);
         setIncludeGst(true);
+      } else if (id === "ex44-ex1to3-bashir") {
+        setSide("buy");
+        setMv(150);
+        setBrokPct(0.5);
+        setIncludeGst(true);
+      } else if (id === "ps4b-q2to5") {
+        setSide("buy");
+        setMv(130);
+        setBrokPct(0.3);
+        setIncludeGst(false);
+      } else if (id === "ps4b-q8to10-star") {
+        setSide("buy");
+        setMv(1200);
+        setBrokPct(0.3);
+        setIncludeGst(true);
+      } else if (id === "ps4b-q1-mcqs") {
+        setNav(10.65);
+        setInvestAmt(5325);
       } else if (id === "ex44-mf-ex1-2") {
         setNav(25);
         setInvestAmt(10000);
@@ -108,13 +134,20 @@ export default function FpBrokerageMfPs4bPage() {
     }
   };
 
+  const fmtAmt = (val: number) => {
+    const rounded2 = Math.round(val * 100) / 100;
+    if (Math.abs(val - rounded2) > 0.0004) return val.toFixed(3);
+    if (Number.isInteger(rounded2)) return rounded2.toLocaleString("en-IN");
+    return rounded2.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
   const liveSummary = (() => {
     if (mode === "broker-gate") {
-      const brok = +((mv * brokPct) / 100).toFixed(3);
-      const gst = includeGst ? +(0.18 * brok).toFixed(3) : 0;
-      const total =
-        side === "buy" ? +(mv + brok + gst).toFixed(3) : +(mv - brok - gst).toFixed(3);
-      return `${side === "buy" ? "Buy" : "Sell"} ₹${mv} ${side === "buy" ? "+" : "−"} ₹${+(brok + gst).toFixed(3)} = ₹${total}/sh`;
+      const brok = (mv * brokPct) / 100;
+      const gst = includeGst ? 0.18 * brok : 0;
+      const fee = brok + gst;
+      const total = side === "buy" ? mv + fee : mv - fee;
+      return `${side === "buy" ? "Buy" : "Sell"} ₹${mv} ${side === "buy" ? "+" : "−"} ₹${fmtAmt(fee)} = ₹${fmtAmt(total)}/sh`;
     }
     if (mode === "profit-balance") {
       if (tradePreset === 0) {
@@ -123,12 +156,12 @@ export default function FpBrokerageMfPs4bPage() {
           : "Nalinitai No GST (Ex.5): Loss = ₹444";
       }
       if (tradePreset === 1) return "Mr. D'souza (4.4 Q5): Loss = ₹8,560";
-      if (tradePreset === 2) return "Mita Agrawal (4B Q6): Profit = ₹1,068.72";
+      if (tradePreset === 2) return "Mita Agrawal (4B Q6): Profit = ₹1,058.52";
       return "Anagha Doshi (4B Q11★): Profit = ₹191.18 (~1%)";
     }
     if (mode === "mf-nav-slicer") {
-      const units = +(investAmt / Math.max(1, nav)).toFixed(1);
-      return `₹${investAmt.toLocaleString("en-IN")} ÷ NAV ₹${nav} = ${units} Units`;
+      const units = +(investAmt / Math.max(0.01, nav)).toFixed(1);
+      return `₹${investAmt.toLocaleString("en-IN")} ÷ NAV ₹${fmtAmt(nav)} = ${units} Units`;
     }
     const navs = [25, 20, 12.5, 20, 25, 40];
     const totalUnits = +navs.reduce((acc, n) => acc + sipMonthly / n, 0).toFixed(1);
@@ -283,12 +316,15 @@ export default function FpBrokerageMfPs4bPage() {
             {mode === "broker-gate" && (
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="text-[10px] text-slate-500">Presets:</span>
+                  <span className="text-[10px] text-slate-500">
+                    {t({ mr: "उदाहरणे:", semi: "Presets:", en: "Presets:" })}
+                  </span>
                   {[
-                    { label: "Ex.2 (150, 0.5%)", mv: 150, b: 0.5, s: "buy" as const, g: true },
-                    { label: "Bashir (40, 0.5%)", mv: 40, b: 0.5, s: "buy" as const, g: true },
-                    { label: "Desai (50, 0.2%)", mv: 50, b: 0.2, s: "sell" as const, g: true },
-                    { label: "4.4 Q1 (200, 0.3%)", mv: 200, b: 0.3, s: "buy" as const, g: false },
+                    { label: "Ex.2 (150)", mv: 150, b: 0.5, s: "buy" as const, g: true },
+                    { label: "4.4 Q3 (45 B)", mv: 45, b: 0.2, s: "buy" as const, g: true },
+                    { label: "Desai (50 S)", mv: 50, b: 0.2, s: "sell" as const, g: true },
+                    { label: "Aruna 4B (1200)", mv: 1200, b: 0.3, s: "buy" as const, g: true },
+                    { label: "4.4 Q1 (200)", mv: 200, b: 0.3, s: "buy" as const, g: false },
                   ].map((pr) => (
                     <button
                       key={pr.label}
@@ -314,7 +350,7 @@ export default function FpBrokerageMfPs4bPage() {
                       id="m4-mv"
                       type="range"
                       min={20}
-                      max={300}
+                      max={1200}
                       step={5}
                       value={mv}
                       onChange={(e) => setMv(Number(e.target.value))}
@@ -341,36 +377,59 @@ export default function FpBrokerageMfPs4bPage() {
             )}
 
             {mode === "mf-nav-slicer" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="flex items-center gap-2">
-                  <label htmlFor="m4-nav" className="shrink-0 text-slate-600">
-                    NAV (₹{nav})
-                  </label>
-                  <input
-                    id="m4-nav"
-                    type="range"
-                    min={10}
-                    max={50}
-                    step={5}
-                    value={nav}
-                    onChange={(e) => setNav(Number(e.target.value))}
-                    className="flex-1 accent-cyan-700"
-                  />
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="text-[10px] text-slate-500">
+                    {t({ mr: "उदाहरणे:", semi: "Presets:", en: "Presets:" })}
+                  </span>
+                  {[
+                    { label: "MF Ex.1–2 (₹25, 10k)", n: 25, amt: 10000 },
+                    { label: "4B Q1(3) (₹10.65, 5325)", n: 10.65, amt: 5325 },
+                  ].map((pr) => (
+                    <button
+                      key={pr.label}
+                      type="button"
+                      onClick={() => {
+                        setNav(pr.n);
+                        setInvestAmt(pr.amt);
+                      }}
+                      className="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer"
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
                 </div>
-                <div className="flex items-center gap-2">
-                  <label htmlFor="m4-inv" className="shrink-0 text-slate-600">
-                    Invest (₹{investAmt.toLocaleString("en-IN")})
-                  </label>
-                  <input
-                    id="m4-inv"
-                    type="range"
-                    min={5000}
-                    max={25000}
-                    step={2500}
-                    value={investAmt}
-                    onChange={(e) => setInvestAmt(Number(e.target.value))}
-                    className="flex-1 accent-cyan-700"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="m4-nav" className="shrink-0 text-slate-600">
+                      NAV (₹{fmtAmt(nav)})
+                    </label>
+                    <input
+                      id="m4-nav"
+                      type="range"
+                      min={10}
+                      max={50}
+                      step={1}
+                      value={nav}
+                      onChange={(e) => setNav(Number(e.target.value))}
+                      className="flex-1 accent-cyan-700"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="m4-inv" className="shrink-0 text-slate-600">
+                      Invest (₹{investAmt.toLocaleString("en-IN")})
+                    </label>
+                    <input
+                      id="m4-inv"
+                      type="range"
+                      min={2500}
+                      max={25000}
+                      step={500}
+                      value={investAmt}
+                      onChange={(e) => setInvestAmt(Number(e.target.value))}
+                      className="flex-1 accent-cyan-700"
+                    />
+                  </div>
                 </div>
               </div>
             )}
@@ -546,9 +605,9 @@ export default function FpBrokerageMfPs4bPage() {
             <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
               {(
                 [
-                  { id: "set44", label: "Set 4.4 (1–5)" },
-                  { id: "ps4b", label: "PS 4B (1–11★)" },
-                  { id: "examples", label: "Ex & MF (103–108)" },
+                  { id: "set44", label: t({ mr: "सराव 4.4 (1–5)", semi: "Set 4.4 (1–5)", en: "Set 4.4 (1–5)" }) },
+                  { id: "ps4b", label: t({ mr: "संकीर्ण 4B (1–11★)", semi: "PS 4B (1–11★)", en: "PS 4B (1–11★)" }) },
+                  { id: "examples", label: t({ mr: "उदा. व MF (103–108)", semi: "Ex & MF (103–108)", en: "Ex & MF (103–108)" }) },
                 ] as { id: FilterCat; label: string }[]
               ).map((cat) => (
                 <button
@@ -592,7 +651,7 @@ export default function FpBrokerageMfPs4bPage() {
                     {activeProblem.code}
                   </span>
                   <Badge variant="outline" className="text-[10px]">
-                    {activeProblem.marks} Marks • Board Format
+                    {activeProblem.marks} {t({ mr: "गुण • बोर्ड फॉरमॅट", semi: "Marks • Board Format", en: "Marks • Board Format" })}
                   </Badge>
                 </div>
 
@@ -679,10 +738,10 @@ export default function FpBrokerageMfPs4bPage() {
             <CardContent className="space-y-3 p-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold text-cyan-700">
-                  Question {quizIdx + 1} / {FP_M4_QUIZ.length}
+                  {t({ mr: "प्रश्न", semi: "Question", en: "Question" })} {quizIdx + 1} / {FP_M4_QUIZ.length}
                 </span>
                 <Badge variant="outline" className="text-[10px]">
-                  Ch. 4 M4 Final Checkpoint
+                  {t({ mr: "प्र. ४ अंतिम तपासणी", semi: "Ch. 4 M4 Final Checkpoint", en: "Ch. 4 M4 Final Checkpoint" })}
                 </Badge>
               </div>
               <p className="text-sm font-bold text-slate-900">
