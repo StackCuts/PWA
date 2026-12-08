@@ -47,6 +47,7 @@ export default function HomePage() {
   const alg3Sum = getChapterSummary("arithmetic-progression");
   const alg4Sum = getChapterSummary("financial-planning");
   const alg5Sum = getChapterSummary("probability");
+  const alg6Sum = getChapterSummary("statistics");
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
@@ -59,6 +60,7 @@ export default function HomePage() {
   const alg3Best = chapterGameStats["arithmetic-progression"]?.bestScore ?? 0;
   const alg4Best = chapterGameStats["financial-planning"]?.bestScore ?? 0;
   const alg5Best = chapterGameStats.probability?.bestScore ?? 0;
+  const alg6Best = chapterGameStats.statistics?.bestScore ?? 0;
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
@@ -645,9 +647,9 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-slate-900 truncate">
                       {t({
-                        mr: "बीजगणित ५: संभाव्यता (नवीन!)",
-                        semi: "Algebra Ch. 5: Probability (NEW!)",
-                        en: "Algebra Ch. 5: Probability (NEW!)",
+                        mr: "बीजगणित ५: संभाव्यता (Probability)",
+                        semi: "Algebra Ch. 5: Probability",
+                        en: "Algebra Ch. 5: Probability",
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
@@ -668,6 +670,47 @@ export default function HomePage() {
                 </div>
               </div>
               <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 5 Probability">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* ALGEBRA CHAPTER 6 HIGHLIGHT CARD */}
+        <Link href="/books/algebra/statistics/" className="block">
+          <Card className="border-2 border-teal-600/45 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white font-extrabold text-sm">
+                  A•06
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "बीजगणित ६: सांख्यिकी (नवीन!)",
+                        semi: "Algebra Ch. 6: Statistics (NEW!)",
+                        en: "Algebra Ch. 6: Statistics (NEW!)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {alg6Best > 0
+                        ? `Best: ${alg6Best} pts`
+                        : alg6Sum.completedCount > 0
+                          ? `${alg6Sum.completedCount}/4 Done (${alg6Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "मध्य (6.1), मध्यक-बहुलक (6.2–6.3), आयतालेख-बहुभुज (6.4–6.5), वृत्तालेख (6.6)",
+                      semi: "3D Seesaw Mean (6.1), Median & Mode, Histogram, Polygon & 3D Pie Diagram",
+                      en: "Grouped Mean (6.1), Median & Mode (6.2–6.3), Graphs & Pie Charts + 60s Game",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0 bg-teal-700 hover:bg-teal-800" aria-label="Open Algebra Chapter 6 Statistics">
                 <Play className="h-4 w-4 fill-current" />
               </Button>
             </CardContent>

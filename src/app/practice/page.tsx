@@ -28,6 +28,7 @@ export default function PracticePage() {
   const alg3Game = chapterGameStats["arithmetic-progression"];
   const alg4Game = chapterGameStats["financial-planning"];
   const alg5Game = chapterGameStats.probability;
+  const alg6Game = chapterGameStats.statistics;
 
   return (
     <AppShell title="Practice">
@@ -301,7 +302,7 @@ export default function PracticePage() {
                 <div className="flex items-center gap-2 text-violet-800">
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span className="text-xs font-bold">
-                    Part I: Algebra • Ch. 5 Probability (NEW!)
+                    Part I: Algebra • Ch. 5 Probability
                   </span>
                 </div>
                 <Badge variant="success">4 Modules + Game</Badge>
@@ -343,6 +344,61 @@ export default function PracticePage() {
                     <Gamepad2 className="h-4 w-4 text-violet-700" />
                     {alg5Game?.bestScore
                       ? `Game (${alg5Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-teal-200 bg-gradient-to-br from-teal-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-teal-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 6 Statistics (NEW!)
+                  </span>
+                </div>
+                <Badge variant="success">4 Modules + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "वर्गीकृत मध्य 6.1 (M1), मध्यक-बहुलक 6.2–6.3 (M2), आयतालेख-बहुभुज 6.4–6.5 (M3), वृत्तालेख 6.6 व संकीर्ण ६ Q1–Q18 (M4) + 60s गेम.",
+                  semi: "3D Seesaw Mean (6.1), Median & Mode (6.2–6.3), Histogram/Polygon (6.4–6.5), Pie & Misc-6 Q1–18 (M4) + 60s Game.",
+                  en: "Algebra Ch. 6: Sets 6.1–6.6 & Complete Misc-6 (Q1–Q18) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/statistics/grouped-mean/">
+                  <Button size="sm" variant="default" className="bg-teal-700 hover:bg-teal-800">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({ mr: "मध्य 6.1 (M1)", semi: "Mean 6.1 (M1)", en: "Mean 6.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/statistics/median-mode/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-teal-700" />
+                    {t({ mr: "मध्यक-बहुलक 6.2–6.3 (M2)", semi: "Sets 6.2–6.3 (M2)", en: "Sets 6.2–6.3 (M2)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/statistics/histogram-polygon/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-teal-700" />
+                    {t({ mr: "आलेख 6.4–6.5 (M3)", semi: "Graphs 6.4–6.5 (M3)", en: "Graphs 6.4–6.5 (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/statistics/pie-misc-6/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-teal-700" />
+                    {t({ mr: "6.6 व संकीर्ण ६ (M4)", semi: "Pie & Misc-6 (M4)", en: "Pie & Misc-6 (M4)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/statistics/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-teal-700" />
+                    {alg6Game?.bestScore
+                      ? `Game (${alg6Game.bestScore})`
                       : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
                   </Button>
                 </Link>
@@ -916,6 +972,30 @@ export default function PracticePage() {
                       </h2>
                       <p className="truncate text-xs text-slate-500">
                         n(S) Coins/Dice/52 Cards, Events A ⊆ S &amp; P(A) = n(A)/n(S)
+                      </p>
+                    </div>
+                  </div>
+                  <Badge variant="success" className="shrink-0">Live</Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/books/algebra/statistics/#formulas" className="block">
+              <Card className="border-teal-200/80 hover:shadow-sm transition">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                      <Layers className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-bold text-slate-900">
+                        {t({
+                          mr: "सांख्यिकी (Alg Ch. 6) — १-पान सूत्र कार्ड",
+                          semi: "Alg Ch. 6 Statistics • Formula Sheet",
+                          en: "Alg Ch. 6 Statistics • Formula Flashcards",
+                        })}
+                      </h2>
+                      <p className="truncate text-xs text-slate-500">
+                        Mean (Direct/Assumed/Step), Median, Mode &amp; Pie Angle θ
                       </p>
                     </div>
                   </div>

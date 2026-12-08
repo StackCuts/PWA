@@ -222,7 +222,8 @@ export default function ProfilePage() {
                 chapterGameStats["quadratic-equations"]?.bestScore ||
                 chapterGameStats["arithmetic-progression"]?.bestScore ||
                 chapterGameStats["financial-planning"]?.bestScore ||
-                chapterGameStats.probability?.bestScore) && (
+                chapterGameStats.probability?.bestScore ||
+                chapterGameStats.statistics?.bestScore) && (
                 <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
                   {chapterGameStats["linear-equations"]?.bestScore ? (
                     <span className="rounded-lg bg-blue-50 px-2 py-0.5 text-blue-800 border border-blue-200">
@@ -247,6 +248,11 @@ export default function ProfilePage() {
                   {chapterGameStats.probability?.bestScore ? (
                     <span className="rounded-lg bg-violet-50 px-2 py-0.5 text-violet-800 border border-violet-200">
                       Alg Ch.5 Sprint Best: {chapterGameStats.probability.bestScore}
+                    </span>
+                  ) : null}
+                  {chapterGameStats.statistics?.bestScore ? (
+                    <span className="rounded-lg bg-teal-50 px-2 py-0.5 text-teal-800 border border-teal-200">
+                      Alg Ch.6 Sprint Best: {chapterGameStats.statistics.bestScore}
                     </span>
                   ) : null}
                   {chapterGameStats.similarity?.bestScore ? (

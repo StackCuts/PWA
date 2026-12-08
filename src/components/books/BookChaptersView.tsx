@@ -79,9 +79,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
               <strong>{comingSoonNotice}</strong> —{" "}
               {book.id === "algebra"
                 ? t({
-                    mr: "हा धडा लवकरच येत आहे! तोपर्यंत बीजगणित प्रकरण १ ते ५ (संभाव्यतेसह सर्व लाइव्ह मॉड्यूल्स + गेम्स) मोफत पहा.",
-                    semi: "हा धडा लवकरच येत आहे! तोपर्यंत Algebra Ch. 1–5 (Probability, GST व इतर) पहा.",
-                    en: "Coming soon! Explore Algebra Chapters 1–5 live meanwhile.",
+                    mr: "बीजगणित प्रकरण १ ते ६ (संपूर्ण ६ प्रकरणे + २४ लाइव्ह मॉड्यूल्स) मोफत पहा!",
+                    semi: "Algebra Ch. 1–6 (संपूर्ण ६ प्रकरणे + २४ 3D मॉड्यूल्स) मोफत पहा!",
+                    en: "Explore all Algebra Chapters 1–6 (100% Live)!",
                   })
                 : t({
                     mr: "हा धडा लवकरच येत आहे! तोपर्यंत Geometry मधील Ch. 1 ते 7 (सर्व २८ मॉड्यूल्स + ऑडिओ) मोफत पहा.",
@@ -92,12 +92,12 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             <Link
               href={
                 book.id === "algebra"
-                  ? "/books/algebra/probability/"
+                  ? "/books/algebra/statistics/"
                   : "/books/geometry/trigonometry/"
               }
               className="shrink-0 rounded-lg bg-amber-200/70 px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:bg-amber-200"
             >
-              {book.id === "algebra" ? "Alg Ch. 5 →" : "Ch. 6 →"}
+              {book.id === "algebra" ? "Alg Ch. 6 →" : "Ch. 6 →"}
             </Link>
           </div>
         )}
@@ -149,7 +149,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "quadratic-equations" ||
                             ch.id === "arithmetic-progression" ||
                             ch.id === "financial-planning" ||
-                            ch.id === "probability"
+                            ch.id === "probability" ||
+                            ch.id === "statistics"
                               ? "4 Modules + Game"
                               : "3D Demo Live"}
                           </Badge>
@@ -167,7 +168,8 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                             ch.id === "quadratic-equations" ||
                             ch.id === "arithmetic-progression" ||
                             ch.id === "financial-planning" ||
-                            ch.id === "probability") &&
+                            ch.id === "probability" ||
+                            ch.id === "statistics") &&
                             (() => {
                               const sum = getChapterSummary(
                                 ch.id === "coordinate-geometry"
