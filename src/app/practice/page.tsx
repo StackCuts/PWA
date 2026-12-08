@@ -27,6 +27,7 @@ export default function PracticePage() {
   const alg2Game = chapterGameStats["quadratic-equations"];
   const alg3Game = chapterGameStats["arithmetic-progression"];
   const alg4Game = chapterGameStats["financial-planning"];
+  const alg5Game = chapterGameStats.probability;
 
   return (
     <AppShell title="Practice">
@@ -287,6 +288,61 @@ export default function PracticePage() {
                     <Gamepad2 className="h-4 w-4 text-cyan-700" />
                     {alg4Game?.bestScore
                       ? `Game (${alg4Game.bestScore})`
+                      : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-200 bg-gradient-to-br from-violet-50 to-white shadow-xs">
+            <CardContent className="p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-violet-800">
+                  <Sparkles className="h-4 w-4 shrink-0" />
+                  <span className="text-xs font-bold">
+                    Part I: Algebra • Ch. 5 Probability (NEW!)
+                  </span>
+                </div>
+                <Badge variant="success">4 Modules + Game</Badge>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t({
+                  mr: "यादृच्छिक प्रयोग 5.1 (M1), नमुना अवकाश 5.2 (M2), घटना 5.3 (M3), संभाव्यता P(A) व संकीर्ण ५ Q1–Q17★ (M4) + 60s गेम.",
+                  semi: "3D Experiments (5.1), Sample Space (5.2), Events (5.3), P(A) & PS 5 Q1–17★ (5.4) + 60s Game.",
+                  en: "Algebra Ch. 5: Sets 5.1–5.4, Problem Set 5 (Q1–Q17★) + 60s Game.",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/books/algebra/probability/random-experiment/">
+                  <Button size="sm" variant="default" className="bg-violet-700 hover:bg-violet-800">
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t({ mr: "प्रयोग व 5.1 (M1)", semi: "Set 5.1 (M1)", en: "Set 5.1 (M1)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/probability/sample-space/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-violet-700" />
+                    {t({ mr: "नमुना अवकाश 5.2 (M2)", semi: "Set 5.2 (M2)", en: "Set 5.2 (M2)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/probability/events-sets/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-violet-700" />
+                    {t({ mr: "घटना व 5.3 (M3)", semi: "Set 5.3 (M3)", en: "Set 5.3 (M3)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/probability/probability-ps5/">
+                  <Button size="sm" variant="outline">
+                    <ClipboardCheck className="h-4 w-4 text-violet-700" />
+                    {t({ mr: "5.4 व संकीर्ण ५ (M4)", semi: "5.4 & PS 5 (M4)", en: "5.4 & PS 5 (M4)" })}
+                  </Button>
+                </Link>
+                <Link href="/books/algebra/probability/#challenge">
+                  <Button size="sm" variant="secondary">
+                    <Gamepad2 className="h-4 w-4 text-violet-700" />
+                    {alg5Game?.bestScore
+                      ? `Game (${alg5Game.bestScore})`
                       : t({ mr: "चॅलेंज खेळा", semi: "60s Game", en: "60s Game" })}
                   </Button>
                 </Link>
@@ -836,6 +892,30 @@ export default function PracticePage() {
                       </h2>
                       <p className="truncate text-xs text-slate-500">
                         GST = CGST+SGST, ITC Offset, Dividend on FV, RoR &amp; NAV
+                      </p>
+                    </div>
+                  </div>
+                  <Badge variant="success" className="shrink-0">Live</Badge>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link href="/books/algebra/probability/#formulas" className="block">
+              <Card className="border-violet-200/80 hover:shadow-sm transition">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                      <Layers className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-sm font-bold text-slate-900">
+                        {t({
+                          mr: "संभाव्यता (Alg Ch. 5) — १-पान सूत्र कार्ड",
+                          semi: "Alg Ch. 5 Probability • Formula Sheet",
+                          en: "Alg Ch. 5 Probability • Formula Flashcards",
+                        })}
+                      </h2>
+                      <p className="truncate text-xs text-slate-500">
+                        n(S) Coins/Dice/52 Cards, Events A ⊆ S &amp; P(A) = n(A)/n(S)
                       </p>
                     </div>
                   </div>

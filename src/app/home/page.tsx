@@ -46,6 +46,7 @@ export default function HomePage() {
   const alg2Sum = getChapterSummary("quadratic-equations");
   const alg3Sum = getChapterSummary("arithmetic-progression");
   const alg4Sum = getChapterSummary("financial-planning");
+  const alg5Sum = getChapterSummary("probability");
   const ch1Sum = getChapterSummary("similarity");
   const ch2Sum = getChapterSummary("pythagoras");
   const ch3Sum = getChapterSummary("circle");
@@ -57,6 +58,7 @@ export default function HomePage() {
   const alg2Best = chapterGameStats["quadratic-equations"]?.bestScore ?? 0;
   const alg3Best = chapterGameStats["arithmetic-progression"]?.bestScore ?? 0;
   const alg4Best = chapterGameStats["financial-planning"]?.bestScore ?? 0;
+  const alg5Best = chapterGameStats.probability?.bestScore ?? 0;
   const ch1Best = chapterGameStats.similarity?.bestScore ?? 0;
   const ch2Best = chapterGameStats.pythagoras?.bestScore ?? 0;
   const ch3Best = chapterGameStats.circle?.bestScore ?? 0;
@@ -590,7 +592,7 @@ export default function HomePage() {
           </Card>
         </Link>
 
-        {/* ALGEBRA CHAPTER 4 HIGHLIGHT CARD */}
+        {/* ALGEBRA CHAPTER 4 CARD */}
         <Link href="/books/algebra/financial-planning/" className="block">
           <Card className="border-2 border-cyan-600/45 bg-gradient-to-br from-cyan-50 via-white to-teal-50/80 shadow-xs hover:shadow-md transition">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
@@ -602,9 +604,9 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-extrabold text-slate-900 truncate">
                       {t({
-                        mr: "बीजगणित ४: अर्थनियोजन (नवीन!)",
-                        semi: "Algebra Ch. 4: Financial Planning (NEW!)",
-                        en: "Algebra Ch. 4: Financial Planning (NEW!)",
+                        mr: "बीजगणित ४: अर्थनियोजन",
+                        semi: "Algebra Ch. 4: Financial Planning",
+                        en: "Algebra Ch. 4: Financial Planning",
                       })}
                     </span>
                     <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
@@ -625,6 +627,47 @@ export default function HomePage() {
                 </div>
               </div>
               <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 4 Financial Planning">
+                <Play className="h-4 w-4 fill-current" />
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        {/* ALGEBRA CHAPTER 5 HIGHLIGHT CARD */}
+        <Link href="/books/algebra/probability/" className="block">
+          <Card className="border-2 border-violet-600/45 bg-gradient-to-br from-violet-50 via-white to-purple-50/80 shadow-xs hover:shadow-md transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-700 text-white font-extrabold text-sm">
+                  A•05
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 truncate">
+                      {t({
+                        mr: "बीजगणित ५: संभाव्यता (नवीन!)",
+                        semi: "Algebra Ch. 5: Probability (NEW!)",
+                        en: "Algebra Ch. 5: Probability (NEW!)",
+                      })}
+                    </span>
+                    <Badge variant="success" className="px-1.5 py-0 text-[9px] shrink-0">
+                      {alg5Best > 0
+                        ? `Best: ${alg5Best} pts`
+                        : alg5Sum.completedCount > 0
+                          ? `${alg5Sum.completedCount}/4 Done (${alg5Sum.percent}%)`
+                          : "4 Modules + Game"}
+                    </Badge>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "प्रयोग (5.1), नमुना अवकाश (5.2), घटना (5.3), P(A) व संकीर्ण ५ (5.4)",
+                      semi: "3D Experiments (5.1), Sample Space (5.2), Events (5.3), P(A) & PS 5 (5.4)",
+                      en: "4 Modules (Sets 5.1–5.4, Problem Set 5 Q1–Q17★) + 60s Challenge Arena",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Button size="icon" variant="default" className="shrink-0" aria-label="Open Algebra Chapter 5 Probability">
                 <Play className="h-4 w-4 fill-current" />
               </Button>
             </CardContent>
