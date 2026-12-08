@@ -143,8 +143,10 @@ function PieWedge({
   const oy = lifted ? 0.14 : 0;
 
   const lblRadius = radius * 0.45;
+  const isBackSector = Math.sin(midRad) > 0.45;
   const lx = ox + Math.cos(midRad) * lblRadius;
-  const lz = oz - Math.sin(midRad) * lblRadius + 0.22;
+  const lz = oz - Math.sin(midRad) * lblRadius + (isBackSector ? 0.42 : 0.22);
+  const ly = 0.16 + depth + oy + (isBackSector ? 0.26 : 0.46);
 
   return (
     <group>
@@ -160,7 +162,7 @@ function PieWedge({
       {lifted && (
         <FacePlate
           text={`${label}: ${valueLabel} (${angleDeg}°)`}
-          position={[lx, 0.16 + depth + oy + 0.46, lz]}
+          position={[lx, ly, lz]}
           size={[2.1, 0.34]}
           bgColor="#0f172a"
           borderColor="#fde047"
@@ -171,8 +173,14 @@ function PieWedge({
   );
 }
 
-// Calibrated 0°–360° Protractor Ring Turntable
-function ProtractorBase() {
+// Calibrated 0°–360° Protractor Ring Turntable + Active Sector Sweep Guides
+function ProtractorBase({
+  activeStartDeg,
+  activeAngleDeg,
+}: {
+  activeStartDeg: number;
+  activeAngleDeg: number;
+}) {
   const ringPts = useMemo(() => {
     const pts: [number, number, number][] = [];
     for (let i = 0; i <= 72; i++) {
@@ -182,33 +190,74 @@ function ProtractorBase() {
     return pts;
   }, []);
 
+  const { arcPts, startArmPts, endArmPts } = useMemo(() => {
+    const startRad = Math.PI / 2 - (activeStartDeg * Math.PI) / 180;
+    const spanRad = (activeAngleDeg * Math.PI) / 180;
+    const endRad = startRad - spanRad;
+    const segs = Math.max(12, Math.round(activeAngleDeg / 4));
+    const arc: [number, number, number][] = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = startRad - (i / segs) * spanRad;
+      arc.push([Math.cos(a) * 2.02, 0.165, -Math.sin(a) * 2.02]);
+    }
+    return {
+      arcPts: arc,
+      startArmPts: [
+        [0, 0.165, 0] as [number, number, number],
+        [Math.cos(startRad) * 2.06, 0.165, -Math.sin(startRad) * 2.06] as [number, number, number],
+      ],
+      endArmPts: [
+        [0, 0.165, 0] as [number, number, number],
+        [Math.cos(endRad) * 2.06, 0.165, -Math.sin(endRad) * 2.06] as [number, number, number],
+      ],
+    };
+  }, [activeStartDeg, activeAngleDeg]);
+
   return (
     <group>
-      <RoundedBox args={[4.8, 0.14, 4.4]} radius={0.08} position={[0, 0.05, 0]}>
+      <RoundedBox args={[5.35, 0.14, 5.05]} radius={0.08} position={[0, 0.05, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.6} metalness={0.25} />
       </RoundedBox>
-      <Line points={ringPts} color="#fbbf24" lineWidth={2.5} />
+      <Line points={ringPts} color="#fbbf24" lineWidth={2.2} />
+      {activeAngleDeg > 0 && (
+        <>
+          <Line points={arcPts} color="#38bdf8" lineWidth={4.5} />
+          <Line points={startArmPts} color="#fde047" lineWidth={2.2} />
+          <Line points={endArmPts} color="#38bdf8" lineWidth={2.6} />
+        </>
+      )}
       {[0, 90, 180, 270].map((deg) => {
         const rad = Math.PI / 2 - (deg * Math.PI) / 180;
-        const rCard = deg === 0 || deg === 180 ? 2.08 : 2.02;
+        const rCard = deg === 0 ? 2.34 : deg === 180 ? 2.2 : 2.28;
         const px = Math.cos(rad) * rCard;
         const pz = -Math.sin(rad) * rCard;
-        const py = deg === 0 ? 0.155 : deg === 180 ? 0.21 : 0.22;
+        const py = deg === 0 ? 1.06 : deg === 180 ? 0.22 : 0.24;
+        const rx = Math.cos(rad) * 1.92;
+        const rz = -Math.sin(rad) * 1.92;
         const rot: [number, number, number] =
-          deg === 0 ? [-Math.PI * 0.38, 0, 0] : [0, 0, 0];
+          deg === 0 ? [-0.25, 0, 0] : [0, 0, 0];
         const sz: [number, number] =
-          deg === 0 ? [0.92, 0.28] : deg === 180 ? [0.78, 0.28] : [0.72, 0.28];
+          deg === 0 ? [0.96, 0.28] : deg === 180 ? [0.80, 0.28] : [0.74, 0.28];
         return (
-          <FacePlate
-            key={deg}
-            text={deg === 0 ? "0°/360°" : `${deg}°`}
-            position={[px, py, pz]}
-            rotation={rot}
-            size={sz}
-            bgColor="#1e293b"
-            borderColor="#fbbf24"
-            fontPx={44}
-          />
+          <group key={deg}>
+            <Line
+              points={[
+                [rx, 0.14, rz],
+                [px, py - (deg === 0 ? 0.14 : 0.08), pz],
+              ]}
+              color="#fbbf24"
+              lineWidth={1.6}
+            />
+            <FacePlate
+              text={deg === 0 ? "0°/360°" : `${deg}°`}
+              position={[px, py, pz]}
+              rotation={rot}
+              size={sz}
+              bgColor="#1e293b"
+              borderColor="#fbbf24"
+              fontPx={44}
+            />
+          </group>
         );
       })}
     </group>
@@ -423,6 +472,35 @@ export function getPieSliceCount(mode: StatsM4Mode, datasetIdx: number): number 
   return getPieConfig(mode, datasetIdx).slices.length;
 }
 
+export function getPieSliceDetails(
+  mode: StatsM4Mode,
+  datasetIdx: number,
+  sliceIdx: number
+): {
+  label: string;
+  valueLabel: string;
+  angleDeg: number;
+  startDeg: number;
+  endDeg: number;
+  count: number;
+} {
+  const cfg = getPieConfig(mode, datasetIdx);
+  const count = cfg.slices.length;
+  const clamped = Math.min(count - 1, Math.max(0, sliceIdx));
+  const startDeg = cfg.slices
+    .slice(0, clamped)
+    .reduce((acc, s) => acc + s.angleDeg, 0);
+  const s = cfg.slices[clamped];
+  return {
+    label: s.label,
+    valueLabel: s.valueLabel,
+    angleDeg: s.angleDeg,
+    startDeg,
+    endDeg: startDeg + s.angleDeg,
+    count,
+  };
+}
+
 function StatsPieInner({
   mode,
   datasetIdx,
@@ -468,6 +546,9 @@ function StatsPieInner({
     visibleSlices.slice(0, i).reduce((acc, prev) => acc + prev.angleDeg, 0)
   );
   const cumulativeDeg = visibleSlices.reduce((s, w) => s + w.angleDeg, 0);
+  const activeLiftedIdx = mode === "check_360" ? visibleCount - 1 : clampedSlice;
+  const activeStartDeg = startAngles[activeLiftedIdx] ?? 0;
+  const activeAngleDeg = visibleSlices[activeLiftedIdx]?.angleDeg ?? 0;
 
   return (
     <>
@@ -482,7 +563,7 @@ function StatsPieInner({
             ? `${cfg.title.split(":")[0]} • Drawn: ${cumulativeDeg.toFixed(1)}° / 360°`
             : cfg.title
         }
-        position={[0, 2.48, 0]}
+        position={[0, 2.54, 0]}
         size={[4.6, 0.40]}
         bgColor={cumulativeDeg >= 359.9 ? "#042f2e" : "#713f12"}
         borderColor={cumulativeDeg >= 359.9 ? "#2dd4bf" : "#fde047"}
@@ -490,10 +571,12 @@ function StatsPieInner({
       />
 
       <group position={[0, 0.2, 0]} rotation={[0.25, 0, 0]}>
-        <ProtractorBase />
+        <ProtractorBase
+          activeStartDeg={activeStartDeg}
+          activeAngleDeg={activeAngleDeg}
+        />
         {visibleSlices.map((s, idx) => {
-          const lifted =
-            mode === "check_360" ? idx === visibleCount - 1 : idx === clampedSlice;
+          const lifted = idx === activeLiftedIdx;
           return (
             <PieWedge
               key={s.label}

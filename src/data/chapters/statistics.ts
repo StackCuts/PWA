@@ -450,7 +450,7 @@ export const STATS_M1_PROBLEMS: StatsM1Problem[] = [
     category: "examples",
     marks: 3,
     presetMode: "assumed",
-    presetDataset: 0,
+    presetDataset: 2,
     prompt: {
       mr: "पान १३३–१३४: 100 भाजी विक्रेत्यांच्या दैनिक विक्रीचा मध्य 'गृहीतमध्य' पद्धतीने काढा.",
       semi: "Textbook Assumed Mean Ex. (p. 133): Daily sale of 100 vegetable vendors. Find mean by Assumed Mean Method.",
@@ -543,7 +543,7 @@ export const STATS_M1_PROBLEMS: StatsM1Problem[] = [
     category: "examples",
     marks: 4,
     presetMode: "step",
-    presetDataset: 0,
+    presetDataset: 2,
     prompt: {
       mr: "पान १३५–१३६: 100 कुटुंबांनी आरोग्य विम्यात गुंतवलेल्या रकमेचा मध्य 'मध्य प्रमाण विचलन' पद्धतीने काढा.",
       semi: "Textbook Step Deviation Ex. (p. 135): Health insurance invested by 100 families. Find mean by Step Deviation.",

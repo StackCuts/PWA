@@ -12,8 +12,11 @@ import type { StatsM3Mode } from "@/data/chapters/statistics-m3";
 export interface StatsGraphStageProps {
   mode: StatsM3Mode;
   showKrink: boolean;
-  datasetIdx: number;   // 0..3 preset dataset
-  focusVertex: number;  // 0..5 vertex highlight in polygon_reader
+  krinkPct?: number;       // 0..100 smooth Krink origin folding slider
+  barsOpacityPct?: number; // 0..100 histogram bar fade slider in polygon_with_bars
+  polyStepCount?: number;  // 1..N step-by-step vertex reveal slider in polygon_direct
+  datasetIdx: number;      // 0..4 preset dataset
+  focusVertex: number;     // 0..7 vertex highlight in polygon_reader
 }
 
 function usePillTexture(
@@ -86,13 +89,30 @@ function FacePlate({
 }
 
 // 3D Graph Backdrop Grid + Axes + Optional Krink (~) Origin Zig-Zag
-function GraphGridBackdrop({ showKrink }: { showKrink: boolean }) {
+function GraphGridBackdrop({
+  showKrink,
+  krinkPct,
+}: {
+  showKrink: boolean;
+  krinkPct?: number;
+}) {
   const horiz = [0.4, 0.8, 1.2, 1.6];
   const vert = [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8];
+  const kRatio =
+    typeof krinkPct === "number"
+      ? THREE.MathUtils.clamp(krinkPct / 100, 0, 1)
+      : showKrink
+        ? 1
+        : 0;
+  const displayKrink = showKrink && kRatio > 0.05;
+  const zigzagRight = THREE.MathUtils.lerp(-1.68, -1.92, kRatio);
+  const zigzagLeft = -2.42;
+  const spanZ = zigzagRight - zigzagLeft;
+
   return (
     <group>
       {/* Plinth Base */}
-      <RoundedBox args={[5.5, 0.12, 2.3]} radius={0.05} position={[0, -0.06, 0]}>
+      <RoundedBox args={[5.75, 0.12, 2.55]} radius={0.05} position={[0, -0.06, 0]}>
         <meshStandardMaterial color="#0f172a" roughness={0.65} />
       </RoundedBox>
 
@@ -101,8 +121,8 @@ function GraphGridBackdrop({ showKrink }: { showKrink: boolean }) {
         <Line
           key={`h-${y}`}
           points={[
-            [-2.4, y, -0.34],
-            [2.4, y, -0.34],
+            [-2.52, y, -0.34],
+            [2.48, y, -0.34],
           ]}
           color="#1e293b"
           lineWidth={1.2}
@@ -120,45 +140,45 @@ function GraphGridBackdrop({ showKrink }: { showKrink: boolean }) {
         />
       ))}
 
-      {/* Glowing X and Y Axes */}
+      {/* Glowing X and Y Axes shifted cleanly left to -2.56 so Krink (~) never touches Y-axis */}
       <Line
         points={[
-          [-2.45, 0.01, 0.34],
-          [2.45, 0.01, 0.34],
+          [-2.6, 0.01, 0.34],
+          [2.52, 0.01, 0.34],
         ]}
         color="#94a3b8"
         lineWidth={2.5}
       />
       <Line
         points={[
-          [-2.42, 0.0, 0.34],
-          [-2.42, 1.9, 0.34],
+          [-2.56, 0.0, 0.34],
+          [-2.56, 1.9, 0.34],
         ]}
         color="#94a3b8"
         lineWidth={2.5}
       />
 
       {/* Glowing Amber Krink Mark (~) Near Origin */}
-      {showKrink && (
+      {displayKrink && (
         <group>
           <Line
             points={[
-              [-2.35, 0.02, 0.38],
-              [-2.23, 0.14, 0.38],
-              [-2.11, -0.08, 0.38],
-              [-1.99, 0.14, 0.38],
-              [-1.87, 0.02, 0.38],
+              [zigzagLeft, 0.02, 0.38],
+              [zigzagLeft + spanZ * 0.25, 0.14 * kRatio + 0.02, 0.38],
+              [zigzagLeft + spanZ * 0.5, -0.08 * kRatio + 0.02, 0.38],
+              [zigzagLeft + spanZ * 0.75, 0.14 * kRatio + 0.02, 0.38],
+              [zigzagRight, 0.02, 0.38],
             ]}
             color="#f59e0b"
             lineWidth={3.5}
           />
           <FacePlate
             text="Krink (~)"
-            position={[-2.14, 0.52, 0.48]}
-            size={[0.96, 0.27]}
+            position={[-2.08, 0.44, 0.04]}
+            size={[0.88, 0.26]}
             bgColor="#78350f"
             borderColor="#fbbf24"
-            fontPx={44}
+            fontPx={43}
           />
         </group>
       )}
@@ -169,9 +189,11 @@ function GraphGridBackdrop({ showKrink }: { showKrink: boolean }) {
 // Mode 1: Continuous Histogram + Krink Mark
 function HistogramKrinkView({
   showKrink,
+  krinkPct,
   datasetIdx,
 }: {
   showKrink: boolean;
+  krinkPct?: number;
   datasetIdx: number;
 }) {
   const modeIdx = ((datasetIdx % 5) + 5) % 5;
@@ -230,22 +252,29 @@ function HistogramKrinkView({
                 ],
               };
 
+  const kRatio =
+    typeof krinkPct === "number"
+      ? THREE.MathUtils.clamp(krinkPct / 100, 0, 1)
+      : showKrink
+        ? 1
+        : 0;
   const count = ds.bins.length;
   const maxF = Math.max(...ds.bins.map((b) => b.f));
-  const barW = count === 4 ? 0.85 : 0.72;
-  const startX = -((count - 1) * barW) / 2 + 0.28;
+  const barW = THREE.MathUtils.lerp(0.56, count === 4 ? 0.84 : 0.72, 0.35 + kRatio * 0.65);
+  const expandShift = (1 - kRatio) * 0.34;
+  const startX = -((count - 1) * barW) / 2 + 0.32 + expandShift;
 
   return (
     <group>
       <FacePlate
         text={ds.title}
         position={[0, 2.42, 0]}
-        size={[4.55, 0.40]}
+        size={[4.65, 0.42]}
         bgColor="#042f2e"
         borderColor="#2dd4bf"
         fontPx={43}
       />
-      <GraphGridBackdrop showKrink={showKrink} />
+      <GraphGridBackdrop showKrink={showKrink} krinkPct={krinkPct} />
 
       {ds.bins.map((b, i) => {
         const wx = startX + i * barW;
@@ -262,19 +291,19 @@ function HistogramKrinkView({
             </RoundedBox>
             <FacePlate
               text={`${b.f}`}
-              position={[wx, h + 0.17, 0.1]}
-              size={[0.6, 0.24]}
+              position={[wx, h + 0.19, 0.1]}
+              size={[0.64, 0.27]}
               bgColor="#0f172a"
               borderColor="#5eead4"
-              fontPx={44}
+              fontPx={48}
             />
             <FacePlate
               text={b.lbl}
-              position={[wx, 0.14, i % 2 === 0 ? 0.78 : 1.08]}
-              size={[0.84, 0.25]}
+              position={[wx, 0.14, i % 2 === 0 ? 0.72 : 1.16]}
+              size={[0.84, 0.28]}
               bgColor="#1e293b"
               borderColor="#94a3b8"
-              fontPx={38}
+              fontPx={44}
             />
           </group>
         );
@@ -283,17 +312,23 @@ function HistogramKrinkView({
   );
 }
 
-// Mode 2 & 3: Polygon With Bars (Fig 6.2) vs Direct Coordinates (Fig 6.3 / PS 6.5)
+// Mode 2 & 3: Polygon With Bars (Fig 6.2) vs Direct Coordinates (Fig 6.3 / PS 6.5 / Fig 6.5)
 function PolygonView({
   withBars,
   showKrink,
+  krinkPct,
+  barsOpacityPct = 55,
+  polyStepCount,
   datasetIdx,
 }: {
   withBars: boolean;
   showKrink: boolean;
+  krinkPct?: number;
+  barsOpacityPct?: number;
+  polyStepCount?: number;
   datasetIdx: number;
 }) {
-  const modeIdx = ((datasetIdx % 3) + 3) % 3;
+  const modeIdx = ((datasetIdx % 4) + 4) % 4;
   const ds =
     !withBars && modeIdx === 1
       ? {
@@ -307,39 +342,52 @@ function PolygonView({
             marks: [25, 35, 45, 55, 65, 75, 85, 95, 105],
             freqs: [0, 7, 33, 45, 65, 47, 18, 5, 0],
           }
-        : {
-            title: withBars
-              ? "Fig 6.2 Polygon + Bars: Join Midpoints + Zero Flanks"
-              : "Fig 6.3 Direct Polygon: Plot (6.5,0)..(10.5,40)..(18.5,0)",
-            marks: [6.5, 8.5, 10.5, 12.5, 14.5, 16.5, 18.5],
-            freqs: [0, 20, 40, 30, 25, 15, 0],
-          };
+        : !withBars && modeIdx === 3
+          ? {
+              title: "Fig 6.5 Weights (p.156): (17.5,0)..(21.5,19)..(24.5,0)",
+              marks: [17.5, 18.5, 19.5, 20.5, 21.5, 22.5, 23.5, 24.5],
+              freqs: [0, 4, 13, 15, 19, 17, 6, 0],
+            }
+          : {
+              title: withBars
+                ? "Fig 6.2 Polygon + Bars: Join Midpoints + Zero Flanks"
+                : "Fig 6.3 Direct Polygon: Plot (6.5,0)..(10.5,40)..(18.5,0)",
+              marks: [6.5, 8.5, 10.5, 12.5, 14.5, 16.5, 18.5],
+              freqs: [0, 20, 40, 30, 25, 15, 0],
+            };
 
   const count = ds.marks.length;
   const maxF = Math.max(...ds.freqs);
-  const stepX = count > 7 ? 0.52 : 0.65;
-  const startX = -((count - 1) * stepX) / 2 + 0.15;
+  const startX = -1.38;
+  const spanX = 3.55;
+  const stepX = spanX / Math.max(1, count - 1);
 
   const points3D: [number, number, number][] = ds.freqs.map((f, i) => [
     startX + i * stepX,
     f === 0 ? 0.04 : 0.16 + (f / maxF) * 1.42,
     0.18,
   ]);
+  const visibleLimit =
+    withBars || typeof polyStepCount !== "number"
+      ? count
+      : THREE.MathUtils.clamp(polyStepCount, 1, count);
+  const barAlpha = THREE.MathUtils.clamp(barsOpacityPct / 100, 0, 1);
 
   return (
     <group>
       <FacePlate
         text={ds.title}
         position={[0, 2.42, 0]}
-        size={[4.6, 0.40]}
+        size={[4.68, 0.42]}
         bgColor="#042f2e"
         borderColor="#38bdf8"
         fontPx={41}
       />
-      <GraphGridBackdrop showKrink={showKrink} />
+      <GraphGridBackdrop showKrink={showKrink} krinkPct={krinkPct} />
 
-      {/* Optional Translucent Histogram Bars */}
+      {/* Translucent Histogram Bars Controlled by Opacity Slider */}
       {withBars &&
+        barAlpha > 0.04 &&
         ds.freqs.map((f, i) => {
           if (f === 0) return null;
           const h = 0.16 + (f / maxF) * 1.42;
@@ -353,19 +401,40 @@ function PolygonView({
               <meshStandardMaterial
                 color="#0d9488"
                 transparent
-                opacity={0.45}
+                opacity={barAlpha * 0.72}
                 roughness={0.35}
               />
             </RoundedBox>
           );
         })}
 
-      {/* Luminous Polygonal Line */}
-      <Line points={points3D} color="#fde047" lineWidth={3.5} />
+      {/* Luminous Polygonal Line up to visibleLimit */}
+      {visibleLimit >= 2 && (
+        <Line points={points3D.slice(0, visibleLimit)} color="#fde047" lineWidth={3.5} />
+      )}
 
-      {/* Vertex Spheres & Coordinates */}
-      {points3D.map(([px, py, pz], i) => {
+      {/* Vertex Spheres & Staggered Non-Overlapping Coordinates */}
+      {points3D.slice(0, visibleLimit).map(([px, py, pz], i) => {
         const isZero = ds.freqs[i] === 0;
+        const isLastActive = !withBars && visibleLimit < count && i === visibleLimit - 1;
+        // Alternate downward vs upward on interior shallow slopes, avoiding collision with a lower right neighbor
+        const nextPy = i < count - 1 ? points3D[i + 1][1] : 0;
+        const nextAboveY = ds.freqs[i + 1] === 0 ? 0.14 : nextPy + 0.22;
+        const collidesBelowWithNext =
+          i < count - 1 && py > nextPy && py - 0.30 - nextAboveY < 0.27;
+        const placeBelow =
+          !isZero &&
+          !collidesBelowWithNext &&
+          py > 0.65 &&
+          i % 2 === 1 &&
+          i !== 1 &&
+          ds.freqs[i] < maxF;
+        const labelY = isZero
+          ? 0.14
+          : placeBelow
+            ? Math.max(0.45, py - 0.30)
+            : Math.min(1.88, py + 0.22);
+        const labelZ = isZero ? (i === 0 ? 0.78 : 0.96) : placeBelow ? 0.34 : 0.26;
         return (
           <group key={i}>
             {!withBars && !isZero && (
@@ -379,27 +448,21 @@ function PolygonView({
               />
             )}
             <mesh position={[px, py, pz]}>
-              <sphereGeometry args={[isZero ? 0.065 : 0.075, 16, 16]} />
+              <sphereGeometry args={[isLastActive ? 0.095 : isZero ? 0.065 : 0.075, 16, 16]} />
               <meshStandardMaterial
-                color={isZero ? "#fb7185" : "#fde047"}
+                color={isLastActive ? "#fb923c" : isZero ? "#fb7185" : "#fde047"}
                 emissive={isZero ? "#e11d48" : "#eab308"}
-                emissiveIntensity={0.55}
+                emissiveIntensity={isLastActive ? 0.85 : 0.55}
               />
             </mesh>
-            {(count <= 7 || i % 2 === 0 || isZero) && (
-              <FacePlate
-                text={`(${ds.marks[i]},${ds.freqs[i]})`}
-                position={[
-                  px,
-                  isZero ? 0.14 : py + 0.20,
-                  isZero ? (i === 0 ? 0.72 : 0.92) : 0.26,
-                ]}
-                size={[0.98, 0.28]}
-                bgColor={isZero ? "#881337" : "#0f172a"}
-                borderColor={isZero ? "#fda4af" : "#fde047"}
-                fontPx={44}
-              />
-            )}
+            <FacePlate
+              text={`(${ds.marks[i]},${ds.freqs[i]})`}
+              position={[px, labelY, labelZ]}
+              size={[count >= 8 ? 0.84 : 0.92, 0.26]}
+              bgColor={isLastActive ? "#7c2d12" : isZero ? "#881337" : "#0f172a"}
+              borderColor={isLastActive ? "#fdba74" : isZero ? "#fda4af" : "#fde047"}
+              fontPx={count >= 8 ? 41 : 43}
+            />
           </group>
         );
       })}
@@ -445,8 +508,8 @@ function PolygonReaderView({
 
   const count = ds.pts.length;
   const maxF = Math.max(...ds.pts.map((p) => p.f));
-  const stepX = count > 7 ? 0.56 : 0.65;
-  const startX = -((count - 1) * stepX) / 2 + 0.15;
+  const startX = -1.34;
+  const stepX = 3.55 / Math.max(1, count - 1);
   const clampedFocus = Math.min(count - 1, Math.max(0, focusVertex));
   const activePt = ds.pts[clampedFocus];
 
@@ -461,7 +524,7 @@ function PolygonReaderView({
       <FacePlate
         text={`${ds.title.split(":")[0]} • Class ${activePt.cls}: (${activePt.x}, ${activePt.f})`}
         position={[0, 2.42, 0]}
-        size={[4.6, 0.40]}
+        size={[4.68, 0.42]}
         bgColor="#1e1b4b"
         borderColor="#fde047"
         fontPx={41}
@@ -473,6 +536,9 @@ function PolygonReaderView({
       {coords.map(([px, py, pz], i) => {
         const pt = ds.pts[i];
         const isFocus = i === clampedFocus;
+        // Clamp callout vertically & horizontally so Pt 1 and Pt 7/8 NEVER touch Krink (~) or bottom X labels!
+        const calloutX = THREE.MathUtils.clamp(px, -1.05, 1.45);
+        const calloutY = Math.max(0.86, Math.min(1.92, py + 0.28));
         return (
           <group key={pt.x}>
             <Line
@@ -494,20 +560,20 @@ function PolygonReaderView({
             {isFocus && (
               <FacePlate
                 text={`${pt.cls} ⇒ (${pt.x}, ${pt.f})`}
-                position={[px, Math.min(1.92, py + 0.25), 0.35]}
-                size={[1.42, 0.30]}
+                position={[calloutX, calloutY, 0.38]}
+                size={[1.55, 0.32]}
                 bgColor="#713f12"
                 borderColor="#fde047"
-                fontPx={44}
+                fontPx={46}
               />
             )}
             <FacePlate
               text={`${pt.x}`}
-              position={[px, 0.14, i % 2 === 0 ? 0.72 : 1.02]}
-              size={[0.56, 0.22]}
+              position={[px, 0.14, i % 2 === 0 ? 0.74 : 1.12]}
+              size={[0.70, 0.28]}
               bgColor={isFocus ? "#042f2e" : "#1e293b"}
               borderColor={isFocus ? "#fde047" : "#64748b"}
-              fontPx={40}
+              fontPx={48}
             />
           </group>
         );
@@ -519,6 +585,9 @@ function PolygonReaderView({
 function StatsGraphInner({
   mode,
   showKrink,
+  krinkPct,
+  barsOpacityPct,
+  polyStepCount,
   datasetIdx,
   focusVertex,
   controlsRef,
@@ -548,7 +617,7 @@ function StatsGraphInner({
   useEffect(() => {
     const id = requestAnimationFrame(() => invalidate());
     return () => cancelAnimationFrame(id);
-  }, [mode, showKrink, datasetIdx, focusVertex, invalidate]);
+  }, [mode, showKrink, krinkPct, barsOpacityPct, polyStepCount, datasetIdx, focusVertex, invalidate]);
 
   return (
     <>
@@ -558,13 +627,23 @@ function StatsGraphInner({
       <directionalLight position={[-5, 4, -4]} intensity={0.45} />
 
       {mode === "histogram_krink" && (
-        <HistogramKrinkView showKrink={showKrink} datasetIdx={datasetIdx} />
+        <HistogramKrinkView showKrink={showKrink} krinkPct={krinkPct} datasetIdx={datasetIdx} />
       )}
       {mode === "polygon_with_bars" && (
-        <PolygonView withBars={true} showKrink={showKrink} datasetIdx={0} />
+        <PolygonView
+          withBars={true}
+          showKrink={showKrink}
+          barsOpacityPct={barsOpacityPct}
+          datasetIdx={0}
+        />
       )}
       {mode === "polygon_direct" && (
-        <PolygonView withBars={false} showKrink={showKrink} datasetIdx={datasetIdx} />
+        <PolygonView
+          withBars={false}
+          showKrink={showKrink}
+          polyStepCount={polyStepCount}
+          datasetIdx={datasetIdx}
+        />
       )}
       {mode === "polygon_reader" && (
         <PolygonReaderView datasetIdx={datasetIdx % 2} focusVertex={focusVertex} />

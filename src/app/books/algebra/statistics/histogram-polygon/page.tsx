@@ -37,9 +37,17 @@ export default function StatsHistogramPolygonPage() {
   const [tab, setTab] = useState<DrawerTab>("concepts");
   const [mode, setMode] = useState<StatsM3Mode>("histogram_krink");
 
-  const [showKrink, setShowKrink] = useState(true);
+  const [krinkPct, setKrinkPct] = useState(100);
+  const [barsOpacityPct, setBarsOpacityPct] = useState(50);
+  const [polyStepCount, setPolyStepCount] = useState(7);
   const [datasetIdx, setDatasetIdx] = useState(0);
   const [focusVertex, setFocusVertex] = useState(4);
+  const showKrink = krinkPct >= 10;
+
+  const getDirectCount = (dIdx: number) => {
+    const m = ((dIdx % 4) + 4) % 4;
+    return m === 2 ? 9 : m === 3 ? 8 : 7;
+  };
 
   const [step, setStep] = useState(0);
   const [category, setCategory] = useState<FilterCat>("set64");
@@ -63,12 +71,14 @@ export default function StatsHistogramPolygonPage() {
     const lm = STATS_M3_CONCEPTS[idx]?.linkedMode;
     if (lm) setMode(lm);
     if (idx === 0) {
-      setShowKrink(true);
+      setKrinkPct(100);
       setDatasetIdx(0);
     } else if (idx === 1) {
       setDatasetIdx(0);
+      setBarsOpacityPct(50);
     } else if (idx === 2) {
       setDatasetIdx(0);
+      setPolyStepCount(7);
     } else if (idx === 3) {
       setDatasetIdx(1);
       setFocusVertex(4);
@@ -97,13 +107,21 @@ export default function StatsHistogramPolygonPage() {
     if (found) {
       setMode(found.presetMode);
       setDatasetIdx(found.presetIdx);
+      if (found.presetMode === "polygon_direct") {
+        setPolyStepCount(getDirectCount(found.presetIdx));
+      }
       if (id === "ps65-q1" || id === "ex65-fig64") {
         setFocusVertex(4);
       }
-      if (id === "ps65-q2") setShowKrink(false);
-      else setShowKrink(true);
+      if (id === "ps65-q2") setKrinkPct(0);
+      else setKrinkPct(100);
     }
   };
+
+  const directTotalPts = getDirectCount(datasetIdx);
+  const clampedPolyStep = Math.min(directTotalPts, Math.max(1, polyStepCount));
+  const readerMaxIdx = datasetIdx % 2 === 1 ? 7 : 6;
+  const clampedReaderIdx = Math.min(readerMaxIdx, Math.max(0, focusVertex));
 
   const liveSummary = (() => {
     if (mode === "histogram_krink") {
@@ -114,21 +132,25 @@ export default function StatsHistogramPolygonPage() {
         "PS 6.4 Q3 Investments (10–35)",
         "PS 6.4 Q4 Study Time (60–160)",
       ];
-      return `${dsNames[datasetIdx % 5]} • Krink (~) ${showKrink ? "ON" : "OFF"}`;
+      return `${dsNames[datasetIdx % 5]} • Krink (~) ${krinkPct}%`;
     }
     if (mode === "polygon_with_bars") {
-      return "Top midpoints joined + zero flanks (6.5,0) & (18.5,0)";
+      return `Bars Opacity ${barsOpacityPct}% + Midpoint Roofline (6.5,0)..(18.5,0)`;
     }
     if (mode === "polygon_direct") {
-      return [
+      const base = [
         "Fig 6.3 NAV Direct: (6.5,0)..(10.5,40)..(18.5,0)",
         "PS 6.5 Q2 Electricity: (-100,0)..(500,450)..(1100,0)",
         "PS 6.5 Q3 Result %: (25,0)..(65,65)..(105,0)",
-      ][datasetIdx % 3];
+        "Fig 6.5 Weights (p.156): (17.5,0)..(21.5,19)..(24.5,0)",
+      ][((datasetIdx % 4) + 4) % 4];
+      return clampedPolyStep < directTotalPts
+        ? `Plotting ${clampedPolyStep}/${directTotalPts} pts • ${base}`
+        : base;
     }
     return datasetIdx % 2 === 1
-      ? "PS 6.5 Q1 (Fig 6.6): Tap Pt 1..8 to read Marks & Frequencies"
-      : "Ex.1 (Fig 6.4): Tap Pt 1..7 to read Classes & Frequencies";
+      ? `PS 6.5 Q1 (Fig 6.6): Point ${clampedReaderIdx + 1}/8 highlighted`
+      : `Ex.1 (Fig 6.4): Point ${clampedReaderIdx + 1}/7 highlighted`;
   })();
 
   return (
@@ -147,8 +169,11 @@ export default function StatsHistogramPolygonPage() {
         <StatsGraphStageLoader
           mode={mode}
           showKrink={showKrink}
+          krinkPct={krinkPct}
+          barsOpacityPct={barsOpacityPct}
+          polyStepCount={clampedPolyStep}
           datasetIdx={datasetIdx}
-          focusVertex={focusVertex}
+          focusVertex={clampedReaderIdx}
         />
 
         {/* Control Bar */}
@@ -194,7 +219,12 @@ export default function StatsHistogramPolygonPage() {
               <button
                 key={m.id}
                 type="button"
-                onClick={() => setMode(m.id)}
+                onClick={() => {
+                  setMode(m.id);
+                  if (m.id === "polygon_direct") {
+                    setPolyStepCount(getDirectCount(datasetIdx));
+                  }
+                }}
                 className={cn(
                   "rounded-xl py-1.5 px-1 text-[11px] font-bold transition cursor-pointer",
                   mode === m.id
@@ -207,145 +237,255 @@ export default function StatsHistogramPolygonPage() {
             ))}
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2">
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2.5">
             {mode === "histogram_krink" && (
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-600">
-                    {t({ mr: "अक्षसंकोच खूण (~):", semi: "Krink Mark (~):", en: "Krink Origin (~):" })}
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m3-krink-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "अक्षसंकोच खूण (~):", semi: "Krink Fold (~):", en: "Krink Compression:" })}
+                  </label>
+                  <input
+                    id="m3-krink-slider"
+                    aria-label="Krink Mark Origin Compression Slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={25}
+                    value={krinkPct}
+                    onChange={(e) => setKrinkPct(Number(e.target.value))}
+                    className="flex-1 accent-amber-600 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-amber-700">
+                    {krinkPct}%
                   </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { idx: 0, lbl: "p.152 NAV" },
+                      { idx: 1, lbl: "6.4 Q1 Heights" },
+                      { idx: 2, lbl: "6.4 Q2 Jowar (±0.5)" },
+                      { idx: 3, lbl: "6.4 Q3 Invest" },
+                      { idx: 4, lbl: "6.4 Q4 Study" },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => setDatasetIdx(d.idx)}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          datasetIdx % 5 === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setShowKrink((v) => !v)}
+                    onClick={() => setKrinkPct((v) => (v >= 50 ? 0 : 100))}
                     className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                      "rounded-lg px-2.5 py-0.5 text-[10px] font-extrabold cursor-pointer",
                       showKrink
                         ? "bg-amber-600 text-white"
                         : "bg-white text-slate-600 border border-slate-200"
                     )}
                   >
-                    {showKrink ? "Krink (~) Visible ✓" : "Krink (~) Hidden"}
+                    {showKrink ? "Krink (~) ON ✓" : "Krink (~) OFF"}
                   </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { idx: 0, lbl: "p.152 NAV" },
-                    { idx: 1, lbl: "6.4 Q1 Heights" },
-                    { idx: 2, lbl: "6.4 Q2 Jowar (±0.5)" },
-                    { idx: 3, lbl: "6.4 Q3 Invest" },
-                    { idx: 4, lbl: "6.4 Q4 Study" },
-                  ].map((d) => (
-                    <button
-                      key={d.idx}
-                      type="button"
-                      onClick={() => setDatasetIdx(d.idx)}
-                      className={cn(
-                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
-                        datasetIdx % 5 === d.idx
-                          ? "bg-teal-700 text-white"
-                          : "bg-white text-slate-600 border border-slate-200"
-                      )}
-                    >
-                      {d.lbl}
-                    </button>
-                  ))}
                 </div>
               </div>
             )}
 
             {mode === "polygon_with_bars" && (
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600">
-                  {t({
-                    mr: "आयतालेखावरून बहुभुज (Fig 6.2):",
-                    semi: "Midpoint Roofline + Zero Flanks:",
-                    en: "Polygon From Histogram (p.154):",
-                  })}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowKrink((v) => !v)}
-                  className={cn(
-                    "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                    showKrink
-                      ? "bg-amber-600 text-white"
-                      : "bg-white text-slate-600 border border-slate-200"
-                  )}
-                >
-                  Krink (~): {showKrink ? "ON" : "OFF"}
-                </button>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m3-bars-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "स्तंभ पारदर्शकता:", semi: "Histogram Bars:", en: "Fade Bars:" })}
+                  </label>
+                  <input
+                    id="m3-bars-slider"
+                    aria-label="Histogram Bars Fade Slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={25}
+                    value={barsOpacityPct}
+                    onChange={(e) => setBarsOpacityPct(Number(e.target.value))}
+                    className="flex-1 accent-teal-700 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-teal-800">
+                    {barsOpacityPct}%
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setBarsOpacityPct(100)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        barsOpacityPct >= 75
+                          ? "bg-teal-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Fig 6.2 Bars (100%)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBarsOpacityPct(0)}
+                      className={cn(
+                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                        barsOpacityPct === 0
+                          ? "bg-sky-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Polygon Only (0%)
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setKrinkPct((v) => (v >= 50 ? 0 : 100))}
+                    className={cn(
+                      "rounded-lg px-2.5 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                      showKrink
+                        ? "bg-amber-600 text-white"
+                        : "bg-white text-slate-600 border border-slate-200"
+                    )}
+                  >
+                    Krink (~): {showKrink ? "ON" : "OFF"}
+                  </button>
+                </div>
               </div>
             )}
 
             {mode === "polygon_direct" && (
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { idx: 0, lbl: "Fig 6.3 NAV" },
-                  { idx: 1, lbl: "PS 6.5 Q2 Bills" },
-                  { idx: 2, lbl: "PS 6.5 Q3 Result %" },
-                ].map((d) => (
-                  <button
-                    key={d.idx}
-                    type="button"
-                    onClick={() => {
-                      setDatasetIdx(d.idx);
-                      setShowKrink(d.idx !== 1);
-                    }}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      datasetIdx % 3 === d.idx
-                        ? "bg-teal-700 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    {d.lbl}
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m3-poly-step-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "बिंदू जोडा:", semi: "Plot Points:", en: "Trace Polygon:" })}
+                  </label>
+                  <input
+                    id="m3-poly-step-slider"
+                    aria-label="Direct Frequency Polygon Point Step Slider"
+                    type="range"
+                    min={1}
+                    max={directTotalPts}
+                    step={1}
+                    value={clampedPolyStep}
+                    onChange={(e) => setPolyStepCount(Number(e.target.value))}
+                    className="flex-1 accent-amber-500 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-amber-700">
+                    {clampedPolyStep}/{directTotalPts}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { idx: 0, lbl: "Fig 6.3 NAV" },
+                      { idx: 1, lbl: "PS 6.5 Q2 Bills" },
+                      { idx: 2, lbl: "PS 6.5 Q3 Result %" },
+                      { idx: 3, lbl: "Fig 6.5 Weights" },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setDatasetIdx(d.idx);
+                          setKrinkPct(d.idx === 1 ? 0 : 100);
+                          setPolyStepCount(getDirectCount(d.idx));
+                        }}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          ((datasetIdx % 4) + 4) % 4 === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
+                  {clampedPolyStep < directTotalPts && (
+                    <button
+                      type="button"
+                      onClick={() => setPolyStepCount(directTotalPts)}
+                      className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white cursor-pointer"
+                    >
+                      All {directTotalPts} Pts
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 
             {mode === "polygon_reader" && (
               <div className="space-y-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { idx: 0, lbl: "Fig 6.4 Ex.1" },
-                    { idx: 1, lbl: "PS 6.5 Q1 (Fig 6.6)" },
-                  ].map((d) => (
-                    <button
-                      key={d.idx}
-                      type="button"
-                      onClick={() => {
-                        setDatasetIdx(d.idx);
-                        setFocusVertex(3);
-                      }}
-                      className={cn(
-                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                        datasetIdx % 2 === d.idx
-                          ? "bg-teal-700 text-white"
-                          : "bg-white text-slate-600 border border-slate-200"
-                      )}
-                    >
-                      {d.lbl}
-                    </button>
-                  ))}
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m3-reader-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "बिंदू वाचा:", semi: "Scan Vertex:", en: "Focus Vertex:" })}
+                  </label>
+                  <input
+                    id="m3-reader-slider"
+                    aria-label="Frequency Polygon Vertex Reader Slider"
+                    type="range"
+                    min={0}
+                    max={readerMaxIdx}
+                    step={1}
+                    value={clampedReaderIdx}
+                    onChange={(e) => setFocusVertex(Number(e.target.value))}
+                    className="flex-1 accent-amber-600 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-amber-700">
+                    Pt {clampedReaderIdx + 1}/{readerMaxIdx + 1}
+                  </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1">
-                  <span className="text-slate-600 mr-1">Vertex:</span>
-                  {(datasetIdx % 2 === 1 ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6]).map((vi) => (
-                    <button
-                      key={vi}
-                      type="button"
-                      onClick={() => setFocusVertex(vi)}
-                      className={cn(
-                        "rounded-md px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
-                        focusVertex === vi
-                          ? "bg-amber-600 text-white"
-                          : "bg-white border border-slate-200 text-slate-600"
-                      )}
-                    >
-                      Pt {vi + 1}
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { idx: 0, lbl: "Fig 6.4 Ex.1" },
+                      { idx: 1, lbl: "PS 6.5 Q1 (Fig 6.6)" },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setDatasetIdx(d.idx);
+                          setFocusVertex(3);
+                        }}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          datasetIdx % 2 === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {(datasetIdx % 2 === 1 ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6]).map((vi) => (
+                      <button
+                        key={vi}
+                        type="button"
+                        onClick={() => setFocusVertex(vi)}
+                        className={cn(
+                          "rounded-md px-1.5 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          clampedReaderIdx === vi
+                            ? "bg-amber-600 text-white"
+                            : "bg-white border border-slate-200 text-slate-600"
+                        )}
+                      >
+                        Pt {vi + 1}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}

@@ -16,7 +16,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { AlgebraCh6Pills } from "@/components/chapters/AlgebraCh6Pills";
 import { StatsPieStageLoader } from "@/components/three/algebra/StatsPieStageLoader";
-import { getPieSliceCount } from "@/components/three/algebra/StatsPieStage";
+import { getPieSliceDetails } from "@/components/three/algebra/StatsPieStage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -125,7 +125,8 @@ export default function StatsPieMisc6Page() {
     return `Clockwise Sweep: ${shownS} sectors active out of ${maxS}`;
   })();
 
-  const sliceCount = getPieSliceCount(mode, datasetIdx);
+  const activeSliceInfo = getPieSliceDetails(mode, datasetIdx, activeSlice);
+  const sliceCount = activeSliceInfo.count;
   const clampedSlice = Math.min(sliceCount - 1, Math.max(0, activeSlice));
 
   return (
@@ -209,26 +210,45 @@ export default function StatsPieMisc6Page() {
 
           <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2">
             {mode !== "check_360" && (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-slate-600">
-                  {t({ mr: "पाकळी उचला:", semi: "Lift Sector:", en: "Lift Slice:" })}
-                </span>
-                <div className="flex flex-wrap items-center gap-1">
-                  {Array.from({ length: sliceCount }, (_, si) => (
-                    <button
-                      key={si}
-                      type="button"
-                      onClick={() => setActiveSlice(si)}
-                      className={cn(
-                        "rounded-md px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
-                        clampedSlice === si
-                          ? "bg-amber-600 text-white"
-                          : "bg-white border border-slate-200 text-slate-600"
-                      )}
-                    >
-                      Slice {si + 1}
-                    </button>
-                  ))}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <label htmlFor="m4-sector-slider" className="text-slate-600 shrink-0">
+                    {t({ mr: "पाकळी स्लायडर:", semi: "Rotate Sector:", en: "Sweep Sector:" })}
+                  </label>
+                  <input
+                    id="m4-sector-slider"
+                    type="range"
+                    min={1}
+                    max={sliceCount}
+                    value={clampedSlice + 1}
+                    onChange={(e) => setActiveSlice(Number(e.target.value) - 1)}
+                    className="flex-1 min-w-[120px] accent-teal-700"
+                  />
+                  <span className="text-[10px] font-mono text-teal-800 bg-teal-50 border border-teal-200 rounded-md px-1.5 py-0.5 tabular-nums">
+                    {clampedSlice + 1}/{sliceCount} • {activeSliceInfo.label}: {activeSliceInfo.angleDeg}° ({activeSliceInfo.startDeg.toFixed(1).replace(/\.0$/, "")}°→{activeSliceInfo.endDeg.toFixed(1).replace(/\.0$/, "")}°)
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-slate-600">
+                    {t({ mr: "पाकळी उचला:", semi: "Lift Sector:", en: "Lift Slice:" })}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {Array.from({ length: sliceCount }, (_, si) => (
+                      <button
+                        key={si}
+                        type="button"
+                        onClick={() => setActiveSlice(si)}
+                        className={cn(
+                          "rounded-md px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          clampedSlice === si
+                            ? "bg-amber-600 text-white"
+                            : "bg-white border border-slate-200 text-slate-600"
+                        )}
+                      >
+                        Slice {si + 1}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}

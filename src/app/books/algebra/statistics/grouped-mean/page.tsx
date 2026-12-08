@@ -39,8 +39,14 @@ export default function StatsGroupedMeanPage() {
   const [mode, setMode] = useState<StatsM1Mode>("direct");
 
   const [assumedIdx, setAssumedIdx] = useState(2);
-  const [clubbed, setClubbed] = useState(true);
+  const [clubPct, setClubPct] = useState(100);
   const [datasetIdx, setDatasetIdx] = useState(0);
+  const [testPivot, setTestPivot] = useState<number>(4.36);
+
+  const directMean = datasetIdx === 1 ? 25.3 : 4.36;
+  const directMin = datasetIdx === 1 ? 17 : 1;
+  const directMax = datasetIdx === 1 ? 37 : 9;
+  const clubbed = clubPct >= 75;
 
   const [step, setStep] = useState(0);
   const [category, setCategory] = useState<FilterCat>("set61");
@@ -63,15 +69,17 @@ export default function StatsGroupedMeanPage() {
     setStep(idx);
     const lm = STATS_M1_CONCEPTS[idx]?.linkedMode;
     if (lm) setMode(lm);
-    if (idx === 0) setDatasetIdx(0);
-    else if (idx === 1) {
+    if (idx === 0) {
+      setDatasetIdx(0);
+      setTestPivot(4.36);
+    } else if (idx === 1) {
       setDatasetIdx(0);
       setAssumedIdx(2);
     } else if (idx === 2) {
       setDatasetIdx(0);
       setAssumedIdx(2);
     } else if (idx === 3) {
-      setClubbed(true);
+      setClubPct(100);
     }
   };
 
@@ -96,37 +104,60 @@ export default function StatsGroupedMeanPage() {
     setRevealedCount(1);
     if (found) {
       setMode(found.presetMode);
-      setDatasetIdx(found.presetDataset % 2);
-      if (id === "ex61-flood-club") setClubbed(true);
+      const nextDs = found.presetDataset;
+      setDatasetIdx(nextDs);
+      if (found.presetMode === "direct") {
+        setTestPivot(nextDs === 1 ? 25.3 : 4.36);
+      }
+      if (id === "ex61-flood-club") setClubPct(100);
       if (found.presetMode === "assumed" || found.presetMode === "step") {
-        setAssumedIdx(2);
+        setAssumedIdx(found.id === "ex61-insurance" ? 3 : 2);
       }
     }
   };
 
+  const assumedMarks =
+    datasetIdx === 2
+      ? [1250, 1750, 2250, 2750]
+      : datasetIdx === 1
+        ? [220, 260, 300, 340, 380]
+        : [350, 450, 550, 650, 750];
+  const stepMarks =
+    datasetIdx === 2
+      ? [1000, 1400, 1800, 2200, 2600, 3000]
+      : datasetIdx === 1
+        ? [1500, 2500, 3500, 4500]
+        : [250, 750, 1250, 1750, 2250];
+  const activeFlagMarks = mode === "step" ? stepMarks : assumedMarks;
+  const clampedFlagIdx = Math.min(activeFlagMarks.length - 1, Math.max(0, assumedIdx));
+
   const liveSummary = (() => {
     if (mode === "direct") {
+      const diff = testPivot - directMean;
+      const bal = Math.abs(diff) <= (directMax - directMin) * 0.015;
+      if (!bal) {
+        return `Fulcrum ${testPivot.toFixed(1)} vs True X̄=${directMean} (${diff < 0 ? "Right Heavy ↘" : "↙ Left Heavy"})`;
+      }
       return datasetIdx === 1
         ? "Ex (p.130): 1265 / 50 = 25.3 hrs balanced on fulcrum"
         : "PS 6.1 Q1: 218 / 50 = 4.36 hrs balanced on fulcrum";
     }
     if (mode === "assumed") {
-      const marks =
-        datasetIdx === 1 ? [220, 260, 300, 340, 380] : [350, 450, 550, 650, 750];
-      const A = marks[Math.min(marks.length - 1, assumedIdx)];
-      return datasetIdx === 1
-        ? `Wages Flag A = ${A} ⇒ X̄ stays ₹306.40!`
-        : `Toll Flag A = ${A} ⇒ X̄ stays ₹521.43!`;
+      const A = assumedMarks[clampedFlagIdx];
+      return datasetIdx === 2
+        ? `Vendors Flag A = ${A} ⇒ X̄ stays ₹2150!`
+        : datasetIdx === 1
+          ? `Wages Flag A = ${A} ⇒ X̄ stays ₹306.40!`
+          : `Toll Flag A = ${A} ⇒ X̄ stays ₹521.43!`;
     }
     if (mode === "step") {
-      const marks = datasetIdx === 1 ? [1500, 2500, 3500, 4500] : [250, 750, 1250, 1750, 2250];
-      const g = datasetIdx === 1 ? 1000 : 500;
-      const A = marks[Math.min(marks.length - 1, assumedIdx)];
+      const g = datasetIdx === 2 ? 400 : datasetIdx === 1 ? 1000 : 500;
+      const A = stepMarks[clampedFlagIdx];
       return `Flag A = ${A}, GCD g = ${g} ⇒ tiny integer uᵢ steps!`;
     }
     return clubbed
-      ? "Clubbed Outer Bins: 0–1000(6) & 2000–3000(2) ⇒ X̄ = ₹1390"
-      : "Raw 6 Bins: Outer frequencies 2, 4 and 1, 1 need clubbing";
+      ? "Clubbed (100%): 0–1000(6) & 2000–3000(2) ⇒ X̄ = ₹1390"
+      : `Raw Merge (${clubPct}%): Outer f = 2, 4 & 1, 1 need clubbing`;
   })();
 
   return (
@@ -144,9 +175,11 @@ export default function StatsGroupedMeanPage() {
         {/* Interactive 3D Mean Seesaw Stage */}
         <StatsMeanStageLoader
           mode={mode}
-          assumedIdx={assumedIdx}
+          assumedIdx={clampedFlagIdx}
           clubbed={clubbed}
+          clubPct={clubPct}
           datasetIdx={datasetIdx}
+          testPivot={testPivot}
         />
 
         {/* Compact Control Bar */}
@@ -192,7 +225,18 @@ export default function StatsGroupedMeanPage() {
               <button
                 key={m.id}
                 type="button"
-                onClick={() => setMode(m.id)}
+                onClick={() => {
+                  setMode(m.id);
+                  if (m.id === "direct") {
+                    const nextDs = datasetIdx > 1 ? 0 : datasetIdx;
+                    setDatasetIdx(nextDs);
+                    setTestPivot(nextDs === 1 ? 25.3 : 4.36);
+                  } else if (m.id === "assumed") {
+                    setAssumedIdx(2);
+                  } else if (m.id === "step") {
+                    setAssumedIdx(datasetIdx === 2 ? 3 : 2);
+                  }
+                }}
                 className={cn(
                   "rounded-xl py-1.5 px-1 text-[11px] font-bold transition cursor-pointer",
                   mode === m.id
@@ -205,46 +249,95 @@ export default function StatsGroupedMeanPage() {
             ))}
           </div>
 
-          {/* Sub-controls */}
-          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2">
+          {/* Sub-controls with Interactive Range Sliders */}
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2.5">
             {mode === "direct" && (
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { idx: 0, lbl: "PS 6.1 Q1: Study Time (4.36)" },
-                  { idx: 1, lbl: "p.130 Work Hrs (25.3)" },
-                ].map((d) => (
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { idx: 0, lbl: "PS 6.1 Q1: Study Time (4.36)", mean: 4.36 },
+                      { idx: 1, lbl: "p.130 Work Hrs (25.3)", mean: 25.3 },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setDatasetIdx(d.idx);
+                          setTestPivot(d.mean);
+                        }}
+                        className={cn(
+                          "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                          datasetIdx === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
                   <button
-                    key={d.idx}
                     type="button"
-                    onClick={() => setDatasetIdx(d.idx)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      datasetIdx === d.idx
-                        ? "bg-teal-700 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
+                    onClick={() => setTestPivot(directMean)}
+                    className="rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-extrabold text-white hover:bg-emerald-700 cursor-pointer"
                   >
-                    {d.lbl}
+                    ⚖️ Snap X̄ = {directMean}
                   </button>
-                ))}
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m1-fulcrum-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "टेकू / मध्य सरकवा:", semi: "Test Fulcrum:", en: "Slide Fulcrum:" })}
+                  </label>
+                  <input
+                    id="m1-fulcrum-slider"
+                    aria-label="Test Fulcrum Position Slider"
+                    type="range"
+                    min={directMin}
+                    max={directMax}
+                    step={0.1}
+                    value={Math.min(directMax, Math.max(directMin, testPivot))}
+                    onChange={(e) => setTestPivot(Number(e.target.value))}
+                    className="flex-1 accent-teal-700 cursor-pointer"
+                  />
+                  <span className="w-14 text-right tabular-nums text-teal-800">
+                    {testPivot.toFixed(1)}
+                  </span>
+                </div>
               </div>
             )}
 
             {(mode === "assumed" || mode === "step") && (
               <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-600">
-                    {t({ mr: "गृहीतमध्य ध्वज A हलवा:", semi: "Move Flag A:", en: "Shift Flag A:" })}
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m1-flag-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "गृहीतमध्य ध्वज A:", semi: "Move Flag A:", en: "Slide Flag A:" })}
+                  </label>
+                  <input
+                    id="m1-flag-slider"
+                    aria-label="Assumed Mean Flag A Slider"
+                    type="range"
+                    min={0}
+                    max={activeFlagMarks.length - 1}
+                    step={1}
+                    value={clampedFlagIdx}
+                    onChange={(e) => setAssumedIdx(Number(e.target.value))}
+                    className="flex-1 accent-amber-600 cursor-pointer"
+                  />
+                  <span className="w-16 text-right tabular-nums text-amber-700">
+                    A = {activeFlagMarks[clampedFlagIdx]}
                   </span>
-                  <div className="flex items-center gap-1">
-                    {(mode === "step" && datasetIdx === 1 ? [0, 1, 2, 3] : [0, 1, 2, 3, 4]).map((idx) => (
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1">
+                    {activeFlagMarks.map((val, idx) => (
                       <button
-                        key={idx}
+                        key={val}
                         type="button"
                         onClick={() => setAssumedIdx(idx)}
                         className={cn(
                           "rounded-md px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
-                          assumedIdx === idx
+                          clampedFlagIdx === idx
                             ? "bg-amber-600 text-white"
                             : "bg-white border border-slate-200 text-slate-600"
                         )}
@@ -253,75 +346,112 @@ export default function StatsGroupedMeanPage() {
                       </button>
                     ))}
                   </div>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    {
-                      idx: 0,
-                      lbl: mode === "assumed" ? "PS 6.1 Q2 Toll" : "PS 6.1 Q5 Drought (g=500)",
-                    },
-                    {
-                      idx: 1,
-                      lbl: mode === "assumed" ? "p.134 Wages" : "PS 6.1 Q6 Wages (g=1000)",
-                    },
-                  ].map((d) => (
-                    <button
-                      key={d.idx}
-                      type="button"
-                      onClick={() => {
-                        setDatasetIdx(d.idx);
-                        if (mode === "step" && d.idx === 1 && assumedIdx > 3) {
-                          setAssumedIdx(2);
-                        }
-                      }}
-                      className={cn(
-                        "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
-                        datasetIdx === d.idx
-                          ? "bg-teal-700 text-white"
-                          : "bg-white text-slate-600 border border-slate-200"
-                      )}
-                    >
-                      {d.lbl}
-                    </button>
-                  ))}
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      {
+                        idx: 0,
+                        lbl: mode === "assumed" ? "6.1 Q2 Toll" : "6.1 Q5 Drought (g=500)",
+                      },
+                      {
+                        idx: 1,
+                        lbl: mode === "assumed" ? "p.134 Wages" : "6.1 Q6 Wages (g=1000)",
+                      },
+                      {
+                        idx: 2,
+                        lbl: mode === "assumed" ? "p.133 Vendors" : "p.135 Insurance (g=400)",
+                      },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setDatasetIdx(d.idx);
+                          const nextMax =
+                            mode === "step"
+                              ? d.idx === 2
+                                ? 5
+                                : d.idx === 1
+                                  ? 3
+                                  : 4
+                              : d.idx === 2
+                                ? 3
+                                : 4;
+                          if (assumedIdx > nextMax) setAssumedIdx(Math.min(2, nextMax));
+                        }}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          datasetIdx === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
 
             {mode === "clubbing" && (
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600">
-                  {t({
-                    mr: "कमी वारंवारतेचे वर्ग (पान १३७):",
-                    semi: "Sparse Outer Classes (p.137):",
-                    en: "Low-Frequency Classes (p.137):",
-                  })}
-                </span>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setClubbed(false)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      !clubbed
-                        ? "bg-rose-600 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    Raw (6 Bins)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setClubbed(true)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      clubbed
-                        ? "bg-emerald-600 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    Clubbed (4 Bins) ✓
-                  </button>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m1-club-slider" className="shrink-0 text-slate-600">
+                    {t({
+                      mr: "वर्ग एकत्रीकरण (पान १३७):",
+                      semi: "Club Outer Bins:",
+                      en: "Merge Sparse Bins:",
+                    })}
+                  </label>
+                  <input
+                    id="m1-club-slider"
+                    aria-label="Low Frequency Class Clubbing Slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={25}
+                    value={clubPct}
+                    onChange={(e) => setClubPct(Number(e.target.value))}
+                    className="flex-1 accent-emerald-600 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-emerald-700">
+                    {clubPct}%
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-slate-500">
+                    {t({
+                      mr: "(0–500 + 500–1000) व (2000–2500 + 2500–3000)",
+                      semi: "(0–0.5k + 0.5–1k) & (2–2.5k + 2.5–3k)",
+                      en: "Combine outer sparse intervals smoothly",
+                    })}
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setClubPct(0)}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        !clubbed
+                          ? "bg-rose-600 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Raw (6 Bins)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setClubPct(100)}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        clubbed
+                          ? "bg-emerald-600 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Clubbed (4 Bins) ✓
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

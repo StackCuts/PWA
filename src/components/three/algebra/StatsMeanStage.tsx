@@ -11,9 +11,11 @@ import type { StatsM1Mode } from "@/data/chapters/statistics";
 
 export interface StatsMeanStageProps {
   mode: StatsM1Mode;
-  assumedIdx: number; // 0..4 (for Assumed Mean / Step Deviation Flag A)
+  assumedIdx: number; // 0..N-1 (for Assumed Mean / Step Deviation Flag A)
   clubbed: boolean;   // false = 6 raw bins, true = 4 clubbed bins (p.137)
-  datasetIdx: number; // 0 = PS 6.1 Q1 Study Time, 1 = PS 6.1 Q2 Toll / Daily Sale
+  clubPct?: number;   // 0..100 continuous clubbing merge slider
+  datasetIdx: number; // 0, 1, or 2
+  testPivot?: number; // interactive fulcrum position along axis in Direct mode
 }
 
 function usePillTexture(
@@ -90,11 +92,22 @@ function SeesawBeam({
   fulcrumX,
   fulcrumLabel,
   beamWidth = 5.2,
+  tiltZ = 0,
+  balanced = true,
+  children,
 }: {
   fulcrumX: number;
   fulcrumLabel: string;
   beamWidth?: number;
+  tiltZ?: number;
+  balanced?: boolean;
+  children?: React.ReactNode;
 }) {
+  const coneColor = balanced ? "#14b8a6" : "#f59e0b";
+  const coneEmissive = balanced ? "#0d9488" : "#d97706";
+  const borderCol = balanced ? "#2dd4bf" : "#fbbf24";
+  const bgCol = balanced ? "#042f2e" : "#451a03";
+
   return (
     <group>
       {/* Floor Plinth */}
@@ -102,12 +115,12 @@ function SeesawBeam({
         <meshStandardMaterial color="#0f172a" roughness={0.65} metalness={0.25} />
       </RoundedBox>
 
-      {/* Glowing Teal Fulcrum Cone at Exact Mean Xbar */}
+      {/* Glowing Fulcrum Cone */}
       <mesh position={[fulcrumX, -0.14, 0]} rotation={[0, Math.PI / 4, 0]}>
         <coneGeometry args={[0.26, 0.5, 4]} />
         <meshStandardMaterial
-          color="#14b8a6"
-          emissive="#0d9488"
+          color={coneColor}
+          emissive={coneEmissive}
           emissiveIntensity={0.45}
           roughness={0.25}
         />
@@ -115,27 +128,37 @@ function SeesawBeam({
       <FacePlate
         text={fulcrumLabel}
         position={[fulcrumX, -0.44, 1.36]}
-        size={[2.0, 0.34]}
-        bgColor="#042f2e"
-        borderColor="#2dd4bf"
+        size={[2.3, 0.36]}
+        bgColor={bgCol}
+        borderColor={borderCol}
         fontPx={50}
       />
 
-      {/* Horizontal Calibrated Balance Beam */}
-      <RoundedBox args={[beamWidth, 0.12, 1.35]} radius={0.04} position={[0, 0.14, 0]}>
-        <meshStandardMaterial color="#334155" roughness={0.4} metalness={0.45} />
-      </RoundedBox>
+      {/* Horizontal Calibrated Balance Beam + Stacked Bars (Pivots cleanly around fulcrumX) */}
+      <group position={[fulcrumX, 0.14, 0]} rotation={[0, 0, tiltZ]}>
+        <group position={[-fulcrumX, -0.14, 0]}>
+          <RoundedBox args={[beamWidth, 0.12, 1.35]} radius={0.04} position={[0, 0.14, 0]}>
+            <meshStandardMaterial color="#334155" roughness={0.4} metalness={0.45} />
+          </RoundedBox>
+          {children}
+        </group>
+      </group>
     </group>
   );
 }
 
-// Mode 1: Direct Method Weighted Seesaw
-function DirectMeanView({ datasetIdx }: { datasetIdx: number }) {
+// Mode 1: Direct Method Interactive Weighted Seesaw
+function DirectMeanView({
+  datasetIdx,
+  testPivot,
+}: {
+  datasetIdx: number;
+  testPivot?: number;
+}) {
   const ds =
     datasetIdx === 1
       ? {
           title: "Ex (p.130): ∑xᵢfᵢ/N = 1265/50 = 25.3 hrs",
-          fulcrumLabel: "Mean X̄ = 25.3",
           minX: 17,
           span: 20,
           mean: 25.3,
@@ -149,7 +172,6 @@ function DirectMeanView({ datasetIdx }: { datasetIdx: number }) {
         }
       : {
           title: "PS 6.1 Q1: ∑xᵢfᵢ/N = 218/50 = 4.36 hrs",
-          fulcrumLabel: "Mean X̄ = 4.36",
           minX: 1,
           span: 8,
           mean: 4.36,
@@ -165,54 +187,77 @@ function DirectMeanView({ datasetIdx }: { datasetIdx: number }) {
   const toWorldX = (x: number) => -2.0 + ((x - ds.minX) / ds.span) * 4.0;
   const maxFi = Math.max(...ds.bins.map((b) => b.fi));
 
+  const pivotVal =
+    typeof testPivot === "number" && Number.isFinite(testPivot)
+      ? THREE.MathUtils.clamp(testPivot, ds.minX, ds.minX + ds.span)
+      : ds.mean;
+  const diff = pivotVal - ds.mean;
+  const isBalanced = Math.abs(diff) <= ds.span * 0.015;
+  const tiltZ = isBalanced
+    ? 0
+    : THREE.MathUtils.clamp((diff / (ds.span * 0.35)) * 0.15, -0.17, 0.17);
+  const bannerText = isBalanced
+    ? ds.title
+    : diff < 0
+      ? `Pivot=${pivotVal.toFixed(1)} < X̄(${ds.mean}) ⇒ Right Heavy ↘`
+      : `↙ Left Heavy | Pivot=${pivotVal.toFixed(1)} > X̄(${ds.mean})`;
+  const fulcrumLbl = isBalanced
+    ? `Balanced X̄ = ${ds.mean}`
+    : `Pivot = ${pivotVal.toFixed(1)}`;
+
   return (
     <group>
       <FacePlate
-        text={ds.title}
+        text={bannerText}
         position={[0, 2.42, 0]}
-        size={[4.55, 0.42]}
-        bgColor="#042f2e"
-        borderColor="#2dd4bf"
+        size={[4.65, 0.42]}
+        bgColor={isBalanced ? "#042f2e" : "#451a03"}
+        borderColor={isBalanced ? "#2dd4bf" : "#fbbf24"}
         fontPx={46}
       />
-      <SeesawBeam fulcrumX={toWorldX(ds.mean)} fulcrumLabel={ds.fulcrumLabel} />
-
-      {ds.bins.map((b, i) => {
-        const wx = toWorldX(b.xi);
-        const h = 0.22 + (b.fi / maxFi) * 0.92;
-        const colors = ["#38bdf8", "#14b8a6", "#10b981", "#2dd4bf", "#06b6d4"];
-        return (
-          <group key={b.xi}>
-            <RoundedBox
-              args={[0.56, h, 0.56]}
-              radius={0.05}
-              position={[wx, 0.2 + h / 2, 0]}
-            >
-              <meshStandardMaterial
-                color={colors[i % colors.length]}
-                roughness={0.3}
-                metalness={0.18}
+      <SeesawBeam
+        fulcrumX={toWorldX(isBalanced ? ds.mean : pivotVal)}
+        fulcrumLabel={fulcrumLbl}
+        tiltZ={tiltZ}
+        balanced={isBalanced}
+      >
+        {ds.bins.map((b, i) => {
+          const wx = toWorldX(b.xi);
+          const h = 0.22 + (b.fi / maxFi) * 0.92;
+          const colors = ["#38bdf8", "#14b8a6", "#10b981", "#2dd4bf", "#06b6d4"];
+          return (
+            <group key={b.xi}>
+              <RoundedBox
+                args={[0.56, h, 0.56]}
+                radius={0.05}
+                position={[wx, 0.2 + h / 2, 0]}
+              >
+                <meshStandardMaterial
+                  color={colors[i % colors.length]}
+                  roughness={0.3}
+                  metalness={0.18}
+                />
+              </RoundedBox>
+              <FacePlate
+                text={`f=${b.fi}`}
+                position={[wx, 0.2 + h + 0.21, 0]}
+                size={[0.84, 0.30]}
+                bgColor="#0f172a"
+                borderColor="#5eead4"
+                fontPx={50}
               />
-            </RoundedBox>
-            <FacePlate
-              text={`f=${b.fi}`}
-              position={[wx, 0.2 + h + 0.19, 0]}
-              size={[0.78, 0.28]}
-              bgColor="#0f172a"
-              borderColor="#5eead4"
-              fontPx={48}
-            />
-            <FacePlate
-              text={`x=${b.xi}`}
-              position={[wx, 0.14, 0.82]}
-              size={[0.82, 0.27]}
-              bgColor="#1e293b"
-              borderColor="#94a3b8"
-              fontPx={46}
-            />
-          </group>
-        );
-      })}
+              <FacePlate
+                text={`x=${b.xi}`}
+                position={[wx, 0.14, 0.84]}
+                size={[0.86, 0.30]}
+                bgColor="#1e293b"
+                borderColor="#94a3b8"
+                fontPx={50}
+              />
+            </group>
+          );
+        })}
+      </SeesawBeam>
     </group>
   );
 }
@@ -226,21 +271,28 @@ function AssumedMeanView({
   datasetIdx: number;
 }) {
   const bins =
-    datasetIdx === 1
+    datasetIdx === 2
       ? [
-          { xi: 220, fi: 5 },
-          { xi: 260, fi: 10 },
-          { xi: 300, fi: 15 },
-          { xi: 340, fi: 12 },
-          { xi: 380, fi: 8 },
+          { xi: 1250, fi: 15 },
+          { xi: 1750, fi: 20 },
+          { xi: 2250, fi: 35 },
+          { xi: 2750, fi: 30 },
         ]
-      : [
-          { xi: 350, fi: 80 },
-          { xi: 450, fi: 110 },
-          { xi: 550, fi: 120 },
-          { xi: 650, fi: 70 },
-          { xi: 750, fi: 40 },
-        ];
+      : datasetIdx === 1
+        ? [
+            { xi: 220, fi: 5 },
+            { xi: 260, fi: 10 },
+            { xi: 300, fi: 15 },
+            { xi: 340, fi: 12 },
+            { xi: 380, fi: 8 },
+          ]
+        : [
+            { xi: 350, fi: 80 },
+            { xi: 450, fi: 110 },
+            { xi: 550, fi: 120 },
+            { xi: 650, fi: 70 },
+            { xi: 750, fi: 40 },
+          ];
   const clampedIdx = Math.min(bins.length - 1, Math.max(0, assumedIdx));
   const A = bins[clampedIdx].xi;
   const N = bins.reduce((s, b) => s + b.fi, 0);
@@ -249,7 +301,7 @@ function AssumedMeanView({
   const meanX = A + dbar;
   const minX = bins[0].xi;
   const span = bins[bins.length - 1].xi - minX;
-  const toWorldX = (x: number) => -2.0 + ((x - minX) / span) * 4.0;
+  const toWorldX = (x: number) => -1.95 + ((x - minX) / span) * 3.9;
   const maxFi = Math.max(...bins.map((b) => b.fi));
 
   const worldA = toWorldX(A);
@@ -262,7 +314,7 @@ function AssumedMeanView({
       <FacePlate
         text={`A=${A}, d̄=${dbar.toFixed(1)} ⇒ X̄ = A+d̄ = ${meanX.toFixed(1)}`}
         position={[0, 2.42, 0]}
-        size={[4.6, 0.42]}
+        size={[4.65, 0.42]}
         bgColor="#1e1b4b"
         borderColor="#fde047"
         fontPx={46}
@@ -280,14 +332,14 @@ function AssumedMeanView({
       <FacePlate
         text={`Flag A=${A}`}
         position={[worldA, 1.94, -0.45]}
-        size={[1.28, 0.30]}
+        size={[1.45, 0.34]}
         bgColor="#713f12"
         borderColor="#fde047"
-        fontPx={48}
+        fontPx={50}
       />
 
-      {/* Shift bridge from A to Xbar */}
-      <RoundedBox args={[shiftLen, 0.06, 0.14]} radius={0.02} position={[shiftMid, -0.18, 0.48]}>
+      {/* Shift bridge from A to Xbar clearly in front of fulcrum */}
+      <RoundedBox args={[shiftLen, 0.06, 0.14]} radius={0.02} position={[shiftMid, -0.26, 0.62]}>
         <meshStandardMaterial color="#f59e0b" emissive="#d97706" emissiveIntensity={0.4} />
       </RoundedBox>
 
@@ -318,19 +370,19 @@ function AssumedMeanView({
             </RoundedBox>
             <FacePlate
               text={di === 0 ? "d=0" : `d=${di > 0 ? `+${di}` : di}`}
-              position={[wx, 0.2 + h + 0.20, 0.12]}
-              size={[0.92, 0.28]}
+              position={[wx, 0.2 + h + 0.22, 0.12]}
+              size={[1.02, 0.31]}
               bgColor={pillBg}
               borderColor={pillBorder}
-              fontPx={46}
+              fontPx={50}
             />
             <FacePlate
               text={`x=${b.xi}`}
-              position={[wx, 0.14, 0.82]}
-              size={[0.88, 0.27]}
+              position={[wx, 0.14, 0.84]}
+              size={[0.96, 0.31]}
               bgColor="#1e293b"
               borderColor="#94a3b8"
-              fontPx={46}
+              fontPx={50}
             />
           </group>
         );
@@ -348,26 +400,38 @@ function StepDeviationView({
   datasetIdx: number;
 }) {
   const cfg =
-    datasetIdx === 1
+    datasetIdx === 2
       ? {
-          g: 1000,
+          g: 400,
           bins: [
-            { xi: 1500, fi: 25 },
-            { xi: 2500, fi: 45 },
-            { xi: 3500, fi: 50 },
-            { xi: 4500, fi: 30 },
+            { xi: 1000, fi: 3 },
+            { xi: 1400, fi: 15 },
+            { xi: 1800, fi: 20 },
+            { xi: 2200, fi: 25 },
+            { xi: 2600, fi: 30 },
+            { xi: 3000, fi: 7 },
           ],
         }
-      : {
-          g: 500,
-          bins: [
-            { xi: 250, fi: 35 },
-            { xi: 750, fi: 28 },
-            { xi: 1250, fi: 32 },
-            { xi: 1750, fi: 15 },
-            { xi: 2250, fi: 10 },
-          ],
-        };
+      : datasetIdx === 1
+        ? {
+            g: 1000,
+            bins: [
+              { xi: 1500, fi: 25 },
+              { xi: 2500, fi: 45 },
+              { xi: 3500, fi: 50 },
+              { xi: 4500, fi: 30 },
+            ],
+          }
+        : {
+            g: 500,
+            bins: [
+              { xi: 250, fi: 35 },
+              { xi: 750, fi: 28 },
+              { xi: 1250, fi: 32 },
+              { xi: 1750, fi: 15 },
+              { xi: 2250, fi: 10 },
+            ],
+          };
   const clampedIdx = Math.min(cfg.bins.length - 1, Math.max(0, assumedIdx));
   const A = cfg.bins[clampedIdx].xi;
   const N = cfg.bins.reduce((s, b) => s + b.fi, 0);
@@ -376,15 +440,17 @@ function StepDeviationView({
   const meanX = A + ubar * cfg.g;
   const minX = cfg.bins[0].xi;
   const span = cfg.bins[cfg.bins.length - 1].xi - minX;
-  const toWorldX = (x: number) => -1.9 + ((x - minX) / span) * 3.8;
+  const toWorldX = (x: number) => -2.05 + ((x - minX) / span) * 4.1;
   const maxFi = Math.max(...cfg.bins.map((b) => b.fi));
+  const worldA = toWorldX(A);
+  const barWidth = cfg.bins.length >= 6 ? 0.44 : 0.56;
 
   return (
     <group>
       <FacePlate
-        text={`g=${cfg.g}, ū=${ubar.toFixed(3)} ⇒ X̄ = A+ūg = ${meanX.toFixed(1)}`}
+        text={`g=${cfg.g}, ū=${ubar.toFixed(2)} ⇒ X̄ = A+ūg = ${meanX.toFixed(1)}`}
         position={[0, 2.42, 0]}
-        size={[4.6, 0.42]}
+        size={[4.65, 0.42]}
         bgColor="#042f2e"
         borderColor="#34d399"
         fontPx={46}
@@ -394,14 +460,18 @@ function StepDeviationView({
         fulcrumLabel={`X̄ = ₹${meanX.toFixed(1)}`}
       />
 
-      {/* GCD Lens Badge */}
+      {/* GCD Lens Pole & Clear Badge anchored at Flag A */}
+      <mesh position={[worldA, 1.02, -0.52]}>
+        <cylinderGeometry args={[0.032, 0.032, 1.72, 12]} />
+        <meshStandardMaterial color="#34d399" emissive="#10b981" emissiveIntensity={0.4} />
+      </mesh>
       <FacePlate
-        text={`÷ GCD g = ${cfg.g}`}
-        position={[toWorldX(A), 1.94, -0.45]}
-        size={[1.6, 0.30]}
+        text={`A=${A} | ÷ g=${cfg.g}`}
+        position={[worldA, 1.94, -0.45]}
+        size={[2.05, 0.34]}
         bgColor="#065f46"
         borderColor="#6ee7b7"
-        fontPx={46}
+        fontPx={52}
       />
 
       {cfg.bins.map((b) => {
@@ -412,7 +482,7 @@ function StepDeviationView({
         return (
           <group key={b.xi}>
             <RoundedBox
-              args={[0.56, h, 0.56]}
+              args={[barWidth, h, 0.54]}
               radius={0.05}
               position={[wx, 0.2 + h / 2, 0]}
             >
@@ -420,19 +490,19 @@ function StepDeviationView({
             </RoundedBox>
             <FacePlate
               text={`u=${ui > 0 ? `+${ui}` : ui}`}
-              position={[wx, 0.2 + h + 0.20, 0.12]}
-              size={[0.84, 0.28]}
+              position={[wx, 0.2 + h + 0.22, 0.12]}
+              size={[0.84, 0.31]}
               bgColor={ui === 0 ? "#713f12" : "#0f172a"}
               borderColor={ui === 0 ? "#fde047" : "#6ee7b7"}
-              fontPx={48}
+              fontPx={50}
             />
             <FacePlate
               text={`x=${b.xi}`}
-              position={[wx, 0.14, 0.82]}
-              size={[0.92, 0.27]}
+              position={[wx, 0.14, 0.84]}
+              size={[cfg.bins.length >= 6 ? 0.78 : 0.96, 0.31]}
               bgColor="#1e293b"
               borderColor="#94a3b8"
-              fontPx={46}
+              fontPx={cfg.bins.length >= 6 ? 44 : 50}
             />
           </group>
         );
@@ -441,39 +511,92 @@ function StepDeviationView({
   );
 }
 
-// Mode 4: Low-Frequency Class Clubbing (p. 137 Flood Fund Ex.1)
-function ClassClubbingView({ clubbed }: { clubbed: boolean }) {
-  const bins = clubbed
-    ? [
-        { label: "0-1k", xi: 500, fi: 6, w: 0.96, merged: true },
-        { label: "1-1.5k", xi: 1250, fi: 24, w: 0.52, merged: false },
-        { label: "1.5-2k", xi: 1750, fi: 18, w: 0.52, merged: false },
-        { label: "2-3k", xi: 2500, fi: 2, w: 0.96, merged: true },
-      ]
-    : [
-        { label: "0-.5k", xi: 250, fi: 2, w: 0.42, merged: false },
-        { label: ".5-1k", xi: 750, fi: 4, w: 0.42, merged: false },
-        { label: "1-1.5k", xi: 1250, fi: 24, w: 0.52, merged: false },
-        { label: "1.5-2k", xi: 1750, fi: 18, w: 0.52, merged: false },
-        { label: "2-2.5k", xi: 2250, fi: 1, w: 0.42, merged: false },
-        { label: "2.5-3k", xi: 2750, fi: 1, w: 0.42, merged: false },
-      ];
+// Mode 4: Low-Frequency Class Clubbing (p. 137 Flood Fund Ex.1) with Continuous Merge Slider
+function ClassClubbingView({
+  clubbed,
+  clubPct,
+}: {
+  clubbed: boolean;
+  clubPct?: number;
+}) {
+  const ratio =
+    typeof clubPct === "number"
+      ? THREE.MathUtils.clamp(clubPct / 100, 0, 1)
+      : clubbed
+        ? 1
+        : 0;
+  const isMerged = ratio >= 0.75;
 
   const toWorldX = (x: number) => -2.05 + ((x - 250) / 2500) * 4.1;
   const maxFi = 24;
+
+  // Smoothly interpolate outer sparse bars towards merged center x=500 and x=2500
+  const bins = isMerged
+    ? [
+        { label: "0-1k", wx: toWorldX(500), fi: 6, w: 0.96, merged: true, labeldz: 0, labeldy: 0, fdy: 0 },
+        { label: "1-1.5k", wx: toWorldX(1250), fi: 24, w: 0.52, merged: false, labeldz: 0, labeldy: 0, fdy: 0 },
+        { label: "1.5-2k", wx: toWorldX(1750), fi: 18, w: 0.52, merged: false, labeldz: 0, labeldy: 0, fdy: 0 },
+        { label: "2-3k", wx: toWorldX(2500), fi: 2, w: 0.96, merged: true, labeldz: 0, labeldy: 0, fdy: 0 },
+      ]
+    : [
+        {
+          label: "0-.5k",
+          wx: THREE.MathUtils.lerp(toWorldX(250), toWorldX(390), ratio),
+          fi: 2,
+          w: THREE.MathUtils.lerp(0.42, 0.48, ratio),
+          merged: false,
+          labeldz: 0.34 * ratio,
+          labeldy: -0.18 * ratio,
+          fdy: 0,
+        },
+        {
+          label: ".5-1k",
+          wx: THREE.MathUtils.lerp(toWorldX(750), toWorldX(610), ratio),
+          fi: 4,
+          w: THREE.MathUtils.lerp(0.42, 0.48, ratio),
+          merged: false,
+          labeldz: -0.06 * ratio,
+          labeldy: 0.08 * ratio,
+          fdy: 0.18 * ratio,
+        },
+        { label: "1-1.5k", wx: toWorldX(1250), fi: 24, w: 0.52, merged: false, labeldz: 0, labeldy: 0, fdy: 0 },
+        { label: "1.5-2k", wx: toWorldX(1750), fi: 18, w: 0.52, merged: false, labeldz: 0, labeldy: 0, fdy: 0 },
+        {
+          label: "2-2.5k",
+          wx: THREE.MathUtils.lerp(toWorldX(2250), toWorldX(2390), ratio),
+          fi: 1,
+          w: THREE.MathUtils.lerp(0.42, 0.48, ratio),
+          merged: false,
+          labeldz: 0.34 * ratio,
+          labeldy: -0.18 * ratio,
+          fdy: 0,
+        },
+        {
+          label: "2.5-3k",
+          wx: THREE.MathUtils.lerp(toWorldX(2750), toWorldX(2610), ratio),
+          fi: 1,
+          w: THREE.MathUtils.lerp(0.42, 0.48, ratio),
+          merged: false,
+          labeldz: -0.06 * ratio,
+          labeldy: 0.08 * ratio,
+          fdy: 0.18 * ratio,
+        },
+      ];
 
   return (
     <group>
       <FacePlate
         text={
-          clubbed
-            ? "After Clubbing (4 Bins): g=250 ⇒ X̄ = ₹1390"
-            : "Before Clubbing (6 Bins): Low f = 2, 4 & 1, 1"
+          isMerged
+            ? "Clubbed (4 Bins): g=250 ⇒ X̄ = ₹1390"
+            : ratio > 0.05
+              ? `Merging Low-Freq Bins (${Math.round(ratio * 100)}%) → X̄ = ₹1390`
+              : "Before Clubbing (6 Bins): Low f = 2, 4 & 1, 1"
         }
         position={[0, 2.42, 0]}
-        size={[4.6, 0.42]}
-        bgColor={clubbed ? "#064e3b" : "#1e1b4b"}
-        borderColor={clubbed ? "#34d399" : "#fda4af"}
+        size={[4.65, 0.42]}
+        bgColor={isMerged ? "#064e3b" : "#1e1b4b"}
+        borderColor={isMerged ? "#34d399" : "#fda4af"}
         fontPx={46}
       />
       <SeesawBeam
@@ -483,14 +606,13 @@ function ClassClubbingView({ clubbed }: { clubbed: boolean }) {
       />
 
       {bins.map((b) => {
-        const wx = toWorldX(b.xi);
         const h = 0.22 + (b.fi / maxFi) * 1.08;
         return (
           <group key={b.label}>
             <RoundedBox
               args={[b.w, h, 0.54]}
               radius={0.05}
-              position={[wx, 0.2 + h / 2, 0]}
+              position={[b.wx, 0.2 + h / 2, 0]}
             >
               <meshStandardMaterial
                 color={b.merged ? "#10b981" : b.fi <= 4 ? "#fb7185" : "#14b8a6"}
@@ -501,19 +623,19 @@ function ClassClubbingView({ clubbed }: { clubbed: boolean }) {
             </RoundedBox>
             <FacePlate
               text={`f=${b.fi}`}
-              position={[wx, 0.2 + h + 0.19, 0]}
-              size={[0.74, 0.26]}
+              position={[b.wx, 0.2 + h + 0.21 + b.fdy, 0]}
+              size={[0.78, 0.29]}
               bgColor={b.merged ? "#064e3b" : "#0f172a"}
               borderColor={b.merged ? "#6ee7b7" : "#94a3b8"}
-              fontPx={46}
+              fontPx={48}
             />
             <FacePlate
               text={b.label}
-              position={[wx, 0.14, 0.82]}
-              size={[b.merged ? 0.96 : 0.72, 0.26]}
+              position={[b.wx, 0.14 + b.labeldy, 0.84 + b.labeldz]}
+              size={[b.merged ? 1.0 : 0.76, 0.29]}
               bgColor="#1e293b"
               borderColor="#cbd5e1"
-              fontPx={42}
+              fontPx={44}
             />
           </group>
         );
@@ -526,7 +648,9 @@ function StatsMeanInner({
   mode,
   assumedIdx,
   clubbed,
+  clubPct,
   datasetIdx,
+  testPivot,
   controlsRef,
 }: StatsMeanStageProps & {
   controlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
@@ -554,7 +678,7 @@ function StatsMeanInner({
   useEffect(() => {
     const id = requestAnimationFrame(() => invalidate());
     return () => cancelAnimationFrame(id);
-  }, [mode, assumedIdx, clubbed, datasetIdx, invalidate]);
+  }, [mode, assumedIdx, clubbed, clubPct, datasetIdx, testPivot, invalidate]);
 
   return (
     <>
@@ -563,14 +687,18 @@ function StatsMeanInner({
       <directionalLight position={[5, 8, 6]} intensity={1.1} />
       <directionalLight position={[-5, 4, -4]} intensity={0.45} />
 
-      {mode === "direct" && <DirectMeanView datasetIdx={datasetIdx} />}
+      {mode === "direct" && (
+        <DirectMeanView datasetIdx={datasetIdx} testPivot={testPivot} />
+      )}
       {mode === "assumed" && (
         <AssumedMeanView assumedIdx={assumedIdx} datasetIdx={datasetIdx} />
       )}
       {mode === "step" && (
         <StepDeviationView assumedIdx={assumedIdx} datasetIdx={datasetIdx} />
       )}
-      {mode === "clubbing" && <ClassClubbingView clubbed={clubbed} />}
+      {mode === "clubbing" && (
+        <ClassClubbingView clubbed={clubbed} clubPct={clubPct} />
+      )}
 
       <StageOrbitControls
         ref={controlsRef}

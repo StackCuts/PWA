@@ -551,7 +551,7 @@ export const STATS_M3_PROBLEMS: StatsM3Problem[] = [
     category: "examples",
     marks: 3,
     presetMode: "polygon_direct",
-    presetIdx: 0,
+    presetIdx: 3,
     prompt: {
       mr: "पान १५६ सो. उदा. (2) — आकृती 6.5: मुलांचे वजन (kg) व मुलांची संख्या यांचा वारंवारता बहुभुज काढा.",
       semi: "Solved Ex. 2 (p. 156, Fig. 6.5): Weights of children (kg) and number of children. Find coordinates and plot Frequency Polygon.",

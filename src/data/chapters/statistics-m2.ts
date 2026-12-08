@@ -483,7 +483,7 @@ export const STATS_M2_PROBLEMS: StatsM2Problem[] = [
     category: "set62",
     marks: 3,
     presetMode: "median_staircase",
-    presetSample: 2,
+    presetSample: 3,
     prompt: {
       mr: "सरावसंच 6.2 (४): विविध कारखान्यांतील विजेच्या बल्बच्या उत्पादनाचे (हजारांत) मध्यक काढा.",
       semi: "Practice Set 6.2 Q4: Production of electric bulbs (in thousands) across factories. Find the Median.",
@@ -677,7 +677,7 @@ export const STATS_M2_PROBLEMS: StatsM2Problem[] = [
     category: "set63",
     marks: 4,
     presetMode: "mode_peak",
-    presetSample: 0,
+    presetSample: 3,
     prompt: {
       mr: "सरावसंच 6.3 (४): एका आठवड्यात उपचार घेणाऱ्या 200 रुग्णांच्या वयाचे बहुलक काढा (टीप: '5 पेक्षा कमी' आणि खंडित वर्ग सलग करून).",
       semi: "Practice Set 6.3 Q4: Ages of 200 patients ('Less than 5, 5–9, 10–14...'). Standardize to continuous classes and find Mode!",

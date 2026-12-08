@@ -39,8 +39,12 @@ export default function StatsMedianModePage() {
   const [mode, setMode] = useState<StatsM2Mode>("hotel_skew");
 
   const [withLuxuryOutlier, setWithLuxuryOutlier] = useState(true);
-  const [continuousMode, setContinuousMode] = useState(false);
+  const [vipPrice, setVipPrice] = useState(500);
+  const [gapClosePct, setGapClosePct] = useState(0);
   const [sampleIdx, setSampleIdx] = useState(0);
+  const [cfPct, setCfPct] = useState(50);
+  const [f0Shift, setF0Shift] = useState(0);
+  const continuousMode = gapClosePct >= 85;
 
   const [step, setStep] = useState(0);
   const [category, setCategory] = useState<FilterCat>("set62");
@@ -63,10 +67,18 @@ export default function StatsMedianModePage() {
     setStep(idx);
     const lm = STATS_M2_CONCEPTS[idx]?.linkedMode;
     if (lm) setMode(lm);
-    if (idx === 0) setWithLuxuryOutlier(true);
-    else if (idx === 1) setContinuousMode(true);
-    else if (idx === 2) setSampleIdx(0);
-    else if (idx === 3) setSampleIdx(0);
+    if (idx === 0) {
+      setWithLuxuryOutlier(true);
+      setVipPrice(500);
+    } else if (idx === 1) {
+      setGapClosePct(100);
+    } else if (idx === 2) {
+      setSampleIdx(0);
+      setF0Shift(0);
+    } else if (idx === 3) {
+      setSampleIdx(0);
+      setCfPct(50);
+    }
   };
 
   const handleSelectTab = (nextTab: DrawerTab) => {
@@ -92,33 +104,45 @@ export default function StatsMedianModePage() {
       setMode(found.presetMode);
       setSampleIdx(found.presetSample);
       if (found.presetMode === "continuous_gap") {
-        setContinuousMode(true);
+        setGapClosePct(100);
+      } else if (found.presetMode === "median_staircase") {
+        setCfPct(50);
+      } else if (found.presetMode === "mode_peak") {
+        setF0Shift(0);
       }
     }
   };
 
   const liveSummary = (() => {
     if (mode === "hotel_skew") {
-      return withLuxuryOutlier
-        ? "With ₹500 outlier: Mean = ₹113 vs Median = ₹75 ✓"
-        : "No outlier: Mean = ₹70 & Median = ₹70 match!";
+      if (!withLuxuryOutlier) return "No VIP Hotel: Mean = ₹70 & Median = ₹70 match!";
+      const m = ((630 + vipPrice) / 10).toFixed(vipPrice % 10 === 0 ? 0 : 1);
+      return `VIP = ₹${vipPrice}: Mean = ₹${m} vs Median = ₹75 ✓`;
     }
     if (mode === "continuous_gap") {
       return continuousMode
         ? "Continuous (±0.5): Adjacent bars lock flush — Zero Gaps!"
-        : "Inclusive Classes: Empty 1.0 gaps drop decimals like 10.4";
+        : `Gap Closing (${gapClosePct}%): Expanding 200–209 → 199.5–209.5`;
     }
     if (mode === "median_staircase") {
+      if (cfPct !== 50) {
+        return `Cumulative Probe at ${cfPct}% of N (Snap 50% for exact N/2 Median)`;
+      }
       return [
         "Practice Exam: N=100, N/2=50 in 40–60 ⇒ Median = 57.33",
         "Bus Distance: N=60, N/2=30 in 219.5–229.5 ⇒ 224.12 Km",
         "Museum Ages (<60): N=71, N/2=35.5 in 30–40 ⇒ 37.5 yrs",
+        "PS 6.2 Q4 Bulbs: N=105, N/2=52.5 in 50–60 ⇒ 52.75k",
       ][sampleIdx];
+    }
+    if (f0Shift !== 0) {
+      return `Explorer: Shifted f₀ by ${f0Shift > 0 ? `+${f0Shift}` : f0Shift} — watch red Mode dot slide!`;
     }
     return [
       "Children Ages: f₀=58, f₁=70, f₂=42 ⇒ Mode = 10.6 yrs",
       "Milk Fat (6.3 Q1): f₀=70, f₁=80, f₂=60 ⇒ Mode = 4.33%",
       "Electricity (6.3 Q2): f₀=70, f₁=100, f₂=80 ⇒ Mode = 72 units",
+      "Patients (6.3 Q4): Cont. 9.5–14.5, f₀=32, f₁=50, f₂=36 ⇒ 12.31",
     ][sampleIdx];
   })();
 
@@ -138,8 +162,12 @@ export default function StatsMedianModePage() {
         <StatsMedianModeStageLoader
           mode={mode}
           withLuxuryOutlier={withLuxuryOutlier}
+          vipPrice={vipPrice}
           continuousMode={continuousMode}
+          gapClosePct={gapClosePct}
           sampleIdx={sampleIdx}
+          cfPct={cfPct}
+          f0Shift={f0Shift}
         />
 
         {/* Control Bar */}
@@ -198,111 +226,250 @@ export default function StatsMedianModePage() {
             ))}
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2">
+          <div className="rounded-xl bg-slate-50 p-2.5 text-[11px] font-bold space-y-2.5">
             {mode === "hotel_skew" && (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-slate-600">
-                  {t({
-                    mr: "₹500 चे महाग हॉटेल (p.139):",
-                    semi: "VIP ₹500 Hotel (p.139):",
-                    en: "₹500 Outlier Hotel:",
-                  })}
-                </span>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setWithLuxuryOutlier(false)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      !withLuxuryOutlier
-                        ? "bg-emerald-600 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    Without ₹500 (Aligned)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setWithLuxuryOutlier(true)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      withLuxuryOutlier
-                        ? "bg-rose-600 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    Add ₹500 VIP!
-                  </button>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m2-vip-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "VIP हॉटेल दर:", semi: "VIP Hotel Rate:", en: "Outlier Price:" })}
+                  </label>
+                  <input
+                    id="m2-vip-slider"
+                    aria-label="VIP Hotel Outlier Price Slider"
+                    type="range"
+                    min={100}
+                    max={500}
+                    step={50}
+                    value={withLuxuryOutlier ? vipPrice : 100}
+                    onChange={(e) => {
+                      setWithLuxuryOutlier(true);
+                      setVipPrice(Number(e.target.value));
+                    }}
+                    className="flex-1 accent-rose-600 cursor-pointer"
+                  />
+                  <span className="w-14 text-right tabular-nums text-rose-700">
+                    ₹{withLuxuryOutlier ? vipPrice : 100}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] text-slate-500">
+                    {t({
+                      mr: "मध्यक ₹75 स्थिर राहतो; मध्य ₹113 पर्यंत वाढतो!",
+                      semi: "Watch Mean jump to ₹113 while Median stays ₹75!",
+                      en: "Mean shifts with VIP rate while Median stays locked.",
+                    })}
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setWithLuxuryOutlier(false)}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        !withLuxuryOutlier
+                          ? "bg-emerald-600 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Without VIP (Aligned)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWithLuxuryOutlier(true);
+                        setVipPrice(500);
+                      }}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        withLuxuryOutlier && vipPrice === 500
+                          ? "bg-rose-600 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      VIP ₹500!
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
 
             {mode === "continuous_gap" && (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-slate-600">
-                  {t({
-                    mr: "खंडित वर्ग अंतर (209 → 210):",
-                    semi: "Class Continuity (±0.5):",
-                    en: "Boundary Continuity:",
-                  })}
-                </span>
-                <div className="flex gap-1.5">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m2-gap-slider" className="shrink-0 text-slate-600">
+                    {t({
+                      mr: "सलग सीमा (±0.5):",
+                      semi: "Close ±0.5 Gap:",
+                      en: "Continuous ±0.5:",
+                    })}
+                  </label>
+                  <input
+                    id="m2-gap-slider"
+                    aria-label="Continuous Boundary Gap Slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={25}
+                    value={gapClosePct}
+                    onChange={(e) => setGapClosePct(Number(e.target.value))}
+                    className="flex-1 accent-teal-700 cursor-pointer"
+                  />
+                  <span className="w-12 text-right tabular-nums text-teal-800">
+                    {gapClosePct}%
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] text-slate-500">
+                    {t({
+                      mr: "200–209 → 199.5–209.5 (वर्गमध्य समान!)",
+                      semi: "200–209 → 199.5–209.5 (Class mark stays same)",
+                      en: "Adjust boundary width smoothly until bars lock flush",
+                    })}
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setGapClosePct(0)}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        !continuousMode
+                          ? "bg-amber-600 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Inclusive Gaps
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setGapClosePct(100)}
+                      className={cn(
+                        "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
+                        continuousMode
+                          ? "bg-teal-700 text-white"
+                          : "bg-white text-slate-600 border border-slate-200"
+                      )}
+                    >
+                      Continuous (±0.5) ✓
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {mode === "median_staircase" && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m2-cf-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "संचयी लेझर (cf):", semi: "Probe % of N:", en: "Laser Slice (%):" })}
+                  </label>
+                  <input
+                    id="m2-cf-slider"
+                    aria-label="Cumulative Frequency Percentile Laser Slider"
+                    type="range"
+                    min={10}
+                    max={90}
+                    step={10}
+                    value={cfPct}
+                    onChange={(e) => setCfPct(Number(e.target.value))}
+                    className="flex-1 accent-amber-500 cursor-pointer"
+                  />
+                  <span className="w-16 text-right tabular-nums text-amber-700">
+                    {cfPct}%{cfPct === 50 ? " (N/2)" : ""}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { idx: 0, lbl: "Exam (57.33)" },
+                      { idx: 1, lbl: "Bus Km (224.12)" },
+                      { idx: 2, lbl: "Museum <60 (37.5)" },
+                      { idx: 3, lbl: "6.2 Q4 Bulbs (52.75k)" },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setSampleIdx(d.idx);
+                          setCfPct(50);
+                        }}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          sampleIdx === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setContinuousMode(false)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      !continuousMode
-                        ? "bg-amber-600 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
+                    onClick={() => setCfPct(50)}
+                    className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white hover:bg-emerald-700 cursor-pointer"
                   >
-                    Inclusive Gaps
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setContinuousMode(true)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      continuousMode
-                        ? "bg-teal-700 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    Continuous (±0.5) ✓
+                    ⚖️ Snap N/2 (50%)
                   </button>
                 </div>
               </div>
             )}
 
-            {(mode === "median_staircase" || mode === "mode_peak") && (
-              <div className="flex flex-wrap gap-1.5">
-                {(mode === "median_staircase"
-                  ? [
-                      { idx: 0, lbl: "Exam Marks (57.33)" },
-                      { idx: 1, lbl: "Bus Km (224.12)" },
-                      { idx: 2, lbl: "Museum <60 (37.5)" },
-                    ]
-                  : [
+            {mode === "mode_peak" && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="m2-f0-slider" className="shrink-0 text-slate-600">
+                    {t({ mr: "आधीची वारंवारता f₀:", semi: "Shift Left f₀:", en: "Adjust f₀:" })}
+                  </label>
+                  <input
+                    id="m2-f0-slider"
+                    aria-label="Preceding Frequency f0 Balance Slider"
+                    type="range"
+                    min={-25}
+                    max={10}
+                    step={5}
+                    value={f0Shift}
+                    onChange={(e) => setF0Shift(Number(e.target.value))}
+                    className="flex-1 accent-sky-600 cursor-pointer"
+                  />
+                  <span className="w-16 text-right tabular-nums text-sky-800">
+                    {f0Shift === 0 ? "Exact" : f0Shift > 0 ? `+${f0Shift}` : f0Shift}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
                       { idx: 0, lbl: "Children (10.6)" },
-                      { idx: 1, lbl: "PS 6.3 Q1 Fat (4.33%)" },
-                      { idx: 2, lbl: "PS 6.3 Q2 Units (72)" },
-                    ]
-                ).map((d) => (
-                  <button
-                    key={d.idx}
-                    type="button"
-                    onClick={() => setSampleIdx(d.idx)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1 text-[10px] font-extrabold cursor-pointer",
-                      sampleIdx === d.idx
-                        ? "bg-teal-700 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    )}
-                  >
-                    {d.lbl}
-                  </button>
-                ))}
+                      { idx: 1, lbl: "6.3 Q1 Fat (4.33%)" },
+                      { idx: 2, lbl: "6.3 Q2 Units (72)" },
+                      { idx: 3, lbl: "6.3 Q4 Patients (12.31)" },
+                    ].map((d) => (
+                      <button
+                        key={d.idx}
+                        type="button"
+                        onClick={() => {
+                          setSampleIdx(d.idx);
+                          setF0Shift(0);
+                        }}
+                        className={cn(
+                          "rounded-lg px-2 py-0.5 text-[10px] font-extrabold cursor-pointer",
+                          sampleIdx === d.idx
+                            ? "bg-teal-700 text-white"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        )}
+                      >
+                        {d.lbl}
+                      </button>
+                    ))}
+                  </div>
+                  {f0Shift !== 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setF0Shift(0)}
+                      className="rounded-lg bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold text-white cursor-pointer"
+                    >
+                      ↺ Reset Textbook
+                    </button>
+                  )}
+                </div>
               </div>
             )}
           </div>
