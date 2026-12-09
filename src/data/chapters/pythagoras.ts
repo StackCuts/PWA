@@ -369,7 +369,7 @@ export const PYTHAGORAS_M1_PROBLEMS: PythagorasM1Problem[] = [
           en: "AB = BC = (1/√2) × √8 = (1/√2) × 2√2 = 2.",
         },
         latex:
-          "AB = BC = \\boxed{\\frac{1}{\\sqrt{2}}} \\times 2\\sqrt{2} = \\boxed{2}",
+          "AB = BC = \\boxed{\\frac{1}{\\sqrt{2}}} \\times \\sqrt{8} = \\boxed{\\frac{1}{\\sqrt{2}}} \\times 2\\sqrt{2} = \\boxed{2}",
       },
     ],
     answerLatex: "AB = BC = 2",

@@ -209,9 +209,9 @@ export const CH5_GAME_DECK: ChapterGameDeck = {
         { label: "1 : 2", correct: false },
       ],
       hint: {
-        mr: "Y-अक्षावर x = 0 ⇒ -9m + 3n = 0 ⇒ m/n = 3/9 = 1/3 (1 : 3)!",
-        semi: "-9m + 3n = 0 ⇒ m : n = 3 : 9 = 1 : 3!",
-        en: "Setting x = 0 gives -9m + 3n = 0 ⇒ m : n = 3 : 9 = 1 : 3.",
+        mr: "Y-अक्षावर x = 0 ⇒ -9m + 3n = 0 ⇒ m/n = 3/9 = 1/3 (1 : 3)! (टीप: पाठ्यपुस्तक पृ. १६६ वर क्रम उलटा 3 : 1 छापला आहे.)",
+        semi: "-9m + 3n = 0 ⇒ m : n = 3 : 9 = 1 : 3! (Key p. 166 prints 3 : 1 in reverse order.)",
+        en: "Setting x = 0 gives -9m + 3n = 0 ⇒ m : n = 3 : 9 = 1 : 3 (Textbook key p. 166 prints 3 : 1).",
       },
     },
   ],

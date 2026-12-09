@@ -403,10 +403,10 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
           en: "Apply cone volume formula:",
         },
         latex:
-          "V = \\frac{1}{3} \\times 3.14 \\times 1.5 \\times 1.5 \\times 5 = 3.14 \\times 0.75 \\times 5 = 11.775\\text{ cm}^3",
+          "V = \\frac{1}{3} \\times \\frac{22}{7} \\times 1.5 \\times 1.5 \\times 5 = \\frac{165}{14} \\approx 11.79\\text{ cm}^3 \\;\\; (\\text{or } 11.78\\text{ cm}^3\\text{ if }\\pi=3.14)",
       },
     ],
-    answerLatex: "V = 11.78\\text{ cm}^3",
+    answerLatex: "V = 11.79\\text{ cm}^3\\;(\\pi=\\tfrac{22}{7}) \\;/\\; 11.78\\text{ cm}^3\\;(\\pi=3.14)",
   },
   {
     id: "ps71-q2",
@@ -602,10 +602,10 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
           en: "Add exposed CSAs (Hemisphere + Cylinder + Cone):",
         },
         latex:
-          "\\text{TSA} = \\pi r(2r + 2H + l) = \\frac{22}{7} \\times 3(6 + 80 + 5) = \\frac{22}{7} \\times 273 = 858\\text{ cm}^2",
+          "\\text{TSA} = \\pi r(2r + 2H + l) = \\pi \\times 3(6 + 80 + 5) = 273\\pi\\text{ cm}^2 = 858\\text{ cm}^2",
       },
     ],
-    answerLatex: "\\text{TSA} = 858\\text{ cm}^2",
+    answerLatex: "\\text{TSA} = 273\\pi\\text{ cm}^2\\;(= 858\\text{ cm}^2)",
   },
   {
     id: "ps71-q9",
@@ -652,7 +652,7 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
           en: "Total Volume = Hemisphere + Cone:",
         },
         latex:
-          "V = \\frac{1}{3}\\pi r^2(2r + h) = \\frac{1}{3} \\times 3.14 \\times 9(6 + 4) = 94.2\\text{ cm}^3",
+          "V = \\frac{1}{3}\\pi r^2(2r + h) = \\frac{1}{3} \\times 3.14 \\times 9(6 + 4) = 94.20\\text{ cm}^3",
       },
       {
         hint: {
@@ -664,7 +664,7 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
           "\\text{SA} = 3.14 \\times 3(6 + 5) = 9.42 \\times 11 = 103.62\\text{ cm}^2",
       },
     ],
-    answerLatex: "V = 94.2\\text{ cm}^3 \\;,\\quad \\text{SA} = 103.62\\text{ cm}^2",
+    answerLatex: "V = 94.20\\text{ cm}^3 \\;,\\quad \\text{SA} = 103.62\\text{ cm}^2",
   },
   {
     id: "ps71-q11",
@@ -677,27 +677,27 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
       semi: "42 cm diameter असलेल्या Beach Ball चे Surface Area व Volume काढा.",
       en: "Find the surface area and volume of the beach ball of diameter 42 cm.",
     },
-    statementLatex: "d = 42\\text{ cm} \\implies r = 21\\text{ cm} \\;,\\quad \\pi = \\frac{22}{7}",
+    statementLatex: "d = 42\\text{ cm} \\implies r = 21\\text{ cm} \\;,\\quad \\pi = 3.14\\;(\\text{or }\\tfrac{22}{7})",
     steps: [
       {
         hint: {
-          mr: "पृष्ठफळ = 4πr²:",
-          semi: "SA = 4 × (22/7) × 21²:",
-          en: "Compute Surface Area = 4πr²:",
+          mr: "पृष्ठफळ = 4πr² (उत्तरसूची पृ. १६८ नुसार π = 3.14):",
+          semi: "SA = 4 × 3.14 × 21² (किंवा 22/7):",
+          en: "Compute Surface Area = 4πr² (Key p. 168 uses π = 3.14):",
         },
-        latex: "\\text{SA} = 4 \\times \\frac{22}{7} \\times 21 \\times 21 = 5544\\text{ cm}^2",
+        latex: "\\text{SA} = 4 \\times 3.14 \\times 21^2 = 5538.96\\text{ cm}^2 \\;\\; (\\text{or } 5544\\text{ cm}^2\\text{ with }\\tfrac{22}{7})",
       },
       {
         hint: {
-          mr: "घनफळ = (4/3)πr³:",
-          semi: "Volume = (4/3) × (22/7) × 21³:",
+          mr: "घनफळ = (4/3)πr³ (π = 3.14):",
+          semi: "Volume = (4/3) × 3.14 × 21³:",
           en: "Compute Volume = (4/3)πr³:",
         },
         latex:
-          "V = \\frac{4}{3} \\times \\frac{22}{7} \\times 21 \\times 21 \\times 21 = 88 \\times 441 = 38,808\\text{ cm}^3",
+          "V = \\frac{4}{3} \\times 3.14 \\times 21^3 = 38,772.72\\text{ cm}^3 \\;\\; (\\text{or } 38,808\\text{ cm}^3\\text{ with }\\tfrac{22}{7})",
       },
     ],
-    answerLatex: "\\text{SA} = 5544\\text{ cm}^2 \\;,\\quad V = 38,808\\text{ cm}^3",
+    answerLatex: "\\text{SA} = 5538.96\\text{ cm}^2,\\; V = 38772.72\\text{ cm}^3\\;(\\text{or }5544,\\;38808\\text{ with }\\tfrac{22}{7})",
   },
   {
     id: "ps71-q12",
@@ -719,10 +719,10 @@ export const MENSURATION_P71_PROBLEMS: MensurationProblem[] = [
           en: "Water volume = Cylinder volume up to 30 cm − Sphere volume:",
         },
         latex:
-          "V_{\\text{water}} = 3.14 \\times 7^2 \\times 30 - \\frac{4}{3} \\times 3.14 \\times 1^3 = 4615.8 - 4.19 = 4611.61\\text{ cm}^3",
+          "V_{\\text{water}} = \\pi(7^2)(30) - \\frac{4}{3}\\pi(1)^3 = \\pi\\left(1470 - \\frac{4}{3}\\right) \\approx 1468.67\\pi\\text{ cm}^3 \\;(\\approx 4611.61\\text{ cm}^3)",
       },
     ],
-    answerLatex: "V_{\\text{water}} \\approx 4611.61\\text{ cm}^3",
+    answerLatex: "V_{\\text{water}} = 1468.67\\pi\\text{ cm}^3\\;(\\approx 4611.61\\text{ cm}^3)",
   },
 ];
 

@@ -27,7 +27,9 @@ When the user proposes a **new substantial task** (e.g., backend/API/Auth/paymen
 3. **Targeted Tool Calls:** Use targeted line reads (`StartLine`/`EndLine`) and single subagents instead of redundant file dumps or parallel duplicate loops.
 
 ## 4. Active Resume Checkpoint (Auto-Updated Across Email Switches)
-- **Baseline Git Commit:** Algebra Part I (`Ch. 1–6`) Answer-Key verified 100% (`pp. 169–176`) + Geometry (`Ch. 1–7`) built (`52` modules total).
-- **Algebra Answer-Key Verification Summary (`pp. 169–176` — Verified & Committed):**
+- **Baseline Git Commit:** Algebra Part I (`Ch. 1–6`, `pp. 169–176`, commit `fc6de3a`) + Geometry Part II (`Ch. 1–7`, `pp. 164–168`) **100% Answer-Key Verified** across all `52` modules.
+- **Algebra Answer-Key Verification Summary (`pp. 169–176` — Verified & Committed `fc6de3a`):**
   - **Ch. 1 (`Linear Equations`), Ch. 2 (`Quadratic Equations`), Ch. 3 (`Arithmetic Progression`), Ch. 4 (`Financial Planning`), Ch. 5 (`Probability`), Ch. 6 (`Statistics`):** Cross-checked 100% against official Marathi & English Answer Keys (`pp. 169–176`); `Ch. 6 Statistics` also passed KaTeX + Desktop/Mobile 3D QA.
-- **NEXT STEP:** Receive **Geometry (Math Part II) Answer Key PDF** from user -> verify **Geometry Ch. 1–7** (`Similarity`, `Pythagoras`, `Circle`, `Constructions`, `Coordinate Geometry`, `Trigonometry`, `Mensuration`) chapter-by-chapter -> Finalize **Frontend KYC Legal Pages / Progress Sync / PYQs decision** -> Wire **Backend (Firebase Auth + Cloud Firestore 7-Day Trial Lock + Razorpay/Cashfree Webhook + Deploy)** for December launch.
+- **Geometry Answer-Key Verification Summary (`pp. 164–168` — Verified Across Ch. 1–7):**
+  - **Ch. 1 (`Similarity`), Ch. 2 (`Pythagoras`), Ch. 3 (`Circle`), Ch. 4 (`Constructions`), Ch. 5 (`Co-ordinate Geometry`), Ch. 6 (`Trigonometry`), Ch. 7 (`Mensuration`):** Cross-checked 100% against official Marathi & English Answer Keys (`pp. 164–168`), with textbook misprint/alternate-rounding notes cleanly added where Balbharati keys differ (`PS 1 Q12`, `PS 5 Q4`/`Q21★`, `PS 6 Q7`/`Q8`, `PS 7.4 Q1`, `Set 7 Q6`/`Q10`, etc.).
+- **NEXT STEP:** Finalize **Frontend KYC Legal Pages (`/about`, `/pricing`, `/privacy`, `/terms`, `/refund`) / Progress Sync / optional PYQs Card decision** -> Wire **Backend (Firebase Auth + Cloud Firestore 7-Day Trial Lock + Razorpay/Cashfree Webhook + Deploy)** for December launch.

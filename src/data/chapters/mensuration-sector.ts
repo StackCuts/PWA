@@ -294,7 +294,7 @@ export const MENSURATION_P73_PROBLEMS: SectorProblem[] = [
         latex: "A(O\\text{-}MCN) = 154 - 25.67 = 128.33\\text{ cm}^2",
       },
     ],
-    answerLatex: "154\\text{ cm}^2,\\; 25.67\\text{ cm}^2,\\; 128.33\\text{ cm}^2",
+    answerLatex: "154\\text{ cm}^2,\\; 25.67\\;(\\approx 25.7)\\text{ cm}^2,\\; 128.33\\;(\\approx 128.3)\\text{ cm}^2",
   },
   {
     id: "ps73-q7",
@@ -362,7 +362,7 @@ export const MENSURATION_P73_PROBLEMS: SectorProblem[] = [
           "l(\\text{arc } MYN) = \\frac{1}{6} \\times 2 \\times \\frac{22}{7} \\times 21 = 22\\text{ cm}",
       },
     ],
-    answerLatex: "l(RXQ) = 7.33\\text{ cm},\\; l(MYN) = 22\\text{ cm}",
+    answerLatex: "l(RXQ) = 7.33\\;(\\approx 7.3)\\text{ cm},\\; l(MYN) = 22\\text{ cm}",
   },
   {
     id: "ps73-q9",
@@ -540,7 +540,7 @@ export const MENSURATION_P73_PROBLEMS: SectorProblem[] = [
         latex: "\\text{Shaded Area} = 84.77 - 77 = 7.77\\text{ cm}^2",
       },
     ],
-    answerLatex: "\\text{Shaded} \\approx 7.77\\text{ cm}^2\\; (7.87\\text{ if } \\sqrt{3}=1.732)",
+    answerLatex: "(1)\\;84.87\\;(\\text{or }84.77),\\; (2)\\;25.67,\\; (3)\\;77.01\\;(\\text{or }77),\\; (4)\\;7.86\\text{ cm}^2\\;(\\text{Key p. 168; }7.77\\text{ if }\\sqrt{3}=1.73)",
   },
 
   // ---------- SOLVED EXAMPLES 1-3 (Pages 152-154) ----------

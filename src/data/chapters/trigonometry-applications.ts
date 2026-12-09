@@ -546,14 +546,14 @@ export const MODULE4_PROBLEMS: Module4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "व्युत्क्रम कोनाने ∠ACB = 30°, आणि tan 30° = 100 / BC:",
-          semi: "Alternate angle ने 30° आणि tan 30° = 100 / BC:",
-          en: "By alternate angles, ∠ACB = 30°; tan 30° = 100 / BC:",
+          mr: "व्युत्क्रम कोनाने ∠ACB = 30°, आणि tan 30° = 100 / BC (टीप: प्रश्नात अवनत कोन 30° असल्याने अचूक उत्तर 100√3 मी येते; पाठ्यपुस्तक उत्तरसूची पृ. १६७ वर छपाईतील चुकीमुळे 100√3 / 3 असे 60° चे उत्तर छापले आहे):",
+          semi: "Alternate angle ने 30° आणि tan 30° = 100 / BC (Note: Textbook key p. 167 misprints 100√3 / 3 using 60°, whereas 30° yields 100√3 m):",
+          en: "By alternate angles, ∠ACB = 30°; tan 30° = 100 / BC (Note: Textbook key p. 167 misprints 100√3 / 3 as if 60° were given; for 30° it is 100√3 m):",
         },
         latex: "\\frac{1}{\\sqrt{3}} = \\frac{100}{BC} \\implies BC = 100\\sqrt{3}\\text{ m}",
       },
     ],
-    answerLatex: "\\text{Distance } = 100\\sqrt{3}\\text{ m}",
+    answerLatex: "\\text{Distance } = 100\\sqrt{3}\\text{ m}\\;\\text{(Key p. 167 misprint: }\\frac{100\\sqrt{3}}{3}\\text{)}",
   },
   {
     id: "prob6-q8",
@@ -579,14 +579,14 @@ export const MODULE4_PROBLEMS: Module4Problem[] = [
       },
       {
         hint: {
-          mr: "दुसऱ्या इमारतीची एकूण उंची = 12 + 5√3:",
-          semi: "12 मी मिळवून एकूण उंची लिहा:",
-          en: "Add first building's 12 m height:",
+          mr: "दुसऱ्या इमारतीची एकूण उंची = 12 + 5√3 (टीप: उन्नत कोन 30° असल्याने अचूक उत्तर (12 + 5√3) मी; उत्तरसूची पृ. १६७ वर छपाईतील चुकीमुळे (12 + 15√3) दिले आहे):",
+          semi: "12 मी मिळवून एकूण उंची लिहा (Note: Textbook key p. 167 misprints (12 + 15√3) using tan 60°, whereas 30° gives (12 + 5√3) m):",
+          en: "Add first building's 12 m height (Note: Textbook key p. 167 misprints (12 + 15√3) using tan 60°, whereas 30° accurately yields (12 + 5√3) m):",
         },
         latex: "\\text{Height} = (12 + 5\\sqrt{3})\\text{ m}",
       },
     ],
-    answerLatex: "(12 + 5\\sqrt{3})\\text{ m}",
+    answerLatex: "(12 + 5\\sqrt{3})\\text{ m}\\;\\text{(Key p. 167 misprint: }12+15\\sqrt{3}\\text{)}",
   },
   {
     id: "prob6-q9",
@@ -616,10 +616,10 @@ export const MODULE4_PROBLEMS: Module4Problem[] = [
           semi: "2 m प्लॅटफॉर्मची उंची add करा:",
           en: "Add 2 m platform height from ground:",
         },
-        latex: "\\text{Total Height} = 18.8 + 2 = 20.8\\text{ m}",
+        latex: "\\text{Total Height} = 18.8 + 2 = 20.80\\text{ m}",
       },
     ],
-    answerLatex: "\\text{Max Height } = 20.8\\text{ m}",
+    answerLatex: "\\text{Max Height } = 20.80\\text{ m}",
   },
   {
     id: "prob6-q10",

@@ -190,14 +190,14 @@ export const COORD_M4_PROBLEMS: CoordM4Problem[] = [
       },
       {
         hint: {
-          mr: "पायरी २: m / n = 3 / 9 = 1 / 3 ⇒ गुणोत्तर 1 : 3! (y-निर्देशक = 27/4).",
-          semi: "Step 2: m / n = 3 / 9 = 1 / 3 ⇒ Y-axis cuts AB in ratio 1 : 3!",
-          en: "m : n = 3 : 9 = 1 : 3.",
+          mr: "पायरी २: m / n = 3 / 9 = 1 / 3 ⇒ गुणोत्तर 1 : 3! (टीप: पाठ्यपुस्तक उत्तरसूची पृ. १६६ वर क्रम उलटा धरून 3 : 1 दिले आहे, पण A(3, 8) पासून B(-9, 3) पर्यंत अचूक गुणोत्तर 1 : 3 च येते; y-निर्देशक = 27/4).",
+          semi: "Step 2: m / n = 3 / 9 = 1 / 3 ⇒ Ratio 1 : 3! (Note: Textbook key p. 166 prints 3 : 1 from B to A, while A → B is accurately 1 : 3.)",
+          en: "m : n = 3 : 9 = 1 : 3 (Note: Textbook Answer Key p. 166 prints 3 : 1 taking ratio from B to A, while from A to B it is 1 : 3).",
         },
         latex: "\\frac{m}{n} = \\frac{3}{9} = \\frac{1}{3} \\implies 1 : 3",
       },
     ],
-    answerLatex: "\\text{Ratio } = 1 : 3",
+    answerLatex: "\\text{Ratio (A to B) } = 1 : 3\\;\\text{(Key p. 166 prints }3:1\\text{)}",
   },
   {
     id: "ps5-q5",
@@ -676,14 +676,14 @@ export const COORD_M4_PROBLEMS: CoordM4Problem[] = [
       },
       {
         hint: {
-          mr: "केस ३ (□ACBD, कर्ण AB & CD): D₃ = (5+1−3, 6+(-2)−(-2)) = (3, 6)! वर ३D प्रतलात Case 1–3 दाबून तिन्ही पहा!",
-          semi: "Case 3 (AB diagonal): D₃ = (3, 6)! Switch Pairs 1/2/3 in the 3D panel above to see all three!",
-          en: "Diagonal AB gives D₃(3, 6). Thus there are 3 possible points: (7, 6), (3, 6), and (-1, -10).",
+          mr: "केस ३ (□ACBD, कर्ण AB & CD): D₃ = (5+1−3, 6+(-2)−(-2)) = (3, 6)! वर ३D प्रतलात Case 1–3 दाबून तिन्ही पहा! (टीप: उत्तरसूची पृ. १६७ वर फक्त (7, 6) व (3, 6) या २ जोड्या दिल्या आहेत; (-1, -10) ही तिसरीही वैध जोडी आहे.)",
+          semi: "Case 3 (AB diagonal): D₃ = (3, 6)! Switch Pairs 1/2/3 above! (Note: Textbook key p. 167 lists (7, 6) & (3, 6); (-1, -10) is the valid 3rd case.)",
+          en: "Diagonal AB gives D₃(3, 6). Thus there are 3 possible points: (7, 6), (3, 6), and (-1, -10) (Textbook key p. 167 lists (7, 6) and (3, 6)).",
         },
         latex: "D_3(3, 6) \\implies (7, 6),\\; (3, 6),\\; (-1, -10)",
       },
     ],
-    answerLatex: "(7, 6),\\quad (3, 6),\\quad (-1, -10)",
+    answerLatex: "(7, 6),\\; (3, 6),\\; (-1, -10)\\;\\text{(Key p. 167 lists }(7,6)\\text{ and }(3,6)\\text{)}",
   },
   {
     id: "ps5-q22",

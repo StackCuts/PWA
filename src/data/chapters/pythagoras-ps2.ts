@@ -258,7 +258,7 @@ export const PYTHAGORAS_M4_PROBLEMS: PythagorasM4Problem[] = [
         latex: "QR^2 + PR^2 = PQ^2 \\implies \\angle R = 90^\\circ",
       },
     ],
-    answerLatex: "\\text{Yes, } \\angle R = 90^\\circ",
+    answerLatex: "\\text{Yes, } \\angle PRQ \\;(\\angle R = 90^\\circ)",
   },
   {
     id: "ps2-q3",

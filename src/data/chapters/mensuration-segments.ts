@@ -157,16 +157,16 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
       },
       {
         hint: {
-          mr: "पायरी २: काटकोन △ABC चे क्षेत्रफळ व वर्तुळपाकळी A-BXC चे क्षेत्रफळ काढा (π = 22/7 वापरून अचूक 77 मिळते; 3.14 ने 76.93).",
-          semi: "Step 2: Sector A(A-BXC) = (90/360) × π × 98 = 77 cm² (π = 22/7) आणि △ABC = ½ × 7√2 × 7√2 = 49 cm².",
-          en: "A(A-BXC) = (90/360) × (22/7) × 98 = 77 cm² (or 76.93 cm² for π=3.14); A(△ABC) = 49 cm².",
+          mr: "पायरी २: काटकोन △ABC चे क्षेत्रफळ व वर्तुळपाकळी A-BXC चे क्षेत्रफळ काढा (π = 22/7 ने 28 व π = 3.14 ने 27.93; टीप: उत्तरसूची पृ. १६८ वर छपाईतील चुकीमुळे 3.92 छापले आहे).",
+          semi: "Step 2: Sector A(A-BXC) = 77 cm² (π = 22/7) / 76.93 cm² (π = 3.14), △ABC = 49 cm² (Note: Key p. 168 misprints 3.92).",
+          en: "A(A-BXC) = 77 cm² (π=22/7) or 76.93 cm² (π=3.14); A(△ABC) = 49 cm² (Note: Textbook key p. 168 misprints 3.92).",
         },
         latex:
           "A(\\text{seg } BXC) = 77 - 49 = 28\\text{ cm}^2 \\;\\; (\\text{or } 76.93 - 49 = 27.93\\text{ cm}^2)",
       },
     ],
     answerLatex:
-      "28\\text{ cm}^2 \\;\\text{ (with } \\pi=\\tfrac{22}{7}\\text{) / } 27.93\\text{ cm}^2 \\text{ (if } \\pi=3.14\\text{)}",
+      "28\\text{ cm}^2\\;(\\pi=\\tfrac{22}{7}) \\;/\\; 27.93\\text{ cm}^2\\;(\\pi=3.14)\\;\\text{(Key p. 168 misprints }3.92\\text{)}",
   },
   {
     id: "ps74-q2",
@@ -238,7 +238,7 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
         latex: "A = \\frac{7.875}{12} = 0.65625 \\approx 0.66\\text{ cm}^2",
       },
     ],
-    answerLatex: "A(\\text{seg } PQR) \\approx 0.66\\text{ cm}^2",
+    answerLatex: "A(\\text{seg } PQR) = 0.65625 \\approx 0.66\\text{ cm}^2",
   },
   {
     id: "ps74-q4",
@@ -312,7 +312,7 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
       },
     ],
     answerLatex:
-      "\\text{Minor} \\approx 20.44\\text{ cm}^2,\\; \\text{Major} \\approx 686.06\\text{ cm}^2",
+      "\\text{Minor} \\approx 20.44\\text{ cm}^2,\\; \\text{Major} \\approx 686.06\\text{ cm}^2\\;(\\text{Key p. 168: }20.43,\\;686.07)",
   },
 
   // ================= SOLVED EXAMPLES (Pages 157–159) =================
@@ -600,7 +600,7 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
       },
     ],
     answerLatex:
-      "\\text{Outer SA} = 452.16\\text{ cm}^2,\\; \\text{Mass} \\approx 3383.16\\text{ g}",
+      "\\text{Outer SA} = 452.16\\text{ cm}^2,\\; \\text{Mass} \\approx 3383.16\\text{ g}\\;(\\text{Key p. 168: }3385.94\\text{ g using }\\pi=\\tfrac{22}{7})",
   },
   {
     id: "set7-q7",
@@ -741,7 +741,7 @@ export const MENSURATION_P74_AND_SET7_PROBLEMS: SegmentProblem[] = [
           "A(\\text{shaded}) = 66.99 - 27.68 = 39.31\\text{ cm}^2",
       },
     ],
-    answerLatex: "39.31\\text{ cm}^2",
+    answerLatex: "39.31\\text{ cm}^2\\;(\\text{Key p. 168: }39.28\\text{ cm}^2\\text{ with }\\sqrt{3}=1.732)",
   },
   {
     id: "set7-q11",

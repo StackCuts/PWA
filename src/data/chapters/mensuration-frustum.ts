@@ -161,10 +161,10 @@ export const MENSURATION_P72_PROBLEMS: FrustumProblem[] = [
           semi: "1000 ने divide करून Litres काढा:",
           en: "Divide by 1000 to convert cm³ into litres:",
         },
-        latex: "\\text{Capacity} = \\frac{10780}{1000} = 10.78\\text{ Litres}",
+        latex: "\\text{Capacity} = \\frac{10780}{1000} = 10.780\\text{ Litres}",
       },
     ],
-    answerLatex: "10.78\\text{ Litres}",
+    answerLatex: "10.780\\text{ Litres}",
   },
   {
     id: "ps72-q2",

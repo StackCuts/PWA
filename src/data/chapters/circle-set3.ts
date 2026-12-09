@@ -499,7 +499,7 @@ export const CIRCLE_M4_PROBLEMS: CircleM4Problem[] = [
         latex: "(4)\\; \\angle TQS=65^\\circ,\\; \\text{arc }TS=130^\\circ,\\qquad (5)\\; \\angle ATS = 100^\\circ",
       },
     ],
-    answerLatex: "(1)\\;180^\\circ,\\; (4)\\;65^\\circ\\&130^\\circ,\\; (5)\\;100^\\circ",
+    answerLatex: "(1)\\;180^\\circ,\\; (2)\\;\\angle ATQ,\\angle ASQ,\\; (3)\\;\\angle QAS,\\angle SQR,\\; (4)\\;65^\\circ,130^\\circ,\\; (5)\\;100^\\circ",
   },
   {
     id: "ps3-q14",

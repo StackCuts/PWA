@@ -200,7 +200,7 @@ export const SIMILARITY_M4_PROBLEMS: SimilarAreasProblem[] = [
         latex: "\\frac{AB^2}{PQ^2} = \\frac{16}{25} \\implies \\frac{AB}{PQ} = \\boxed{\\frac{4}{5}}",
       },
     ],
-    answerLatex: "\\boxed{PQR},\\; \\boxed{\\frac{4}{5}}",
+    answerLatex: "\\boxed{A(\\triangle PQR)},\\; \\boxed{\\frac{16}{25}},\\; \\boxed{\\frac{4}{5}}",
   },
   {
     id: "ps14-q4",
@@ -332,7 +332,7 @@ export const SIMILARITY_M4_PROBLEMS: SimilarAreasProblem[] = [
         latex: "A(\\square DPQE) = 45 - 20 = 25\\text{ sq.units}",
       },
     ],
-    answerLatex: "A(\\square DPQE) = 25\\text{ units}",
+    answerLatex: "A(\\square DPQE) = 25\\text{ sq.units}",
   },
 
   // ================= PROBLEM SET 1 (Q2–Q13★, Pages 27–29) =================
@@ -658,14 +658,14 @@ export const SIMILARITY_M4_PROBLEMS: SimilarAreasProblem[] = [
       },
       {
         hint: {
-          mr: "पायरी २: △BCA ~ △BYX (AA कसोटी) ⇒ BA/BX = AC/XY ⇒ 5/2 = AC/9 ⇒ AC = 22.5.",
-          semi: "Step 2: △BCA ~ △BYX (AA) ⇒ 5/2 = AC/9 ⇒ AC = 45/2 = 22.5!",
-          en: "△BCA ~ △BYX (AA test) ⇒ 5/2 = AC/9 ⇒ AC = 22.5.",
+          mr: "पायरी २: △BCA ~ △BYX (AA कसोटी) ⇒ BA/BX = AC/XY ⇒ 5/2 = AC/9 ⇒ AC = 22.5 (टीप: पुस्तकातील उत्तरसूचीत पान १६४ वर 5/3 व 15 हा छपाई दोष आहे; गणिताने 5/2 वरून 22.5 हेच अचूक उत्तर येते).",
+          semi: "Step 2: △BCA ~ △BYX (AA) ⇒ 5/2 = AC/9 ⇒ AC = 45/2 = 22.5! (Note: Balbharati p.164 key misprints 5/3 ⇒ 15; mathematically (3+2)/2 = 5/2 gives 22.5).",
+          en: "△BCA ~ △BYX (AA test) ⇒ 5/2 = AC/9 ⇒ AC = 22.5 (Note: back-of-book p.164 misprints 5/3 ⇒ 15).",
         },
         latex: "\\frac{5}{2} = \\frac{AC}{9} \\implies AC = 22.5",
       },
     ],
-    answerLatex: "AC = 22.5",
+    answerLatex: "AC = 22.5\\;(\\text{Book key misprint: } 15)",
   },
   {
     id: "ps1-q13",
