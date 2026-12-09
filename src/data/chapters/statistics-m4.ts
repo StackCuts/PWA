@@ -1024,12 +1024,12 @@ export const STATS_M4_PROBLEMS: StatsM4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "(1) प्रत्येक टक्केवारीला 3.6° ने गुणल्यास कोन 144°, 108°, 43.2°, 28.8°, 36° मिळतात.",
-          semi: "(1) Central angles = 144°, 108°, 43.2°, 28.8°, 36° (sum = 360°).",
+          mr: "(1) प्रत्येक टक्केवारीला 3.6° ने गुणल्यास कोन 144°, 108°, 43.2° (≈43°), 28.8° (≈29°), 36° मिळतात.",
+          semi: "(1) Central angles = 144°, 108°, 43.2° (≈ 43°), 28.8° (≈ 29°), 36° (sum = 360°).",
           en: "(1) Multiply percentages by 3.6°.",
         },
         latex:
-          "\\begin{gathered} 144^\\circ,\\; 108^\\circ,\\; 43.2^\\circ \\\\ 28.8^\\circ,\\; 36^\\circ \\\\ \\text{Sum} = 360^\\circ \\end{gathered}",
+          "\\begin{gathered} 144^\\circ,\\; 108^\\circ,\\; 43.2^\\circ\\;(\\approx 43^\\circ) \\\\ 28.8^\\circ\\;(\\approx 29^\\circ),\\; 36^\\circ \\\\ \\text{Sum} = 360^\\circ \\end{gathered}",
       },
       {
         hint: {
@@ -1042,7 +1042,7 @@ export const STATS_M4_PROBLEMS: StatsM4Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} (1)\\; 144^\\circ,108^\\circ,43.2^\\circ \\\\ 28.8^\\circ,36^\\circ \\quad (2)\\; 3000 \\end{gathered}",
+      "\\begin{gathered} (1)\\; 144^\\circ,108^\\circ,43^\\circ\\;(43.2^\\circ) \\\\ 29^\\circ\\;(28.8^\\circ),36^\\circ \\quad (2)\\; 3000 \\end{gathered}",
   },
   {
     id: "misc6-q15",

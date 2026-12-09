@@ -837,7 +837,7 @@ export const STATS_M1_PROBLEMS: StatsM1Problem[] = [
           "\\begin{gathered} \\bar{d} = \\frac{-175}{80} = -2.1875 \\\\ \\bar{X} = 37.5 - 2.1875 = 35.3125 \\\\ \\text{In Rs: } 35.3125 \\times 1000 = 35312.50 \\end{gathered}",
       },
     ],
-    answerLatex: "\\bar{X} = 35.3125\\text{k} = \\text{Rs. } 35,312.50",
+    answerLatex: "\\bar{X} = 35.3125\\text{k} = \\text{Rs. } 35,312.50\\;(\\approx 35,310)",
   },
   {
     id: "ps61-q5",

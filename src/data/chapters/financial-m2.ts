@@ -158,7 +158,7 @@ export const FP_M2_PROBLEMS: FpM2Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Amir: CGST=SGST=Rs.\\ }150 \\\\ \\text{Akbari: CGST=SGST=Rs.\\ }200 \\end{gathered}",
+      "\\begin{gathered} \\text{Amir: GST 300, CGST=SGST=Rs.\\ }150 \\\\ \\text{Akbari: GST 400, CGST=SGST=Rs.\\ }200 \\end{gathered}",
   },
   {
     id: "ps42-q4-q5",

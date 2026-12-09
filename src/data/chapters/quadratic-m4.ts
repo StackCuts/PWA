@@ -437,21 +437,30 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "(1) x²−x−5=0 ⇒ (1±√21)/2; (2) 10x²−3x−1=0 ⇒ (5x+1)(2x−1)=0 ⇒ -1/5, 1/2; (3) 2x+3 = ±5 ⇒ x = 1, -4!",
-          semi: "(1) x²−x−5=0 ⇒ (1±√21)/2; (2) 10x²−3x−1=0 ⇒ -1/5, 1/2; (3) 2x+3 = ±5 ⇒ 1, -4!",
-          en: "(1) (1±√21)/2; (2) -1/5, 1/2; (3) 1, -4.",
+          mr: "(1) x²−x−5=0 ⇒ Δ = (-1)²−4(1)(-5) = 21 ⇒ x = (1±√21)/2; (2) ×10 ने गुणून 10x²−3x−1=0 ⇒ (5x+1)(2x−1)=0 ⇒ -1/5, 1/2!",
+          semi: "(1) x²−x−5=0, Δ=21 ⇒ (1±√21)/2; (2) 10x²−3x−1=0 ⇒ (5x+1)(2x−1)=0 ⇒ -1/5, 1/2!",
+          en: "(1) x²−x−5=0 (Δ=21) ⇒ (1±√21)/2; (2) 10x²−3x−1=0 ⇒ -1/5, 1/2.",
         },
         latex:
-          "\\begin{gathered}(1)\\;\\tfrac{1\\pm\\sqrt{21}}{2} \\\\ (2)\\;-\\tfrac{1}{5},\\tfrac{1}{2},\\quad (3)\\;1,-4\\end{gathered}",
+          "\\begin{gathered}(1)\\;\\Delta=21 \\implies \\tfrac{1\\pm\\sqrt{21}}{2} \\\\ (2)\\;(5x+1)(2x-1)=0 \\implies -\\tfrac{1}{5},\\tfrac{1}{2}\\end{gathered}",
       },
       {
         hint: {
-          mr: "(4) Δ=25−20=5 ⇒ (-5±√5)/2; (5) Δ=4−20=-16 < 0 ⇒ मुळे वास्तव नाहीत!; (6) Δ=16+12=28 ⇒ 2±√7.",
-          semi: "(4) (-5±√5)/2; (5) Δ = -16 < 0 ⇒ NO real roots!; (6) (4±2√7)/2 = 2 ± √7.",
-          en: "(4) (-5±√5)/2; (5) No real roots (Δ=-16); (6) 2 ± √7.",
+          mr: "(3) दोन्ही बाजूंचे वर्गमूळ घेऊन 2x+3 = ±5 ⇒ 2x = 2 किंवा -8 ⇒ x = 1, -4; (4) Δ = 25−20 = 5 ⇒ m = (-5±√5)/2!",
+          semi: "(3) Square root both sides: 2x+3 = ±5 ⇒ x = 1, -4; (4) Δ = 5 ⇒ m = (-5±√5)/2!",
+          en: "(3) 2x+3 = ±5 ⇒ x = 1, -4; (4) Δ = 5 ⇒ (-5±√5)/2.",
         },
         latex:
-          "\\begin{gathered}(4)\\;\\tfrac{-5\\pm\\sqrt{5}}{2},\\quad (5)\\;\\text{Not Real }(\\Delta=-16) \\\\ (6)\\;2\\pm\\sqrt{7}\\end{gathered}",
+          "\\begin{gathered}(3)\\;2x+3=\\pm 5 \\implies 1,-4 \\\\ (4)\\;\\Delta=5 \\implies \\tfrac{-5\\pm\\sqrt{5}}{2}\\end{gathered}",
+      },
+      {
+        hint: {
+          mr: "(5) Δ = 4−20 = -16 < 0 ⇒ मुळे वास्तव नाहीत!; (6) Δ = 16+12 = 28 ⇒ x = (4±√28)/2 = (4±2√7)/2 = 2±√7!",
+          semi: "(5) Δ = -16 < 0 ⇒ Roots are NOT real!; (6) Δ = 28 ⇒ (4±2√7)/2 = 2 ± √7!",
+          en: "(5) Δ = -16 < 0 ⇒ Roots are not real; (6) Δ = 28 ⇒ (4±2√7)/2 = 2 ± √7.",
+        },
+        latex:
+          "\\begin{gathered}(5)\\;\\Delta=-16<0\\;(\\text{Not Real}) \\\\ (6)\\;x=\\tfrac{4\\pm 2\\sqrt{7}}{2}=2\\pm\\sqrt{7}\\end{gathered}",
       },
     ],
     answerLatex: "\\text{All 6 sub-questions Q7(1–6) solved!}",
@@ -481,11 +490,11 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q10: मूळ समी. S = -(p+q), P = (p²+q²)/2. नवी मुळे: (α+β)²=(p+q)² आणि (α−β)²=(p+q)²−2(p²+q²) = -(p−q)²! बेरीज = 4pq, गुण = -(p²−q²)².",
-          semi: "Q10: New roots are r₁=(p+q)² & r₂=(α+β)²−4αβ=-(p−q)²! Sum=4pq, Prod=-(p²−q²)² ⇒ x² − 4pqx − (p²−q²)² = 0.",
-          en: "Q10 gives Sum = 4pq and Product = -(p²−q²)².",
+          mr: "Q10: मूळ समी. α+β = -(p+q), αβ = (p²+q²)/2. नवी मुळे: r₁ = (α+β)² = (p+q)² आणि r₂ = (α−β)² = (α+β)²−4αβ = -(p−q)²! बेरीज = 4pq, गुण = -(p²−q²)².",
+          semi: "Q10: Original α+β=-(p+q), αβ=(p²+q²)/2. New roots r₁=(p+q)² & r₂=(α+β)²−4αβ=-(p−q)²! Sum=4pq, Prod=-(p²−q²)² ⇒ x² − 4pqx − (p²−q²)² = 0.",
+          en: "Q10: α+β = -(p+q), αβ = (p²+q²)/2 ⇒ New roots r₁=(p+q)², r₂=-(p−q)² ⇒ Sum = 4pq, Product = -(p²−q²)².",
         },
-        latex: "x^2 - 4pqx - (p^2-q^2)^2 = 0",
+        latex: "\\begin{gathered}r_1=(p+q)^2,\\; r_2=-(p-q)^2 \\\\ x^2 - 4pqx - (p^2-q^2)^2 = 0\\end{gathered}",
       },
     ],
     answerLatex:
@@ -507,12 +516,12 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
     steps: [
       {
         hint: {
-          mr: "Q11: x²+50x−15000=0 ⇒ (x+150)(x−100)=0 ⇒ सागर ₹100, मुकुंद ₹150! Q12: x²−2x−120=0 ⇒ x = 12 (x=-10 वर y²=-20 अशक्य) ⇒ लहान संख्या = ±2√6.",
-          semi: "Q11: Sagar ₹100, Mukund ₹150. Q12: x=12 (reject -10 as y²≥0) ⇒ smaller = ±2√6!",
-          en: "Q11: ₹100, ₹150; Q12: 12 and ±2√6.",
+          mr: "Q11: x²+50x−15000=0 ⇒ (x+150)(x−100)=0 ⇒ सागर ₹100, मुकुंद ₹150! Q12: x²−2x−120=0 ⇒ x = 12 (x=-10 वर y²=-20 अशक्य) ⇒ लहान संख्या = ±√24 (= ±2√6).",
+          semi: "Q11: Sagar ₹100, Mukund ₹150. Q12: x=12 (reject -10 as y²≥0) ⇒ smaller = ±√24 (= ±2√6)!",
+          en: "Q11: ₹100, ₹150; Q12: 12 and ±√24 (= ±2√6).",
         },
         latex:
-          "\\begin{gathered}\\text{Q11: }\\text{Rs. }100,\\;150 \\\\ \\text{Q12: }12\\text{ and }\\pm 2\\sqrt{6}\\end{gathered}",
+          "\\begin{gathered}\\text{Q11: }\\text{Rs. }100,\\;150 \\\\ \\text{Q12: }12\\text{ and }\\pm\\sqrt{24}\\;(=\\pm 2\\sqrt{6})\\end{gathered}",
       },
       {
         hint: {
@@ -524,7 +533,7 @@ export const ALG2_M4_PROBLEMS: Alg2M4Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered}\\text{Q11: }100,150 \\quad \\text{Q12: }12,\\pm 2\\sqrt{6} \\\\ \\text{Q13: }60\\text{ students}\\end{gathered}",
+      "\\begin{gathered}\\text{Q11: }100,150 \\quad \\text{Q12: }12,\\pm\\sqrt{24}\\;(=\\pm 2\\sqrt{6}) \\\\ \\text{Q13: }60\\text{ students}\\end{gathered}",
   },
   {
     id: "ps2-q14-q15",

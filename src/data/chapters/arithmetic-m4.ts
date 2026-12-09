@@ -216,7 +216,7 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q5: } -20,-25,-35,-40,-45^\\circ\\text{C} \\\\ \\text{Q6: } 325\\text{ trees} \\end{gathered}",
+      "\\begin{gathered} \\text{Q5: } -20^\\circ, -25^\\circ, -30^\\circ, -35^\\circ, -40^\\circ, -45^\\circ\\text{C} \\\\ \\text{Q6: } 325\\text{ trees} \\end{gathered}",
   },
 
   // ── Problem Set 3 (Pages 78–80) ──
@@ -368,11 +368,11 @@ export const ALG3_M4_PROBLEMS: Alg3M4Problem[] = [
           en: "Q10: t₁₉ = 75 and t₃₆ = 143 give d = 4, a = 3.",
         },
         latex:
-          "\\begin{gathered} \\text{Q10: } 17d = 143 - 75 = 68 \\\\ d = 4,\\ a = 3 \\implies 3, 7, 11, \\dots \\end{gathered}",
+          "\\begin{gathered} \\text{Q10: } 17d = 143 - 75 = 68 \\\\ d = 4,\\ a = 3,\\ t_{37}=147 \\implies 3, 7, 11, \\dots, 147 \\end{gathered}",
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q8: } n=8 \\qquad \\text{Q9: } 67, 69, 71 \\\\ \\text{Q10: } 3, 7, 11, 15, \\dots \\end{gathered}",
+      "\\begin{gathered} \\text{Q8: } n=8 \\qquad \\text{Q9: } 67, 69, 71 \\\\ \\text{Q10: } 3, 7, 11, \\dots, 147 \\end{gathered}",
   },
   {
     id: "ps3-q11-q13-star",

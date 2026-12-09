@@ -313,14 +313,14 @@ export const ALG2_M3_PROBLEMS: Alg2M3Problem[] = [
         hint: {
           mr: "Q3(1) Δ = 16−16 = 0 (वास्तव व समान); Q3(2) Δ = 49−16 = 33 > 0 (वास्तव व असमान); Q3(3) Δ = 4−36 = -32 < 0 (वास्तव नाहीत).",
           semi: "Q3: (1) Δ=0 ⇒ Real & Equal; (2) Δ=33>0 ⇒ Real & Unequal; (3) Δ=-32<0 ⇒ Not Real!",
-          en: "Q3: (1) Equal; (2) Real & Unequal; (3) Not Real.",
+          en: "Q3: (1) Real & equal; (2) Real & unequal; (3) Not real.",
         },
         latex:
-          "\\begin{gathered}(1)\\;\\Delta=0\\;(\\text{Equal}) \\\\ (2)\\;\\Delta=33\\;(\\text{Unequal}) \\\\ (3)\\;\\Delta=-32\\;(\\text{Not Real})\\end{gathered}",
+          "\\begin{gathered}(1)\\;\\Delta=0\\;(\\text{Real \\& Equal}) \\\\ (2)\\;\\Delta=33\\;(\\text{Real \\& Unequal}) \\\\ (3)\\;\\Delta=-32\\;(\\text{Not Real})\\end{gathered}",
       },
     ],
     answerLatex:
-      "\\begin{gathered}\\text{Q2: }53,\\;-55,\\;0 \\\\ \\text{Q3: Equal, Unequal, Not Real}\\end{gathered}",
+      "\\begin{gathered}\\text{Q2: }53,\\;-55,\\;0 \\\\ \\text{Q3: Real \\& Equal, Real \\& Unequal, Not Real}\\end{gathered}",
   },
   {
     id: "ps25-q4",

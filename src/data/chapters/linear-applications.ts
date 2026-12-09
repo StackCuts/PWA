@@ -850,7 +850,7 @@ export const ALG1_M4_PROBLEMS: Alg1M4Problem[] = [
       },
       {
         hint: {
-          mr: "Q7(6★) हमीद (x) व जोसेफ (y): समोरासमोर 20 मिनिटे (= 1/3 तास) ⇒ x + y = 90; विरुद्ध दिशेने 3 तासांत गाठले ⇒ 3x − 3y = 30 ⇒ x − y = 10!",
+          mr: "Q7(6★) हमीद (x) व जोसेफ (y): समोरासमोर 20 मिनिटे (= 1/3 तास) ⇒ x + y = 90; एकाच दिशेने 3 तासांत गाठले ⇒ 3x − 3y = 30 ⇒ x − y = 10!",
           semi: "Q7(6★): Opposite toward meet (20 min = 1/3 hr) ⇒ x + y = 90! Same-direction chase (3 hrs) ⇒ x − y = 10!",
           en: "x + y = 90 and x − y = 10.",
         },

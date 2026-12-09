@@ -425,7 +425,7 @@ export const FP_M4_PROBLEMS: FpM4Problem[] = [
       },
     ],
     answerLatex:
-      "\\begin{gathered} \\text{Q2: }130.39 \\quad | \\quad \\text{Q3: }22.22\\% \\\\ \\text{Q4: }21,000 \\quad | \\quad \\text{Q5: }500 \\end{gathered}",
+      "\\begin{gathered} \\text{Q2: }130.39 \\quad | \\quad \\text{Q3: }22.22\\%\\ (\\approx 22.2\\%) \\\\ \\text{Q4: }21,000 \\quad | \\quad \\text{Q5: }500 \\end{gathered}",
   },
   {
     id: "ps4b-q6-q7",
