@@ -47,7 +47,7 @@ export function AppShell({
   );
 
   let studyPendingToday = false;
-  if (isClient && (stage === "trial_active" || stage === "paid_pro")) {
+  if (isClient && stage !== "trial_expired") {
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     studyPendingToday = lastStudyDate !== today;
@@ -131,24 +131,22 @@ export function AppShell({
                 <Crown className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                 <span>PRO</span>
               </Link>
-            ) : stage === "guest" ? (
-              <Link
-                href="/login"
-                aria-label="Sign In"
-                className="inline-flex h-8 items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 text-[11px] font-bold text-blue-700 whitespace-nowrap hover:bg-blue-100"
-              >
-                <span>Login</span>
-              </Link>
-            ) : (
+            ) : stage === "trial_expired" ? (
               <Link
                 href="/upgrade"
-                aria-label="Trial & Upgrade"
+                aria-label="Unlock Course"
                 className="inline-flex h-8 items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 text-[11px] font-bold text-orange-700 whitespace-nowrap hover:bg-orange-100"
               >
                 <Crown className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <span>
-                  {stage === "trial_expired" ? "Unlock" : "7d"}
-                </span>
+                <span>Unlock</span>
+              </Link>
+            ) : (
+              <Link
+                href="/books"
+                aria-label="Open Preview Active"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 text-[11px] font-bold text-blue-700 whitespace-nowrap hover:bg-blue-100"
+              >
+                <span>Free Preview</span>
               </Link>
             )}
           </div>

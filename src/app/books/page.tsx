@@ -6,9 +6,11 @@ import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
+import { type LiveChapterId, useProgress } from "@/lib/progress-store";
 
 export default function BooksPage() {
   const { t } = useLanguage();
+  const { getChapterSummary } = useProgress();
 
   return (
     <AppShell title="Books">
@@ -35,7 +37,21 @@ export default function BooksPage() {
 
         <div className="space-y-4 pt-1">
           {SSC_BOOKS.map((book) => {
-            const hasDemo = book.chapters.some((c) => c.isDemoReady);
+            const totalModules = book.chapters.reduce(
+              (acc, ch) => acc + ch.topicsCount,
+              0
+            );
+            const completedModules = book.chapters.reduce((acc, ch) => {
+              const storeId = (
+                ch.id === "coordinate-geometry" ? "coordinate" : ch.id
+              ) as LiveChapterId;
+              return acc + getChapterSummary(storeId).completedCount;
+            }, 0);
+            const percent =
+              totalModules > 0
+                ? Math.round((completedModules / totalModules) * 100)
+                : 0;
+
             return (
               <Link
                 key={book.id}
@@ -67,8 +83,31 @@ export default function BooksPage() {
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-xs font-semibold">
-                      <div className="flex items-center gap-2">
+                    {/* Book-Level Live Progress Bar */}
+                    <div className="relative z-10 mt-4 space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-white/90 tabular-nums">
+                        <span>
+                          {completedModules}/{totalModules}{" "}
+                          {t({
+                            mr: "मॉड्यूल्स पूर्ण",
+                            semi: "Modules Done",
+                            en: "Modules Completed",
+                          })}
+                        </span>
+                        <span>{percent}%</span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
+                        <div
+                          className="h-full rounded-full bg-white transition-all"
+                          style={{
+                            width: `${completedModules > 0 ? Math.max(8, percent) : 0}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs font-semibold">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span>
                           {book.chapters.length}{" "}
                           {t({
@@ -77,24 +116,17 @@ export default function BooksPage() {
                             en: "Chapters",
                           })}
                         </span>
-                        {hasDemo ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold text-white">
-                            <Sparkles className="h-3 w-3" />
-                            {book.id === "geometry"
-                              ? "Ch. 1–7 Live (100%)"
-                              : "Ch. 1–6 Live (100% • 24 Modules)"}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">
-                            {t({
-                              mr: "लवकरच येत आहे",
-                              semi: "Coming Soon",
-                              en: "Coming Soon",
-                            })}
-                          </span>
-                        )}
+                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                          <Sparkles className="h-3 w-3" />
+                          {totalModules}{" "}
+                          {t({
+                            mr: "मॉड्यूल्स (100% लाइव्ह)",
+                            semi: "Modules Live",
+                            en: "Modules Live",
+                          })}
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 font-bold">
+                      <span className="inline-flex items-center gap-1 font-bold shrink-0">
                         {t({
                           mr: "प्रकरणे पहा",
                           semi: "Open Book",
@@ -117,16 +149,16 @@ export default function BooksPage() {
             <div className="space-y-1">
               <p className="text-xs font-bold text-slate-900">
                 {t({
-                  mr: "महाराष्ट्र बोर्ड अभ्यासक्रम आणि ऑफलाइन सुविधा",
-                  semi: "Maharashtra SSC Syllabus & Offline Support",
-                  en: "Maharashtra SSC Syllabus & Offline Support",
+                  mr: "सर्व १३ प्रकरणे (५२ मॉड्यूल्स) ऑफलाइन सज्ज!",
+                  semi: "सर्व 13 Chapters (52 3D Modules) Offline Ready!",
+                  en: "All 13 SSC Chapters (52 3D Modules) Offline Ready!",
                 })}
               </p>
               <p className="text-[11px] leading-relaxed text-slate-500">
                 {t({
-                  mr: "तयार असलेल्या ३D धड्यांवर डाउनलोड (↓) आयकॉन वापरून ते इंटरनेटशिवाय अभ्यासण्यासाठी सेव्ह करता येतात.",
-                  semi: "लाइव्ह असलेल्या 3D धड्यांवरील Download (↓) आयकॉन दाबून तुम्ही ते ऑफलाइन सेव्ह करू शकता.",
-                  en: "Tap the Download (↓) icon on available 3D chapters to save them for offline study.",
+                  mr: "कोणत्याही पुस्तकात जाऊन ३D मॉडेल्स, मराठी ऑडिओ आणि संकीर्ण प्रश्नसंग्रह इंटरनेटशिवायही सहज अभ्यासा.",
+                  semi: "तुम्ही कोणतेही प्रकरण उघडून 3D मॉडेल्स, ऑडिओ व सर्व सरावसंच इंटरनेटशिवायही अभ्यासू शकता.",
+                  en: "Open either book to explore 3D models, audio guides, and all textbook exercises offline anytime.",
                 })}
               </p>
             </div>
