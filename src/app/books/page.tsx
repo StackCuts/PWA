@@ -1,16 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileText, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
+import { LIVE_PYQ_PAPERS, SSC_PYQ_VAULT } from "@/lib/pyqs";
+import { usePyqProgress } from "@/lib/pyqs/progress";
 
 export default function BooksPage() {
   const { t } = useLanguage();
   const { getChapterSummary } = useProgress();
+  const { practicedIds } = usePyqProgress();
+  const livePyqCount = LIVE_PYQ_PAPERS.length;
+  const totalPyqCount = SSC_PYQ_VAULT.length;
+  const practicedPyqCount = practicedIds.filter((id) =>
+    LIVE_PYQ_PAPERS.some((p) => p.id === id)
+  ).length;
+  const pyqPercent =
+    livePyqCount > 0 ? Math.round((practicedPyqCount / livePyqCount) * 100) : 0;
 
   return (
     <AppShell title="Books">
@@ -28,9 +38,9 @@ export default function BooksPage() {
           </h1>
           <p className="text-xs text-slate-500">
             {t({
-              mr: "गणित भाग १ (बीजगणित) किंवा भाग २ (भूमिती) निवडा.",
-              semi: "Part I (Algebra) किंवा Part II (Geometry) निवडून प्रकरणे पहा.",
-              en: "Choose Mathematics Part I or Part II to explore chapters.",
+              mr: "गणित भाग १ (बीजगणित), भाग २ (भूमिती) किंवा मागील ५ वर्षांचे बोर्ड पेपर्स निवडा.",
+              semi: "Part I (Algebra), Part II (Geometry) किंवा 5-Year Board PYQs निवडा.",
+              en: "Choose Mathematics Part I, Part II, or 5-Year SSC Board PYQs.",
             })}
           </p>
         </div>
@@ -140,6 +150,89 @@ export default function BooksPage() {
               </Link>
             );
           })}
+
+          {/* 3rd Card: SSC Board PYQs (5 Years • 2022–2026) */}
+          <Link href="/books/pyqs" className="block group">
+            <Card className="overflow-hidden border-0 shadow-md transition-transform group-hover:-translate-y-0.5">
+              <div className="bg-gradient-to-br from-emerald-800 via-teal-700 to-cyan-600 p-5 text-white relative overflow-hidden">
+                <div className="pointer-events-none absolute -right-6 -bottom-6 h-32 w-32 rounded-full border-[14px] border-white/10" />
+                <div className="pointer-events-none absolute right-6 top-4 h-12 w-12 rotate-12 rounded-xl border-2 border-white/15" />
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold backdrop-blur-xs">
+                      {t({
+                        mr: "बोर्ड परीक्षा संग्रह • २०२२–२०२६",
+                        semi: "Board Exam Vault • 2022–2026",
+                        en: "Board Exam Vault • 2022–2026",
+                      })}
+                    </span>
+                    <h2 className="text-xl font-extrabold tracking-tight">
+                      {t({
+                        mr: "SSC बोर्ड PYQs (५ वर्षे)",
+                        semi: "SSC Board PYQs (5 Years)",
+                        en: "SSC Board PYQs (5 Years)",
+                      })}
+                    </h2>
+                    <p className="text-xs text-white/85 max-w-sm leading-relaxed">
+                      {t({
+                        mr: "मार्च २०२२–२०२६ • बीजगणित व भूमिती ४०-गुण बोर्ड पेपर, कृती व पायरी-दर-पायरी उत्तरे.",
+                        semi: "March 2022–2026 • Algebra & Geometry 40-mark papers with step solutions & marking scheme.",
+                        en: "March 2022–2026 • Algebra & Geometry 40-mark official papers with step-by-step solutions.",
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                </div>
+
+                {/* PYQ Live Progress Bar */}
+                <div className="relative z-10 mt-4 space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-white/90 tabular-nums">
+                    <span>
+                      {practicedPyqCount}/{livePyqCount}{" "}
+                      {t({
+                        mr: "लाइव्ह पेपर सराव पूर्ण",
+                        semi: "Live Papers Practiced",
+                        en: "Live Papers Practiced",
+                      })}
+                    </span>
+                    <span>{pyqPercent}%</span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
+                    <div
+                      className="h-full rounded-full bg-white transition-all"
+                      style={{
+                        width: `${practicedPyqCount > 0 ? Math.max(8, pyqPercent) : 0}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs font-semibold">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span>
+                      5 {t({ mr: "वर्षे", semi: "Years", en: "Years" })}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950">
+                      <Sparkles className="h-3 w-3" />
+                      {livePyqCount}/{totalPyqCount}{" "}
+                      {t({ mr: "पेपर्स लाइव्ह", semi: "Papers Live", en: "Papers Live" })}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-bold shrink-0">
+                    {t({
+                      mr: "PYQs पहा",
+                      semi: "Open PYQs",
+                      en: "Open PYQs",
+                    })}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </div>
+            </Card>
+          </Link>
         </div>
 
         {/* Helpful Syllabus & Offline Info Card */}

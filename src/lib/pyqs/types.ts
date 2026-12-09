@@ -1,0 +1,105 @@
+import type { LocalizedText } from "@/lib/i18n";
+
+export type PyqSubject = "algebra" | "geometry";
+export type PyqYear = 2026 | 2025 | 2024 | 2023 | 2022;
+
+export type PyqDiagramId =
+  | "2024-alg-q2b1-rect"
+  | "2024-alg-q4-2-polygon-sol"
+  | "2024-alg-q5-1-pie"
+  | "2024-alg-q5-2-graph-sol";
+
+export interface PyqTable {
+  headers: LocalizedText[];
+  rows: (LocalizedText | string)[][];
+}
+
+export interface PyqMcqOption {
+  label: "A" | "B" | "C" | "D";
+  text: LocalizedText;
+}
+
+export interface PyqActivityLine {
+  /** Text before/around boxes; use [[box:INDEX]] and [[frac:NUM|DEN]] inside the string. */
+  template: LocalizedText;
+  isMath?: boolean;
+}
+
+export interface PyqAnswerCheck {
+  /** Short prompt label shown next to input, e.g. "x - y =" or "(a) Total ₹" */
+  label: LocalizedText;
+  /** Accepted normalized answer strings (case/whitespace/₹/comma-insensitive) */
+  accepted: string[];
+  placeholder?: string;
+}
+
+export interface PyqQuestion {
+  id: string;
+  label: string; // e.g. "(i)", "(ii)"
+  marks: number;
+  chapterRef: LocalizedText; // e.g. "Ch. 2 • Quadratic Equations"
+  type: "mcq" | "solve" | "activity";
+  prompt: LocalizedText;
+  /** Optional sub-prompts like (1)/(2)/(3) or (a)/(b) */
+  subPrompts?: { label: string; text: LocalizedText }[];
+  table?: PyqTable;
+  diagram?: PyqDiagramId;
+  /** For MCQs */
+  options?: PyqMcqOption[];
+  correctOption?: "A" | "B" | "C" | "D";
+  /** For Pen & Paper quick final answer checks */
+  answerChecks?: PyqAnswerCheck[];
+  /** For Activities (Q.2A / Q.3A) */
+  activityIntro?: LocalizedText;
+  activityLines?: PyqActivityLine[];
+  activityBoxes?: LocalizedText[]; // Index matches [[box:0]], [[box:1]], ...
+  /** Choice chips shown when tapping [?] box i in Activity Sheet */
+  activityBoxChoices?: LocalizedText[][];
+  /** Solution drawer */
+  solutionSteps: LocalizedText[];
+  solutionTable?: PyqTable;
+  solutionDiagram?: PyqDiagramId;
+  finalAnswer: LocalizedText;
+  markingScheme: LocalizedText;
+}
+
+export interface PyqSection {
+  id: string; // e.g. "q1a", "q1b", "q2a"
+  shortNav: string; // e.g. "Q.1(A)"
+  title: LocalizedText; // e.g. "1. (A) Choose the correct alternative from given :"
+  instruction?: LocalizedText;
+  totalMarks: number;
+  attemptRule: string; // e.g. "4/4" or "Any 2 of 3"
+  /** Exact max number of subquestions scored toward 40 marks (defaults to questions.length) */
+  maxCountedQuestions?: number;
+  questions: PyqQuestion[];
+}
+
+export interface PyqPaper {
+  id: string; // e.g. "2024-march-algebra"
+  year: PyqYear;
+  session: LocalizedText;
+  examDate: string;
+  subject: PyqSubject;
+  paperCode: string;
+  durationMinutes: number;
+  maxMarks: number;
+  totalPages?: number;
+  highlights: LocalizedText;
+  specialNote?: LocalizedText;
+  boardNotes: LocalizedText[];
+  sections: PyqSection[];
+}
+
+export interface PyqVaultEntry {
+  id: string;
+  year: PyqYear;
+  subject: PyqSubject;
+  session: LocalizedText;
+  paperCode: string;
+  maxMarks: number;
+  durationMinutes: number;
+  highlights: LocalizedText;
+  specialNote?: LocalizedText;
+  isLive: boolean;
+}
