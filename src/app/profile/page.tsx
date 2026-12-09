@@ -1,15 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  CloudOff,
   Crown,
   Download,
+  Edit3,
   Flame,
+  Gamepad2,
   HardDrive,
-  LogOut,
+  Info,
   MapPin,
+  RotateCcw,
+  ShieldCheck,
   Trophy,
   UserCircle2,
 } from "lucide-react";
@@ -21,12 +28,72 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { LIVE_MODULES_TOTAL, useProgress } from "@/lib/progress-store";
+import {
+  LIVE_MODULES_TOTAL,
+  type LiveChapterId,
+  useProgress,
+} from "@/lib/progress-store";
+
+const DISTRICTS = [
+  "Maharashtra",
+  "Pune",
+  "Satara",
+  "Nashik",
+  "Kolhapur",
+  "Chh. Sambhajinagar",
+  "Nagpur",
+  "Solapur",
+  "Ahilyanagar",
+  "Thane",
+  "Sangli",
+  "Amravati",
+  "Jalgaon",
+  "Other Maharashtra",
+];
+
+const CHAPTER_LABELS: {
+  id: LiveChapterId;
+  short: string;
+  chipStyle: string;
+}[] = [
+  { id: "linear-equations", short: "Alg 1", chipStyle: "bg-indigo-50 text-indigo-800 border-indigo-200" },
+  { id: "quadratic-equations", short: "Alg 2", chipStyle: "bg-blue-50 text-blue-800 border-blue-200" },
+  { id: "arithmetic-progression", short: "Alg 3", chipStyle: "bg-sky-50 text-sky-800 border-sky-200" },
+  { id: "financial-planning", short: "Alg 4", chipStyle: "bg-cyan-50 text-cyan-800 border-cyan-200" },
+  { id: "probability", short: "Alg 5", chipStyle: "bg-violet-50 text-violet-800 border-violet-200" },
+  { id: "statistics", short: "Alg 6", chipStyle: "bg-teal-50 text-teal-800 border-teal-200" },
+  { id: "similarity", short: "Geo 1", chipStyle: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+  { id: "pythagoras", short: "Geo 2", chipStyle: "bg-teal-50 text-teal-800 border-teal-200" },
+  { id: "circle", short: "Geo 3", chipStyle: "bg-sky-50 text-sky-800 border-sky-200" },
+  { id: "constructions", short: "Geo 4", chipStyle: "bg-amber-50 text-amber-800 border-amber-200" },
+  { id: "coordinate", short: "Geo 5", chipStyle: "bg-indigo-50 text-indigo-800 border-indigo-200" },
+  { id: "trigonometry", short: "Geo 6", chipStyle: "bg-purple-50 text-purple-800 border-purple-200" },
+  { id: "mensuration", short: "Geo 7", chipStyle: "bg-orange-50 text-orange-800 border-orange-200" },
+];
+
+const ALGEBRA_IDS: LiveChapterId[] = [
+  "linear-equations",
+  "quadratic-equations",
+  "arithmetic-progression",
+  "financial-planning",
+  "probability",
+  "statistics",
+];
+
+const GEOMETRY_IDS: LiveChapterId[] = [
+  "similarity",
+  "pythagoras",
+  "circle",
+  "constructions",
+  "coordinate",
+  "trigonometry",
+  "mensuration",
+];
 
 export default function ProfilePage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
-  const { stage, setStage, profile } = useDemoState();
+  const { stage, profile, setProfile } = useDemoState();
   const {
     totalXP,
     completedTotal,
@@ -37,88 +104,206 @@ export default function ProfilePage() {
     rank,
     badges,
     chapterGameStats,
+    savedOffline,
+    getChapterSummary,
     resetProgress,
   } = useProgress();
 
-  const isGuest = stage === "guest";
-  const displayName = isGuest ? "Guest" : profile.name.trim() || "Student";
+  // Inline Quick Edit State
+  const [editing, setEditing] = useState(false);
+  const [draftName, setDraftName] = useState(profile.name);
+  const [draftDistrict, setDraftDistrict] = useState(profile.district || "Maharashtra");
+  const [showAllBadges, setShowAllBadges] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const displayName =
+    profile.name.trim() ||
+    t({
+      mr: "SSC विद्यार्थी",
+      semi: "SSC Student",
+      en: "SSC Student",
+    });
+
+  const algebraDone = ALGEBRA_IDS.reduce(
+    (acc, id) => acc + getChapterSummary(id).completedCount,
+    0
+  );
+  const geometryDone = GEOMETRY_IDS.reduce(
+    (acc, id) => acc + getChapterSummary(id).completedCount,
+    0
+  );
+  const savedChaptersCount = CHAPTER_LABELS.filter((c) =>
+    Boolean(savedOffline[c.id])
+  ).length;
+  const accuracyPct =
+    quizAttemptedTotal > 0
+      ? Math.round((quizCorrectTotal / quizAttemptedTotal) * 100)
+      : 0;
+
+  const unlockedBadgesCount = badges.filter((b) => b.unlocked).length;
+  const sortedBadges = [...badges].sort(
+    (a, b) => Number(b.unlocked) - Number(a.unlocked)
+  );
+  const visibleBadges = showAllBadges ? sortedBadges : sortedBadges.slice(0, 4);
+
+  const bestScores = CHAPTER_LABELS.filter(
+    (c) => (chapterGameStats[c.id]?.bestScore ?? 0) > 0
+  );
+
+  const openEditor = () => {
+    setDraftName(profile.name);
+    setDraftDistrict(profile.district || "Maharashtra");
+    setEditing(true);
+  };
+
+  const handleSaveProfile = (e: React.FormEvent) => {
+    e.preventDefault();
+    setProfile({
+      ...profile,
+      name: draftName.trim(),
+      district: draftDistrict || "Maharashtra",
+    });
+    setEditing(false);
+  };
+
+  const handleConfirmReset = () => {
+    resetProgress();
+    setConfirmReset(false);
+  };
 
   return (
     <AppShell title="Profile">
       <div className="space-y-4 p-4">
-        {/* Identity / Guest Sign-In Card */}
-        {isGuest ? (
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
-            <CardContent className="p-5 space-y-3.5">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
-                  <UserCircle2 className="h-7 w-7" />
-                </div>
-                <div>
-                  <h1 className="text-base font-extrabold">
-                    {t({
-                      mr: "तुमचे खाते लॉगिन करा",
-                      semi: "Sign in to Save Progress",
-                      en: "Sign in to Save Progress",
-                    })}
-                  </h1>
-                  <p className="text-xs text-blue-100">
-                    {t({
-                      mr: "७ दिवस मोफत ट्रायल सुरू करा व प्रगती सेव्ह करा.",
-                      semi: "7-Day Free Trial सुरू करा आणि अभ्यास सेव्ह ठेवा.",
-                      en: "Start your 7-Day Free Trial and sync your progress.",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Link href="/login" className="block">
-                <Button size="default" variant="accent" className="w-full">
-                  {t({
-                    mr: "Google ने लॉगिन करा",
-                    semi: "Login with Google",
-                    en: "Login with Google",
-                  })}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        ) : (
-          <Card>
-            <CardContent className="flex items-center justify-between gap-3 p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                  <UserCircle2 className="h-7 w-7" />
-                </div>
-                <div>
-                  <h1 className="text-base font-extrabold text-slate-900">
-                    {displayName}
-                  </h1>
-                  <p className="flex items-center gap-1 text-xs text-slate-500">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {profile.district} • Class 10th SSC
-                  </p>
-                </div>
-              </div>
-              {stage === "paid_pro" ? (
-                <Badge variant="success">Pro Active</Badge>
-              ) : stage === "trial_expired" ? (
-                <Badge
-                  variant="warning"
-                  className="bg-rose-50 text-rose-700 border-rose-200"
-                >
-                  Trial Ended
-                </Badge>
-              ) : (
-                <Badge variant="warning">7-Day Trial</Badge>
-              )}
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Real Study Progress & Mastery Summary */}
+        {/* Student Identity Card with Inline Edit (Open Mode Friendly) */}
         <Card className="border-slate-200/90 bg-white shadow-xs">
           <CardContent className="p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-blue-700 text-white shadow-xs">
+                  {profile.name.trim() ? (
+                    <span className="text-lg font-extrabold">
+                      {profile.name.trim().charAt(0).toUpperCase()}
+                    </span>
+                  ) : (
+                    <UserCircle2 className="h-7 w-7" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <h1 className="truncate text-base font-extrabold text-slate-900">
+                      {displayName}
+                    </h1>
+                    {stage === "paid_pro" ? (
+                      <Badge variant="success" className="text-[10px]">
+                        Pro Active
+                      </Badge>
+                    ) : stage === "trial_expired" ? (
+                      <Badge
+                        variant="warning"
+                        className="bg-rose-50 text-rose-700 border-rose-200 text-[10px]"
+                      >
+                        Trial Ended
+                      </Badge>
+                    ) : (
+                      <Badge
+                        variant="outline"
+                        className="border-blue-200 bg-blue-50 text-blue-700 text-[10px]"
+                      >
+                        Free Preview
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <span className="truncate">
+                      {profile.district || "Maharashtra"} • Class 10th SSC
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              {!editing && (
+                <button
+                  type="button"
+                  onClick={openEditor}
+                  aria-label="Edit student name and district"
+                  className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                >
+                  <Edit3 className="h-3.5 w-3.5" />
+                  {t({ mr: "बदला", semi: "Edit", en: "Edit" })}
+                </button>
+              )}
+            </div>
+
+            {editing && (
+              <form
+                onSubmit={handleSaveProfile}
+                className="space-y-2.5 rounded-xl border border-blue-100 bg-blue-50/50 p-3"
+              >
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700">
+                      {t({
+                        mr: "विद्यार्थ्याचे नाव",
+                        semi: "Student Name",
+                        en: "Student Name",
+                      })}
+                    </label>
+                    <input
+                      type="text"
+                      value={draftName}
+                      onChange={(e) => setDraftName(e.target.value)}
+                      placeholder={t({
+                        mr: "उदा. मयूर पाटील",
+                        semi: "e.g. Mayur Patil",
+                        en: "e.g. Mayur Patil",
+                      })}
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700">
+                      {t({
+                        mr: "जिल्हा (District)",
+                        semi: "District",
+                        en: "District",
+                      })}
+                    </label>
+                    <select
+                      value={draftDistrict}
+                      onChange={(e) => setDraftDistrict(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                    >
+                      {DISTRICTS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setEditing(false)}
+                    className="h-8 text-xs"
+                  >
+                    {t({ mr: "रद्द करा", semi: "Cancel", en: "Cancel" })}
+                  </Button>
+                  <Button type="submit" size="sm" variant="default" className="h-8 text-xs">
+                    {t({ mr: "सेव्ह करा", semi: "Save", en: "Save" })}
+                  </Button>
+                </div>
+              </form>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Mastery & Progress Summary Card */}
+        <Card className="border-slate-200/90 bg-white shadow-xs">
+          <CardContent className="p-4 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
@@ -128,7 +313,7 @@ export default function ProfilePage() {
                     en: "Your Study Progress",
                   })}
                 </h2>
-                <p className="text-xs font-extrabold text-slate-900 mt-0.5 flex items-center gap-1.5">
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
                   <Trophy className="h-3.5 w-3.5 text-amber-500" />
                   Lv.{rank.level} • {t(rank.title)}
                 </p>
@@ -145,8 +330,9 @@ export default function ProfilePage() {
                 </Badge>
               </div>
             </div>
+
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-blue-50/70 p-2.5 border border-blue-100">
+              <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-2.5">
                 <div className="text-base font-extrabold text-blue-800 tabular-nums">
                   {completedTotal}/{LIVE_MODULES_TOTAL}
                 </div>
@@ -154,27 +340,60 @@ export default function ProfilePage() {
                   {t({ mr: "पूर्ण भाग", semi: "Modules Done", en: "Modules" })}
                 </div>
               </div>
-              <div className="rounded-xl bg-emerald-50/70 p-2.5 border border-emerald-100">
+              <div className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-2.5">
                 <div className="text-base font-extrabold text-emerald-800 tabular-nums">
                   {solvedTotal}
                 </div>
                 <div className="text-[10px] font-semibold text-slate-600">
-                  {t({ mr: "सोडवलेले प्रश्न", semi: "Solved Qs", en: "Solved Qs" })}
+                  {t({ mr: "सोडवलेली उदाहरणे", semi: "Solved Sums", en: "Solved Sums" })}
                 </div>
               </div>
-              <div className="rounded-xl bg-amber-50/70 p-2.5 border border-amber-100">
+              <div className="rounded-xl border border-amber-100 bg-amber-50/70 p-2.5">
                 <div className="text-base font-extrabold text-amber-800 tabular-nums">
-                  {quizAttemptedTotal > 0
-                    ? `${quizCorrectTotal}/${quizAttemptedTotal}`
-                    : "0"}
+                  {accuracyPct}%
                 </div>
-                <div className="text-[10px] font-semibold text-slate-600">
-                  {t({ mr: "अचूक MCQ", semi: "Quiz Correct", en: "Quiz Right" })}
+                <div className="text-[10px] font-semibold text-slate-600 tabular-nums">
+                  {quizAttemptedTotal > 0
+                    ? `${quizCorrectTotal}/${quizAttemptedTotal} MCQ`
+                    : t({ mr: "अचूकता", semi: "Accuracy", en: "Accuracy" })}
                 </div>
               </div>
             </div>
-            {/* Badges Shelf */}
-            <div className="space-y-1.5 pt-1 border-t border-slate-100">
+
+            {/* Book-Level Mastery Breakdown */}
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 space-y-1">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 tabular-nums">
+                  <span>{t({ mr: "गणित भाग १", semi: "Algebra", en: "Algebra" })}</span>
+                  <span>{algebraDone}/24</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div
+                    className="h-full rounded-full bg-indigo-600 transition-all"
+                    style={{
+                      width: `${algebraDone > 0 ? Math.max(8, Math.round((algebraDone / 24) * 100)) : 0}%`,
+                    }}
+                  />
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 space-y-1">
+                <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 tabular-nums">
+                  <span>{t({ mr: "गणित भाग २", semi: "Geometry", en: "Geometry" })}</span>
+                  <span>{geometryDone}/28</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                  <div
+                    className="h-full rounded-full bg-emerald-600 transition-all"
+                    style={{
+                      width: `${geometryDone > 0 ? Math.max(8, Math.round((geometryDone / 28) * 100)) : 0}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Collapsible Badges Shelf */}
+            <div className="space-y-2 border-t border-slate-100 pt-2.5">
               <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
                 <span>
                   {t({
@@ -183,18 +402,19 @@ export default function ProfilePage() {
                     en: "Achievement Badges",
                   })}
                 </span>
-                <span className="text-slate-400">
-                  {badges.filter((b) => b.unlocked).length}/{badges.length}
+                <span className="text-slate-400 tabular-nums">
+                  {unlockedBadgesCount}/{badges.length}
                 </span>
               </div>
+
               <div className="grid grid-cols-2 gap-1.5">
-                {badges.map((b) => (
+                {visibleBadges.map((b) => (
                   <div
                     key={b.id}
                     className={`flex items-center gap-2 rounded-xl border p-2 ${
                       b.unlocked
                         ? "border-amber-300 bg-amber-50/70 text-slate-900"
-                        : "border-slate-200 bg-slate-50/70 text-slate-400 opacity-75"
+                        : "border-slate-200 bg-slate-50/70 text-slate-400 opacity-80"
                     }`}
                   >
                     <span className="text-base shrink-0">{b.emoji}</span>
@@ -203,155 +423,126 @@ export default function ProfilePage() {
                         {t(b.title)}
                       </div>
                       <div className="truncate text-[9px]">
-                        {b.unlocked
-                          ? "Unlocked ✓"
-                          : t(b.desc)}
+                        {b.unlocked ? "Unlocked ✓" : t(b.desc)}
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
-              {(chapterGameStats.similarity?.bestScore ||
-                chapterGameStats.pythagoras?.bestScore ||
-                chapterGameStats.circle?.bestScore ||
-                chapterGameStats.constructions?.bestScore ||
-                chapterGameStats.coordinate?.bestScore ||
-                chapterGameStats.trigonometry?.bestScore ||
-                chapterGameStats.mensuration?.bestScore ||
-                chapterGameStats["linear-equations"]?.bestScore ||
-                chapterGameStats["quadratic-equations"]?.bestScore ||
-                chapterGameStats["arithmetic-progression"]?.bestScore ||
-                chapterGameStats["financial-planning"]?.bestScore ||
-                chapterGameStats.probability?.bestScore ||
-                chapterGameStats.statistics?.bestScore) && (
-                <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold text-slate-600">
-                  {chapterGameStats["linear-equations"]?.bestScore ? (
-                    <span className="rounded-lg bg-blue-50 px-2 py-0.5 text-blue-800 border border-blue-200">
-                      Alg Ch.1 Sprint Best: {chapterGameStats["linear-equations"].bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats["quadratic-equations"]?.bestScore ? (
-                    <span className="rounded-lg bg-indigo-50 px-2 py-0.5 text-indigo-800 border border-indigo-200">
-                      Alg Ch.2 Sprint Best: {chapterGameStats["quadratic-equations"].bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats["arithmetic-progression"]?.bestScore ? (
-                    <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-sky-800 border border-sky-200">
-                      Alg Ch.3 Sprint Best: {chapterGameStats["arithmetic-progression"].bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats["financial-planning"]?.bestScore ? (
-                    <span className="rounded-lg bg-cyan-50 px-2 py-0.5 text-cyan-800 border border-cyan-200">
-                      Alg Ch.4 Sprint Best: {chapterGameStats["financial-planning"].bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.probability?.bestScore ? (
-                    <span className="rounded-lg bg-violet-50 px-2 py-0.5 text-violet-800 border border-violet-200">
-                      Alg Ch.5 Sprint Best: {chapterGameStats.probability.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.statistics?.bestScore ? (
-                    <span className="rounded-lg bg-teal-50 px-2 py-0.5 text-teal-800 border border-teal-200">
-                      Alg Ch.6 Sprint Best: {chapterGameStats.statistics.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.similarity?.bestScore ? (
-                    <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 border border-emerald-200">
-                      Ch.1 Sprint Best: {chapterGameStats.similarity.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.pythagoras?.bestScore ? (
-                    <span className="rounded-lg bg-teal-50 px-2 py-0.5 text-teal-800 border border-teal-200">
-                      Ch.2 Sprint Best: {chapterGameStats.pythagoras.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.circle?.bestScore ? (
-                    <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-sky-800 border border-sky-200">
-                      Ch.3 Sprint Best: {chapterGameStats.circle.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.constructions?.bestScore ? (
-                    <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-amber-800 border border-amber-200">
-                      Ch.4 Sprint Best: {chapterGameStats.constructions.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.coordinate?.bestScore ? (
-                    <span className="rounded-lg bg-indigo-50 px-2 py-0.5 text-indigo-800 border border-indigo-200">
-                      Ch.5 Sprint Best: {chapterGameStats.coordinate.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.trigonometry?.bestScore ? (
-                    <span className="rounded-lg bg-purple-50 px-2 py-0.5 text-purple-800 border border-purple-200">
-                      Ch.6 Sprint Best: {chapterGameStats.trigonometry.bestScore}
-                    </span>
-                  ) : null}
-                  {chapterGameStats.mensuration?.bestScore ? (
-                    <span className="rounded-lg bg-orange-50 px-2 py-0.5 text-orange-800 border border-orange-200">
-                      Ch.7 Sprint Best: {chapterGameStats.mensuration.bestScore}
-                    </span>
-                  ) : null}
+
+              {badges.length > 4 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllBadges((v) => !v)}
+                  className="flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 py-1.5 text-[11px] font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                >
+                  {showAllBadges ? (
+                    <>
+                      {t({
+                        mr: "कमी बॅजेस पहा",
+                        semi: "Show Fewer Badges",
+                        en: "Show Fewer Badges",
+                      })}
+                      <ChevronUp className="h-3.5 w-3.5" />
+                    </>
+                  ) : (
+                    <>
+                      {t({
+                        mr: `सर्व ${badges.length} बॅजेस पहा`,
+                        semi: `View All ${badges.length} Badges`,
+                        en: `View All ${badges.length} Badges`,
+                      })}
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </>
+                  )}
+                </button>
+              )}
+
+              {bestScores.length > 0 && (
+                <div className="space-y-1.5 pt-1">
+                  <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <Gamepad2 className="h-3 w-3" />
+                    {t({
+                      mr: "60s चॅलेंज सर्वोत्तम गुण",
+                      semi: "60s Challenge High Scores",
+                      en: "60s Challenge High Scores",
+                    })}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                    {bestScores.map((c) => (
+                      <span
+                        key={c.id}
+                        className={`rounded-lg border px-2 py-0.5 tabular-nums ${c.chipStyle}`}
+                      >
+                        {c.short}: {chapterGameStats[c.id].bestScore} pts
+                      </span>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
+
+            {/* Safe 2-Step Reset Progress */}
             {totalXP > 0 && (
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={resetProgress}
-                  className="text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer"
-                >
-                  {t({
-                    mr: "प्रगती रीसेट करा",
-                    semi: "Reset Local Progress",
-                    en: "Reset Local Progress",
-                  })}
-                </button>
+              <div className="border-t border-slate-100 pt-2">
+                {!confirmReset ? (
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmReset(true)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      {t({
+                        mr: "स्थानिक प्रगती रीसेट करा",
+                        semi: "Reset Local Progress",
+                        en: "Reset Local Progress",
+                      })}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs">
+                    <span className="font-bold text-rose-900">
+                      {t({
+                        mr: "सर्व XP, स्ट्रीक आणि गुण मिटवायचे का?",
+                        semi: "Erase all XP, Streak & Module progress?",
+                        en: "Reset all local XP, Streak & Progress?",
+                      })}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setConfirmReset(false)}
+                        className="h-7 px-2.5 text-[11px]"
+                      >
+                        {t({ mr: "नाही", semi: "Cancel", en: "Cancel" })}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="default"
+                        onClick={handleConfirmReset}
+                        className="h-7 bg-rose-600 px-2.5 text-[11px] hover:bg-rose-700"
+                      >
+                        {t({ mr: "हो, रीसेट करा", semi: "Confirm", en: "Confirm" })}
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </CardContent>
         </Card>
 
-        {/* Upgrade Banner (Hidden for Pro Active) */}
-        {stage !== "paid_pro" && (
-          <Card className="border-orange-200 bg-orange-50/70">
-            <CardContent className="flex items-center justify-between gap-3 p-4">
-              <div className="flex items-center gap-3">
-                <Crown className="h-6 w-6 shrink-0 text-orange-500" />
-                <div>
-                  <p className="text-sm font-bold text-slate-900">
-                    {t({
-                      mr: "संपूर्ण कोर्स अनलॉक करा (₹९००/वर्ष)",
-                      semi: "Full Year Access अनलॉक करा (₹900)",
-                      en: "Unlock Full Year Access (₹900)",
-                    })}
-                  </p>
-                  <p className="text-xs text-slate-600">
-                    {t({
-                      mr: "अँबेसेडर कोडने ₹१०० सूट मिळवा (फक्त ₹८००!)",
-                      semi: "Ambassador coupon code लावून ₹100 डिस्काउंट मिळवा",
-                      en: "Apply an ambassador coupon code for ₹100 instant off",
-                    })}
-                  </p>
-                </div>
-              </div>
-              <Link href="/upgrade">
-                <Button size="sm" variant="accent">
-                  Upgrade
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* App Settings */}
-        <Card>
+        {/* Settings & App Controls */}
+        <Card className="border-slate-200/90 bg-white">
           <CardContent className="divide-y divide-slate-100 p-0">
             <div className="flex items-center justify-between p-4">
               <span className="text-xs font-bold text-slate-700">
                 {t({
                   mr: "अभ्यासाची भाषा",
-                  semi: "App Language",
-                  en: "App Language",
+                  semi: "Study Language",
+                  en: "Study Language",
                 })}
               </span>
               <LanguageSwitcher compact />
@@ -368,15 +559,18 @@ export default function ProfilePage() {
                   })}
                 </span>
               </div>
-              <span className="text-xs text-slate-500">Ready</span>
+              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+                {savedChaptersCount}/13{" "}
+                {t({ mr: "प्रकरणे सेव्ह", semi: "Chapters Saved", en: "Chapters Saved" })}
+              </span>
             </div>
 
             <div className="flex items-center justify-between p-4">
               <span className="text-xs font-bold text-slate-700">
                 {t({
                   mr: "फोनवर ॲप इन्स्टॉल स्थिती",
-                  semi: "Install App",
-                  en: "Install App",
+                  semi: "App Install Status",
+                  en: "App Install Status",
                 })}
               </span>
               {isStandalone ? (
@@ -395,34 +589,74 @@ export default function ProfilePage() {
                 </Button>
               )}
             </div>
+
+            <div className="flex items-center justify-between gap-2 p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-700 min-w-0">
+                <CloudOff className="h-4 w-4 text-slate-400 shrink-0" />
+                <span className="truncate">
+                  {t({
+                    mr: "क्लाउड बॅकअप व Google लॉगिन",
+                    semi: "Cloud Sync & Login",
+                    en: "Cloud Sync & Login",
+                  })}
+                </span>
+              </div>
+              <Badge variant="outline" className="shrink-0 text-[10px]">
+                {t({ mr: "लवकरच", semi: "Coming Soon", en: "Coming Soon" })}
+              </Badge>
+            </div>
           </CardContent>
         </Card>
 
-        {/* Footer Links */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-slate-500">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="font-semibold text-blue-700 hover:underline">
-              ← Website Home
+        {/* Course Plan & Trust Info */}
+        <Card className="border-slate-200/80 bg-slate-50/70">
+          <CardContent className="flex items-center justify-between gap-3 p-3.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Crown className="h-5 w-5 shrink-0 text-amber-500" />
+              <div className="min-w-0">
+                <p className="truncate text-xs font-extrabold text-slate-900">
+                  {t({
+                    mr: "Ganit3D वार्षिक पास • ₹९००/वर्ष (सध्या मोफत प्रीव्यू)",
+                    semi: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
+                    en: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
+                  })}
+                </p>
+                <p className="truncate text-[11px] text-slate-500">
+                  {t({
+                    mr: "अँबेसेडर कोडने ₹१०० सूट (₹८००)",
+                    semi: "₹100 discount with Ambassador code (₹800)",
+                    en: "₹100 discount available with Ambassador coupon",
+                  })}
+                </p>
+              </div>
+            </div>
+            <Link href="/pricing" className="shrink-0">
+              <Button size="sm" variant="outline" className="h-8 text-xs">
+                {t({ mr: "माहिती", semi: "Pricing", en: "Pricing" })}
+              </Button>
             </Link>
-            <Link href="/about" className="font-semibold hover:text-blue-700">
-              About &amp; Support
-            </Link>
-            {!isGuest && (
-              <Link href="/onboarding" className="font-semibold hover:text-blue-700">
-                Edit Profile
-              </Link>
-            )}
-          </div>
-          {!isGuest && (
-            <button
-              type="button"
-              onClick={() => setStage("guest")}
-              className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
-            </button>
-          )}
+          </CardContent>
+        </Card>
+
+        {/* Parent & KYC Legal Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-2 pt-1 text-[11px] font-semibold text-slate-500">
+          <Link href="/about" className="inline-flex items-center gap-1 hover:text-blue-700">
+            <Info className="h-3 w-3" />
+            About
+          </Link>
+          <Link href="/pricing" className="hover:text-blue-700">
+            Pricing
+          </Link>
+          <Link href="/privacy" className="inline-flex items-center gap-1 hover:text-blue-700">
+            <ShieldCheck className="h-3 w-3" />
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-blue-700">
+            Terms
+          </Link>
+          <Link href="/refund" className="hover:text-blue-700">
+            Refund Policy
+          </Link>
         </div>
       </div>
     </AppShell>
