@@ -1,7 +1,11 @@
 import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
+import { MARCH_2024_GEOMETRY } from "@/lib/pyqs/papers/march-2024-geometry";
 
-export const LIVE_PYQ_PAPERS: PyqPaper[] = [MARCH_2024_ALGEBRA];
+export const LIVE_PYQ_PAPERS: PyqPaper[] = [
+  MARCH_2024_ALGEBRA,
+  MARCH_2024_GEOMETRY,
+];
 
 export function getPyqPaperById(id: string): PyqPaper | undefined {
   return LIVE_PYQ_PAPERS.find((p) => p.id === id);
@@ -89,15 +93,15 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2024,
     subject: "geometry",
     session: { mr: "मार्च २०२४", semi: "March 2024", en: "March 2024" },
-    paperCode: "Code (71) • Board Official",
+    paperCode: "Code (71) • Board Official (15 Mar 2024)",
     maxMarks: 40,
     durationMinutes: 120,
     highlights: {
-      mr: "मार्च २०२४ अधिकृत पेपर • भूमिती",
-      semi: "March 2024 Official • Geometry",
-      en: "March 2024 Board Paper • Geometry",
+      mr: "संपूर्ण ४० गुण • ६ आकृती प्रश्न, कृती, प्रमेये व रचना",
+      semi: "40 Marks • 6 Figure Qs, Activities, Theorems & Constructions",
+      en: "40 Marks • 6 Figure Qs, Activities, Proofs & Constructions",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2023-march-algebra",
