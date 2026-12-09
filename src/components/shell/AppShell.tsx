@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -16,7 +16,8 @@ import {
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
-import { UI_COPY, useLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/lib/i18n";
+import { useProgress } from "@/lib/progress-store";
 import { cn } from "@/lib/utils";
 
 interface AppShellProps {
@@ -26,6 +27,8 @@ interface AppShellProps {
   backHref?: string;
 }
 
+const emptySubscribe = () => () => {};
+
 export function AppShell({
   children,
   hideBottomNav = false,
@@ -33,9 +36,22 @@ export function AppShell({
   backHref,
 }: AppShellProps) {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  useLanguage();
   const { isOnline } = usePwaInstall();
   const { stage } = useDemoState();
+  const { lastStudyDate } = useProgress();
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  let studyPendingToday = false;
+  if (isClient && (stage === "trial_active" || stage === "paid_pro")) {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    studyPendingToday = lastStudyDate !== today;
+  }
 
   const navItems = [
     {
@@ -43,26 +59,32 @@ export function AppShell({
       label: "Home",
       icon: Home,
       active: pathname.startsWith("/home") || pathname === "/learn" || pathname === "/learn/",
+      showDot: false,
     },
     {
       href: "/books",
       label: "Books",
       icon: BookOpen,
       active: pathname.startsWith("/books") || pathname.startsWith("/learn/demo"),
+      showDot: false,
     },
     {
       href: "/practice",
       label: "Practice",
       icon: ClipboardCheck,
       active: pathname.startsWith("/practice"),
+      showDot: studyPendingToday && !pathname.startsWith("/practice"),
     },
     {
       href: "/profile",
       label: "Profile",
       icon: User,
       active: pathname.startsWith("/profile") || pathname.startsWith("/upgrade"),
+      showDot: false,
     },
   ];
+
+  const activeIndex = navItems.findIndex((item) => item.active);
 
   return (
     <div className="min-h-dvh bg-slate-100/70 text-slate-900 flex flex-col">
@@ -137,20 +159,34 @@ export function AppShell({
       <main
         className={cn(
           "mx-auto w-full max-w-xl flex-1 bg-slate-50/60",
-          !hideBottomNav && "pb-24"
+          !hideBottomNav && "pb-28"
         )}
       >
         {children}
       </main>
 
-      {/* Clean English-Only 4-Tab Bottom Navigation Bar */}
+      {/* Floating Rounded App Dock with Sliding Top Indicator */}
       {!hideBottomNav && (
-        <nav
-          aria-label="App Navigation"
-          translate="no"
-          className="notranslate fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.04)] pb-[env(safe-area-inset-bottom)]"
-        >
-          <div className="mx-auto grid h-16 max-w-xl grid-cols-4">
+        <div className="pointer-events-none fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <nav
+            aria-label="App Navigation"
+            translate="no"
+            className="notranslate pointer-events-auto relative mx-auto grid h-[66px] max-w-xl grid-cols-4 rounded-2xl border border-slate-200/90 bg-white/95 px-1 backdrop-blur-md shadow-[0_8px_28px_rgba(15,23,42,0.10)]"
+          >
+            {activeIndex >= 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-1 right-1"
+              >
+                <div
+                  className="flex w-1/4 justify-center transition-transform duration-300 ease-out"
+                  style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                >
+                  <span className="h-[3px] w-10 rounded-b-full bg-blue-700" />
+                </div>
+              </div>
+            )}
+
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -158,33 +194,46 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold tracking-tight transition-colors select-none",
+                    "relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold tracking-tight transition-all duration-200 active:scale-95 select-none",
                     item.active
                       ? "text-blue-700"
-                      : "text-slate-400 hover:text-slate-700"
+                      : "text-slate-500 hover:text-slate-800"
                   )}
                 >
                   <div
                     className={cn(
-                      "flex h-7 w-11 items-center justify-center rounded-full transition-all",
-                      item.active && "bg-blue-50 text-blue-700"
+                      "relative flex h-7 w-11 items-center justify-center rounded-full transition-all duration-200",
+                      item.active && "bg-blue-50/90 text-blue-700 scale-105"
                     )}
                   >
                     <Icon
                       className={cn(
-                        "h-[19px] w-[19px]",
-                        item.active && "stroke-[2.4]"
+                        "h-[20px] w-[20px] transition-all duration-200",
+                        item.active
+                          ? "stroke-[2.3] fill-blue-600/15"
+                          : "stroke-[1.9]"
                       )}
                     />
+                    {item.showDot && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-1.5 top-0.5 h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white"
+                      />
+                    )}
                   </div>
-                  <span className={cn(item.active && "font-bold")}>
+                  <span
+                    className={cn(
+                      "whitespace-nowrap leading-none",
+                      item.active ? "font-bold text-blue-700" : "font-medium"
+                    )}
+                  >
                     {item.label}
                   </span>
                 </Link>
               );
             })}
-          </div>
-        </nav>
+          </nav>
+        </div>
       )}
     </div>
   );
