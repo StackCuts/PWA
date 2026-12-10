@@ -2,6 +2,7 @@ import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
 import { MARCH_2024_GEOMETRY } from "@/lib/pyqs/papers/march-2024-geometry";
 import { MARCH_2025_ALGEBRA } from "@/lib/pyqs/papers/march-2025-algebra";
+import { MARCH_2025_GEOMETRY } from "@/lib/pyqs/papers/march-2025-geometry";
 import { MARCH_2026_ALGEBRA } from "@/lib/pyqs/papers/march-2026-algebra";
 import { MARCH_2026_GEOMETRY } from "@/lib/pyqs/papers/march-2026-geometry";
 
@@ -9,6 +10,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   MARCH_2026_ALGEBRA,
   MARCH_2026_GEOMETRY,
   MARCH_2025_ALGEBRA,
+  MARCH_2025_GEOMETRY,
   MARCH_2024_ALGEBRA,
   MARCH_2024_GEOMETRY,
 ];
@@ -69,15 +71,15 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2025,
     subject: "geometry",
     session: { mr: "मार्च २०२५", semi: "March 2025", en: "March 2025" },
-    paperCode: "Code (71) • Board Official",
+    paperCode: "Code (71) • Board Official (7 Mar 2025)",
     maxMarks: 40,
     durationMinutes: 120,
     highlights: {
-      mr: "मार्च २०२५ अधिकृत पेपर • भूमिती",
-      semi: "March 2025 Official • Geometry",
-      en: "March 2025 Board Paper • Geometry",
+      mr: "संपूर्ण ४० गुण • ११ आकृती प्रश्न, ५ कृती, प्रमेय, शंकूछेद व अर्धवर्तुळ HOTS",
+      semi: "March 2025 Official • 40 Marks, 11 Figure Qs, Proofs, Frustum & Semicircle",
+      en: "March 2025 Official • 40 Marks, 11 Figure Qs, Proofs, Frustum & Semicircle",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2024-march-algebra",

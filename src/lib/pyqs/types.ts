@@ -34,7 +34,22 @@ export type PyqDiagramId =
   | "2026-geo-q5-2-eagles-sol"
   | "2025-alg-q4-3-hist-sol"
   | "2025-alg-q5-1-graph-sol"
-  | "2025-alg-q5-2-pie";
+  | "2025-alg-q5-2-pie"
+  | "2025-geo-q1b1-tri"
+  | "2025-geo-q1b2-geom-mean"
+  | "2025-geo-q2a1-sector"
+  | "2025-geo-q2a2-chords"
+  | "2025-geo-q2a3-tree"
+  | "2025-geo-q2b1-bpt"
+  | "2025-geo-q2b2-306090"
+  | "2025-geo-q2b3-tangent"
+  | "2025-geo-q3a1-parallel"
+  | "2025-geo-q3a2-rhombus"
+  | "2025-geo-q3b2-tangent-sol"
+  | "2025-geo-q3b3-construct-sol"
+  | "2025-geo-q4-1-sim"
+  | "2025-geo-q4-2-construct-sol"
+  | "2025-geo-q5-1-semi-sol";
 
 export interface PyqTable {
   headers: LocalizedText[];
