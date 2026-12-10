@@ -800,5 +800,428 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
         </div>
       );
     }
+
+    case "2026-geo-q2a1-tangent-secant": {
+      const cx = 132;
+      const cy = 118;
+      const r = 56;
+      // Tangent point S and secant P-Q-R matching PQ:QR = 3.6:6.4 visually
+      const px = 216;
+      const py = 38;
+      const sx = 185;
+      const sy = 135;
+      const qx = 167;
+      const qy = 75;
+      const rx = 80;
+      const ry = 140;
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 280 200"
+            className="w-full max-w-[270px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Circle with external point P, tangent PS, and secant P-Q-R"
+          >
+            <defs>
+              <marker id="arrow-26-ts" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#0f172a" />
+              </marker>
+            </defs>
+            <circle cx={cx} cy={cy} r={r} fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            {/* Tangent ray from P through S */}
+            <line x1={px} y1={py} x2="175" y2="166" stroke="#0f172a" strokeWidth="1.8" markerEnd="url(#arrow-26-ts)" />
+            {/* Secant ray from P through Q and R */}
+            <line x1={px} y1={py} x2="54" y2="160" stroke="#0f172a" strokeWidth="1.8" markerEnd="url(#arrow-26-ts)" />
+            <circle cx={px} cy={py} r="3" fill="#0f172a" />
+            <circle cx={sx} cy={sy} r="3" fill="#2563eb" />
+            <circle cx={qx} cy={qy} r="3" fill="#0f172a" />
+            <circle cx={rx} cy={ry} r="3" fill="#0f172a" />
+            <text x={px + 7} y={py - 4} className="fill-slate-900 text-[12px] font-bold">P</text>
+            <text x={sx + 9} y={sy + 4} className="fill-blue-800 text-[12px] font-bold">S</text>
+            <text x={qx - 14} y={qy - 5} className="fill-slate-900 text-[12px] font-bold">Q</text>
+            <text x={rx - 15} y={ry - 3} className="fill-slate-900 text-[12px] font-bold">R</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2026-geo-q2a3-shaded-square":
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 280 205"
+            className="w-full max-w-[270px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Square ABCD of side 7 cm with quarter-circle sector D-AXC and shaded outer region"
+          >
+            <defs>
+              <pattern id="hatch-26-sq" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#475569" strokeWidth="1.3" />
+              </pattern>
+            </defs>
+            {/* Base square */}
+            <rect x="66" y="28" width="140" height="140" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            {/* Shaded area outside sector D-AXC inside square ABCD */}
+            <path
+              d="M 66 28 L 66 168 L 206 168 A 140 140 0 0 1 66 28 Z"
+              fill="url(#hatch-26-sq)"
+              stroke="#0f172a"
+              strokeWidth="1.7"
+            />
+            {/* Redraw sector arc */}
+            <path d="M 66 28 A 140 140 0 0 0 206 168" fill="none" stroke="#2563eb" strokeWidth="2.1" />
+            <circle cx="107" cy="127" r="2.8" fill="#2563eb" />
+            <text x="53" y="31" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="213" y="31" className="fill-slate-900 text-[12px] font-bold">D</text>
+            <text x="213" y="173" className="fill-slate-900 text-[12px] font-bold">C</text>
+            <text x="53" y="173" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="94" y="124" className="fill-blue-800 text-[11.5px] font-bold">X</text>
+            <text x="215" y="102" className="fill-slate-900 text-[11.5px] font-semibold">
+              {isMr ? "7 सेमी" : "7 cm"}
+            </text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q2b1-bisector":
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 280 185"
+            className="w-full max-w-[270px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Triangle MNP with angle bisector NQ, MN = 25, NP = 40, MQ = 14"
+          >
+            <polygon points="145,26 48,150 242,150" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            {/* Angle bisector NQ where MQ/QP = 25/40 = 5/8 */}
+            <line x1="48" y1="150" x2="182.3" y2="73.7" stroke="#2563eb" strokeWidth="1.9" />
+            {/* Equal angle markers (open circles) at N */}
+            <circle cx="80" cy="142" r="3" fill="none" stroke="#2563eb" strokeWidth="1.5" />
+            <circle cx="74" cy="127" r="3" fill="none" stroke="#2563eb" strokeWidth="1.5" />
+            <circle cx="182.3" cy="73.7" r="2.8" fill="#0f172a" />
+            <text x="145" y="19" textAnchor="middle" className="fill-slate-900 text-[12px] font-bold">M</text>
+            <text x="36" y="156" className="fill-slate-900 text-[12px] font-bold">N</text>
+            <text x="247" y="156" className="fill-slate-900 text-[12px] font-bold">P</text>
+            <text x="190" y="72" className="fill-slate-900 text-[12px] font-bold">Q</text>
+            <text x="82" y="84" className="fill-slate-900 text-[11.5px] font-semibold">25</text>
+            <text x="145" y="167" textAnchor="middle" className="fill-slate-900 text-[11.5px] font-semibold">40</text>
+            <text x="171" y="48" className="fill-slate-900 text-[11.5px] font-semibold">14</text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q2b3-chords": {
+      const cx = 140;
+      const cy = 98;
+      const r = 68;
+      const pt = (d: number) => [
+        cx + r * Math.cos((d * Math.PI) / 180),
+        cy + r * Math.sin((d * Math.PI) / 180),
+      ];
+      const [mx, my] = pt(-138);
+      const [nx, ny] = pt(8);
+      const [rx, ry] = pt(168);
+      const [sx, sy] = pt(-48);
+      // Line-line intersection of MN and RS
+      const denom = (mx - nx) * (ry - sy) - (my - ny) * (rx - sx);
+      const dx = ((mx * ny - my * nx) * (rx - sx) - (mx - nx) * (rx * sy - ry * sx)) / denom;
+      const dy = ((mx * ny - my * nx) * (ry - sy) - (my - ny) * (rx * sy - ry * sx)) / denom;
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 280 195"
+            className="w-full max-w-[260px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Circle with chords MN and RS intersecting at D"
+          >
+            <circle cx={cx} cy={cy} r={r} fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            <line x1={mx} y1={my} x2={nx} y2={ny} stroke="#0f172a" strokeWidth="1.8" />
+            <line x1={rx} y1={ry} x2={sx} y2={sy} stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx={dx} cy={dy} r="3" fill="#2563eb" />
+            <text x={mx - 15} y={my - 2} className="fill-slate-900 text-[12px] font-bold">M</text>
+            <text x={nx + 7} y={ny + 4} className="fill-slate-900 text-[12px] font-bold">N</text>
+            <text x={rx - 15} y={ry + 5} className="fill-slate-900 text-[12px] font-bold">R</text>
+            <text x={sx + 7} y={sy - 3} className="fill-slate-900 text-[12px] font-bold">S</text>
+            <text x={dx + 3} y={dy + 15} textAnchor="middle" className="fill-blue-800 text-[12px] font-bold">D</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2026-geo-q3a1-parallel":
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 280 185"
+            className="w-full max-w-[270px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Triangle ABC with segment XY parallel to side AC"
+          >
+            <polygon points="150,24 46,154 242,154" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            {/* X on AB (BX/BA = 2/5), Y on BC (BY/BC = 2/5) */}
+            <line x1="87.6" y1="102" x2="124.4" y2="154" stroke="#2563eb" strokeWidth="1.9" />
+            {/* Parallel chevrons on XY and AC */}
+            <polyline points="103,121 106,128 99,129" fill="none" stroke="#2563eb" strokeWidth="1.5" />
+            <polyline points="193,81 196,88 189,89" fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            <text x="152" y="18" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="34" y="159" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="247" y="159" className="fill-slate-900 text-[12px] font-bold">C</text>
+            <text x="74" y="99" className="fill-blue-800 text-[12px] font-bold">X</text>
+            <text x="124" y="170" textAnchor="middle" className="fill-blue-800 text-[12px] font-bold">Y</text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q3a2-right45":
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 270 182"
+            className="w-full max-w-[255px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Isosceles right triangle ABC with angle B = 90 degrees, AB = BC, and AC = root 8"
+          >
+            <polygon points="68,28 68,148 188,148" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.9" />
+            <path d="M 68 134 L 82 134 L 82 148" fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            {/* Double congruence ticks on AB and BC */}
+            <line x1="62" y1="84" x2="74" y2="84" stroke="#2563eb" strokeWidth="1.6" />
+            <line x1="62" y1="90" x2="74" y2="90" stroke="#2563eb" strokeWidth="1.6" />
+            <line x1="125" y1="142" x2="125" y2="154" stroke="#2563eb" strokeWidth="1.6" />
+            <line x1="131" y1="142" x2="131" y2="154" stroke="#2563eb" strokeWidth="1.6" />
+            <text x="55" y="30" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="55" y="156" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="194" y="156" className="fill-slate-900 text-[12px] font-bold">C</text>
+            <text x="136" y="82" className="fill-slate-900 text-[12.5px] font-bold">√8</text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q3b1-tangent-sol":
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 185"
+            className="w-full max-w-[270px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Circle O with congruent tangent segments PA and PB from external point P"
+          >
+            <circle cx="94" cy="92" r="56" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+            <line x1="94" y1="92" x2="117.6" y2="41.2" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="94" y1="92" x2="117.6" y2="142.8" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="94" y1="92" x2="226" y2="92" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4 3" />
+            <line x1="226" y1="92" x2="117.6" y2="41.2" stroke="#059669" strokeWidth="2" />
+            <line x1="226" y1="92" x2="117.6" y2="142.8" stroke="#059669" strokeWidth="2" />
+            {/* Right-angle marks at A and B */}
+            <polyline points="113.5,50 122.4,54.2 126.5,45.3" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+            <polyline points="113.5,134 122.4,129.8 126.5,138.7" fill="none" stroke="#0f172a" strokeWidth="1.4" />
+            <circle cx="94" cy="92" r="3" fill="#0f172a" />
+            <circle cx="226" cy="92" r="3" fill="#0f172a" />
+            <text x="80" y="96" className="fill-slate-900 text-[11.5px] font-bold">O</text>
+            <text x="116" y="34" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x="116" y="158" className="fill-slate-900 text-[11.5px] font-bold">B</text>
+            <text x="232" y="96" className="fill-slate-900 text-[11.5px] font-bold">P</text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q3b2-construct-sol":
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 185"
+            className="w-full max-w-[270px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Construction of tangents from point P at 5.7 cm to circle of radius 3.5 cm"
+          >
+            {/* Main circle O (r=52) */}
+            <circle cx="88" cy="94" r="52" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+            {/* Construction circle centred at M(130.5, 94) with r=42.5 (scaled OP=85) */}
+            <circle cx="130.5" cy="94" r="42.5" fill="none" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+            {/* Perpendicular bisector of OP */}
+            <line x1="130.5" y1="32" x2="130.5" y2="156" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="3 3" />
+            {/* Segment OP */}
+            <line x1="88" y1="94" x2="173" y2="94" stroke="#475569" strokeWidth="1.5" />
+            {/* Tangents PA and PB: A/B at x = 88 + 52^2/85 = 119.8, y = 94 +- 41.15 */}
+            <line x1="173" y1="94" x2="104" y2="40" stroke="#059669" strokeWidth="2" />
+            <line x1="173" y1="94" x2="104" y2="148" stroke="#059669" strokeWidth="2" />
+            <circle cx="88" cy="94" r="2.8" fill="#0f172a" />
+            <circle cx="130.5" cy="94" r="2.5" fill="#475569" />
+            <circle cx="173" cy="94" r="2.8" fill="#0f172a" />
+            <circle cx="119.8" cy="52.8" r="2.8" fill="#059669" />
+            <circle cx="119.8" cy="135.2" r="2.8" fill="#059669" />
+            <text x="76" y="98" className="fill-slate-900 text-[11px] font-bold">O</text>
+            <text x="134" y="88" className="fill-slate-700 text-[10.5px] font-bold">M</text>
+            <text x="179" y="98" className="fill-slate-900 text-[11px] font-bold">P</text>
+            <text x="120" y="44" className="fill-emerald-800 text-[11px] font-bold">A</text>
+            <text x="120" y="152" className="fill-emerald-800 text-[11px] font-bold">B</text>
+            <text x="130" y="170" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-semibold">
+              {isMr ? "त्रिज्या = 3.5 सेमी • OP = 5.7 सेमी" : "r = 3.5 cm • OP = 5.7 cm"}
+            </text>
+          </svg>
+        </div>
+      );
+
+    case "2026-geo-q4-1-construct-sol": {
+      const ax = 48;
+      const ay = 136;
+      // AB = 6.3 cm -> 175px; AD = 4.5 cm -> 125px (5/7); angle A = 50°; AC = 5.6 cm -> 155px; AE = 4 cm -> 111px
+      const bx = ax + 175;
+      const by = ay;
+      const dx = ax + 125;
+      const dy = ay;
+      const rad = (50 * Math.PI) / 180;
+      const cxp = ax + 155 * Math.cos(rad);
+      const cyp = ay - 155 * Math.sin(rad);
+      const ex = ax + 111 * Math.cos(rad);
+      const ey = ay - 111 * Math.sin(rad);
+      const rayDeg = (30 * Math.PI) / 180;
+      const step = 14.5;
+      const pts = [1, 2, 3, 4, 5, 6, 7].map((i) => ({
+        i,
+        x: ax + i * step * Math.cos(rayDeg),
+        y: ay + i * step * Math.sin(rayDeg),
+      }));
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 218"
+            className="w-full max-w-[270px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Construction of triangle ADE similar to triangle ABC with scale factor 5:7"
+          >
+            {/* Outer Triangle ABC */}
+            <polygon
+              points={`${ax},${ay} ${bx},${by} ${cxp},${cyp}`}
+              fill="#f8fafc"
+              stroke="#0f172a"
+              strokeWidth="1.8"
+            />
+            {/* Inner Triangle ADE highlighted */}
+            <polygon
+              points={`${ax},${ay} ${dx},${dy} ${ex},${ey}`}
+              fill="rgba(16, 185, 129, 0.14)"
+              stroke="#059669"
+              strokeWidth="2"
+            />
+            {/* Acute construction ray below AB */}
+            <line
+              x1={ax}
+              y1={ay}
+              x2={ax + 124 * Math.cos(rayDeg)}
+              y2={ay + 124 * Math.sin(rayDeg)}
+              stroke="#64748b"
+              strokeWidth="1.3"
+            />
+            {pts.map((p) => (
+              <g key={p.i}>
+                <circle cx={p.x} cy={p.y} r="2.2" fill="#475569" />
+                <text x={p.x - 4} y={p.y + 11} className="fill-slate-600 text-[8.5px]">
+                  A{p.i}
+                </text>
+              </g>
+            ))}
+            <line x1={pts[6].x} y1={pts[6].y} x2={bx} y2={by} stroke="#64748b" strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1={pts[4].x} y1={pts[4].y} x2={dx} y2={dy} stroke="#059669" strokeWidth="1.4" strokeDasharray="3 2" />
+            <text x={ax - 13} y={ay + 4} className="fill-slate-900 text-[11px] font-bold">A</text>
+            <text x={bx + 5} y={by + 4} className="fill-slate-900 text-[11px] font-bold">B</text>
+            <text x={cxp + 4} y={cyp - 2} className="fill-slate-900 text-[11px] font-bold">C</text>
+            <text x={dx} y={dy - 6} textAnchor="middle" className="fill-emerald-800 text-[11px] font-bold">D</text>
+            <text x={ex - 13} y={ey - 2} className="fill-emerald-800 text-[11px] font-bold">E</text>
+            <text x={ax + 22} y={ay - 8} className="fill-blue-700 text-[9.5px] font-semibold">50°</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2026-geo-q5-1-circle-sol": {
+      const cx = 140;
+      const cy = 102;
+      const r = 64;
+      const pt = (d: number) => [cx + r * Math.cos((d * Math.PI) / 180), cy + r * Math.sin((d * Math.PI) / 180)];
+      const [px, py] = pt(150);
+      const [qx, qy] = pt(30);
+      const [xx, xy] = pt(-95);
+      const [yx, yy] = pt(90);
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 198"
+            className="w-full max-w-[260px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Circle O with chord PQ, central angle POQ, inscribed angle PXQ on major arc, and PYQ on minor arc"
+          >
+            <circle cx={cx} cy={cy} r={r} fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+            <line x1={px} y1={py} x2={qx} y2={qy} stroke="#0f172a" strokeWidth="1.8" />
+            {/* Central angle POQ */}
+            <line x1={cx} y1={cy} x2={px} y2={py} stroke="#2563eb" strokeWidth="1.6" />
+            <line x1={cx} y1={cy} x2={qx} y2={qy} stroke="#2563eb" strokeWidth="1.6" />
+            {/* Inscribed angles PXQ and PYQ */}
+            <polyline points={`${px},${py} ${xx},${xy} ${qx},${qy}`} fill="none" stroke="#059669" strokeWidth="1.6" />
+            <polyline points={`${px},${py} ${yx},${yy} ${qx},${qy}`} fill="none" stroke="#d97706" strokeWidth="1.6" />
+            <circle cx={cx} cy={cy} r="3" fill="#0f172a" />
+            <text x={cx + 6} y={cy - 4} className="fill-slate-900 text-[11px] font-bold">O</text>
+            <text x={px - 14} y={py + 4} className="fill-slate-900 text-[11px] font-bold">P</text>
+            <text x={qx + 7} y={qy + 4} className="fill-slate-900 text-[11px] font-bold">Q</text>
+            <text x={xx} y={xy - 7} textAnchor="middle" className="fill-emerald-800 text-[11px] font-bold">X</text>
+            <text x={yx} y={yy + 14} textAnchor="middle" className="fill-amber-700 text-[11px] font-bold">Y</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2026-geo-q5-2-eagles-sol":
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 320 198"
+            className="w-full max-w-[310px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Two eagles at height 10 root 3 m viewed at 60 and 30 degree elevation angles: same-side 20 m or opposite-side 40 m"
+          >
+            {/* Case 1 (Top): Same side of boy B -> distance = 30 - 10 = 20 m */}
+            <text x="10" y="15" className="fill-emerald-800 text-[9.5px] font-bold">
+              {isMr ? "स्थिती १ (एकाच बाजूला): 30 − 10 = 20 मी" : "Case 1 (Same side): 30 − 10 = 20 m"}
+            </text>
+            <line x1="20" y1="84" x2="295" y2="84" stroke="#64748b" strokeWidth="1.5" />
+            {/* B at 40, A (near) at 110, D (far) at 250 -> h=44 */}
+            <line x1="40" y1="84" x2="110" y2="40" stroke="#2563eb" strokeWidth="1.6" />
+            <line x1="40" y1="84" x2="250" y2="40" stroke="#059669" strokeWidth="1.6" />
+            <line x1="110" y1="40" x2="110" y2="84" stroke="#94a3b8" strokeDasharray="3 2" />
+            <line x1="250" y1="40" x2="250" y2="84" stroke="#94a3b8" strokeDasharray="3 2" />
+            <line x1="110" y1="33" x2="250" y2="33" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="3 2" />
+            <circle cx="40" cy="84" r="2.8" fill="#0f172a" />
+            <circle cx="110" cy="40" r="3" fill="#2563eb" />
+            <circle cx="250" cy="40" r="3" fill="#059669" />
+            <text x="36" y="96" className="fill-slate-900 text-[9px] font-bold">B</text>
+            <text x="106" y="37" className="fill-blue-800 text-[9px] font-bold">E₁</text>
+            <text x="255" y="37" className="fill-emerald-800 text-[9px] font-bold">E₂</text>
+            <text x="180" y="29" textAnchor="middle" className="fill-slate-900 text-[9px] font-bold">20 m</text>
+            <text x="53" y="67" className="fill-blue-700 text-[8.5px] font-semibold">60°</text>
+            <text x="148" y="79" className="fill-emerald-700 text-[8.5px] font-semibold">30°</text>
+            <text x="255" y="66" className="fill-slate-700 text-[8.5px]">10√3</text>
+
+            {/* Case 2 (Bottom): Opposite sides of boy B -> distance = 10 + 30 = 40 m */}
+            <text x="10" y="114" className="fill-emerald-800 text-[9.5px] font-bold">
+              {isMr ? "स्थिती २ (विरुद्ध बाजूंना): 10 + 30 = 40 मी" : "Case 2 (Opposite sides): 10 + 30 = 40 m"}
+            </text>
+            <line x1="20" y1="184" x2="295" y2="184" stroke="#64748b" strokeWidth="1.5" />
+            {/* E1 at 48, B at 112, E2 at 272 -> h=44 */}
+            <line x1="112" y1="184" x2="48" y2="140" stroke="#2563eb" strokeWidth="1.6" />
+            <line x1="112" y1="184" x2="272" y2="140" stroke="#059669" strokeWidth="1.6" />
+            <line x1="48" y1="140" x2="48" y2="184" stroke="#94a3b8" strokeDasharray="3 2" />
+            <line x1="272" y1="140" x2="272" y2="184" stroke="#94a3b8" strokeDasharray="3 2" />
+            <line x1="48" y1="133" x2="272" y2="133" stroke="#0f172a" strokeWidth="1.3" strokeDasharray="3 2" />
+            <circle cx="112" cy="184" r="2.8" fill="#0f172a" />
+            <circle cx="48" cy="140" r="3" fill="#2563eb" />
+            <circle cx="272" cy="140" r="3" fill="#059669" />
+            <text x="109" y="195" className="fill-slate-900 text-[9px] font-bold">B</text>
+            <text x="34" y="137" className="fill-blue-800 text-[9px] font-bold">E₁</text>
+            <text x="276" y="137" className="fill-emerald-800 text-[9px] font-bold">E₂</text>
+            <text x="160" y="129" textAnchor="middle" className="fill-slate-900 text-[9px] font-bold">40 m</text>
+            <text x="72" y="179" className="fill-blue-700 text-[8.5px] font-semibold">60°</text>
+            <text x="175" y="179" className="fill-emerald-700 text-[8.5px] font-semibold">30°</text>
+          </svg>
+        </div>
+      );
   }
 }
