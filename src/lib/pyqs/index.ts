@@ -1,4 +1,5 @@
 import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
+import { MARCH_2023_ALGEBRA } from "@/lib/pyqs/papers/march-2023-algebra";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
 import { MARCH_2024_GEOMETRY } from "@/lib/pyqs/papers/march-2024-geometry";
 import { MARCH_2025_ALGEBRA } from "@/lib/pyqs/papers/march-2025-algebra";
@@ -13,6 +14,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   MARCH_2025_GEOMETRY,
   MARCH_2024_ALGEBRA,
   MARCH_2024_GEOMETRY,
+  MARCH_2023_ALGEBRA,
 ];
 
 export function getPyqPaperById(id: string): PyqPaper | undefined {
@@ -116,15 +118,15 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2023,
     subject: "algebra",
     session: { mr: "मार्च २०२३", semi: "March 2023", en: "March 2023" },
-    paperCode: "Code (71) • Board Official",
+    paperCode: "Code (71) • Board Official (13 Mar 2023)",
     maxMarks: 40,
     durationMinutes: 120,
     highlights: {
-      mr: "मार्च २०२३ अधिकृत पेपर • बीजगणित",
-      semi: "March 2023 Official • Algebra",
-      en: "March 2023 Board Paper • Algebra",
+      mr: "मार्च २०२३ अधिकृत पेपर • ४० गुण, GST सेवाबीजक, शेअर्स सारणी, वारंवारता बहुभुज व वृत्तालेख",
+      semi: "March 2023 Official • 40 Marks, Tax Invoice, Shares Table, Polygon & Pie Chart",
+      en: "March 2023 Official • 40 Marks, GST Tax Invoice, Shares Table, Polygon & Pie Chart",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2023-march-geometry",

@@ -1853,5 +1853,262 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
         </div>
       );
     }
+
+    case "2023-alg-q4-2-polygon-sol": {
+      const xMap = (val: number) => 68 + ((val - 100) / 1200) * 242;
+      const yMap = (val: number) => 178 - (val / 500) * 140;
+      const pts: [number, number][] = [
+        [100, 0],
+        [300, 240],
+        [500, 300],
+        [700, 450],
+        [900, 350],
+        [1100, 160],
+        [1300, 0],
+      ];
+      const polyStr = pts.map(([x, y]) => `${xMap(x)},${yMap(y)}`).join(" ");
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 340 226"
+            className="w-full max-w-[340px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Frequency polygon for monthly electricity bill"
+          >
+            {/* Horizontal grid */}
+            {[100, 200, 300, 400, 500].map((v) => (
+              <line
+                key={v}
+                x1="44"
+                y1={yMap(v)}
+                x2="320"
+                y2={yMap(v)}
+                stroke="#e2e8f0"
+                strokeDasharray="3 3"
+              />
+            ))}
+            {/* Axes with X-axis kink mark */}
+            <line x1="44" y1="26" x2="44" y2="178" stroke="#0f172a" strokeWidth="1.6" />
+            <path
+              d="M44 178 L49 178 L52 173 L56 183 L59 178 L322 178"
+              fill="none"
+              stroke="#0f172a"
+              strokeWidth="1.6"
+            />
+            <text x="38" y="191" textAnchor="end" className="fill-slate-700 text-[9px] font-bold">
+              O
+            </text>
+
+            {/* Y labels */}
+            {[0, 100, 200, 300, 400, 500].map((v) => (
+              <text key={v} x="39" y={yMap(v) + 3.5} textAnchor="end" className="fill-slate-600 text-[8.5px]">
+                {v}
+              </text>
+            ))}
+
+            {/* X labels */}
+            {[100, 300, 500, 700, 900, 1100, 1300].map((v) => (
+              <text key={v} x={xMap(v)} y="193" textAnchor="middle" className="fill-slate-600 text-[8.5px]">
+                {v}
+              </text>
+            ))}
+
+            {/* Polygon */}
+            <polyline
+              fill="rgba(16, 185, 129, 0.1)"
+              stroke="#059669"
+              strokeWidth="2.3"
+              points={polyStr}
+            />
+            {pts.map(([x, y]) => {
+              const dx = x === 900 || x === 1100 ? 8 : x === 1300 ? -4 : 0;
+              return (
+                <g key={`${x}-${y}`}>
+                  <circle cx={xMap(x)} cy={yMap(y)} r="3.8" fill="#047857" stroke="#ffffff" strokeWidth="1.4" />
+                  <text
+                    x={xMap(x) + dx}
+                    y={yMap(y) - 8}
+                    textAnchor={x === 1300 ? "end" : "middle"}
+                    className="fill-emerald-950 text-[8px] font-bold"
+                  >
+                    ({x},{y})
+                  </text>
+                </g>
+              );
+            })}
+
+            <text x="184" y="213" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-semibold">
+              {isMr ? "वर्गमध्य : वीज बिले (₹)" : "Class Mark : Electricity Bill (₹)"}
+            </text>
+            <text x="12" y="16" className="fill-slate-700 text-[8.5px] font-semibold">
+              {isMr ? "Y: कुटुंबे" : "Y: Families"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2023-alg-q5-1-graph-sol": {
+      const xMap = (x: number) => 48 + (x + 1) * 40;
+      const yMap = (y: number) => 162 - y * 36;
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 320 220"
+            className="w-full max-w-[320px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Graph of x + 2y = 4 and triangle formed with axes"
+          >
+            {/* Grid */}
+            {[-1, 0, 1, 2, 3, 4, 5].map((gx) => (
+              <line
+                key={`gx-${gx}`}
+                x1={xMap(gx)}
+                y1={yMap(3.2)}
+                x2={xMap(gx)}
+                y2={yMap(-0.8)}
+                stroke="#e2e8f0"
+                strokeDasharray="2 2"
+              />
+            ))}
+            {[0, 1, 2, 3].map((gy) => (
+              <line
+                key={`gy-${gy}`}
+                x1={xMap(-0.8)}
+                y1={yMap(gy)}
+                x2={xMap(5)}
+                y2={yMap(gy)}
+                stroke="#e2e8f0"
+                strokeDasharray="2 2"
+              />
+            ))}
+
+            {/* Shaded triangle OAB */}
+            <polygon
+              points={`${xMap(0)},${yMap(0)} ${xMap(4)},${yMap(0)} ${xMap(0)},${yMap(2)}`}
+              fill="rgba(16, 185, 129, 0.16)"
+            />
+
+            {/* Coordinate axes */}
+            <line x1={xMap(-0.8)} y1={yMap(0)} x2={xMap(5.1)} y2={yMap(0)} stroke="#0f172a" strokeWidth="1.6" />
+            <line x1={xMap(0)} y1={yMap(3.3)} x2={xMap(0)} y2={yMap(-0.8)} stroke="#0f172a" strokeWidth="1.6" />
+
+            {/* Tick labels */}
+            {[1, 2, 3, 4, 5].map((x) => (
+              <text key={`tx-${x}`} x={xMap(x)} y={yMap(0) + 12} textAnchor="middle" className="fill-slate-600 text-[9px]">
+                {x}
+              </text>
+            ))}
+            {[1, 2, 3].map((y) => (
+              <text key={`ty-${y}`} x={xMap(0) - 7} y={yMap(y) + 3} textAnchor="end" className="fill-slate-600 text-[9px]">
+                {y}
+              </text>
+            ))}
+            <text x={xMap(0) - 6} y={yMap(0) + 12} textAnchor="end" className="fill-slate-700 text-[9px] font-bold">
+              O(0,0)
+            </text>
+            <text x={xMap(5.1) + 4} y={yMap(0) + 3} className="fill-slate-700 text-[9.5px] font-bold">
+              X
+            </text>
+            <text x={xMap(0) + 5} y={yMap(3.3) + 6} className="fill-slate-700 text-[9.5px] font-bold">
+              Y
+            </text>
+
+            {/* Line x + 2y = 4 */}
+            <line
+              x1={xMap(-0.8)}
+              y1={yMap(2.4)}
+              x2={xMap(4.8)}
+              y2={yMap(-0.4)}
+              stroke="#059669"
+              strokeWidth="2.4"
+            />
+
+            {/* Points */}
+            <circle cx={xMap(0)} cy={yMap(2)} r="4" fill="#047857" stroke="#ffffff" strokeWidth="1.4" />
+            <text x={xMap(0) + 8} y={yMap(2) - 5} className="fill-emerald-950 text-[9.5px] font-bold">
+              B(0, 2)
+            </text>
+
+            <circle cx={xMap(2)} cy={yMap(1)} r="4" fill="#047857" stroke="#ffffff" strokeWidth="1.4" />
+            <text x={xMap(2) + 8} y={yMap(1) - 6} className="fill-emerald-950 text-[9.5px] font-bold">
+              (2, 1)
+            </text>
+
+            <circle cx={xMap(4)} cy={yMap(0)} r="4" fill="#047857" stroke="#ffffff" strokeWidth="1.4" />
+            <text x={xMap(4) + 2} y={yMap(0) - 8} textAnchor="middle" className="fill-emerald-950 text-[9.5px] font-bold">
+              A(4, 0)
+            </text>
+
+            <text x="208" y="42" className="fill-emerald-800 text-[10px] font-extrabold">
+              x + 2y = 4
+            </text>
+            <text x="160" y="206" textAnchor="middle" className="fill-emerald-900 text-[10px] font-bold">
+              {isMr ? "A(△AOB) = ½ × 4 × 2 = 4 चौ. एकक" : "Area(△AOB) = ½ × 4 × 2 = 4 sq. units"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2023-alg-q5-2-pie-sol": {
+      const cx = 148;
+      const cy = 104;
+      const r = 80;
+      const polar = (deg: number) => {
+        const rad = ((deg - 90) * Math.PI) / 180;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      };
+      const slicePath = (start: number, end: number) => {
+        const [x1, y1] = polar(start);
+        const [x2, y2] = polar(end);
+        const largeArc = end - start > 180 ? 1 : 0;
+        return `M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+      };
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 300 212"
+            className="w-full max-w-[300px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Pie diagram showing Pizza 140°, Burgers 120°, Chips 100°"
+          >
+            {/* Pizza: 0 -> 140 */}
+            <path d={slicePath(0, 140)} fill="#fed7aa" stroke="#ea580c" strokeWidth="1.6" />
+            {/* Burgers: 140 -> 260 */}
+            <path d={slicePath(140, 260)} fill="#bae6fd" stroke="#0284c7" strokeWidth="1.6" />
+            {/* Chips: 260 -> 360 */}
+            <path d={slicePath(260, 360)} fill="#bbf7d0" stroke="#16a34a" strokeWidth="1.6" />
+
+            {/* Pizza label (mid 70°) */}
+            <text x="192" y="88" textAnchor="middle" className="fill-slate-900 text-[11px] font-bold">
+              {isMr ? "पिझ्झा" : "Pizza"}
+            </text>
+            <text x="192" y="102" textAnchor="middle" className="fill-orange-900 text-[11px] font-extrabold">
+              140°
+            </text>
+
+            {/* Burgers label (mid 200°) */}
+            <text x="132" y="148" textAnchor="middle" className="fill-slate-900 text-[11px] font-bold">
+              {isMr ? "बर्गर" : "Burgers"}
+            </text>
+            <text x="132" y="162" textAnchor="middle" className="fill-sky-900 text-[11px] font-extrabold">
+              120°
+            </text>
+
+            {/* Chips label (mid 310°) */}
+            <text x="114" y="70" textAnchor="middle" className="fill-slate-900 text-[11px] font-bold">
+              {isMr ? "चिप्स्" : "Chips"}
+            </text>
+            <text x="114" y="84" textAnchor="middle" className="fill-emerald-900 text-[11px] font-extrabold">
+              100°
+            </text>
+          </svg>
+        </div>
+      );
+    }
   }
 }
