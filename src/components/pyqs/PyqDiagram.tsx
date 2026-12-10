@@ -2577,5 +2577,140 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
         </div>
       );
     }
+
+    case "2022-alg-q3b-1-graph-sol": {
+      const xMap = (x: number) => 34 + (x + 5) * 27;
+      const yMap = (y: number) => 152 - y * 23;
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 340 242"
+            className="w-full max-w-[340px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Graph of x + 3y = 7 and 2x + y = -1 intersecting at (-2, 3)"
+          >
+            {/* Grid */}
+            {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((gx) => (
+              <line
+                key={`gx-${gx}`}
+                x1={xMap(gx)}
+                y1={yMap(5)}
+                x2={xMap(gx)}
+                y2={yMap(-3)}
+                stroke="#e2e8f0"
+                strokeDasharray="2 2"
+              />
+            ))}
+            {[-3, -2, -1, 0, 1, 2, 3, 4, 5].map((gy) => (
+              <line
+                key={`gy-${gy}`}
+                x1={xMap(-5)}
+                y1={yMap(gy)}
+                x2={xMap(5)}
+                y2={yMap(gy)}
+                stroke="#e2e8f0"
+                strokeDasharray="2 2"
+              />
+            ))}
+
+            {/* Axes */}
+            <line x1={xMap(-5.2)} y1={yMap(0)} x2={xMap(5.2)} y2={yMap(0)} stroke="#0f172a" strokeWidth="1.6" />
+            <line x1={xMap(0)} y1={yMap(5.2)} x2={xMap(0)} y2={yMap(-3.2)} stroke="#0f172a" strokeWidth="1.6" />
+
+            {/* Tick labels */}
+            {[-4, -2, 2, 4].map((x) => (
+              <text key={`tx-${x}`} x={xMap(x)} y={yMap(0) + 12} textAnchor="middle" className="fill-slate-600 text-[8.5px]">
+                {x}
+              </text>
+            ))}
+            {[-2, 2, 4].map((y) => (
+              <text key={`ty-${y}`} x={xMap(0) - 6} y={yMap(y) + 3} textAnchor="end" className="fill-slate-600 text-[8.5px]">
+                {y}
+              </text>
+            ))}
+            <text x={xMap(0) - 6} y={yMap(0) + 12} textAnchor="end" className="fill-slate-700 text-[8.5px] font-bold">
+              O
+            </text>
+            <text x={xMap(5.2) + 4} y={yMap(0) + 3} className="fill-slate-700 text-[9.5px] font-bold">X</text>
+            <text x={xMap(0) + 5} y={yMap(5.2) + 4} className="fill-slate-700 text-[9.5px] font-bold">Y</text>
+
+            {/* Line 1: x + 3y = 7 */}
+            <line
+              x1={xMap(-5)}
+              y1={yMap(4)}
+              x2={xMap(5)}
+              y2={yMap(2 / 3)}
+              stroke="#2563eb"
+              strokeWidth="2.1"
+            />
+            {/* Line 2: 2x + y = -1 */}
+            <line
+              x1={xMap(-3)}
+              y1={yMap(5)}
+              x2={xMap(1)}
+              y2={yMap(-3)}
+              stroke="#059669"
+              strokeWidth="2.1"
+            />
+
+            {/* Sample points */}
+            <circle cx={xMap(1)} cy={yMap(2)} r="3.2" fill="#2563eb" />
+            <circle cx={xMap(4)} cy={yMap(1)} r="3.2" fill="#2563eb" />
+            <circle cx={xMap(0)} cy={yMap(-1)} r="3.2" fill="#059669" />
+
+            {/* Intersection (-2, 3) */}
+            <circle cx={xMap(-2)} cy={yMap(3)} r="4.8" fill="#dc2626" stroke="#ffffff" strokeWidth="1.5" />
+            <text x={xMap(-2) + 8} y={yMap(3) - 6} className="fill-rose-800 text-[10px] font-extrabold">
+              (-2, 3)
+            </text>
+
+            <text x={xMap(2.3)} y={yMap(2.2)} className="fill-blue-800 text-[9.5px] font-bold">
+              x + 3y = 7
+            </text>
+            <text x={xMap(1.1)} y={yMap(-2.4)} className="fill-emerald-800 text-[9.5px] font-bold">
+              2x + y = -1
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-alg-q4-3-isosceles-sol": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 260 156"
+            className="w-full max-w-[260px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Isosceles triangle with base 10 cm and congruent sides 7 cm"
+          >
+            <polygon
+              points="130,30 44,116 216,116"
+              fill="rgba(16, 185, 129, 0.08)"
+              stroke="#0f172a"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* Congruent tick marks on AB & AC */}
+            <line x1="82" y1="68" x2="92" y2="78" stroke="#059669" strokeWidth="1.6" />
+            <line x1="178" y1="68" x2="168" y2="78" stroke="#059669" strokeWidth="1.6" />
+
+            <text x="130" y="21" textAnchor="middle" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x="35" y="122" textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">B</text>
+            <text x="225" y="122" className="fill-slate-900 text-[11.5px] font-bold">C</text>
+            <text x="76" y="70" textAnchor="end" className="fill-emerald-900 text-[9.5px] font-bold">
+              {isMr ? "7 सेमी" : "7 cm"}
+            </text>
+            <text x="184" y="70" className="fill-emerald-900 text-[9.5px] font-bold">
+              {isMr ? "7 सेमी" : "7 cm"}
+            </text>
+            <text x="130" y="136" textAnchor="middle" className="fill-slate-800 text-[10px] font-bold">
+              {isMr ? "पाया (x) = 10 सेमी" : "Base (x) = 10 cm"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
   }
 }

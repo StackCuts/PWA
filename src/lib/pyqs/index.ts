@@ -1,4 +1,5 @@
 import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
+import { MARCH_2022_ALGEBRA } from "@/lib/pyqs/papers/march-2022-algebra";
 import { MARCH_2023_ALGEBRA } from "@/lib/pyqs/papers/march-2023-algebra";
 import { MARCH_2023_GEOMETRY } from "@/lib/pyqs/papers/march-2023-geometry";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
@@ -17,6 +18,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   MARCH_2024_GEOMETRY,
   MARCH_2023_ALGEBRA,
   MARCH_2023_GEOMETRY,
+  MARCH_2022_ALGEBRA,
 ];
 
 export function getPyqPaperById(id: string): PyqPaper | undefined {
@@ -150,20 +152,20 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2022,
     subject: "algebra",
     session: { mr: "मार्च २०२२", semi: "March 2022", en: "March 2022" },
-    paperCode: "Code (71) • Board Set 1",
+    paperCode: "Code (71) • Board Set 1 (24 Mar 2022)",
     maxMarks: 40,
-    durationMinutes: 120,
+    durationMinutes: 135,
     highlights: {
-      mr: "मार्च २०२२ Set 1 • बीजगणित",
-      semi: "March 2022 Set 1 • Algebra",
-      en: "March 2022 Set 1 • Algebra",
+      mr: "मार्च २०२२ Set 1 • ४० गुण, निश्चयक कृती, पत्ते संभाव्यता व आलेख",
+      semi: "March 2022 Set 1 • 40 Marks, Determinant Activity, Cards & Graph",
+      en: "March 2022 Set 1 • 40 Marks, Determinant Activity, Cards Probability & Graph",
     },
     specialNote: {
-      mr: "२०२२ COVID वर्ष (कमी अभ्यासक्रम / जादा पर्याय)",
-      semi: "2022 Pandemic Set 1 (Reduced Syllabus / Extra Options)",
-      en: "2022 Pandemic Set 1 (Reduced Syllabus / Extra Options)",
+      mr: "२०२२ COVID वर्ष (२ तास १५ मिनिटे • कमी अभ्यासक्रम)",
+      semi: "2022 Pandemic Set 1 (2h 15m • Reduced Syllabus)",
+      en: "2022 Pandemic Set 1 (2h 15m • Reduced Syllabus)",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2022-march-geometry",
