@@ -1223,5 +1223,218 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
           </svg>
         </div>
       );
+
+    case "2025-alg-q4-3-hist-sol": {
+      // Marks 0-10:25, 10-20:20, 20-30:30, 30-40:40, 40-50:65
+      const baseX = 48;
+      const baseY = 176;
+      const barW = 46;
+      const yScale = 2.05; // 65 * 2.05 = 133.25px
+      const bars = [
+        { label: "0–10", val: 25 },
+        { label: "10–20", val: 20 },
+        { label: "20–30", val: 30 },
+        { label: "30–40", val: 40 },
+        { label: "40–50", val: 65 },
+      ];
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 320 214"
+            className="w-full max-w-[310px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Histogram of Mathematics marks 0 to 50 with frequencies 25, 20, 30, 40, 65"
+          >
+            {[20, 40, 60].map((v) => (
+              <line
+                key={v}
+                x1={baseX}
+                y1={baseY - v * yScale}
+                x2="294"
+                y2={baseY - v * yScale}
+                stroke="#e2e8f0"
+                strokeDasharray="3 3"
+              />
+            ))}
+            <line x1={baseX} y1="22" x2={baseX} y2={baseY} stroke="#0f172a" strokeWidth="1.7" />
+            <line x1={baseX} y1={baseY} x2="296" y2={baseY} stroke="#0f172a" strokeWidth="1.7" />
+
+            {[0, 20, 40, 60].map((v) => (
+              <text key={v} x={baseX - 6} y={baseY - v * yScale + 3} textAnchor="end" className="fill-slate-600 text-[9px]">
+                {v}
+              </text>
+            ))}
+
+            {bars.map((b, i) => {
+              const x = baseX + i * barW;
+              const h = b.val * yScale;
+              const y = baseY - h;
+              return (
+                <g key={b.label}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={barW}
+                    height={h}
+                    fill="rgba(16, 185, 129, 0.22)"
+                    stroke="#047857"
+                    strokeWidth="1.8"
+                  />
+                  <text
+                    x={x + barW / 2}
+                    y={y - 4}
+                    textAnchor="middle"
+                    className="fill-emerald-900 text-[9.5px] font-bold"
+                  >
+                    {b.val}
+                  </text>
+                </g>
+              );
+            })}
+
+            {["0", "10", "20", "30", "40", "50"].map((tick, i) => (
+              <text
+                key={tick}
+                x={baseX + i * barW}
+                y={baseY + 13}
+                textAnchor="middle"
+                className="fill-slate-700 text-[9px] font-semibold"
+              >
+                {tick}
+              </text>
+            ))}
+
+            <text x="166" y="205" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-semibold">
+              {isMr ? "गुण" : "Marks"}
+            </text>
+            <text x="12" y="15" className="fill-slate-700 text-[9px] font-semibold">
+              {isMr ? "विद्यार्थी" : "Students"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2025-alg-q5-1-graph-sol": {
+      // x in [-1, 7], y in [-3, 9]; origin at (56, 168), u = 22px (x), uy = 17px (y)
+      const ox = 58;
+      const oy = 158;
+      const ux = 29;
+      const uy = 16;
+      const px = (x: number) => ox + x * ux;
+      const py = (y: number) => oy - y * uy;
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 300 218"
+            className="w-full max-w-[290px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Graphs of 2x = y + 2 and 4x + 3y = 24 forming triangle ABC with X-axis of area 10"
+          >
+            {/* Subtle grid */}
+            {[1, 2, 3, 4, 5, 6].map((gx) => (
+              <line key={`gx-${gx}`} x1={px(gx)} y1="18" x2={px(gx)} y2="202" stroke="#f1f5f9" />
+            ))}
+            {[-2, 2, 4, 6, 8].map((gy) => (
+              <line key={`gy-${gy}`} x1="22" y1={py(gy)} x2="275" y2={py(gy)} stroke="#f1f5f9" />
+            ))}
+
+            {/* Shaded triangle ABC: A(1,0), B(6,0), C(3,4) */}
+            <polygon
+              points={`${px(1)},${py(0)} ${px(6)},${py(0)} ${px(3)},${py(4)}`}
+              fill="rgba(16, 185, 129, 0.16)"
+            />
+            {/* Height CM */}
+            <line x1={px(3)} y1={py(4)} x2={px(3)} y2={py(0)} stroke="#047857" strokeWidth="1.3" strokeDasharray="3 3" />
+
+            {/* Axes */}
+            <line x1="20" y1={oy} x2="278" y2={oy} stroke="#0f172a" strokeWidth="1.6" />
+            <line x1={ox} y1="16" x2={ox} y2="205" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="272" y={oy - 6} className="fill-slate-800 text-[9.5px] font-bold">X</text>
+            <text x={ox + 6} y="22" className="fill-slate-800 text-[9.5px] font-bold">Y</text>
+
+            {/* Line 1: y = 2x - 2 from (-0.5, -3) to (4.5, 7) */}
+            <line x1={px(-0.5)} y1={py(-3)} x2={px(4.4)} y2={py(6.8)} stroke="#2563eb" strokeWidth="2" />
+            <text x={px(3.5)} y={py(6.2)} className="fill-blue-700 text-[9px] font-bold">2x = y + 2</text>
+
+            {/* Line 2: 4x + 3y = 24 from (-0.6, 8.8) to (6.9, -1.2) */}
+            <line x1={px(-0.4)} y1={py(8.53)} x2={px(6.8)} y2={py(-1.07)} stroke="#059669" strokeWidth="2" />
+            <text x={px(4.3)} y={py(2.8)} className="fill-emerald-800 text-[9px] font-bold">4x + 3y = 24</text>
+
+            {/* Key points */}
+            <circle cx={px(1)} cy={py(0)} r="3.5" fill="#1d4ed8" />
+            <text x={px(1) - 10} y={py(0) + 13} className="fill-blue-900 text-[9px] font-bold">A(1,0)</text>
+
+            <circle cx={px(6)} cy={py(0)} r="3.5" fill="#047857" />
+            <text x={px(6) - 22} y={py(0) + 13} className="fill-emerald-900 text-[9px] font-bold">B(6,0)</text>
+
+            <circle cx={px(3)} cy={py(4)} r="3.8" fill="#dc2626" />
+            <text x={px(3) + 6} y={py(4) - 4} className="fill-rose-700 text-[9.5px] font-bold">C(3,4)</text>
+
+            <text x={px(3) + 4} y={py(2)} className="fill-emerald-800 text-[8.5px] font-semibold">h=4</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2025-alg-q5-2-pie": {
+      const cx = 148;
+      const cy = 122;
+      const r = 92;
+      const deg = (d: number) => (d * Math.PI) / 180;
+      const pt = (d: number, rad = r) => [
+        cx + rad * Math.cos(deg(d)),
+        cy + rad * Math.sin(deg(d)),
+      ];
+      // Sectors: B 30% (108°), O 45% (162°), AB 5% (18°), A 20% (72°)
+      const slices = [
+        { start: -90, span: 108, color: "rgba(37, 99, 235, 0.14)", label: "B", pct: "30%" },
+        { start: 18, span: 162, color: "rgba(16, 185, 129, 0.16)", label: "O", pct: "45%" },
+        { start: 180, span: 18, color: "rgba(245, 158, 11, 0.22)", label: "AB", pct: "5%" },
+        { start: 198, span: 72, color: "rgba(168, 85, 247, 0.14)", label: "A", pct: "20%" },
+      ];
+      return (
+        <div className="my-3 flex justify-center">
+          <svg
+            viewBox="0 0 296 244"
+            className="w-full max-w-[280px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Pie diagram of blood groups: O 45%, B 30%, A 20%, AB 5%"
+          >
+            {slices.map((s) => {
+              const [sx, sy] = pt(s.start);
+              const [ex, ey] = pt(s.start + s.span);
+              const radFrac = s.span < 25 ? 0.72 : 0.56;
+              const [lx, ly] = pt(s.start + s.span / 2, r * radFrac);
+              const largeArc = s.span > 180 ? 1 : 0;
+              return (
+                <g key={s.label}>
+                  <path
+                    d={`M ${cx} ${cy} L ${sx} ${sy} A ${r} ${r} 0 ${largeArc} 1 ${ex} ${ey} Z`}
+                    fill={s.color}
+                    stroke="#0f172a"
+                    strokeWidth="1.6"
+                  />
+                  <text
+                    x={lx}
+                    y={s.span < 25 ? ly + 3 : ly - 3}
+                    textAnchor="middle"
+                    className={`fill-slate-900 font-bold ${s.span < 25 ? "text-[9px]" : "text-[11px]"}`}
+                  >
+                    {s.span < 25 ? `${s.label} ${s.pct}` : s.label}
+                  </text>
+                  {s.span >= 25 && (
+                    <text x={lx} y={ly + 12} textAnchor="middle" className="fill-slate-700 text-[10.5px] font-semibold">
+                      {s.pct}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            <circle cx={cx} cy={cy} r="4" fill="#0f172a" />
+          </svg>
+        </div>
+      );
+    }
   }
 }

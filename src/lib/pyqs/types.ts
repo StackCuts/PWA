@@ -31,7 +31,10 @@ export type PyqDiagramId =
   | "2026-geo-q3b2-construct-sol"
   | "2026-geo-q4-1-construct-sol"
   | "2026-geo-q5-1-circle-sol"
-  | "2026-geo-q5-2-eagles-sol";
+  | "2026-geo-q5-2-eagles-sol"
+  | "2025-alg-q4-3-hist-sol"
+  | "2025-alg-q5-1-graph-sol"
+  | "2025-alg-q5-2-pie";
 
 export interface PyqTable {
   headers: LocalizedText[];
