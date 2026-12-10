@@ -646,5 +646,159 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
         </div>
       );
     }
+
+    case "2026-alg-q3b4-hist-sol": {
+      // Heights 135-140:4, 140-145:12, 145-150:16, 150-155:8
+      const baseX = 76;
+      const baseY = 172;
+      const barW = 48;
+      const yScale = 7.2; // 16 * 7.2 = 115.2px
+      const bars = [
+        { label: "135–140", val: 4 },
+        { label: "140–145", val: 12 },
+        { label: "145–150", val: 16 },
+        { label: "150–155", val: 8 },
+      ];
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 320 212"
+            className="w-full max-w-[310px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Histogram of student heights 135-155 cm with kink mark"
+          >
+            {/* Grid lines */}
+            {[4, 8, 12, 16].map((v) => (
+              <line
+                key={v}
+                x1="40"
+                y1={baseY - v * yScale}
+                x2="288"
+                y2={baseY - v * yScale}
+                stroke="#e2e8f0"
+                strokeDasharray="3 3"
+              />
+            ))}
+
+            {/* Axes + X-axis kink mark before 135 */}
+            <line x1="40" y1="24" x2="40" y2={baseY} stroke="#0f172a" strokeWidth="1.7" />
+            <path
+              d={`M 40 ${baseY} L 48 ${baseY} L 53 ${baseY - 6} L 59 ${baseY + 6} L 64 ${baseY} L 292 ${baseY}`}
+              fill="none"
+              stroke="#0f172a"
+              strokeWidth="1.7"
+            />
+
+            {/* Y labels */}
+            {[0, 4, 8, 12, 16].map((v) => (
+              <text key={v} x="33" y={baseY - v * yScale + 3} textAnchor="end" className="fill-slate-600 text-[9px]">
+                {v}
+              </text>
+            ))}
+
+            {/* Bars */}
+            {bars.map((b, i) => {
+              const x = baseX + i * barW;
+              const h = b.val * yScale;
+              const y = baseY - h;
+              return (
+                <g key={b.label}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={barW}
+                    height={h}
+                    fill="rgba(16, 185, 129, 0.22)"
+                    stroke="#047857"
+                    strokeWidth="1.8"
+                  />
+                  <text
+                    x={x + barW / 2}
+                    y={y - 5}
+                    textAnchor="middle"
+                    className="fill-emerald-900 text-[9.5px] font-bold"
+                  >
+                    {b.val}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* X ticks */}
+            {["135", "140", "145", "150", "155"].map((tick, i) => (
+              <text
+                key={tick}
+                x={baseX + i * barW}
+                y={baseY + 13}
+                textAnchor="middle"
+                className="fill-slate-700 text-[9px] font-semibold"
+              >
+                {tick}
+              </text>
+            ))}
+
+            <text x="172" y="203" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-semibold">
+              {isMr ? "उंची (सेमी)" : "Height (cm)"}
+            </text>
+            <text x="12" y="16" className="fill-slate-700 text-[9px] font-semibold">
+              {isMr ? "विद्यार्थी" : "Students"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2026-alg-q5-1-pie-sol": {
+      const cx = 148;
+      const cy = 122;
+      const r = 92;
+      const deg = (d: number) => (d * Math.PI) / 180;
+      const pt = (d: number, rad = r) => [
+        cx + rad * Math.cos(deg(d)),
+        cy + rad * Math.sin(deg(d)),
+      ];
+      // Sectors: Bicycle 126°, Bus 54°, Railway 108°, Rickshaw 72° (sum = 360°)
+      const slices = [
+        { start: -90, span: 126, color: "rgba(16, 185, 129, 0.16)", label: isMr ? "सायकल" : "Bicycle", degTxt: "126°" },
+        { start: 36, span: 54, color: "rgba(37, 99, 235, 0.14)", label: isMr ? "बस" : "Bus", degTxt: "54°" },
+        { start: 90, span: 108, color: "rgba(245, 158, 11, 0.18)", label: isMr ? "रेल्वे" : "Railway", degTxt: "108°" },
+        { start: 198, span: 72, color: "rgba(168, 85, 247, 0.14)", label: isMr ? "रिक्षा" : "Rickshaw", degTxt: "72°" },
+      ];
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 296 244"
+            className="w-full max-w-[280px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Pie diagram of transport modes: Bicycle 126, Bus 54, Railway 108, Rickshaw 72 degrees"
+          >
+            {slices.map((s) => {
+              const [sx, sy] = pt(s.start);
+              const [ex, ey] = pt(s.start + s.span);
+              const [lx, ly] = pt(s.start + s.span / 2, r * 0.58);
+              const largeArc = s.span > 180 ? 1 : 0;
+              return (
+                <g key={s.label}>
+                  <path
+                    d={`M ${cx} ${cy} L ${sx} ${sy} A ${r} ${r} 0 ${largeArc} 1 ${ex} ${ey} Z`}
+                    fill={s.color}
+                    stroke="#0f172a"
+                    strokeWidth="1.6"
+                  />
+                  <text x={lx} y={ly - 3} textAnchor="middle" className="fill-slate-900 text-[10.5px] font-bold">
+                    {s.label}
+                  </text>
+                  <text x={lx} y={ly + 11} textAnchor="middle" className="fill-slate-700 text-[10.5px] font-semibold">
+                    {s.degTxt}
+                  </text>
+                </g>
+              );
+            })}
+            <circle cx={cx} cy={cy} r="4" fill="#0f172a" />
+          </svg>
+        </div>
+      );
+    }
   }
 }

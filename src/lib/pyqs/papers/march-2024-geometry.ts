@@ -259,7 +259,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "गुणोत्तर =", semi: "Ratio =", en: "Ratio =" },
               accepted: ["4/9"],
-              placeholder: "4/9",
             },
           ],
           solutionSteps: [
@@ -304,7 +303,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "केंद्रांतील अंतर (सेमी)", semi: "Distance (cm)", en: "Distance (cm)" },
               accepted: ["8", "8cm"],
-              placeholder: "8",
             },
           ],
           solutionSteps: [
@@ -349,7 +347,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "बाजू (सेमी)", semi: "Side (cm)", en: "Side (cm)" },
               accepted: ["10", "10cm"],
-              placeholder: "10",
             },
           ],
           solutionSteps: [
@@ -394,7 +391,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "रेषेचा चढ =", semi: "Slope =", en: "Slope =" },
               accepted: ["1"],
-              placeholder: "1",
             },
           ],
           solutionSteps: [
@@ -745,7 +741,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "क्षेत्रफळ (सेमी²)", semi: "Area (cm²)", en: "Area (cm²)" },
               accepted: ["3.85", "3.85cm2", "3.85sqcm"],
-              placeholder: "3.85",
             },
           ],
           solutionSteps: [
@@ -795,7 +790,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "कर्ण (सेमी)", semi: "Hypotenuse (cm)", en: "Hypotenuse (cm)" },
               accepted: ["15", "15cm"],
-              placeholder: "15",
             },
           ],
           solutionSteps: [
@@ -846,7 +840,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "$m\\angle NMS =$", semi: "$m\\angle NMS =$", en: "$m\\angle NMS =$" },
               accepted: ["44", "44deg", "44°"],
-              placeholder: "44°",
             },
           ],
           solutionSteps: [
@@ -896,7 +889,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "रेषेचा चढ =", semi: "Slope =", en: "Slope =" },
               accepted: ["2"],
-              placeholder: "2",
             },
           ],
           solutionSteps: [
@@ -941,7 +933,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "पृष्ठफळ (सेमी²)", semi: "Surface area (cm²)", en: "Surface area (cm²)" },
               accepted: ["616", "616cm2", "616sqcm"],
-              placeholder: "616",
             },
           ],
           solutionSteps: [
@@ -1279,7 +1270,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "$MN$ ची लांबी (सेमी)", semi: "Length of $MN$ (cm)", en: "Length of $MN$ (cm)" },
               accepted: ["4.8", "4.8cm"],
-              placeholder: "4.8",
             },
           ],
           solutionSteps: [
@@ -1335,7 +1325,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "$QR =$", semi: "$QR =$", en: "$QR =$" },
               accepted: ["16", "16units"],
-              placeholder: "16",
             },
           ],
           solutionSteps: [
@@ -1467,7 +1456,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "$\\theta =$", semi: "$\\theta =$", en: "$\\theta =$" },
               accepted: ["45", "45deg", "45°"],
-              placeholder: "45°",
             },
           ],
           solutionSteps: [
@@ -1532,7 +1520,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "गोळ्याची त्रिज्या (सेमी)", semi: "Radius of ball (cm)", en: "Radius of ball (cm)" },
               accepted: ["9", "9cm"],
-              placeholder: "9",
             },
           ],
           solutionSteps: [
@@ -1597,7 +1584,6 @@ export const MARCH_2024_GEOMETRY: PyqPaper = {
             {
               label: { mr: "केंद्रीय कोन $\\angle AOB =$", semi: "Central angle $\\angle AOB =$", en: "Central angle $\\angle AOB =$" },
               accepted: ["110", "110deg", "110°"],
-              placeholder: "110°",
             },
           ],
           solutionSteps: [

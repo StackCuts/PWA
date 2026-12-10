@@ -280,7 +280,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "$x - y =$", semi: "$x - y =$", en: "$x - y =$" },
               accepted: ["-5"],
-              placeholder: "-5",
             },
           ],
           solutionSteps: [
@@ -340,7 +339,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "पहिले पद ($t_1$) $=$", semi: "$t_1 =$", en: "$t_1 =$" },
               accepted: ["1"],
-              placeholder: "1",
             },
           ],
           solutionSteps: [
@@ -385,7 +383,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "दलाली (₹)", semi: "Brokerage (₹)", en: "Brokerage (₹)" },
               accepted: ["3", "3.00"],
-              placeholder: "3",
             },
           ],
           solutionSteps: [
@@ -798,7 +795,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "मुळे ($x =$)", semi: "Roots ($x =$)", en: "Roots ($x =$)" },
               accepted: ["-5,4", "4,-5", "-5and4", "4and-5"],
-              placeholder: "-5, 4",
             },
           ],
           solutionSteps: [
@@ -858,7 +854,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "$t_{19} =$", semi: "$t_{19} =$", en: "$t_{19} =$" },
               accepted: ["115"],
-              placeholder: "115",
             },
           ],
           solutionSteps: [
@@ -913,7 +908,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "$P(A) =$", semi: "$P(A) =$", en: "$P(A) =$" },
               accepted: ["3/13", "12/52"],
-              placeholder: "3/13",
             },
           ],
           solutionSteps: [
@@ -1284,7 +1278,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "मुळे ($m =$)", semi: "Roots ($m =$)", en: "Roots ($m =$)" },
               accepted: ["2,-5/3", "-5/3,2", "2and-5/3", "-5/3and2"],
-              placeholder: "2, -5/3",
             },
           ],
           solutionSteps: [
@@ -1344,12 +1337,10 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "$x =$", semi: "$x =$", en: "$x =$" },
               accepted: ["2"],
-              placeholder: "2",
             },
             {
               label: { mr: "$y =$", semi: "$y =$", en: "$y =$" },
               accepted: ["-1"],
-              placeholder: "-1",
             },
           ],
           solutionSteps: [
@@ -1423,17 +1414,14 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "(1) गुंतवणूक (₹)", semi: "(1) Invested (₹)", en: "(1) Invested (₹)" },
               accepted: ["1250"],
-              placeholder: "1250",
             },
             {
               label: { mr: "(2) लाभांश (₹)", semi: "(2) Dividend (₹)", en: "(2) Dividend (₹)" },
               accepted: ["150"],
-              placeholder: "150",
             },
             {
               label: { mr: "(3) दर (%)", semi: "(3) Return (%)", en: "(3) Return (%)" },
               accepted: ["12", "12%"],
-              placeholder: "12%",
             },
           ],
           solutionSteps: [
@@ -1498,12 +1486,10 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "$P(A) =$", semi: "$P(A) =$", en: "$P(A) =$" },
               accepted: ["1/4", "3/12"],
-              placeholder: "1/4",
             },
             {
               label: { mr: "$P(B) =$", semi: "$P(B) =$", en: "$P(B) =$" },
               accepted: ["1/4", "3/12"],
-              placeholder: "1/4",
             },
           ],
           solutionSteps: [
@@ -1581,12 +1567,10 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "मोठा नळ (तास)", semi: "Bigger tap (hrs)", en: "Bigger tap (hrs)" },
               accepted: ["10", "10hrs", "10hours"],
-              placeholder: "10",
             },
             {
               label: { mr: "लहान नळ (तास)", semi: "Smaller tap (hrs)", en: "Smaller tap (hrs)" },
               accepted: ["15", "15hrs", "15hours"],
-              placeholder: "15",
             },
           ],
           solutionSteps: [
@@ -1718,7 +1702,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "एकूण बचत (₹)", semi: "Total saving (₹)", en: "Total saving (₹)" },
               accepted: ["8700"],
-              placeholder: "8700",
             },
           ],
           solutionSteps: [
@@ -1807,12 +1790,10 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "(a) एकूण खर्च (₹)", semi: "(a) Total (₹)", en: "(a) Total (₹)" },
               accepted: ["72000"],
-              placeholder: "72000",
             },
             {
               label: { mr: "(b) क्रिकेट (₹)", semi: "(b) Cricket (₹)", en: "(b) Cricket (₹)" },
               accepted: ["32000"],
-              placeholder: "32000",
             },
           ],
           solutionSteps: [
@@ -1877,7 +1858,6 @@ export const MARCH_2024_ALGEBRA: PyqPaper = {
             {
               label: { mr: "(b) क्षेत्रफळ (चौ. एकक)", semi: "(b) Area (sq. units)", en: "(b) Area (sq. units)" },
               accepted: ["8"],
-              placeholder: "8",
             },
           ],
           solutionSteps: [

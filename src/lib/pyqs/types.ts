@@ -18,7 +18,9 @@ export type PyqDiagramId =
   | "2024-geo-q3b4-bpt-sol"
   | "2024-geo-q4c-tangent-sol"
   | "2024-geo-q5a-trap-sol"
-  | "2024-geo-q5b-circle-sol";
+  | "2024-geo-q5b-circle-sol"
+  | "2026-alg-q3b4-hist-sol"
+  | "2026-alg-q5-1-pie-sol";
 
 export interface PyqTable {
   headers: LocalizedText[];

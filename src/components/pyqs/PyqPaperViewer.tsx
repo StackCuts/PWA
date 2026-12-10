@@ -632,6 +632,28 @@ function QuestionCard({
     (ans, idx) => activityPicks[idx] === ans
   ).length;
 
+  const hasInteractiveTable =
+    question.type === "activity" &&
+    Boolean(question.table) &&
+    question.table!.rows.some((row) =>
+      row.some((cell) => {
+        const txt = typeof cell === "string" ? cell : t(cell);
+        return txt.includes("[[box:");
+      })
+    );
+
+  const activityContext =
+    question.type === "activity"
+      ? {
+          boxes: resolvedBoxes,
+          revealed: solutionOpen,
+          checked: activityChecked,
+          activeBoxIndex: activeActivityBox,
+          pickedBoxes: activityPicks,
+          onBoxClick: onActivityBoxClick,
+        }
+      : undefined;
+
   const markButtons = getMarkButtonsForMax(question.marks);
   const allTextCorrect =
     Boolean(textCheckResults) &&
@@ -687,8 +709,10 @@ function QuestionCard({
           </div>
         )}
 
-        {/* Question Table */}
-        {question.table && <PyqTableView table={question.table} />}
+        {/* Question Table (rendered above unless it's an interactive Activity fill-in table) */}
+        {question.table && !hasInteractiveTable && (
+          <PyqTableView table={question.table} />
+        )}
 
         {/* Question Diagram */}
         {question.diagram && <PyqDiagram id={question.diagram} />}
@@ -735,7 +759,8 @@ function QuestionCard({
         )}
 
         {/* Activity Box Sheet + Interactive Quick Chip Picker */}
-        {question.type === "activity" && question.activityLines && (
+        {question.type === "activity" &&
+          (question.activityLines || hasInteractiveTable) && (
           <div className="space-y-2.5 rounded-2xl border border-blue-200/80 bg-blue-50/35 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide text-blue-800">
@@ -760,20 +785,29 @@ function QuestionCard({
               />
             )}
 
-            <div className="space-y-2.5 rounded-xl border border-white bg-white/95 p-3">
-              {question.activityLines.map((line, lIdx) => (
-                <ActivityTemplateLine
-                  key={lIdx}
-                  template={t(line.template)}
-                  boxes={resolvedBoxes}
-                  revealed={solutionOpen}
-                  checked={activityChecked}
-                  activeBoxIndex={activeActivityBox}
-                  pickedBoxes={activityPicks}
-                  onBoxClick={onActivityBoxClick}
-                />
-              ))}
-            </div>
+            {question.activityLines && (
+              <div className="space-y-2.5 rounded-xl border border-white bg-white/95 p-3">
+                {question.activityLines.map((line, lIdx) => (
+                  <ActivityTemplateLine
+                    key={lIdx}
+                    template={t(line.template)}
+                    boxes={resolvedBoxes}
+                    revealed={solutionOpen}
+                    checked={activityChecked}
+                    activeBoxIndex={activeActivityBox}
+                    pickedBoxes={activityPicks}
+                    onBoxClick={onActivityBoxClick}
+                  />
+                ))}
+              </div>
+            )}
+
+            {hasInteractiveTable && question.table && (
+              <PyqTableView
+                table={question.table}
+                activityContext={activityContext}
+              />
+            )}
 
             {/* Active Box Choice Picker */}
             {!solutionOpen &&
@@ -886,7 +920,11 @@ function QuestionCard({
                       onKeyDown={(e) => {
                         if (e.key === "Enter") onCheckText();
                       }}
-                      placeholder={check.placeholder ?? "..."}
+                      placeholder={t({
+                        mr: "उत्तर लिहा...",
+                        semi: "Type answer...",
+                        en: "Type answer...",
+                      })}
                       aria-label={t(check.label)}
                       className="min-w-0 flex-1 bg-transparent text-sm font-bold text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400"
                     />
@@ -923,9 +961,9 @@ function QuestionCard({
               ) : (
                 <span className="text-[11px] text-slate-500">
                   {t({
-                    mr: "फक्त अंतिम संख्या टाका (उदा. -5 किंवा 3/13)",
-                    semi: "फक्त final value टाका (उदा. -5 किंवा 3/13)",
-                    en: "Enter final value only (e.g. -5 or 3/13)",
+                    mr: "फक्त अंतिम संख्या किंवा अपूर्णांक टाका",
+                    semi: "फक्त final number किंवा fraction लिहा",
+                    en: "Enter only the final number or fraction",
                   })}
                 </span>
               )}
@@ -1044,7 +1082,20 @@ function QuestionCard({
   );
 }
 
-function PyqTableView({ table }: { table: PyqTable }) {
+function PyqTableView({
+  table,
+  activityContext,
+}: {
+  table: PyqTable;
+  activityContext?: {
+    boxes: string[];
+    revealed: boolean;
+    checked: boolean;
+    activeBoxIndex: number | null;
+    pickedBoxes: Record<number, string>;
+    onBoxClick: (idx: number) => void;
+  };
+}) {
   const { t } = useLanguage();
 
   const renderCell = (cell: LocalizedText | string) =>
@@ -1065,14 +1116,31 @@ function PyqTableView({ table }: { table: PyqTable }) {
         <tbody>
           {table.rows.map((row, rIdx) => (
             <tr key={rIdx} className="border-b border-slate-100 last:border-b-0">
-              {row.map((cell, cIdx) => (
-                <td
-                  key={cIdx}
-                  className="border-r border-slate-100 px-2.5 py-1.5 font-medium text-slate-800 last:border-r-0"
-                >
-                  <RichMathText text={renderCell(cell)} />
-                </td>
-              ))}
+              {row.map((cell, cIdx) => {
+                const raw = renderCell(cell);
+                return (
+                  <td
+                    key={cIdx}
+                    className="border-r border-slate-100 px-2.5 py-1.5 font-medium text-slate-800 last:border-r-0"
+                  >
+                    {activityContext && raw.includes("[[box:") ? (
+                      <div className="flex justify-center">
+                        <ActivityTemplateLine
+                          template={raw}
+                          boxes={activityContext.boxes}
+                          revealed={activityContext.revealed}
+                          checked={activityContext.checked}
+                          activeBoxIndex={activityContext.activeBoxIndex}
+                          pickedBoxes={activityContext.pickedBoxes}
+                          onBoxClick={activityContext.onBoxClick}
+                        />
+                      </div>
+                    ) : (
+                      <RichMathText text={raw} />
+                    )}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

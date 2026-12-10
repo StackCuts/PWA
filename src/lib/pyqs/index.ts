@@ -1,8 +1,10 @@
 import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
 import { MARCH_2024_GEOMETRY } from "@/lib/pyqs/papers/march-2024-geometry";
+import { MARCH_2026_ALGEBRA } from "@/lib/pyqs/papers/march-2026-algebra";
 
 export const LIVE_PYQ_PAPERS: PyqPaper[] = [
+  MARCH_2026_ALGEBRA,
   MARCH_2024_ALGEBRA,
   MARCH_2024_GEOMETRY,
 ];
@@ -18,15 +20,15 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2026,
     subject: "algebra",
     session: { mr: "मार्च २०२६", semi: "March 2026", en: "March 2026" },
-    paperCode: "Code (71) • Board Official",
+    paperCode: "Code (71) • Board Official (6 Mar 2026)",
     maxMarks: 40,
     durationMinutes: 120,
     highlights: {
-      mr: "ताजा मार्च २०२६ बोर्ड पेपर • बीजगणित",
-      semi: "Latest March 2026 Official • Algebra",
-      en: "Latest March 2026 Board Paper • Algebra",
+      mr: "ताजा मार्च २०२६ पेपर • ४० गुण, ग्राफ सारणी कृती, आलेख व वृत्तालेख",
+      semi: "Latest March 2026 • 40 Marks, Graph Table Activity, Shares & Pie Chart",
+      en: "Latest March 2026 • 40 Marks, Graph Table Activity, GST & Pie Chart",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2026-march-geometry",
