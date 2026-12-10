@@ -52,7 +52,19 @@ export type PyqDiagramId =
   | "2025-geo-q5-1-semi-sol"
   | "2023-alg-q4-2-polygon-sol"
   | "2023-alg-q5-1-graph-sol"
-  | "2023-alg-q5-2-pie-sol";
+  | "2023-alg-q5-2-pie-sol"
+  | "2023-geo-q2a-1-inscribed"
+  | "2023-geo-q2b-1-trapezium"
+  | "2023-geo-q2b-3-arc"
+  | "2023-geo-q2b-5-elevation-sol"
+  | "2023-geo-q3a-1-bisector"
+  | "2023-geo-q3a-2-midpoint"
+  | "2023-geo-q3b-1-apollonius-sol"
+  | "2023-geo-q3b-2-theorem-sol"
+  | "2023-geo-q3b-3-tangent-sol"
+  | "2023-geo-q4-1-sim-sol"
+  | "2023-geo-q4-2-construct-sol"
+  | "2023-geo-q5-1-excircle";
 
 export interface PyqTable {
   headers: LocalizedText[];

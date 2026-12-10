@@ -1,5 +1,6 @@
 import type { PyqPaper, PyqVaultEntry } from "@/lib/pyqs/types";
 import { MARCH_2023_ALGEBRA } from "@/lib/pyqs/papers/march-2023-algebra";
+import { MARCH_2023_GEOMETRY } from "@/lib/pyqs/papers/march-2023-geometry";
 import { MARCH_2024_ALGEBRA } from "@/lib/pyqs/papers/march-2024-algebra";
 import { MARCH_2024_GEOMETRY } from "@/lib/pyqs/papers/march-2024-geometry";
 import { MARCH_2025_ALGEBRA } from "@/lib/pyqs/papers/march-2025-algebra";
@@ -15,6 +16,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   MARCH_2024_ALGEBRA,
   MARCH_2024_GEOMETRY,
   MARCH_2023_ALGEBRA,
+  MARCH_2023_GEOMETRY,
 ];
 
 export function getPyqPaperById(id: string): PyqPaper | undefined {
@@ -133,15 +135,15 @@ export const SSC_PYQ_VAULT: PyqVaultEntry[] = [
     year: 2023,
     subject: "geometry",
     session: { mr: "मार्च २०२३", semi: "March 2023", en: "March 2023" },
-    paperCode: "Code (71) • Board Official",
+    paperCode: "Code (71) • Board Official (15 Mar 2023)",
     maxMarks: 40,
     durationMinutes: 120,
     highlights: {
-      mr: "मार्च २०२३ अधिकृत पेपर • भूमिती",
-      semi: "March 2023 Official • Geometry",
-      en: "March 2023 Board Paper • Geometry",
+      mr: "मार्च २०२३ अधिकृत पेपर • ४० गुण, ६ प्रश्न आकृत्या, वर्तुळ प्रमेय, रचना व शंकूछेद",
+      semi: "March 2023 Official • 40 Marks, 6 Figure Qs, Circle Theorem, Construction & Frustum",
+      en: "March 2023 Official • 40 Marks, 6 Figure Qs, Circle Theorem, Construction & Frustum",
     },
-    isLive: false,
+    isLive: true,
   },
   {
     id: "2022-march-algebra",
