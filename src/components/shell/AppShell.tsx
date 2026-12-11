@@ -110,7 +110,7 @@ export function AppShell({
               </Link>
             )}
             <span className="truncate text-sm font-extrabold tracking-tight text-slate-900 notranslate" translate="no">
-              {title || "Ganit3D"}
+              {title || "Abhyas3D"}
             </span>
           </div>
 

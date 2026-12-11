@@ -652,9 +652,9 @@ export default function HomePage() {
             <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
               {!firstName
                 ? t({
-                    mr: "Ganit3D मध्ये स्वागत! 👋",
-                    semi: "Ganit3D मध्ये स्वागत! 👋",
-                    en: "Welcome to Ganit3D! 👋",
+                    mr: "अभ्यास 3D मध्ये स्वागत! 👋",
+                    semi: "Abhyas3D मध्ये स्वागत! 👋",
+                    en: "Welcome to Abhyas3D! 👋",
                   })
                 : t({
                     mr: `नमस्कार, ${firstName}! 👋`,
@@ -706,9 +706,9 @@ export default function HomePage() {
                     )}
                     {stage === "paid_pro"
                       ? t({
-                          mr: "Ganit3D Pro सुरू आहे",
-                          semi: "Ganit3D Pro Active",
-                          en: "Ganit3D Pro Active",
+                          mr: "अभ्यास 3D Pro सुरू आहे",
+                          semi: "Abhyas3D Pro Active",
+                          en: "Abhyas3D Pro Active",
                         })
                       : t({
                           mr: "सर्व १३ प्रकरणे मोफत प्रीव्यूसाठी खुली!",

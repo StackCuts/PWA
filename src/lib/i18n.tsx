@@ -62,9 +62,9 @@ export function useLanguage() {
 
 export const UI_COPY = {
   brandName: {
-    mr: "गणित3D SSC",
-    semi: "Ganit3D SSC",
-    en: "Ganit3D SSC",
+    mr: "अभ्यास 3D",
+    semi: "Abhyas3D",
+    en: "Abhyas3D",
   },
   heroBadge: {
     mr: "महाराष्ट्र बोर्ड इयत्ता १० वी (SSC)",

@@ -616,7 +616,7 @@ export default function ProfilePage() {
               <div className="min-w-0">
                 <p className="truncate text-xs font-extrabold text-slate-900">
                   {t({
-                    mr: "Ganit3D वार्षिक पास • ₹९००/वर्ष (सध्या मोफत प्रीव्यू)",
+                    mr: "अभ्यास 3D वार्षिक पास • ₹९००/वर्ष (सध्या मोफत प्रीव्यू)",
                     semi: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
                     en: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
                   })}
@@ -644,6 +644,9 @@ export default function ProfilePage() {
             <Info className="h-3 w-3" />
             About
           </Link>
+          <Link href="/contact" className="hover:text-blue-700">
+            Contact
+          </Link>
           <Link href="/pricing" className="hover:text-blue-700">
             Pricing
           </Link>
@@ -656,6 +659,9 @@ export default function ProfilePage() {
           </Link>
           <Link href="/refund" className="hover:text-blue-700">
             Refund Policy
+          </Link>
+          <Link href="/shipping" className="hover:text-blue-700">
+            Delivery
           </Link>
         </div>
       </div>

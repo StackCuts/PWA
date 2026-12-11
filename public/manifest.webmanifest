@@ -1,7 +1,7 @@
 {
-  "name": "Ganit3D SSC — 3D Maths Learning",
-  "short_name": "Ganit3D",
-  "description": "Interactive 3D Maths Learning PWA for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
+  "name": "Abhyas3D — Interactive 3D SSC Learning",
+  "short_name": "Abhyas3D",
+  "description": "Interactive 3D Learning PWA for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
   "start_url": "/home/",
   "scope": "/",
   "display": "standalone",

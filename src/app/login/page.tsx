@@ -33,9 +33,9 @@ export default function LoginPage() {
 
           <h1 className="text-xl font-extrabold text-slate-900">
             {t({
-              mr: "Ganit3D मध्ये स्वागत आहे",
-              semi: "Ganit3D SSC मध्ये स्वागत आहे",
-              en: "Welcome to Ganit3D SSC",
+              mr: "अभ्यास 3D मध्ये स्वागत आहे",
+              semi: "Abhyas3D मध्ये स्वागत आहे",
+              en: "Welcome to Abhyas3D",
             })}
           </h1>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">

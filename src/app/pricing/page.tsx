@@ -70,6 +70,10 @@ export default function PricingPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  5-Year SSC Board PYQ Vault (2022–2026) with Solutions
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   Offline chapter downloads for low-network areas
                 </li>
                 <li className="flex items-center gap-2">
@@ -85,6 +89,11 @@ export default function PricingPage() {
             </CardContent>
           </Card>
         </div>
+
+        <p className="text-center text-xs text-slate-500">
+          All prices are in Indian Rupees (INR), inclusive of applicable taxes, with zero hidden
+          fees, no auto-renewal, and instant digital delivery.
+        </p>
       </main>
       <PublicFooter />
     </div>

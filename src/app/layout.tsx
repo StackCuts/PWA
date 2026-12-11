@@ -7,14 +7,14 @@ import { ProgressProvider } from "@/lib/progress-store";
 import { PwaProvider } from "@/components/pwa/PwaRegistrar";
 
 export const metadata: Metadata = {
-  title: "Ganit3D SSC — Interactive 3D Maths PWA for Class 10th",
+  title: "Abhyas3D — Interactive 3D Learning PWA for Class 10th SSC",
   description:
-    "Lightweight offline-capable 3D Maths learning app for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
+    "Lightweight offline-capable 3D Learning app for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Ganit3D SSC",
+    title: "Abhyas3D",
   },
   icons: {
     icon: [

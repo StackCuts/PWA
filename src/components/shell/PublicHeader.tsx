@@ -22,7 +22,7 @@ export function PublicHeader() {
           </div>
           <div className="leading-tight min-w-0">
             <span className="block truncate text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
-              Ganit3D
+              Abhyas3D
             </span>
             <span className="hidden sm:block text-[10px] font-semibold text-slate-500">
               Class 10th SSC
