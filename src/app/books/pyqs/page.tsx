@@ -227,7 +227,9 @@ export default function PyqsHubPage() {
                     <div className="flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-bold text-emerald-800">
                       <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
                         <Clock className="h-3.5 w-3.5" />
-                        {t({ mr: "२ तास • संपूर्ण उत्तरे", semi: "2 Hrs • Full Solutions", en: "2 Hrs • Full Solutions" })}
+                        {paper.durationMinutes === 135
+                          ? t({ mr: "२ तास १५ मि. • उत्तरे", semi: "2h 15m • Full Solutions", en: "2h 15m • Full Solutions" })
+                          : t({ mr: "२ तास • संपूर्ण उत्तरे", semi: "2 Hrs • Full Solutions", en: "2 Hrs • Full Solutions" })}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         {t({ mr: "पेपर उघडा", semi: "Open Paper", en: "Open Paper" })}

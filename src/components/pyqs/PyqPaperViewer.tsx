@@ -275,7 +275,9 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
             <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
-                {t({ mr: "वेळ: २ तास", semi: "Time: 2 Hours", en: "Time: 2 Hours" })}
+                {paper.durationMinutes === 135
+                  ? t({ mr: "वेळ: २ तास १५ मि.", semi: "Time: 2h 15m", en: "Time: 2h 15m" })
+                  : t({ mr: "वेळ: २ तास", semi: "Time: 2 Hours", en: "Time: 2 Hours" })}
               </span>
               <span>• {paper.examDate}</span>
               {paper.totalPages && <span>• {paper.totalPages} Pages</span>}
@@ -356,7 +358,9 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
                 }`}
               >
                 <Timer className="h-3.5 w-3.5" />
-                {t({ mr: "टेस्ट (२ तास)", semi: "Exam (2h)", en: "Exam (2h)" })}
+                {paper.durationMinutes === 135
+                  ? t({ mr: "टेस्ट (२ तास १५ मि.)", semi: "Exam (2h 15m)", en: "Exam (2h 15m)" })
+                  : t({ mr: "टेस्ट (२ तास)", semi: "Exam (2h)", en: "Exam (2h)" })}
               </button>
             </div>
 

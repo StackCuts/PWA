@@ -2712,5 +2712,441 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
         </div>
       );
     }
+
+    case "2022-geo-q1b-1-right": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 220 156"
+            className="w-full max-w-[220px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Right triangle ABC right angled at B"
+          >
+            <polygon
+              points="54,28 54,126 168,126"
+              fill="rgba(59, 130, 246, 0.05)"
+              stroke="#0f172a"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path d="M 54 112 L 68 112 L 68 126" fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            <text x="54" y="19" textAnchor="middle" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="43" y="134" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="176" y="134" className="fill-slate-900 text-[12px] font-bold">C</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q2a-1-bowtie": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 150"
+            className="w-full max-w-[280px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Intersecting segments AC and BD at point P forming triangles ABP and CDP"
+          >
+            <polygon points="46,42 46,112 110,77" fill="rgba(59, 130, 246, 0.05)" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <polygon points="228,22 228,132 110,77" fill="rgba(59, 130, 246, 0.05)" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <text x="42" y="34" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="42" y="126" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="110" y="96" textAnchor="middle" className="fill-blue-800 text-[12px] font-bold">P</text>
+            <text x="234" y="21" className="fill-slate-900 text-[12px] font-bold">D</text>
+            <text x="234" y="140" className="fill-slate-900 text-[12px] font-bold">C</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q2a-2-rect": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 260 132"
+            className="w-full max-w-[260px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Rectangle ABCD with diagonal AC"
+          >
+            <rect x="44" y="28" width="172" height="76" fill="rgba(59, 130, 246, 0.05)" stroke="#0f172a" strokeWidth="1.8" />
+            <line x1="44" y1="104" x2="216" y2="28" stroke="#2563eb" strokeWidth="1.8" />
+            <text x="36" y="24" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">D</text>
+            <text x="223" y="24" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="223" y="114" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="36" y="114" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">C</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q2b-2-secants": {
+      const cx = 172;
+      const cy = 92;
+      const r = 56;
+      const bx = 34;
+      const by = 92;
+      const theta = (18 * Math.PI) / 180;
+      const ux = Math.cos(theta);
+      const uy = Math.sin(theta);
+      const dx = cx - bx;
+      const tMid = dx * ux;
+      const perp = dx * uy;
+      const half = Math.sqrt(r * r - perp * perp);
+      const t1 = tMid - half;
+      const t2 = tMid + half;
+      const ax = bx + t1 * ux;
+      const ay = by - t1 * uy;
+      const dxPt = bx + t2 * ux;
+      const dyPt = by - t2 * uy;
+      const cxPt = ax;
+      const cyPt = by + t1 * uy;
+      const exPt = dxPt;
+      const eyPt = by + t2 * uy;
+      const tEnd = t2 + 28;
+      const uEndX = bx + tEnd * ux;
+      const uEndY = by - tEnd * uy;
+      const lEndX = bx + tEnd * ux;
+      const lEndY = by + tEnd * uy;
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 184"
+            className="w-full max-w-[280px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Two secants from external point B intersecting circle at A, D and C, E"
+          >
+            <circle cx={cx} cy={cy} r={r} fill="rgba(59, 130, 246, 0.04)" stroke="#1e293b" strokeWidth="1.8" />
+            <line x1={bx} y1={by} x2={uEndX} y2={uEndY} stroke="#0f172a" strokeWidth="1.7" />
+            <line x1={bx} y1={by} x2={lEndX} y2={lEndY} stroke="#0f172a" strokeWidth="1.7" />
+            {/* Arrowheads */}
+            <polyline points={`${uEndX - 8},${uEndY - 1} ${uEndX},${uEndY} ${uEndX - 5},${uEndY + 7}`} fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            <polyline points={`${lEndX - 5},${lEndY - 7} ${lEndX},${lEndY} ${lEndX - 8},${lEndY + 1}`} fill="none" stroke="#0f172a" strokeWidth="1.5" />
+
+            {/* Tick marks Y & X on arcs */}
+            <line x1={cx - r - 4} y1={cy} x2={cx - r + 4} y2={cy} stroke="#2563eb" strokeWidth="1.8" />
+            <line x1={cx + r - 4} y1={cy} x2={cx + r + 4} y2={cy} stroke="#2563eb" strokeWidth="1.8" />
+
+            <circle cx={bx} cy={by} r="2.8" fill="#0f172a" />
+            <circle cx={ax} cy={ay} r="2.6" fill="#0f172a" />
+            <circle cx={dxPt} cy={dyPt} r="2.6" fill="#0f172a" />
+            <circle cx={cxPt} cy={cyPt} r="2.6" fill="#0f172a" />
+            <circle cx={exPt} cy={eyPt} r="2.6" fill="#0f172a" />
+
+            <text x={bx - 8} y={by + 4} textAnchor="end" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x={ax - 4} y={ay - 8} textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x={dxPt + 2} y={dyPt - 9} className="fill-slate-900 text-[11.5px] font-bold">D</text>
+            <text x={cxPt - 4} y={cyPt + 15} textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">C</text>
+            <text x={exPt + 2} y={eyPt + 16} className="fill-slate-900 text-[11.5px] font-bold">E</text>
+            <text x={cx - r - 11} y={cy + 4} textAnchor="end" className="fill-blue-800 text-[11px] font-bold">Y</text>
+            <text x={cx + r + 10} y={cy + 4} className="fill-blue-800 text-[11px] font-bold">X</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q2b-3-tangent-sol": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 260 176"
+            className="w-full max-w-[260px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Construction of tangent through point P on circle using centre O"
+          >
+            <circle cx="96" cy="92" r="54" fill="rgba(16, 185, 129, 0.06)" stroke="#1e293b" strokeWidth="1.8" />
+            <circle cx="96" cy="92" r="2.8" fill="#0f172a" />
+            {/* Ray OP extended */}
+            <line x1="96" y1="92" x2="216" y2="92" stroke="#2563eb" strokeWidth="1.7" />
+            {/* Tangent perpendicular at P(150, 92) */}
+            <line x1="150" y1="22" x2="150" y2="162" stroke="#059669" strokeWidth="2" />
+            {/* Compass arc markers */}
+            <path d="M 122 86 A 28 28 0 0 0 122 98" fill="none" stroke="#64748b" strokeWidth="1.3" />
+            <path d="M 178 86 A 28 28 0 0 1 178 98" fill="none" stroke="#64748b" strokeWidth="1.3" />
+            <path d="M 150 78 L 162 78 L 162 92" fill="none" stroke="#0f172a" strokeWidth="1.3" />
+
+            <text x="88" y="96" textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">O</text>
+            <text x="158" y="106" className="fill-emerald-900 text-[11.5px] font-bold">P</text>
+            <text x="158" y="28" className="fill-emerald-800 text-[11px] font-bold italic">l</text>
+            <text x="123" y="85" textAnchor="middle" className="fill-blue-800 text-[9.5px] font-semibold">
+              {isMr ? "3.2 सेमी" : "3.2 cm"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q3a-1-chords": {
+      const cx = 114;
+      const cy = 96;
+      const r = 64;
+      const pt = (deg: number) => {
+        const rad = (deg * Math.PI) / 180;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      };
+      const [sx, sy] = pt(-78);
+      const [px, py] = pt(168);
+      const [rx, ry] = pt(124);
+      const [qx, qy] = pt(34);
+      // Intersection T of PQ and RS
+      const denom = (px - qx) * (ry - sy) - (py - qy) * (rx - sx);
+      const tx = ((px * qy - py * qx) * (rx - sx) - (px - qx) * (rx * sy - ry * sx)) / denom;
+      const ty = ((px * qy - py * qx) * (ry - sy) - (py - qy) * (rx * sy - ry * sx)) / denom;
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 228 190"
+            className="w-full max-w-[230px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Intersecting chords PQ and RS at point T inside a circle"
+          >
+            <circle cx={cx} cy={cy} r={r} fill="rgba(59, 130, 246, 0.04)" stroke="#1e293b" strokeWidth="1.8" />
+            <line x1={px} y1={py} x2={qx} y2={qy} stroke="#0f172a" strokeWidth="1.7" />
+            <line x1={rx} y1={ry} x2={sx} y2={sy} stroke="#0f172a" strokeWidth="1.7" />
+            <line x1={px} y1={py} x2={sx} y2={sy} stroke="#2563eb" strokeWidth="1.6" />
+            <circle cx={tx} cy={ty} r="2.8" fill="#dc2626" />
+
+            <text x={sx + 3} y={sy - 7} className="fill-slate-900 text-[12px] font-bold">S</text>
+            <text x={px - 10} y={py + 4} textAnchor="end" className="fill-slate-900 text-[12px] font-bold">P</text>
+            <text x={rx - 7} y={ry + 14} textAnchor="end" className="fill-slate-900 text-[12px] font-bold">R</text>
+            <text x={qx + 8} y={qy + 12} className="fill-slate-900 text-[12px] font-bold">Q</text>
+            <text x={tx + 6} y={ty + 15} className="fill-rose-700 text-[12px] font-bold">T</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q3a-2-section": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 300 72"
+            className="w-full max-w-[300px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Segment AB divided by point P(x, y) in ratio 3:1"
+          >
+            <line x1="48" y1="36" x2="252" y2="36" stroke="#0f172a" strokeWidth="2" />
+            <circle cx="48" cy="36" r="3.8" fill="#0f172a" />
+            <circle cx="201" cy="36" r="3.8" fill="#2563eb" />
+            <circle cx="252" cy="36" r="3.8" fill="#0f172a" />
+
+            <text x="48" y="21" textAnchor="middle" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x="201" y="21" textAnchor="middle" className="fill-blue-800 text-[11.5px] font-bold">P</text>
+            <text x="252" y="21" textAnchor="middle" className="fill-slate-900 text-[11.5px] font-bold">B</text>
+            <text x="48" y="57" textAnchor="middle" className="fill-slate-700 text-[10.5px] font-bold">(4, -3)</text>
+            <text x="201" y="57" textAnchor="middle" className="fill-blue-800 text-[10.5px] font-bold">(x, y)</text>
+            <text x="252" y="57" textAnchor="middle" className="fill-slate-700 text-[10.5px] font-bold">(8, 5)</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q3b-1-sim": {
+      // B(46, 140), C(222, 140), A(192, 32)
+      // Since 2AX = 3BX => BX/BA = 2/5, BY/BC = 2/5 -> X = B + 0.4*(A-B), Y = B + 0.4*(C-B)
+      // Wait diagram description says X closer to A? Wait math says 2AX = 3BX => AX/BX = 3/2 -> AX > BX, wait check both:
+      // Actually B(46,140), A(192,32): if X is 0.4 from B -> (104.4, 96.8), wait no: BA/BX = 5/2 means BX = 2/5 BA, and Y on BC = 2/5 BC = (116.4, 140). Then XY || AC accurately!
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 260 168"
+            className="w-full max-w-[260px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Triangle ABC with segment XY parallel to side AC"
+          >
+            <polygon points="192,30 44,138 220,138" fill="rgba(59, 130, 246, 0.05)" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <line x1="103.2" y1="94.8" x2="114.4" y2="138" stroke="#2563eb" strokeWidth="1.9" />
+            <text x="196" y="23" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="35" y="144" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="228" y="144" className="fill-slate-900 text-[12px] font-bold">C</text>
+            <text x="94" y="88" textAnchor="end" className="fill-blue-800 text-[12px] font-bold">X</text>
+            <text x="114" y="154" textAnchor="middle" className="fill-blue-800 text-[12px] font-bold">Y</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q3b-2-cyclic-sol": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 220 190"
+            className="w-full max-w-[225px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Cyclic quadrilateral ABCD inscribed in a circle"
+          >
+            <circle cx="110" cy="95" r="64" fill="rgba(16, 185, 129, 0.05)" stroke="#1e293b" strokeWidth="1.8" />
+            <polygon
+              points="76,41 164,62 152,143 54,126"
+              fill="rgba(59, 130, 246, 0.08)"
+              stroke="#059669"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <text x="69" y="33" textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x="171" y="59" className="fill-slate-900 text-[11.5px] font-bold">B</text>
+            <text x="160" y="155" className="fill-slate-900 text-[11.5px] font-bold">C</text>
+            <text x="44" y="132" textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">D</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q3b-3-construct-sol": {
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 320 154"
+            className="w-full max-w-[320px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Separate similar triangles ABC and PQR with ratio 3:2"
+          >
+            {/* Triangle ABC (larger 3x) */}
+            <polygon points="84,32 36,120 156,120" fill="rgba(59, 130, 246, 0.07)" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <text x="84" y="22" textAnchor="middle" className="fill-slate-900 text-[11px] font-bold">A</text>
+            <text x="27" y="126" textAnchor="end" className="fill-slate-900 text-[11px] font-bold">B</text>
+            <text x="163" y="126" className="fill-slate-900 text-[11px] font-bold">C</text>
+            <text x="48" y="74" textAnchor="end" className="fill-slate-700 text-[9px] font-semibold">5.4</text>
+            <text x="126" y="74" className="fill-slate-700 text-[9px] font-semibold">6.0</text>
+            <text x="96" y="135" textAnchor="middle" className="fill-slate-700 text-[9px] font-semibold">4.2 cm</text>
+
+            {/* Triangle PQR (smaller 2x) */}
+            <polygon points="234,62 202,120 282,120" fill="rgba(16, 185, 129, 0.1)" stroke="#059669" strokeWidth="1.8" strokeLinejoin="round" />
+            <text x="234" y="52" textAnchor="middle" className="fill-emerald-900 text-[11px] font-bold">P</text>
+            <text x="195" y="126" textAnchor="end" className="fill-emerald-900 text-[11px] font-bold">Q</text>
+            <text x="289" y="126" className="fill-emerald-900 text-[11px] font-bold">R</text>
+            <text x="210" y="90" textAnchor="end" className="fill-emerald-800 text-[9px] font-bold">3.6</text>
+            <text x="264" y="90" className="fill-emerald-800 text-[9px] font-bold">4.0</text>
+            <text x="242" y="135" textAnchor="middle" className="fill-emerald-800 text-[9px] font-bold">2.8 cm</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q4-1-parallelogram": {
+      // A(74, 34), D(234, 34), C(196, 126), B(36, 126)
+      // Midpoint P of CD = (215, 80)
+      // Intersection X of AC (74,34 -> 196,126) and BP (36,126 -> 215,80): t = 2/3 along AC => (155.3, 95.3)
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 270 156"
+            className="w-full max-w-[270px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Parallelogram ABCD with midpoint P of CD and segments AC, BP meeting at X"
+          >
+            <polygon points="74,34 234,34 196,126 36,126" fill="rgba(59, 130, 246, 0.05)" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <line x1="74" y1="34" x2="196" y2="126" stroke="#0f172a" strokeWidth="1.6" />
+            <line x1="36" y1="126" x2="215" y2="80" stroke="#2563eb" strokeWidth="1.7" />
+            {/* Tick marks on DP & PC */}
+            <line x1="220" y1="55" x2="230" y2="59" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="200" y1="101" x2="210" y2="105" stroke="#0f172a" strokeWidth="1.5" />
+            <circle cx="155.3" cy="95.3" r="2.8" fill="#dc2626" />
+            <circle cx="215" cy="80" r="2.8" fill="#2563eb" />
+
+            <text x="68" y="27" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x="242" y="34" className="fill-slate-900 text-[12px] font-bold">D</text>
+            <text x="225" y="84" className="fill-blue-800 text-[12px] font-bold">P</text>
+            <text x="204" y="138" className="fill-slate-900 text-[12px] font-bold">C</text>
+            <text x="27" y="136" textAnchor="end" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x="155" y="113" textAnchor="middle" className="fill-rose-700 text-[11.5px] font-bold">X</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q4-2-tangents": {
+      const cx = 172;
+      const cy = 92;
+      const r = 56;
+      const ax = 36;
+      const ay = 92;
+      const d = cx - ax;
+      const sinA = r / d;
+      const cosA = Math.sqrt(1 - sinA * sinA);
+      const tLen = Math.sqrt(d * d - r * r);
+      const bx = ax + tLen * cosA;
+      const by = ay - tLen * sinA;
+      const dxPt = bx;
+      const dyPt = ay + tLen * sinA;
+      const rayEnd = tLen + 46;
+      const uEndX = ax + rayEnd * cosA;
+      const uEndY = ay - rayEnd * sinA;
+      const lEndX = uEndX;
+      const lEndY = ay + rayEnd * sinA;
+
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 280 184"
+            className="w-full max-w-[280px] rounded-xl border border-slate-200 bg-white p-2"
+            role="img"
+            aria-label="Two tangents AB and AD from external point A to circle with centre C"
+          >
+            <circle cx={cx} cy={cy} r={r} fill="rgba(59, 130, 246, 0.04)" stroke="#1e293b" strokeWidth="1.8" />
+            <line x1={ax} y1={ay} x2={uEndX} y2={uEndY} stroke="#0f172a" strokeWidth="1.7" />
+            <line x1={ax} y1={ay} x2={lEndX} y2={lEndY} stroke="#0f172a" strokeWidth="1.7" />
+            <polyline points={`${uEndX - 8},${uEndY + 1} ${uEndX},${uEndY} ${uEndX - 4},${uEndY + 8}`} fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            <polyline points={`${lEndX - 4},${lEndY - 8} ${lEndX},${lEndY} ${lEndX - 8},${lEndY - 1}`} fill="none" stroke="#0f172a" strokeWidth="1.5" />
+            {/* Radii CB & CD */}
+            <line x1={cx} y1={cy} x2={bx} y2={by} stroke="#2563eb" strokeWidth="1.5" />
+            <line x1={cx} y1={cy} x2={dxPt} y2={dyPt} stroke="#2563eb" strokeWidth="1.5" />
+            {/* Arc ticks X & Y */}
+            <line x1={cx - r - 4} y1={cy} x2={cx - r + 4} y2={cy} stroke="#059669" strokeWidth="1.8" />
+            <line x1={cx + r - 4} y1={cy} x2={cx + r + 4} y2={cy} stroke="#059669" strokeWidth="1.8" />
+
+            <circle cx={cx} cy={cy} r="2.8" fill="#0f172a" />
+            <circle cx={bx} cy={by} r="2.6" fill="#0f172a" />
+            <circle cx={dxPt} cy={dyPt} r="2.6" fill="#0f172a" />
+
+            <text x={ax - 8} y={ay + 4} textAnchor="end" className="fill-slate-900 text-[12px] font-bold">A</text>
+            <text x={bx - 2} y={by - 10} textAnchor="middle" className="fill-slate-900 text-[12px] font-bold">B</text>
+            <text x={dxPt - 2} y={dyPt + 18} textAnchor="middle" className="fill-slate-900 text-[12px] font-bold">D</text>
+            <text x={cx + 8} y={cy + 4} className="fill-slate-900 text-[11.5px] font-bold">C</text>
+            <text x={cx - r - 11} y={cy + 4} textAnchor="end" className="fill-emerald-800 text-[11px] font-bold">X</text>
+            <text x={cx + r + 10} y={cy + 4} className="fill-emerald-800 text-[11px] font-bold">Y</text>
+          </svg>
+        </div>
+      );
+    }
+
+    case "2022-geo-q5-2-concentric-sol": {
+      // Concentric circles at O(110, 96): r_inner = 36 (3cm), r_outer = 60 (5cm)
+      // A on right of outer circle (170, 96). OB = 3cm, OA = 5cm -> cos(O) = 3/5 = 0.6, sin(O) = 0.8
+      // B = (110 + 36*0.6, 96 - 36*0.8) = (131.6, 67.2)
+      return (
+        <div className="my-2 flex justify-center">
+          <svg
+            viewBox="0 0 230 184"
+            className="w-full max-w-[235px] rounded-xl border border-emerald-200 bg-white p-2"
+            role="img"
+            aria-label="Concentric circles with radii 3 cm and 5 cm and tangent segment AB = 4 cm"
+          >
+            <circle cx="105" cy="92" r="64" fill="rgba(59, 130, 246, 0.04)" stroke="#1e293b" strokeWidth="1.7" />
+            <circle cx="105" cy="92" r="38.4" fill="rgba(16, 185, 129, 0.08)" stroke="#059669" strokeWidth="1.7" />
+            {/* OA radius = 5cm, OB radius = 3cm, AB tangent = 4cm */}
+            <line x1="105" y1="92" x2="169" y2="92" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" />
+            <line x1="105" y1="92" x2="128" y2="61.3" stroke="#2563eb" strokeWidth="1.5" />
+            <line x1="169" y1="92" x2="115.75" y2="52.06" stroke="#059669" strokeWidth="2" />
+            {/* Right-angle marker at B */}
+            <circle cx="128" cy="61.3" r="2.6" fill="#059669" />
+            <circle cx="105" cy="92" r="2.6" fill="#0f172a" />
+            <circle cx="169" cy="92" r="2.8" fill="#0f172a" />
+
+            <text x="97" y="96" textAnchor="end" className="fill-slate-900 text-[11.5px] font-bold">O</text>
+            <text x="177" y="96" className="fill-slate-900 text-[11.5px] font-bold">A</text>
+            <text x="131" y="51" className="fill-emerald-900 text-[11.5px] font-bold">B</text>
+            <text x="138" y="104" textAnchor="middle" className="fill-slate-700 text-[9px] font-semibold">
+              {isMr ? "5 सेमी" : "5 cm"}
+            </text>
+            <text x="110" y="75" textAnchor="end" className="fill-blue-800 text-[9px] font-semibold">3</text>
+            <text x="155" y="70" className="fill-emerald-800 text-[9.5px] font-bold">
+              {isMr ? "4 सेमी" : "4 cm"}
+            </text>
+          </svg>
+        </div>
+      );
+    }
   }
 }

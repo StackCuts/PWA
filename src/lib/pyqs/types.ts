@@ -66,7 +66,20 @@ export type PyqDiagramId =
   | "2023-geo-q4-2-construct-sol"
   | "2023-geo-q5-1-excircle"
   | "2022-alg-q3b-1-graph-sol"
-  | "2022-alg-q4-3-isosceles-sol";
+  | "2022-alg-q4-3-isosceles-sol"
+  | "2022-geo-q1b-1-right"
+  | "2022-geo-q2a-1-bowtie"
+  | "2022-geo-q2a-2-rect"
+  | "2022-geo-q2b-2-secants"
+  | "2022-geo-q2b-3-tangent-sol"
+  | "2022-geo-q3a-1-chords"
+  | "2022-geo-q3a-2-section"
+  | "2022-geo-q3b-1-sim"
+  | "2022-geo-q3b-2-cyclic-sol"
+  | "2022-geo-q3b-3-construct-sol"
+  | "2022-geo-q4-1-parallelogram"
+  | "2022-geo-q4-2-tangents"
+  | "2022-geo-q5-2-concentric-sol";
 
 export interface PyqTable {
   headers: LocalizedText[];
