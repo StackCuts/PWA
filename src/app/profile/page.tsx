@@ -27,6 +27,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
+import { useAuth } from "@/lib/auth-context";
+import { LogOut, LogIn } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import {
   LIVE_MODULES_TOTAL,
@@ -91,9 +93,12 @@ const GEOMETRY_IDS: LiveChapterId[] = [
 ];
 
 export default function ProfilePage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile, setProfile } = useDemoState();
+  const { user, authReady, signOut, saveProfile } = useAuth();
+  const [cloudError, setCloudError] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const {
     totalXP,
     completedTotal,
@@ -156,14 +161,33 @@ export default function ProfilePage() {
     setEditing(true);
   };
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    setProfile({
+    const next = {
       ...profile,
       name: draftName.trim(),
       district: draftDistrict || "Maharashtra",
-    });
+    };
+    setProfile(next);
+    setCloudError(false);
+    if (user && next.name) {
+      try {
+        await saveProfile({ ...next, lang });
+      } catch {
+        // Saved on this device; cloud copy failed (offline / rules).
+        setCloudError(true);
+      }
+    }
     setEditing(false);
+  };
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   const handleConfirmReset = () => {
@@ -227,6 +251,49 @@ export default function ProfilePage() {
                 </button>
               )}
             </div>
+
+            {authReady && (
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+                <p className="min-w-0 truncate text-[11px] font-medium text-slate-600">
+                  {user
+                    ? user.email ?? "Google account"
+                    : t({
+                        mr: "गेस्ट मोड — लॉगिन करून प्रगती सुरक्षित ठेवा",
+                        semi: "Guest mode — Login करून progress safe ठेवा",
+                        en: "Guest mode — sign in to keep your progress safe",
+                      })}
+                </p>
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer disabled:opacity-60"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    {t({ mr: "लॉगआउट", semi: "Sign out", en: "Sign out" })}
+                  </button>
+                ) : (
+                  <Link
+                    href="/login/"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-blue-800"
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    {t({ mr: "लॉगिन", semi: "Sign in", en: "Sign in" })}
+                  </Link>
+                )}
+              </div>
+            )}
+
+            {cloudError && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-800">
+                {t({
+                  mr: "या डिव्हाइसवर सेव्ह झाले, पण क्लाउडवर सेव्ह होऊ शकले नाही. इंटरनेट तपासा.",
+                  semi: "या device वर save झाले, पण cloud वर save होऊ शकले नाही. Internet check करा.",
+                  en: "Saved on this device, but couldn't sync to the cloud. Check your internet.",
+                })}
+              </p>
+            )}
 
             {editing && (
               <form

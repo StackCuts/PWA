@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppLanguage, useLanguage } from "@/lib/i18n";
 import { useDemoState } from "@/lib/demo-state";
+import { useAuth } from "@/lib/auth-context";
 
 const DISTRICTS = [
   "Pune",
@@ -26,15 +27,47 @@ const DISTRICTS = [
 export default function OnboardingPage() {
   const router = useRouter();
   const { lang, setLang, t } = useLanguage();
-  const { setProfile, setStage } = useDemoState();
-  const [name, setName] = useState("");
+  const { stage, setProfile, setStage } = useDemoState();
+  const { user, authReady, hasProfile, saveProfile } = useAuth();
+  const [nameInput, setNameInput] = useState<string | null>(null);
   const [district, setDistrict] = useState("");
   const [referral, setReferral] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Name is pre-filled from the Google account until the student edits it.
+  const name = nameInput ?? user?.displayName ?? "";
+
+  // Signed-in student who already finished onboarding -> nothing to do here.
+  useEffect(() => {
+    if (authReady && user && hasProfile === true && !saving) {
+      router.replace("/home");
+    }
+  }, [authReady, user, hasProfile, saving, router]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setProfile({ name, district, referral });
-    setStage("trial_new");
+    const finalName = name.trim();
+    if (!finalName) return;
+    if (user) {
+      setSaving(true);
+      setSaveError(null);
+      try {
+        await saveProfile({ name: finalName, district, referral, lang });
+      } catch {
+        setSaving(false);
+        setSaveError(
+          t({
+            mr: "प्रोफाइल सेव्ह होऊ शकले नाही. इंटरनेट तपासा व पुन्हा प्रयत्न करा.",
+            semi: "Profile save होऊ शकले नाही. Internet check करा आणि पुन्हा try करा.",
+            en: "Could not save your profile. Check your internet and try again.",
+          }),
+        );
+        return;
+      }
+    }
+    setProfile({ name: finalName, district, referral });
+    if (stage !== "paid_pro") setStage("trial_new");
     router.push("/home");
   };
 
@@ -74,7 +107,7 @@ export default function OnboardingPage() {
                 type="text"
                 required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => setNameInput(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
                 placeholder="e.g. Rahul Patil"
               />
@@ -158,7 +191,13 @@ export default function OnboardingPage() {
               />
             </div>
 
-            <Button type="submit" size="lg" variant="accent" className="w-full">
+            {saveError && (
+              <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-[11px] font-medium text-red-700">
+                {saveError}
+              </p>
+            )}
+
+            <Button type="submit" size="lg" variant="accent" className="w-full" disabled={saving}>
               {t({
                 mr: "मोफत अभ्यास सुरू करा",
                 semi: "Start Free Learning",

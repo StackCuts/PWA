@@ -1,0 +1,146 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model  (Firebase project: abhyas3d)
+// ===============================================================
+//
+// Collection: users
+// Document ID: {uid}  (== Firebase Auth uid of the owner)
+// Client-writable fields:
+//   - name:      string, required, 1..60 chars
+//   - district:  string, required, 1..40 chars
+//   - createdAt: timestamp, required, set ONLY on create, == request.time, immutable
+//   - referral:  string, optional, 0..20 chars (may be empty)
+//   - lang:      string, optional, one of 'mr' | 'semi' | 'en'
+//   - email:     string, optional, must equal request.auth.token.email
+//   - photoURL:  string, optional, <= 500 chars, '' or https:// URL
+//   - updatedAt: timestamp, optional, must equal request.time when written
+// Server-only fields (written via firebase-admin, which bypasses rules).
+// Clients can NEVER create / modify / delete these:
+//   - isPro, plan, validUntil, paymentId, orderId, couponCode, ambassadorId
+// Any other field is rejected (strict schema).
+//
+// Subcollection: users/{uid}/progress/{docId}
+// Only docId == 'main' is allowed. Owner-only. Free-form progress payload,
+// limited to <= 20 top-level keys (schema still being designed - Phase 3B).
+//
+// Everything else (ambassadors/*, orders/*, coupons/*, ...): server-only,
+// denied to all clients.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Fields a client is allowed to have / write in users/{uid}.
+    function clientUserFields() {
+      return ['name', 'district', 'referral', 'lang', 'email', 'photoURL',
+              'createdAt', 'updatedAt'];
+    }
+
+    // Fields only the server (admin SDK) may ever write.
+    function serverUserFields() {
+      return ['isPro', 'plan', 'validUntil', 'paymentId', 'orderId',
+              'couponCode', 'ambassadorId'];
+    }
+
+    // Fields a client may change on UPDATE (createdAt is immutable).
+    function clientUpdatableUserFields() {
+      return ['name', 'district', 'referral', 'lang', 'email', 'photoURL',
+              'updatedAt'];
+    }
+
+    // Domain validator: type / size / enum checks on every client-owned field
+    // present in the FINAL document. Used in BOTH create and update.
+    function isValidUser(d) {
+      return d.keys().hasAll(['name', 'district', 'createdAt']) &&
+        d.name is string && d.name.size() >= 1 && d.name.size() <= 60 &&
+        d.district is string && d.district.size() >= 1 && d.district.size() <= 40 &&
+        d.createdAt is timestamp &&
+        (!('referral' in d) ||
+          (d.referral is string && d.referral.size() <= 20)) &&
+        (!('lang' in d) ||
+          (d.lang is string && d.lang in ['mr', 'semi', 'en'])) &&
+        (!('email' in d) ||
+          (d.email is string && d.email.size() <= 254 &&
+           'email' in request.auth.token &&
+           d.email == request.auth.token.email)) &&
+        (!('photoURL' in d) ||
+          (d.photoURL is string && d.photoURL.size() <= 500 &&
+           (d.photoURL == '' || d.photoURL.matches('^https://.*')))) &&
+        (!('updatedAt' in d) ||
+          (d.updatedAt is timestamp && d.updatedAt == request.time));
+    }
+
+    // Create: only client fields, never server fields, createdAt == now.
+    function isValidUserCreate(d) {
+      return d.keys().hasOnly(clientUserFields()) &&
+             isValidUser(d) &&
+             d.createdAt == request.time;
+    }
+
+    // Update: only client-updatable fields change (server fields and createdAt
+    // can't be added, changed or removed); final doc has only known keys.
+    function isValidUserUpdate(d, existing) {
+      return d.diff(existing).affectedKeys().hasOnly(clientUpdatableUserFields()) &&
+             d.keys().hasOnly(clientUserFields().concat(serverUserFields())) &&
+             isValidUser(d) &&
+             d.createdAt == existing.createdAt;
+    }
+
+    // Progress payload sanity: map with bounded number of top-level keys.
+    function isValidProgress(d) {
+      return d is map && d.keys().size() <= 20;
+    }
+
+    // ===============================================================
+    // users/{uid}
+    // ===============================================================
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidUserCreate(request.resource.data);
+
+      allow update: if isOwner(userId) &&
+                       isValidUserUpdate(request.resource.data, resource.data);
+
+      // Clients can never delete their profile (server-side only).
+      allow delete: if false;
+
+      // ---------------------------------------------------------------
+      // users/{uid}/progress/main  (progress sync, Phase 3B)
+      // ---------------------------------------------------------------
+      match /progress/{docId} {
+        allow read: if isOwner(userId) && docId == 'main';
+
+        allow create: if isOwner(userId) && docId == 'main' &&
+                         isValidProgress(request.resource.data);
+
+        allow update: if isOwner(userId) && docId == 'main' &&
+                         isValidProgress(request.resource.data);
+
+        allow delete: if isOwner(userId) && docId == 'main';
+      }
+    }
+
+    // ===============================================================
+    // Default deny: everything else (ambassadors, orders, coupons, ...)
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

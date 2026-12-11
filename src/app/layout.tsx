@@ -3,6 +3,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { DemoStateProvider } from "@/lib/demo-state";
+import { AuthProvider } from "@/lib/auth-context";
 import { ProgressProvider } from "@/lib/progress-store";
 import { PwaProvider } from "@/components/pwa/PwaRegistrar";
 
@@ -45,9 +46,11 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <DemoStateProvider>
-            <ProgressProvider>
-              <PwaProvider>{children}</PwaProvider>
-            </ProgressProvider>
+            <AuthProvider>
+              <ProgressProvider>
+                <PwaProvider>{children}</PwaProvider>
+              </ProgressProvider>
+            </AuthProvider>
           </DemoStateProvider>
         </LanguageProvider>
       </body>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Box, ShieldCheck } from "lucide-react";
@@ -7,13 +8,60 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth-context";
 
 export default function LoginPage() {
   const router = useRouter();
   const { t } = useLanguage();
 
-  const handleDemoGoogleSignIn = () => {
-    router.push("/onboarding");
+  const { user, authReady, hasProfile, signInWithGoogle } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Already signed in (e.g. opened /login again) -> go straight to the right place.
+  useEffect(() => {
+    if (authReady && user && !busy) {
+      router.replace(hasProfile === false ? "/onboarding" : "/home");
+    }
+  }, [authReady, user, hasProfile, busy, router]);
+
+  const handleGoogleSignIn = async () => {
+    setBusy(true);
+    setError(null);
+    const res = await signInWithGoogle();
+    if (res.ok) {
+      router.push(res.hasProfile === false ? "/onboarding" : "/home");
+      return;
+    }
+    setBusy(false);
+    if (res.cancelled) return;
+    if (res.code === "auth/popup-blocked") {
+      setError(
+        t({
+          mr: "पॉपअप ब्लॉक झाला आहे. ब्राउझरमध्ये पॉपअप परवानगी द्या व पुन्हा प्रयत्न करा.",
+          semi: "Popup block झाला आहे. Browser मध्ये popup allow करा आणि पुन्हा try करा.",
+          en: "Popup was blocked. Allow popups for this site and try again.",
+        }),
+      );
+    } else if (res.code === "auth/network-request-failed") {
+      setError(
+        t({
+          mr: "इंटरनेट कनेक्शन तपासा व पुन्हा प्रयत्न करा.",
+          semi: "Internet connection check करा आणि पुन्हा try करा.",
+          en: "Check your internet connection and try again.",
+        }),
+      );
+    } else if (res.code === "auth/unauthorized-domain") {
+      setError("This domain is not authorized for sign-in yet (auth/unauthorized-domain).");
+    } else {
+      setError(
+        t({
+          mr: "लॉगिन अयशस्वी झाले. पुन्हा प्रयत्न करा.",
+          semi: "Login fail झाले. पुन्हा try करा.",
+          en: "Sign-in failed. Please try again.",
+        }) + ` (${res.code})`,
+      );
+    }
   };
 
   return (
@@ -49,7 +97,8 @@ export default function LoginPage() {
           <Button
             size="lg"
             variant="outline"
-            onClick={handleDemoGoogleSignIn}
+            onClick={handleGoogleSignIn}
+            disabled={busy}
             className="mt-6 w-full border-slate-300 bg-white font-bold text-slate-800 hover:bg-slate-50"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -70,8 +119,14 @@ export default function LoginPage() {
                 d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
               />
             </svg>
-            Continue with Google
+            {busy ? "Signing in…" : "Continue with Google"}
           </Button>
+
+          {error && (
+            <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[11px] font-medium text-red-700">
+              {error}
+            </p>
+          )}
 
           <p className="mt-3 rounded-xl bg-blue-50 px-3 py-2 text-[11px] font-medium text-blue-800">
             <ShieldCheck className="mr-1 inline h-3.5 w-3.5" />
