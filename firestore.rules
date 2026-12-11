@@ -21,8 +21,20 @@ rules_version = '2';
 // Any other field is rejected (strict schema).
 //
 // Subcollection: users/{uid}/progress/{docId}
-// Only docId == 'main' is allowed. Owner-only. Free-form progress payload,
-// limited to <= 20 top-level keys (schema still being designed - Phase 3B).
+// Only docId == 'main' is allowed. Owner-only. Exact 13-key Phase 3B payload:
+//   - visitedModules:   map (<= 500 keys)
+//   - completedModules: map (<= 500 keys)
+//   - solvedProblems:   map (<= 500 keys)
+//   - quizResults:      map (<= 500 keys)
+//   - savedOffline:     map (<= 30 keys)
+//   - lastVisited:      null or { moduleId, href, title, updatedAt }
+//   - streakCount:      int, 0..5000
+//   - lastStudyDate:    null or string (<= 20 chars)
+//   - gameBonusXP:      int, 0..1000000
+//   - chapterGameStats: map (<= 30 keys)
+//   - pyqPracticed:     list (<= 50 items)
+//   - pyqMarks:         map (<= 30 keys)
+//   - updatedAt:        timestamp == request.time
 //
 // Everything else (ambassadors/*, orders/*, coupons/*, ...): server-only,
 // denied to all clients.
@@ -100,9 +112,52 @@ service cloud.firestore {
              d.createdAt == existing.createdAt;
     }
 
-    // Progress payload sanity: map with bounded number of top-level keys.
+    function progressKeys() {
+      return [
+        'visitedModules', 'completedModules', 'solvedProblems', 'quizResults',
+        'savedOffline', 'lastVisited', 'streakCount', 'lastStudyDate',
+        'gameBonusXP', 'chapterGameStats', 'pyqPracticed', 'pyqMarks',
+        'updatedAt'
+      ];
+    }
+
+    function isValidLastVisited(lv) {
+      return lv == null || (
+        lv is map &&
+        lv.keys().hasAll(['moduleId', 'href', 'title', 'updatedAt']) &&
+        lv.keys().hasOnly(['moduleId', 'href', 'title', 'updatedAt']) &&
+        lv.moduleId is string && lv.moduleId.size() <= 60 &&
+        lv.href is string && lv.href.size() <= 200 &&
+        lv.title is map &&
+        lv.title.keys().hasOnly(['mr', 'semi', 'en']) &&
+        (!('mr' in lv.title) || (lv.title.mr is string && lv.title.mr.size() <= 300)) &&
+        (!('semi' in lv.title) || (lv.title.semi is string && lv.title.semi.size() <= 300)) &&
+        (!('en' in lv.title) || (lv.title.en is string && lv.title.en.size() <= 300)) &&
+        (lv.updatedAt is int || lv.updatedAt is float) &&
+        lv.updatedAt >= 0
+      );
+    }
+
+    // Domain validator for Phase 3B progress sync payload in users/{uid}/progress/main.
+    // Used in BOTH create and update.
     function isValidProgress(d) {
-      return d is map && d.keys().size() <= 20;
+      return d is map &&
+             d.keys().hasAll(progressKeys()) &&
+             d.keys().hasOnly(progressKeys()) &&
+             d.visitedModules is map && d.visitedModules.keys().size() <= 500 &&
+             d.completedModules is map && d.completedModules.keys().size() <= 500 &&
+             d.solvedProblems is map && d.solvedProblems.keys().size() <= 500 &&
+             d.quizResults is map && d.quizResults.keys().size() <= 500 &&
+             d.savedOffline is map && d.savedOffline.keys().size() <= 30 &&
+             isValidLastVisited(d.lastVisited) &&
+             d.streakCount is int && d.streakCount >= 0 && d.streakCount <= 5000 &&
+             (d.lastStudyDate == null ||
+               (d.lastStudyDate is string && d.lastStudyDate.size() <= 20)) &&
+             d.gameBonusXP is int && d.gameBonusXP >= 0 && d.gameBonusXP <= 1000000 &&
+             d.chapterGameStats is map && d.chapterGameStats.keys().size() <= 30 &&
+             d.pyqPracticed is list && d.pyqPracticed.size() <= 50 &&
+             d.pyqMarks is map && d.pyqMarks.keys().size() <= 30 &&
+             d.updatedAt is timestamp && d.updatedAt == request.time;
     }
 
     // ===============================================================

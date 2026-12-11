@@ -135,7 +135,7 @@ export interface ProgressSnapshot {
 
 const STORAGE_KEY = "ganit3d_progress_v1";
 
-const DEFAULT_SNAPSHOT: ProgressSnapshot = {
+export const DEFAULT_SNAPSHOT: ProgressSnapshot = {
   visitedModules: {},
   completedModules: {},
   solvedProblems: {},
@@ -221,6 +221,9 @@ interface ProgressContextValue extends ProgressSnapshot {
   toggleChapterOffline: (chapterId: string) => void;
   getChapterSummary: (chapterId: LiveChapterId) => ChapterSummary;
   resetProgress: () => void;
+  mutationSeq: number;
+  resetSeq: number;
+  applyCloudSnapshot: (next: ProgressSnapshot) => void;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -265,6 +268,8 @@ function readStoredSnapshot(): ProgressSnapshot {
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<ProgressSnapshot>(DEFAULT_SNAPSHOT);
+  const [mutationSeq, setMutationSeq] = useState(0);
+  const [resetSeq, setResetSeq] = useState(0);
   const hydratedRef = useRef(false);
 
   useEffect(() => {
@@ -292,6 +297,16 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         persist(next);
         return next;
       });
+      setMutationSeq((n) => n + 1);
+    },
+    [persist]
+  );
+
+  const applyCloudSnapshot = useCallback(
+    (next: ProgressSnapshot) => {
+      hydratedRef.current = true;
+      setState(next);
+      persist(next);
     },
     [persist]
   );
@@ -413,6 +428,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     hydratedRef.current = true;
     setState(DEFAULT_SNAPSHOT);
     persist(DEFAULT_SNAPSHOT);
+    setResetSeq((n) => n + 1);
   }, [persist]);
 
   const getChapterSummary = useCallback(
@@ -799,6 +815,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         toggleChapterOffline,
         getChapterSummary,
         resetProgress,
+        mutationSeq,
+        resetSeq,
+        applyCloudSnapshot,
       }}
     >
       {children}

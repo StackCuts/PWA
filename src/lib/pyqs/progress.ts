@@ -10,9 +10,49 @@ const listeners = new Set<() => void>();
 let cachedPracticedRaw: string | null = null;
 let cachedPracticedIds: string[] = [];
 
-type AllMarksMap = Record<string, Record<string, number>>;
+export type AllMarksMap = Record<string, Record<string, number>>;
 let cachedMarksRaw: string | null = null;
 let cachedMarksMap: AllMarksMap = {};
+const pyqMutationListeners = new Set<() => void>();
+
+function emitPyqMutation() {
+  for (const fn of pyqMutationListeners) fn();
+}
+
+export function subscribePyqMutations(listener: () => void): () => void {
+  pyqMutationListeners.add(listener);
+  return () => {
+    pyqMutationListeners.delete(listener);
+  };
+}
+
+export function getPyqSnapshot(): { practicedIds: string[]; allMarks: AllMarksMap } {
+  return {
+    practicedIds: readPracticedIds(),
+    allMarks: readAllMarks(),
+  };
+}
+
+export function replacePyqState(practicedIds: string[], allMarks: AllMarksMap): void {
+  if (typeof window === "undefined") return;
+  const rawPracticed = JSON.stringify(practicedIds);
+  const rawMarks = JSON.stringify(allMarks);
+  cachedPracticedRaw = rawPracticed;
+  cachedPracticedIds = practicedIds;
+  cachedMarksRaw = rawMarks;
+  cachedMarksMap = allMarks;
+  try {
+    window.localStorage.setItem(PRACTICED_KEY, rawPracticed);
+    window.localStorage.setItem(MARKS_KEY, rawMarks);
+  } catch {
+    // Ignore storage restrictions
+  }
+  emitChange();
+}
+
+export function clearAllPyqProgress(): void {
+  replacePyqState([], {});
+}
 
 function readPracticedIds(): string[] {
   if (typeof window === "undefined") return cachedPracticedIds;
@@ -93,6 +133,7 @@ export function usePyqProgress() {
       // Ignore quota/storage errors in restricted contexts
     }
     emitChange();
+    emitPyqMutation();
   }, []);
 
   const isPracticed = useCallback(
@@ -131,6 +172,7 @@ export function usePyqPaperMarks() {
         // Ignore storage restrictions
       }
       emitChange();
+      emitPyqMutation();
     },
     []
   );
@@ -149,6 +191,7 @@ export function usePyqPaperMarks() {
       // Ignore storage restrictions
     }
     emitChange();
+    emitPyqMutation();
   }, []);
 
   return { allMarks, setQuestionMark, clearPaperMarks };

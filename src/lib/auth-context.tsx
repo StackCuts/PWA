@@ -38,6 +38,7 @@ interface AuthContextValue {
   signInWithGoogle: () => Promise<SignInResult>;
   signOut: () => Promise<void>;
   saveProfile: (input: ProfileInput) => Promise<void>;
+  registerPreSignOut: (fn: () => Promise<void>) => () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -66,6 +67,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [hasProfile, setHasProfile] = useState<boolean | null>(null);
+  const preSignOutHooksRef = useRef<Set<() => Promise<void>>>(new Set());
+
+  const registerPreSignOut = useCallback((fn: () => Promise<void>) => {
+    preSignOutHooksRef.current.add(fn);
+    return () => {
+      preSignOutHooksRef.current.delete(fn);
+    };
+  }, []);
 
   /** Reads users/{uid} and mirrors server-owned state (profile + isPro) into the local app state. */
   const syncFromServer = useCallback(async (u: User): Promise<boolean | null> => {
@@ -131,6 +140,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [syncFromServer]);
 
   const signOut = useCallback(async () => {
+    for (const hook of preSignOutHooksRef.current) {
+      try {
+        await hook();
+      } catch {
+        // Don't block sign-out if flush fails (e.g. offline)
+      }
+    }
     await firebaseSignOut(getFirebaseAuth());
     setHasProfile(null);
     // Do not leave a previous student's Pro/profile on a shared device.
@@ -166,8 +182,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, authReady, hasProfile, signInWithGoogle, signOut, saveProfile }),
-    [user, authReady, hasProfile, signInWithGoogle, signOut, saveProfile],
+    () => ({
+      user,
+      authReady,
+      hasProfile,
+      signInWithGoogle,
+      signOut,
+      saveProfile,
+      registerPreSignOut,
+    }),
+    [user, authReady, hasProfile, signInWithGoogle, signOut, saveProfile, registerPreSignOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

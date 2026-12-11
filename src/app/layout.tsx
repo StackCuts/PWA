@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { DemoStateProvider } from "@/lib/demo-state";
 import { AuthProvider } from "@/lib/auth-context";
 import { ProgressProvider } from "@/lib/progress-store";
+import { ProgressSyncProvider } from "@/lib/progress-sync";
 import { PwaProvider } from "@/components/pwa/PwaRegistrar";
 
 export const metadata: Metadata = {
@@ -48,7 +49,9 @@ export default function RootLayout({
           <DemoStateProvider>
             <AuthProvider>
               <ProgressProvider>
-                <PwaProvider>{children}</PwaProvider>
+                <ProgressSyncProvider>
+                  <PwaProvider>{children}</PwaProvider>
+                </ProgressSyncProvider>
               </ProgressProvider>
             </AuthProvider>
           </DemoStateProvider>

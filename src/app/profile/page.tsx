@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Cloud,
   CloudOff,
   Crown,
   Download,
@@ -14,7 +15,10 @@ import {
   Gamepad2,
   HardDrive,
   Info,
+  LogIn,
+  LogOut,
   MapPin,
+  RefreshCw,
   RotateCcw,
   ShieldCheck,
   Trophy,
@@ -28,7 +32,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { useDemoState } from "@/lib/demo-state";
 import { useAuth } from "@/lib/auth-context";
-import { LogOut, LogIn } from "lucide-react";
+import { useProgressSync } from "@/lib/progress-sync";
 import { useLanguage } from "@/lib/i18n";
 import {
   LIVE_MODULES_TOTAL,
@@ -97,6 +101,7 @@ export default function ProfilePage() {
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile, setProfile } = useDemoState();
   const { user, authReady, signOut, saveProfile } = useAuth();
+  const { syncStatus, lastSyncedAt, syncNow } = useProgressSync();
   const [cloudError, setCloudError] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const {
@@ -554,9 +559,9 @@ export default function ProfilePage() {
                     >
                       <RotateCcw className="h-3 w-3" />
                       {t({
-                        mr: "स्थानिक प्रगती रीसेट करा",
-                        semi: "Reset Local Progress",
-                        en: "Reset Local Progress",
+                        mr: user ? "प्रगती रीसेट करा" : "स्थानिक प्रगती रीसेट करा",
+                        semi: user ? "Reset Progress" : "Reset Local Progress",
+                        en: user ? "Reset Progress" : "Reset Local Progress",
                       })}
                     </button>
                   </div>
@@ -564,9 +569,15 @@ export default function ProfilePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs">
                     <span className="font-bold text-rose-900">
                       {t({
-                        mr: "सर्व XP, स्ट्रीक आणि गुण मिटवायचे का?",
-                        semi: "Erase all XP, Streak & Module progress?",
-                        en: "Reset all local XP, Streak & Progress?",
+                        mr: user
+                          ? "स्थानिक व क्लाउडवरील सर्व XP, स्ट्रीक आणि गुण मिटवायचे का?"
+                          : "सर्व XP, स्ट्रीक आणि गुण मिटवायचे का?",
+                        semi: user
+                          ? "Local आणि Cloud वरचे सर्व XP, Streak & Progress मिटवायचे का?"
+                          : "Erase all XP, Streak & Module progress?",
+                        en: user
+                          ? "Reset all local & cloud XP, Streak & Progress?"
+                          : "Reset all local XP, Streak & Progress?",
                       })}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -652,18 +663,65 @@ export default function ProfilePage() {
 
             <div className="flex items-center justify-between gap-2 p-4">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700 min-w-0">
-                <CloudOff className="h-4 w-4 text-slate-400 shrink-0" />
-                <span className="truncate">
-                  {t({
-                    mr: "क्लाउड बॅकअप व Google लॉगिन",
-                    semi: "Cloud Sync & Login",
-                    en: "Cloud Sync & Login",
-                  })}
-                </span>
+                {syncStatus === "synced" || syncStatus === "syncing" ? (
+                  <Cloud className="h-4 w-4 text-emerald-600 shrink-0" />
+                ) : (
+                  <CloudOff className="h-4 w-4 text-slate-400 shrink-0" />
+                )}
+                <div className="min-w-0">
+                  <span className="block truncate">
+                    {t({
+                      mr: "क्लाउड प्रगती सिंक",
+                      semi: "Cloud Progress Sync",
+                      en: "Cloud Progress Sync",
+                    })}
+                  </span>
+                  {syncStatus === "synced" && lastSyncedAt && (
+                    <span className="block text-[10px] font-medium text-slate-400">
+                      {t({
+                        mr: "स्वयंचलित सेव्ह चालू",
+                        semi: "Auto-saved to Firestore",
+                        en: "Auto-saved to Firestore",
+                      })}
+                    </span>
+                  )}
+                </div>
               </div>
-              <Badge variant="outline" className="shrink-0 text-[10px]">
-                {t({ mr: "लवकरच", semi: "Coming Soon", en: "Coming Soon" })}
-              </Badge>
+              {syncStatus === "guest" ? (
+                <Link href="/login/" className="shrink-0">
+                  <Badge variant="outline" className="text-[10px] border-blue-200 bg-blue-50 text-blue-700">
+                    {t({ mr: "लॉगिन करा", semi: "Sign in to Sync", en: "Sign in to Sync" })}
+                  </Badge>
+                </Link>
+              ) : syncStatus === "syncing" ? (
+                <Badge variant="outline" className="shrink-0 gap-1 text-[10px] border-blue-200 bg-blue-50 text-blue-700">
+                  <RefreshCw className="h-3 w-3 animate-spin" />
+                  {t({ mr: "सिंक होत आहे…", semi: "Syncing…", en: "Syncing…" })}
+                </Badge>
+              ) : syncStatus === "synced" ? (
+                <button
+                  type="button"
+                  onClick={() => void syncNow()}
+                  title="Sync now"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                >
+                  <CheckCircle2 className="h-3 w-3" />
+                  {t({ mr: "सिंक पूर्ण", semi: "Synced", en: "Synced" })}
+                </button>
+              ) : syncStatus === "offline" ? (
+                <Badge variant="outline" className="shrink-0 text-[10px] border-amber-200 bg-amber-50 text-amber-800">
+                  {t({ mr: "ऑफलाइन (फोनवर सेव्ह)", semi: "Offline (Saved locally)", en: "Offline (Saved locally)" })}
+                </Badge>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void syncNow()}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  {t({ mr: "पुन्हा प्रयत्न करा", semi: "Retry Sync", en: "Retry Sync" })}
+                </button>
+              )}
             </div>
           </CardContent>
         </Card>
