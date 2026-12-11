@@ -24,7 +24,7 @@ export type SignInResult =
   | { ok: true; hasProfile: boolean | null }
   | { ok: false; code: string; cancelled: boolean };
 
-const ADMIN_EMAILS = new Set(["mayur.18@outlook.com"]);
+const ADMIN_EMAILS = new Set(["imayur1588@outlook.com", "mayur.18@outlook.com"]);
 
 function isClientAdminEmail(email?: string | null): boolean {
   return Boolean(email && ADMIN_EMAILS.has(email.trim().toLowerCase()));
@@ -161,6 +161,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!u) {
         setHasProfile(null);
         setIsAdmin(false);
+        if (demoRef.current.stage === "paid_pro") {
+          demoRef.current.setStage("guest");
+        }
         setAuthReady(true);
         return;
       }

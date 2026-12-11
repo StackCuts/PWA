@@ -2,7 +2,7 @@ import { cert, getApps, initializeApp, type App, type ServiceAccount } from "fir
 import { getAuth, type DecodedIdToken } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
-const DEFAULT_ADMIN_EMAILS = ["mayur.18@outlook.com"];
+const DEFAULT_ADMIN_EMAILS = ["imayur1588@outlook.com", "mayur.18@outlook.com"];
 
 export class ApiAuthError extends Error {
   readonly status: number;

@@ -187,6 +187,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
         ambassadorId: resolvedAmbassador,
         status: "captured",
         source: input.source,
+        createdAt: existingOrder.createdAt ?? FieldValue.serverTimestamp(),
         capturedAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
       },

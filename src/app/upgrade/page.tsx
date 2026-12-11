@@ -284,7 +284,16 @@ export default function UpgradePage() {
                 <input
                   type="text"
                   value={coupon}
-                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  onChange={(e) => {
+                    const next = e.target.value.toUpperCase();
+                    setCouponInput(next);
+                    if (appliedCode && next.trim() !== appliedCode) {
+                      setAppliedCode("");
+                      setAppliedDiscount(0);
+                      setCouponMsg("");
+                    }
+                    setCouponError("");
+                  }}
                   placeholder="e.g. SSC50"
                   className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none"
                 />
