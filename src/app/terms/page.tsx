@@ -23,15 +23,17 @@ export default function TermsPage() {
             </p>
             <h2 className="font-bold text-slate-900">1. Personal Educational License</h2>
             <p>
-              Each paid subscription grants a personal, non-transferable license for one student
-              account on their personal or family device for the specified Maharashtra Class 10th
-              SSC academic year.
+              Each paid pass grants a personal, non-transferable license for one student account on
+              their personal or family device for the validity period specified at checkout (such
+              as the SSC 2027 Board Exam Pass valid till March 2027, or a Full Academic Year Pass
+              for the upcoming batch).
             </p>
-            <h2 className="font-bold text-slate-900">2. 7-Day Free Trial &amp; Transparent Pricing</h2>
+            <h2 className="font-bold text-slate-900">2. Free Starter Access &amp; Transparent Pricing</h2>
             <p>
-              New users can evaluate the 3D visuals, trilingual explanations, and interface before
-              purchasing a pass. All listed prices are in Indian Rupees (INR) with no hidden fees
-              and no automatic recurring charges.
+              New users can freely evaluate Chapter 1 of Algebra &amp; Geometry as well as the
+              March 2022 SSC Board Papers with no expiry limit before purchasing a pass. All listed
+              prices are in Indian Rupees (INR) with no hidden fees and no automatic recurring
+              charges.
             </p>
             <h2 className="font-bold text-slate-900">3. Digital Service Delivery</h2>
             <p>

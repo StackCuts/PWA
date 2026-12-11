@@ -82,9 +82,9 @@ export const UI_COPY = {
     en: "Master Maharashtra SSC Algebra & Geometry with interactive 3D models and 60-sec audio — works even offline.",
   },
   startFreeTrial: {
-    mr: "७ दिवस मोफत सुरू करा",
-    semi: "7-Day Free Trial सुरू करा",
-    en: "Start 7-Day Free Trial",
+    mr: "मोफत सुरू करा",
+    semi: "Free मध्ये सुरू करा",
+    en: "Start Free Now",
   },
   openAppDemo: {
     mr: "संपूर्ण 3D डेमो पहा",
@@ -117,9 +117,9 @@ export const UI_COPY = {
     en: "Profile",
   },
   trialBadge: {
-    mr: "७ दिवस फ्री ट्रायल",
-    semi: "7-Day Trial Active",
-    en: "7-Day Trial Active",
+    mr: "फ्री स्टार्टर पॅक",
+    semi: "Free Starter Pack",
+    en: "Free Starter Pack",
   },
   onlineLabel: {
     mr: "ऑनलाइन",

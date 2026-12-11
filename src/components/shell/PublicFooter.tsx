@@ -62,7 +62,7 @@ export function PublicFooter() {
           </nav>
         </div>
         <p className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-400">
-          © {new Date().getFullYear()} {SITE_CONFIG.brandName} • {SITE_CONFIG.operatingAddress}
+          © {new Date().getFullYear()} {SITE_CONFIG.brandName} • {SITE_CONFIG.publicLocation}
         </p>
       </div>
     </footer>

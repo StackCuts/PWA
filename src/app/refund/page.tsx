@@ -19,10 +19,11 @@ export default function RefundPage() {
         <Card>
           <CardContent className="space-y-4 p-6 text-sm leading-relaxed text-slate-700">
             <p>
-              Because <strong>{SITE_CONFIG.brandName}</strong> provides a{" "}
-              <strong>7-Day Free Trial</strong> to test device compatibility, Marathi/Semi-English/English
-              audio, and 3D lessons before paying, digital course activations are non-refundable
-              once the full annual pass has been unlocked and accessed.
+              Because <strong>{SITE_CONFIG.brandName}</strong> provides{" "}
+              <strong>Free Starter Access</strong> (Chapter 1 of Algebra &amp; Geometry plus March
+              2022 SSC Board Papers with no time limit) to test device compatibility,
+              Marathi/Semi-English/English audio, and 3D lessons before paying, digital course
+              activations are non-refundable once the paid pass has been unlocked and accessed.
             </p>
             <h2 className="font-bold text-slate-900">1. No Auto-Renewal or Cancellation Needed</h2>
             <p>

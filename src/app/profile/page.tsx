@@ -616,16 +616,16 @@ export default function ProfilePage() {
               <div className="min-w-0">
                 <p className="truncate text-xs font-extrabold text-slate-900">
                   {t({
-                    mr: "अभ्यास 3D वार्षिक पास • ₹९००/वर्ष (सध्या मोफत प्रीव्यू)",
-                    semi: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
-                    en: "Annual SSC Pass • ₹900/yr (Open Preview Active)",
+                    mr: "अभ्यास 3D बोर्ड पास • ₹२९९ (नियमित ₹७९९)",
+                    semi: "SSC 2027 Board Pass • ₹299 (Regular ₹799)",
+                    en: "SSC 2027 Board Pass • ₹299 (Regular ₹799)",
                   })}
                 </p>
                 <p className="truncate text-[11px] text-slate-500">
                   {t({
-                    mr: "अँबेसेडर कोडने ₹१०० सूट (₹८००)",
-                    semi: "₹100 discount with Ambassador code (₹800)",
-                    en: "₹100 discount available with Ambassador coupon",
+                    mr: "अँबेसेडर कोडने ₹५० सूट (फक्त ₹२४९) • मार्च २०२७ पर्यंत वैध",
+                    semi: "₹50 discount with Ambassador code (₹249) • Valid till March 2027",
+                    en: "₹50 off with Ambassador coupon (₹249) • Valid till March 2027",
                   })}
                 </p>
               </div>

@@ -151,7 +151,7 @@ export default function LandingPage() {
 
               {/* Clean 2-Button Hero CTA Row */}
               <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
-                <Link href="/login" className="w-full sm:w-auto">
+                <Link href="/home" className="w-full sm:w-auto">
                   <Button size="lg" variant="accent" className="w-full sm:w-auto">
                     {t(UI_COPY.startFreeTrial)}
                     <ArrowRight className="h-4 w-4" />
@@ -346,29 +346,42 @@ export default function LandingPage() {
               <div className="space-y-2">
                 <span className="inline-block rounded-full bg-orange-500 px-3 py-0.5 text-xs font-bold">
                   {t({
-                    mr: "७ दिवस मोफत ट्रायल",
-                    semi: "7-Day Free Trial",
-                    en: "7-Day Free Trial",
+                    mr: "पहिले प्रकरण व २०२२ पेपर मोफत",
+                    semi: "Ch. 1 + 2022 PYQ कायमचे मोफत",
+                    en: "Free Starter: Ch. 1 + 2022 PYQs",
                   })}
                 </span>
-                <h2 className="text-xl font-extrabold sm:text-2xl">
-                  {t({
-                    mr: "संपूर्ण वर्षाचा अभ्यास फक्त ₹९०० मध्ये",
-                    semi: "संपूर्ण वर्षभराचा 3D कोर्स — ₹900 / वर्ष",
-                    en: "Full Academic Year Access at ₹900 / Year",
-                  })}
-                </h2>
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span className="text-lg font-bold text-blue-200 line-through sm:text-xl">
+                    ₹799
+                  </span>
+                  <h2 className="text-xl font-extrabold sm:text-2xl">
+                    {t({
+                      mr: "SSC २०२७ बोर्ड पास — फक्त ₹२९९!",
+                      semi: "SSC 2027 बोर्ड पास — फक्त ₹299!",
+                      en: "SSC 2027 Board Exam Pass — ₹299",
+                    })}
+                  </h2>
+                </div>
                 <ul className="space-y-1 text-xs text-blue-100 sm:text-sm">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
-                      mr: "स्टुडंट अँबेसेडर कूपन कोड वापरल्यास ₹१०० सवलत (फक्त ₹८००!)",
-                      semi: "Ambassador Coupon Code वर त्वरित ₹100 डिस्काउंट (फक्त ₹800!)",
-                      en: "Get ₹100 instant discount with Ambassador Coupon (Pay only ₹800!)",
+                      mr: "स्टुडंट अँबेसेडर कूपन कोड वापरल्यास ₹५० सवलत (फक्त ₹२४९!)",
+                      semi: "Ambassador Coupon Code वर त्वरित ₹50 डिस्काउंट (फक्त ₹249!)",
+                      en: "Get ₹50 instant discount with Ambassador Coupon (Pay only ₹249!)",
                     })}
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
+                    {t({
+                      mr: "सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड प्रश्नपत्रिका (मार्च २०२७ परीक्षेपर्यंत) • पूर्ण वर्ष पास: ₹७९९",
+                      semi: "All 13 Chapters + 2022–2026 PYQs (Valid till March 2027) • 2027–28 Full Year: ₹799",
+                      en: "All 13 Chapters + 2022–2026 PYQs (Valid till March 2027) • Full Year Pass (2027–28): ₹799",
+                    })}
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
                       mr: "UPI / GPay / PhonePe द्वारे झटपट अ‍ॅक्टिव्हेशन",
                       semi: "UPI / GPay / PhonePe पेमेंटनंतर 2 सेकंदात अनलॉक",
@@ -378,7 +391,7 @@ export default function LandingPage() {
                 </ul>
               </div>
               <div className="flex shrink-0 flex-col gap-2">
-                <Link href="/login">
+                <Link href="/home">
                   <Button
                     size="lg"
                     variant="accent"
