@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Award,
   CheckCircle2,
   ClipboardCheck,
+  Crown,
   Gamepad2,
   Layers,
+  Lock,
   RotateCcw,
   Sparkles,
   Target,
@@ -19,9 +21,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
+import { isChapterUnlocked, isProUser } from "@/lib/access";
+import { useDemoState } from "@/lib/demo-state";
 import type { LocalizedText } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
+import { PRICING_CONFIG } from "@/lib/site-config";
 import type { TrigQuizQuestion } from "@/data/chapters/trigonometry";
 import { ALG1_M4_QUIZ } from "@/data/chapters/linear-applications";
 import { ALG2_M4_QUIZ } from "@/data/chapters/quadratic-m4";
@@ -370,11 +375,20 @@ const PRACTICE_CHAPTERS: PracticeChapterSpec[] = [
   },
 ];
 
-function buildQuizDeck(subject: SubjectFilter, seedShift = 0): NormalizedMcq[] {
+const FREE_QUIZ_TAGS = new Set(["Algebra • Ch. 1", "Geometry • Ch. 1"]);
+
+function buildQuizDeck(
+  subject: SubjectFilter,
+  seedShift = 0,
+  freeOnly = false
+): NormalizedMcq[] {
+  const baseBank = freeOnly
+    ? BOARD_MCQ_BANK.filter((q) => FREE_QUIZ_TAGS.has(q.chapterTag))
+    : BOARD_MCQ_BANK;
   const pool =
     subject === "all"
-      ? BOARD_MCQ_BANK
-      : BOARD_MCQ_BANK.filter((q) => q.book === subject);
+      ? baseBank
+      : baseBank.filter((q) => q.book === subject);
   if (seedShift === 0) {
     // Deterministic balanced sample across pool on initial load (SSR-safe)
     const step = Math.max(1, Math.floor(pool.length / 10));
@@ -385,8 +399,10 @@ function buildQuizDeck(subject: SubjectFilter, seedShift = 0): NormalizedMcq[] {
     return picked;
   }
   const copy = [...pool];
+  let seed = (seedShift * 2654435761 + copy.length * 1013904223) >>> 0;
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy.slice(0, 10);
@@ -394,6 +410,8 @@ function buildQuizDeck(subject: SubjectFilter, seedShift = 0): NormalizedMcq[] {
 
 export default function PracticePage() {
   const { t } = useLanguage();
+  const { stage } = useDemoState();
+  const proActive = isProUser(stage);
   const {
     chapterGameStats,
     quizCorrectTotal,
@@ -405,9 +423,13 @@ export default function PracticePage() {
 
   const [mode, setMode] = useState<PracticeMode>("quiz");
   const [filter, setFilter] = useState<SubjectFilter>("all");
+  const [seedShift, setSeedShift] = useState(0);
 
-  // Quick Board Quiz State
-  const [deck, setDeck] = useState<NormalizedMcq[]>(() => buildQuizDeck("all", 0));
+  // Quick Board Quiz State (filters to Ch. 1 for Free Starter users)
+  const deck = useMemo(
+    () => buildQuizDeck(filter, seedShift, !proActive),
+    [filter, seedShift, proActive]
+  );
   const [qIndex, setQIndex] = useState(0);
   const [selectedOptIdx, setSelectedOptIdx] = useState<number | null>(null);
   const [sessionCorrect, setSessionCorrect] = useState(0);
@@ -424,7 +446,7 @@ export default function PracticePage() {
 
   const handleFilterChange = (nextFilter: SubjectFilter) => {
     setFilter(nextFilter);
-    setDeck(buildQuizDeck(nextFilter, 1));
+    setSeedShift((s) => s + 1);
     setQIndex(0);
     setSelectedOptIdx(null);
     setSessionCorrect(0);
@@ -432,7 +454,7 @@ export default function PracticePage() {
   };
 
   const handleRestartQuiz = () => {
-    setDeck(buildQuizDeck(filter, 1));
+    setSeedShift((s) => s + 1);
     setQIndex(0);
     setSelectedOptIdx(null);
     setSessionCorrect(0);
@@ -592,6 +614,20 @@ export default function PracticePage() {
         {mode === "quiz" && (
           <Card className="border-2 border-blue-200/80 bg-white shadow-sm">
             <CardContent className="p-4 space-y-4">
+              {!proActive && (
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-[11px]">
+                  <span className="font-semibold text-amber-950">
+                    {t({
+                      mr: `मोफत Ch. 1 सराव • सर्व १३ प्रकरणांचे ८०+ प्रश्न ₹${PRICING_CONFIG.boardRevisionPrice} मध्ये`,
+                      semi: `Ch. 1 Free Quiz • सर्व 13 Chapters (80+ MCQs) ₹${PRICING_CONFIG.boardRevisionPrice} मध्ये`,
+                      en: `Ch. 1 Free Quiz • Unlock all 80+ MCQs across 13 chapters (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                    })}
+                  </span>
+                  <Link href="/upgrade" className="shrink-0 font-bold text-orange-700 hover:underline">
+                    Unlock →
+                  </Link>
+                </div>
+              )}
               {quizFinished ? (
                 <div className="py-4 text-center space-y-3">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
@@ -746,6 +782,7 @@ export default function PracticePage() {
             {visibleChapters.map((ch) => {
               const sum = getChapterSummary(ch.id);
               const game = chapterGameStats[ch.id];
+              const unlocked = isChapterUnlocked(ch.id, stage);
 
               return (
                 <Card
@@ -773,7 +810,15 @@ export default function PracticePage() {
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
-                        {game && game.bestScore > 0 ? (
+                        {!unlocked ? (
+                          <Badge
+                            variant="warning"
+                            className="bg-amber-100 text-amber-900 border-amber-200 text-[10px]"
+                          >
+                            <Lock className="h-2.5 w-2.5" />
+                            Pro Pass
+                          </Badge>
+                        ) : game && game.bestScore > 0 ? (
                           <Badge variant="success" className="text-[10px]">
                             Best {game.bestScore} ({game.bestAccuracy}%)
                           </Badge>
@@ -785,43 +830,62 @@ export default function PracticePage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {ch.modules.map((mod) => (
-                        <Link key={mod.href} href={mod.href}>
+                    {unlocked ? (
+                      <>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {ch.modules.map((mod) => (
+                            <Link key={mod.href} href={mod.href}>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="w-full justify-start text-[11px] h-8 px-2.5"
+                              >
+                                <ClipboardCheck
+                                  className={`h-3.5 w-3.5 shrink-0 ${ch.accentText}`}
+                                />
+                                <span className="truncate">{mod.label}</span>
+                              </Button>
+                            </Link>
+                          ))}
+                        </div>
+
+                        <Link href={`${ch.hubHref}#challenge`} className="block">
                           <Button
                             size="sm"
-                            variant="outline"
-                            className="w-full justify-start text-[11px] h-8 px-2.5"
+                            variant="secondary"
+                            className="w-full h-8 text-xs font-bold"
                           >
-                            <ClipboardCheck
-                              className={`h-3.5 w-3.5 shrink-0 ${ch.accentText}`}
-                            />
-                            <span className="truncate">{mod.label}</span>
+                            <Gamepad2 className={`h-4 w-4 ${ch.accentText}`} />
+                            {game?.bestScore
+                              ? t({
+                                  mr: `60s चॅलेंज खेळा (सर्वोत्तम: ${game.bestScore})`,
+                                  semi: `Play 60s Challenge (Best: ${game.bestScore})`,
+                                  en: `Play 60s Challenge (Best: ${game.bestScore})`,
+                                })
+                              : t({
+                                  mr: "60s चॅलेंज अरेना खेळा",
+                                  semi: "Play 60s Challenge Arena",
+                                  en: "Play 60s Challenge Arena",
+                                })}
                           </Button>
                         </Link>
-                      ))}
-                    </div>
-
-                    <Link href={`${ch.hubHref}#challenge`} className="block">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        className="w-full h-8 text-xs font-bold"
-                      >
-                        <Gamepad2 className={`h-4 w-4 ${ch.accentText}`} />
-                        {game?.bestScore
-                          ? t({
-                              mr: `60s चॅलेंज खेळा (सर्वोत्तम: ${game.bestScore})`,
-                              semi: `Play 60s Challenge (Best: ${game.bestScore})`,
-                              en: `Play 60s Challenge (Best: ${game.bestScore})`,
-                            })
-                          : t({
-                              mr: "60s चॅलेंज अरेना खेळा",
-                              semi: "Play 60s Challenge Arena",
-                              en: "Play 60s Challenge Arena",
-                            })}
-                      </Button>
-                    </Link>
+                      </>
+                    ) : (
+                      <Link href="/upgrade" className="block">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="w-full h-8 border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100 text-xs font-bold"
+                        >
+                          <Crown className="h-3.5 w-3.5 text-orange-500" />
+                          {t({
+                            mr: `सर्व सरावसंच व 60s गेम अनलॉक करा (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                            semi: `Unlock Sets & 60s Arena (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                            en: `Unlock Sets & 60s Arena (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                          })}
+                        </Button>
+                      </Link>
+                    )}
                   </CardContent>
                 </Card>
               );
@@ -832,47 +896,61 @@ export default function PracticePage() {
         {/* MODE 3: ALL 13 CHAPTER FORMULA VAULT */}
         {mode === "formulas" && (
           <div className="space-y-2.5">
-            {visibleChapters.map((ch) => (
-              <Link
-                key={ch.id}
-                href={`${ch.hubHref}#formulas`}
-                className="block group"
-              >
-                <Card
-                  className={`${ch.accentBorder} hover:shadow-sm transition bg-white`}
+            {visibleChapters.map((ch) => {
+              const unlocked = isChapterUnlocked(ch.id, stage);
+              const targetHref = unlocked ? `${ch.hubHref}#formulas` : "/upgrade";
+              return (
+                <Link
+                  key={ch.id}
+                  href={targetHref}
+                  className="block group"
                 >
-                  <CardContent className="flex items-center justify-between gap-3 p-3.5">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${ch.accentBg} ${ch.accentText}`}
-                      >
-                        <Layers className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-bold uppercase text-slate-400">
-                            {ch.book === "algebra" ? `Alg ${ch.num}` : `Geo ${ch.num}`}
-                          </span>
-                          <h2 className="truncate text-sm font-bold text-slate-900">
-                            {t(ch.title)}
-                          </h2>
+                  <Card
+                    className={`${ch.accentBorder} hover:shadow-sm transition bg-white`}
+                  >
+                    <CardContent className="flex items-center justify-between gap-3 p-3.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${ch.accentBg} ${ch.accentText}`}
+                        >
+                          <Layers className="h-5 w-5" />
                         </div>
-                        <p className="truncate text-xs text-slate-500">
-                          {ch.formulaSummary}
-                        </p>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[10px] font-bold uppercase text-slate-400">
+                              {ch.book === "algebra" ? `Alg ${ch.num}` : `Geo ${ch.num}`}
+                            </span>
+                            <h2 className="truncate text-sm font-bold text-slate-900">
+                              {t(ch.title)}
+                            </h2>
+                          </div>
+                          <p className="truncate text-xs text-slate-500">
+                            {ch.formulaSummary}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <Badge
-                      variant="success"
-                      className="shrink-0 text-[10px] gap-1"
-                    >
-                      <Sparkles className="h-2.5 w-2.5" />
-                      Sheet
-                    </Badge>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
+                      {unlocked ? (
+                        <Badge
+                          variant="success"
+                          className="shrink-0 text-[10px] gap-1"
+                        >
+                          <Sparkles className="h-2.5 w-2.5" />
+                          Sheet
+                        </Badge>
+                      ) : (
+                        <Badge
+                          variant="warning"
+                          className="shrink-0 bg-amber-100 text-amber-900 border-amber-200 text-[10px] gap-1"
+                        >
+                          <Lock className="h-2.5 w-2.5" />
+                          Pro
+                        </Badge>
+                      )}
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

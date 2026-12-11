@@ -4,7 +4,9 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CheckCircle2, FileText, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
+import { isProUser } from "@/lib/access";
 import { SSC_BOOKS } from "@/lib/curriculum";
+import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
 import { LIVE_PYQ_PAPERS, SSC_PYQ_VAULT } from "@/lib/pyqs";
@@ -12,6 +14,8 @@ import { usePyqProgress } from "@/lib/pyqs/progress";
 
 export default function BooksPage() {
   const { t } = useLanguage();
+  const { stage } = useDemoState();
+  const proActive = isProUser(stage);
   const { getChapterSummary } = useProgress();
   const { practicedIds } = usePyqProgress();
   const livePyqCount = LIVE_PYQ_PAPERS.length;
@@ -128,12 +132,17 @@ export default function BooksPage() {
                         </span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold text-white">
                           <Sparkles className="h-3 w-3" />
-                          {totalModules}{" "}
-                          {t({
-                            mr: "मॉड्यूल्स (100% लाइव्ह)",
-                            semi: "Modules Live",
-                            en: "Modules Live",
-                          })}
+                          {proActive
+                            ? `${totalModules} ${t({
+                                mr: "मॉड्यूल्स अनलॉक",
+                                semi: "Modules Unlocked",
+                                en: "Modules Unlocked",
+                              })}`
+                            : t({
+                                mr: "Ch. 1 मोफत • Ch. 2+ Pro",
+                                semi: "Ch. 1 Free • Ch. 2+ Pro",
+                                en: "Ch. 1 Free • Ch. 2+ Pro",
+                              })}
                         </span>
                       </div>
                       <span className="inline-flex items-center gap-1 font-bold shrink-0">
@@ -217,8 +226,13 @@ export default function BooksPage() {
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950">
                       <Sparkles className="h-3 w-3" />
-                      {livePyqCount}/{totalPyqCount}{" "}
-                      {t({ mr: "पेपर्स लाइव्ह", semi: "Papers Live", en: "Papers Live" })}
+                      {proActive
+                        ? `${livePyqCount}/${totalPyqCount} ${t({ mr: "पेपर्स लाइव्ह", semi: "Papers Live", en: "Papers Live" })}`
+                        : t({
+                            mr: "२०२२ मोफत • २०२३–२६ Pro",
+                            semi: "2022 Free • 2023–26 Pro",
+                            en: "2022 Free • 2023–26 Pro",
+                          })}
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 font-bold shrink-0">
@@ -241,18 +255,30 @@ export default function BooksPage() {
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             <div className="space-y-1">
               <p className="text-xs font-bold text-slate-900">
-                {t({
-                  mr: "सर्व १३ प्रकरणे (५२ मॉड्यूल्स) ऑफलाइन सज्ज!",
-                  semi: "सर्व 13 Chapters (52 3D Modules) Offline Ready!",
-                  en: "All 13 SSC Chapters (52 3D Modules) Offline Ready!",
-                })}
+                {proActive
+                  ? t({
+                      mr: "सर्व १३ प्रकरणे (५२ मॉड्यूल्स) ऑफलाइन सज्ज!",
+                      semi: "सर्व 13 Chapters (52 3D Modules) Offline Ready!",
+                      en: "All 13 SSC Chapters (52 3D Modules) Offline Ready!",
+                    })
+                  : t({
+                      mr: "भाग १ व २ चे पहिले प्रकरण + २०२२ चे बोर्ड पेपर कायमचे मोफत!",
+                      semi: "Algebra & Geometry Ch. 1 + March 2022 Papers कायमचे मोफत!",
+                      en: "Algebra & Geometry Ch. 1 + March 2022 PYQs are Free Forever!",
+                    })}
               </p>
               <p className="text-[11px] leading-relaxed text-slate-500">
-                {t({
-                  mr: "कोणत्याही पुस्तकात जाऊन ३D मॉडेल्स, मराठी ऑडिओ आणि संकीर्ण प्रश्नसंग्रह इंटरनेटशिवायही सहज अभ्यासा.",
-                  semi: "तुम्ही कोणतेही प्रकरण उघडून 3D मॉडेल्स, ऑडिओ व सर्व सरावसंच इंटरनेटशिवायही अभ्यासू शकता.",
-                  en: "Open either book to explore 3D models, audio guides, and all textbook exercises offline anytime.",
-                })}
+                {proActive
+                  ? t({
+                      mr: "कोणत्याही पुस्तकात जाऊन ३D मॉडेल्स, मराठी ऑडिओ आणि संकीर्ण प्रश्नसंग्रह इंटरनेटशिवायही सहज अभ्यासा.",
+                      semi: "तुम्ही कोणतेही प्रकरण उघडून 3D मॉडेल्स, ऑडिओ व सर्व सरावसंच इंटरनेटशिवायही अभ्यासू शकता.",
+                      en: "Open either book to explore 3D models, audio guides, and all textbook exercises offline anytime.",
+                    })
+                  : t({
+                      mr: "सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड पेपर्स SSC Board Pass (₹२९९, कूपनने ₹२४९) द्वारे अनलॉक होतात.",
+                      semi: "सर्व 13 Chapters आणि 2022–2026 PYQs ₹299 (कूपन कोडने ₹249) Board Pass ने अनलॉक होतात.",
+                      en: "Unlock all 13 chapters & 2022–2026 board papers offline with the ₹299 Board Pass (₹249 with coupon).",
+                    })}
               </p>
             </div>
           </CardContent>

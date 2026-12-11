@@ -82,9 +82,9 @@ export default function LandingPage() {
         en: "Complete Algebra & Geometry",
       }),
       desc: t({
-        mr: "इयत्ता १० वी SSC बोर्डाच्या दोन्ही पुस्तकांतील कठीण संकल्पना 3D मध्ये पहा.",
-        semi: "10th SSC बोर्डाच्या दोन्ही पुस्तकांतील कठीण Chapters 3D मध्ये पहा.",
-        en: "Interactive 3D lessons aligned with both Maharashtra SSC Maths books.",
+        mr: "इयत्ता १० वी SSC बोर्डाच्या दोन्ही पुस्तकांतील संकल्पना 3D मध्ये व ५ वर्षांचे बोर्ड पेपर्स.",
+        semi: "10th SSC Algebra + Geometry 3D Chapters आणि 5-Year Board PYQs (2022–2026).",
+        en: "Interactive 3D lessons for both SSC Maths books plus 5-year solved Board PYQs.",
       }),
     },
     {
@@ -259,13 +259,13 @@ export default function LandingPage() {
                 />
                 <div className="flex justify-end">
                   <Link
-                    href="/books/geometry/mensuration/"
+                    href="/books/geometry/similarity/"
                     className="inline-flex items-center gap-1 rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition"
                   >
                     {t({
-                      mr: "पूर्ण Ch. 7 (Mensuration) पहा →",
-                      semi: "Open Full Ch. 7 Lesson →",
-                      en: "Open Full Ch. 7 Lesson →",
+                      mr: "मोफत Ch. 1 (समरूपता) पहा →",
+                      semi: "Open Free Ch. 1 (Similarity) →",
+                      en: "Open Free Ch. 1 (Similarity) →",
                     })}
                   </Link>
                 </div>

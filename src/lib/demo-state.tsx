@@ -33,29 +33,29 @@ export const STAGE_LABELS: Record<
   { short: string; title: string; desc: string }
 > = {
   guest: {
-    short: "Guest",
-    title: "Guest (Not Logged In)",
-    desc: "Shows Google Sign-In & 7-Day Free Trial activation card.",
+    short: "Free Starter",
+    title: "Free Starter (Guest)",
+    desc: "Algebra Ch. 1, Geometry Ch. 1 & March 2022 PYQs unlocked free.",
   },
   trial_new: {
-    short: "New Trial",
-    title: "7-Day Trial Active (Day 1)",
-    desc: "Guides student to start their first 3D lesson (no Resume button).",
+    short: "Free Starter",
+    title: "Free Starter (Signed In)",
+    desc: "Starter access to Ch. 1 & March 2022 PYQs; Board Pass ₹299 available.",
   },
   trial_active: {
-    short: "Studying",
-    title: "7-Day Trial Active (Studying)",
-    desc: "Shows Continue Studying (Resume) card + remaining trial days.",
+    short: "Free Starter",
+    title: "Free Starter (Studying)",
+    desc: "Shows Continue Studying card + ₹299 Board Pass upgrade option.",
   },
   trial_expired: {
-    short: "Expired",
-    title: "Trial Expired (Upgrade Needed)",
-    desc: "Shows ₹900 Unlock banner (₹800 with ₹100 coupon) & locked books.",
+    short: "Upgrade Ready",
+    title: "Upgrade Prompt",
+    desc: "Highlights ₹299 Board Pass (₹249 with ₹50 coupon) for full syllabus.",
   },
   paid_pro: {
     short: "Pro Active",
-    title: "Pro Active (Full Access)",
-    desc: "Clean Pro dashboard with all 13 chapters unlocked.",
+    title: "Board Pass Active (Full Access)",
+    desc: "Full access with all 13 chapters & 2022–2026 Board PYQs unlocked.",
   },
 };
 

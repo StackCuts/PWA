@@ -7,20 +7,27 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  Crown,
   FileText,
+  Lock,
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
+import { isProUser, isPyqUnlocked } from "@/lib/access";
+import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { LIVE_PYQ_PAPERS, SSC_PYQ_VAULT, getPyqPaperById } from "@/lib/pyqs";
 import { computePaperScore, usePyqPaperMarks, usePyqProgress } from "@/lib/pyqs/progress";
 import type { PyqSubject, PyqYear } from "@/lib/pyqs/types";
+import { PRICING_CONFIG } from "@/lib/site-config";
 
 const YEAR_OPTIONS: ("all" | PyqYear)[] = ["all", 2026, 2025, 2024, 2023, 2022];
 
 export default function PyqsHubPage() {
   const { t } = useLanguage();
+  const { stage } = useDemoState();
+  const proActive = isProUser(stage);
   const { practicedIds, isPracticed } = usePyqProgress();
   const { allMarks } = usePyqPaperMarks();
 
@@ -180,23 +187,46 @@ export default function PyqsHubPage() {
               );
             }
 
+            const unlocked = isPyqUnlocked(paper.id, stage);
+            const targetHref = unlocked ? `/books/pyqs/${paper.id}` : "/upgrade";
+
             return (
               <Link
                 key={paper.id}
-                href={`/books/pyqs/${paper.id}`}
+                href={targetHref}
                 className="block group"
               >
-                <Card className="overflow-hidden border-emerald-300 bg-white shadow-sm transition-transform group-hover:-translate-y-0.5">
+                <Card
+                  className={`overflow-hidden bg-white shadow-sm transition-transform group-hover:-translate-y-0.5 ${
+                    unlocked ? "border-emerald-300" : "border-slate-200 hover:border-orange-300"
+                  }`}
+                >
                   <CardContent className="p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-lg bg-emerald-700 px-2.5 py-0.5 text-xs font-extrabold text-white">
+                        <span
+                          className={`rounded-lg px-2.5 py-0.5 text-xs font-extrabold text-white ${
+                            unlocked ? "bg-emerald-700" : "bg-slate-700"
+                          }`}
+                        >
                           {t(paper.session)}
                         </span>
                         <span className="rounded-lg bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-800">
                           {subjectTag}
                         </span>
-                        {practiced && (
+                        {!proActive && unlocked && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                            <Sparkles className="h-3 w-3" />
+                            FREE
+                          </span>
+                        )}
+                        {!unlocked && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                            <Lock className="h-3 w-3" />
+                            Pro Pass
+                          </span>
+                        )}
+                        {unlocked && practiced && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
                             <CheckCircle2 className="h-3 w-3" />
                             {t({ mr: "सराव पूर्ण", semi: "Practiced", en: "Practiced" })}
@@ -204,7 +234,7 @@ export default function PyqsHubPage() {
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        {scoreSummary && scoreSummary.attemptedCount > 0 && (
+                        {unlocked && scoreSummary && scoreSummary.attemptedCount > 0 && (
                           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-900 tabular-nums">
                             {scoreSummary.totalScore}/{paper.maxMarks}
                           </span>
@@ -224,17 +254,32 @@ export default function PyqsHubPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-bold text-emerald-800">
+                    <div
+                      className={`flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-bold ${
+                        unlocked ? "text-emerald-800" : "text-orange-700"
+                      }`}
+                    >
                       <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
                         <Clock className="h-3.5 w-3.5" />
                         {paper.durationMinutes === 135
                           ? t({ mr: "२ तास १५ मि. • उत्तरे", semi: "2h 15m • Full Solutions", en: "2h 15m • Full Solutions" })
                           : t({ mr: "२ तास • संपूर्ण उत्तरे", semi: "2 Hrs • Full Solutions", en: "2 Hrs • Full Solutions" })}
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        {t({ mr: "पेपर उघडा", semi: "Open Paper", en: "Open Paper" })}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                      </span>
+                      {unlocked ? (
+                        <span className="inline-flex items-center gap-1">
+                          {t({ mr: "पेपर उघडा", semi: "Open Paper", en: "Open Paper" })}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1">
+                          <Crown className="h-3.5 w-3.5" />
+                          {t({
+                            mr: `अनलॉक करा (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                            semi: `Unlock (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                            en: `Unlock (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                          })}
+                        </span>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

@@ -352,13 +352,13 @@ export default function PublicDemoPage() {
               </p>
               <p className="text-[11px] text-blue-100">
                 {t({
-                  mr: "सर्व १३ प्रकरणांसाठी ७ दिवस मोफत ट्रायल सुरू करा.",
-                  semi: "सर्व 13 Chapters साठी 7-Day Free Trial सुरू करा.",
-                  en: "Start your 7-Day Free Trial for all 13 chapters.",
+                  mr: "गणित १ व २ चे पहिले प्रकरण आणि २०२२ बोर्ड पेपर्स कायमचे मोफत पहा!",
+                  semi: "Ch. 1 (Part I & II) + March 2022 Board Papers कायमचे मोफत वापरा!",
+                  en: "Explore Algebra & Geometry Ch. 1 + March 2022 Board Papers forever free!",
                 })}
               </p>
             </div>
-            <Link href="/login" className="shrink-0">
+            <Link href="/home" className="shrink-0">
               <Button size="sm" variant="accent">
                 {t(UI_COPY.startFreeTrial)}
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -197,19 +197,12 @@ export default function ProfilePage() {
                       <Badge variant="success" className="text-[10px]">
                         Pro Active
                       </Badge>
-                    ) : stage === "trial_expired" ? (
-                      <Badge
-                        variant="warning"
-                        className="bg-rose-50 text-rose-700 border-rose-200 text-[10px]"
-                      >
-                        Trial Ended
-                      </Badge>
                     ) : (
                       <Badge
                         variant="outline"
                         className="border-blue-200 bg-blue-50 text-blue-700 text-[10px]"
                       >
-                        Free Preview
+                        Free Starter
                       </Badge>
                     )}
                   </div>

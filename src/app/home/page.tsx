@@ -13,23 +13,21 @@ import {
   Download,
   Flame,
   Gamepad2,
-  Lock,
   Play,
-  ShieldCheck,
   Sparkles,
-  Tag,
   Trophy,
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
+import { isProUser } from "@/lib/access";
 import { SSC_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import type { LocalizedText } from "@/lib/i18n";
 import { useLanguage } from "@/lib/i18n";
+import { PRICING_CONFIG } from "@/lib/site-config";
 import {
   LIVE_MODULES_TOTAL,
   type LiveChapterId,
@@ -632,9 +630,9 @@ export default function HomePage() {
     ? `${activeContext.hubHref}#challenge`
     : "/books/geometry/similarity/#challenge";
 
-  const isExpired = stage === "trial_expired";
-  const showContinueHero = !isExpired && Boolean(lastVisited);
-  const showStartPrompt = !isExpired && !lastVisited;
+  const proActive = isProUser(stage);
+  const showContinueHero = Boolean(lastVisited);
+  const showStartPrompt = !lastVisited;
 
   return (
     <AppShell title="Home">
@@ -711,9 +709,9 @@ export default function HomePage() {
                           en: "Abhyas3D Pro Active",
                         })
                       : t({
-                          mr: "सर्व १३ प्रकरणे मोफत प्रीव्यूसाठी खुली!",
-                          semi: "All 13 Chapters Open • Free Preview",
-                          en: "All 13 Chapters Open • Free Preview",
+                          mr: "प्रकरण १ (भाग १ व २) + २०२२ पेपर मोफत!",
+                          semi: "Ch. 1 (Part I & II) + 2022 PYQs मोफत!",
+                          en: "Ch. 1 (Part I & II) + 2022 PYQs Free!",
                         })}
                   </span>
                   <h2 className="text-lg font-extrabold leading-snug">
@@ -837,117 +835,36 @@ export default function HomePage() {
           </Card>
         )}
 
-        {/* Trial Countdown Strip (Only in Trial Active) */}
-        {stage === "trial_active" && (
-          <Card className="border-amber-200 bg-amber-50/80">
-            <CardContent className="flex items-center justify-between gap-3 px-4 py-3">
-              <div className="text-xs min-w-0">
-                <p className="font-extrabold text-amber-950">
-                  {t({
-                    mr: "मोफत ट्रायल सक्रिय (७ दिवस)",
-                    semi: "7-Day Free Trial Active",
-                    en: "7-Day Free Trial Active",
-                  })}
-                </p>
-                <p className="truncate text-[11px] text-amber-800">
-                  {t({
-                    mr: "अँबेसेडर कोडने ₹९०० ऐवजी फक्त ₹८००/वर्ष!",
-                    semi: "Ambassador code ने ₹900 ऐवजी फक्त ₹800/वर्ष!",
-                    en: "Unlock full year at ₹900 (₹800 with Ambassador coupon).",
-                  })}
-                </p>
-              </div>
-              <Link href="/upgrade" className="shrink-0">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="border-amber-300 bg-white text-amber-900"
-                >
-                  Upgrade
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* STAGE 2: TRIAL EXPIRED */}
-        {isExpired && (
-          <>
-            <Card className="overflow-hidden border-2 border-orange-300 bg-gradient-to-br from-orange-50 via-white to-amber-50 shadow-sm">
-              <CardContent className="p-5 space-y-4">
-                <div className="space-y-1.5">
-                  <Badge
-                    variant="warning"
-                    className="bg-orange-500 text-white border-0"
-                  >
-                    7-Day Trial Ended
-                  </Badge>
-                  <h2 className="text-lg font-extrabold text-slate-900 leading-snug">
+        {/* Freemium Board Pass Upgrade Strip (When Not Pro) */}
+        {!proActive && (
+          <Card className="border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 shadow-2xs">
+            <CardContent className="p-4 space-y-2.5">
+              <div className="flex items-start justify-between gap-2.5">
+                <div className="text-xs min-w-0 space-y-1">
+                  <p className="font-extrabold text-amber-950">
                     {t({
-                      mr: "पुढील सर्व १३ प्रकरणे अनलॉक करा — ₹९००/वर्ष",
-                      semi: "पुढील सर्व 13 Chapters अनलॉक करा — ₹900/वर्ष",
-                      en: "Unlock All 13 Chapters — ₹900 for Full Year!",
+                      mr: `SSC २०२७ बोर्ड पास: ₹${PRICING_CONFIG.annualRegularPrice} ऐवजी फक्त ₹${PRICING_CONFIG.boardRevisionPrice}!`,
+                      semi: `SSC 2027 Board Pass: ₹${PRICING_CONFIG.annualRegularPrice} ऐवजी फक्त ₹${PRICING_CONFIG.boardRevisionPrice}!`,
+                      en: `SSC 2027 Board Pass: ₹${PRICING_CONFIG.boardRevisionPrice} (Regular ₹${PRICING_CONFIG.annualRegularPrice})`,
                     })}
-                  </h2>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  </p>
+                  <p className="text-[11px] text-amber-900/90 leading-relaxed">
                     {t({
-                      mr: "बोर्ड परीक्षेपर्यंत गणित भाग १ व २ चे सर्व 3D मॉडल्स, ऑडिओ आणि ऑफलाइन डाउनलोड्स मिळवा.",
-                      semi: "Board Exam पर्यंत Algebra + Geometry चे सर्व 3D धडे, ऑडिओ आणि Offline सेव्ह अनलॉक होईल.",
-                      en: "Get full Algebra & Geometry 3D lessons, audio explanations & offline access till Board Exams.",
+                      mr: `सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड पेपर्स अनलॉक करा • अँबेसेडर कोडने ₹${PRICING_CONFIG.couponDiscount} सूट (फक्त ₹${PRICING_CONFIG.boardDiscountedPrice})!`,
+                      semi: `सर्व 13 Chapters + 2022–2026 PYQs अनलॉक करा • Ambassador code ने फक्त ₹${PRICING_CONFIG.boardDiscountedPrice}!`,
+                      en: `Unlock all 13 chapters + 2022–2026 PYQs • Pay ₹${PRICING_CONFIG.boardDiscountedPrice} with ₹${PRICING_CONFIG.couponDiscount} Ambassador coupon.`,
                     })}
                   </p>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 py-2 text-xs text-slate-700">
-                  <Tag className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                  <span>
-                    {t({
-                      mr: "अँबेसेडर कूपन कोड वापरल्यास ₹१०० सूट — फक्त ₹८०० भरा!",
-                      semi: "Ambassador Coupon Code असल्यास ₹100 डिस्काउंट (फक्त ₹800)!",
-                      en: "Have an Ambassador Coupon? Get ₹100 Off — Pay only ₹800!",
-                    })}
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <Link href="/upgrade" className="flex-1">
-                    <Button size="lg" variant="accent" className="w-full">
-                      <Crown className="h-4 w-4" />
-                      {t({
-                        mr: "आता अनलॉक करा (₹८०० / ₹९००)",
-                        semi: "Unlock Full Course Now (₹900)",
-                        en: "Unlock Full Course Now (₹900)",
-                      })}
-                    </Button>
-                  </Link>
-                  <Link href="/learn/demo/?from=home">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="w-full sm:w-auto"
-                    >
-                      {t({
-                        mr: "मोफत सॅम्पल पहा",
-                        semi: "Free Sample",
-                        en: "Free Sample",
-                      })}
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[11px] font-semibold text-slate-600">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>
-                {t({
-                  mr: "१ वेळ पेमेंट • कोणतेही मासिक शुल्क नाही • सुरक्षित UPI",
-                  semi: "1-Time Annual Payment • कोणतेही लपवलेले शुल्क नाही • Safe UPI",
-                  en: "1-Time Annual Payment • No Auto-Renewal • Safe Razorpay/Cashfree UPI",
-                })}
-              </span>
-            </div>
-          </>
+                <Link href="/upgrade" className="shrink-0">
+                  <Button size="sm" variant="accent" className="whitespace-nowrap">
+                    <Crown className="h-3.5 w-3.5" />
+                    {t({ mr: "अनलॉक", semi: "Unlock", en: "Unlock" })}
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
         )}
 
         {/* BLOCK 2: INSTALL APP STRIP (Browser Only) */}
@@ -1084,10 +1001,11 @@ export default function HomePage() {
                         >
                           {t(book.partLabel)}
                         </span>
-                        {isExpired && (
-                          <Lock className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                        )}
-                        {stage === "paid_pro" && (
+                        {!proActive ? (
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 shrink-0">
+                            Ch.1 Free
+                          </span>
+                        ) : (
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         )}
                       </div>
@@ -1122,7 +1040,7 @@ export default function HomePage() {
         </section>
 
         {/* BLOCK 5: 3-STEP GUIDE (Before starting) OR QUICK BOARD PRACTICE */}
-        {!lastVisited && !isExpired ? (
+        {!lastVisited ? (
           <Card className="border-slate-200/80 bg-white">
             <CardContent className="p-4 space-y-2.5">
               <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">

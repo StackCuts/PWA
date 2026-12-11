@@ -154,15 +154,15 @@ export default function OnboardingPage() {
                 value={referral}
                 onChange={(e) => setReferral(e.target.value.toUpperCase())}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-blue-600 focus:outline-none"
-                placeholder="e.g. DEMO100"
+                placeholder="e.g. DEMO50"
               />
             </div>
 
             <Button type="submit" size="lg" variant="accent" className="w-full">
               {t({
-                mr: "७ दिवस मोफत ट्रायल सुरू करा",
-                semi: "Start 7-Day Free Trial",
-                en: "Start 7-Day Free Trial",
+                mr: "मोफत अभ्यास सुरू करा",
+                semi: "Start Free Learning",
+                en: "Start Free Learning",
               })}
               <ArrowRight className="h-4 w-4" />
             </Button>

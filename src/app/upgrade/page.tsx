@@ -22,6 +22,7 @@ export default function UpgradePage() {
   const regularPrice = PRICING_CONFIG.annualRegularPrice;
   const basePrice = PRICING_CONFIG.boardRevisionPrice;
   const finalPrice = Math.max(0, basePrice - appliedDiscount);
+  const isProUnlocked = stage === "paid_pro" || paidPreview;
 
   const handleApplyCoupon = () => {
     const code = coupon.trim().toUpperCase();
@@ -47,9 +48,9 @@ export default function UpgradePage() {
     <AppShell
       backHref="/home"
       title={t({
-        mr: "कोर्स अनलॉक करा",
-        semi: "Upgrade to Pro",
-        en: "Upgrade to Pro",
+        mr: "बोर्ड पास",
+        semi: "Board Pass",
+        en: "Board Pass",
       })}
     >
       <div className="space-y-4 p-4">
@@ -141,7 +142,7 @@ export default function UpgradePage() {
                   </Button>
                 </Link>
               </div>
-            ) : paidPreview ? (
+            ) : isProUnlocked ? (
               <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
                 <p className="text-xs font-bold text-emerald-900">
                   Pro Unlocked!
@@ -166,6 +167,10 @@ export default function UpgradePage() {
                 Pay ₹{finalPrice} via UPI / Card
               </Button>
             )}
+
+            <p className="text-center text-[11px] text-slate-500">
+              1-Time Payment • Zero Auto-Renewal • Instant Digital Activation
+            </p>
           </CardContent>
         </Card>
       </div>
