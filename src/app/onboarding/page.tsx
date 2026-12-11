@@ -28,7 +28,7 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { lang, setLang, t } = useLanguage();
   const { stage, setProfile, setStage } = useDemoState();
-  const { user, authReady, hasProfile, saveProfile } = useAuth();
+  const { user, authReady, hasProfile, isAdmin, saveProfile } = useAuth();
   const [nameInput, setNameInput] = useState<string | null>(null);
   const [district, setDistrict] = useState("");
   const [referral, setReferral] = useState("");
@@ -38,12 +38,12 @@ export default function OnboardingPage() {
   // Name is pre-filled from the Google account until the student edits it.
   const name = nameInput ?? user?.displayName ?? "";
 
-  // Signed-in student who already finished onboarding -> nothing to do here.
+  // Signed-in admin or student who already finished onboarding -> skip setup.
   useEffect(() => {
-    if (authReady && user && hasProfile === true && !saving) {
+    if (authReady && user && (hasProfile === true || isAdmin) && !saving) {
       router.replace("/home");
     }
-  }, [authReady, user, hasProfile, saving, router]);
+  }, [authReady, user, hasProfile, isAdmin, saving, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

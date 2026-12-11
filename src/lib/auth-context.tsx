@@ -24,6 +24,12 @@ export type SignInResult =
   | { ok: true; hasProfile: boolean | null }
   | { ok: false; code: string; cancelled: boolean };
 
+const ADMIN_EMAILS = new Set(["mayur.18@outlook.com"]);
+
+function isClientAdminEmail(email?: string | null): boolean {
+  return Boolean(email && ADMIN_EMAILS.has(email.trim().toLowerCase()));
+}
+
 export interface ProfileInput extends StudentProfile {
   lang: "mr" | "semi" | "en";
 }
@@ -35,9 +41,13 @@ interface AuthContextValue {
   authReady: boolean;
   /** true/false once known, null = unknown (signed out, or Firestore unreachable/offline) */
   hasProfile: boolean | null;
+  /** true when signed-in account has Admin privileges */
+  isAdmin: boolean;
   signInWithGoogle: () => Promise<SignInResult>;
   signOut: () => Promise<void>;
   saveProfile: (input: ProfileInput) => Promise<void>;
+  getIdToken: () => Promise<string | null>;
+  refreshUserState: () => Promise<void>;
   registerPreSignOut: (fn: () => Promise<void>) => () => void;
 }
 
@@ -47,6 +57,7 @@ interface UserDocData {
   name?: string;
   district?: string;
   referral?: string;
+  role?: string;
   isPro?: boolean;
   validUntil?: { toMillis?: () => number };
 }
@@ -67,6 +78,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [hasProfile, setHasProfile] = useState<boolean | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const preSignOutHooksRef = useRef<Set<() => Promise<void>>>(new Set());
 
   const registerPreSignOut = useCallback((fn: () => Promise<void>) => {
@@ -76,33 +88,68 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  /** Reads users/{uid} and mirrors server-owned state (profile + isPro) into the local app state. */
+  /** Reads users/{uid} and mirrors server-owned state (role, profile, isPro) into app state. */
   const syncFromServer = useCallback(async (u: User): Promise<boolean | null> => {
+    const adminByEmail = isClientAdminEmail(u.email);
     try {
       const snap = await getDoc(doc(getFirebaseDb(), "users", u.uid));
-      const { stage, setStage, setProfile } = demoRef.current;
+      const { setStage, setProfile } = demoRef.current;
       if (!snap.exists()) {
+        if (adminByEmail) {
+          setIsAdmin(true);
+          setStage("paid_pro");
+          setProfile({
+            name: u.displayName || "Admin",
+            district: "Maharashtra",
+            referral: "",
+          });
+          setHasProfile(true);
+          void u
+            .getIdToken()
+            .then((token) =>
+              fetch("/api/admin/bootstrap", {
+                method: "POST",
+                headers: { Authorization: `Bearer ${token}` },
+              }),
+            )
+            .catch(() => {});
+          return true;
+        }
+        setIsAdmin(false);
+        setStage("trial_new");
         setHasProfile(false);
         return false;
       }
       const data = snap.data() as UserDocData;
+      const adminUser = data.role === "admin" || adminByEmail;
+      setIsAdmin(adminUser);
       setProfile({
-        name: data.name ?? "",
+        name: data.name ?? (adminUser ? u.displayName || "Admin" : ""),
         district: data.district || "Maharashtra",
         referral: data.referral ?? "",
       });
-      if (isProActive(data)) {
+      if (adminUser || isProActive(data)) {
         setStage("paid_pro");
-      } else if (stage === "guest") {
+      } else {
+        // Server truth: never allow stale/spoofed local paid_pro for signed-in users.
         setStage("trial_new");
       }
-      // NOTE (Phase 3C): once real Razorpay payments are wired, a signed-in user whose
-      // server doc is NOT pro must be downgraded here. Until then the demo checkout still
-      // sets paid_pro locally, so we deliberately never downgrade.
+      if (adminByEmail && data.role !== "admin") {
+        void u
+          .getIdToken()
+          .then((token) =>
+            fetch("/api/admin/bootstrap", {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+            }),
+          )
+          .catch(() => {});
+      }
       setHasProfile(true);
       return true;
     } catch {
       // Offline / rules / transient error: keep local state, treat profile as unknown.
+      if (adminByEmail) setIsAdmin(true);
       setHasProfile(null);
       return null;
     }
@@ -113,6 +160,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(u);
       if (!u) {
         setHasProfile(null);
+        setIsAdmin(false);
         setAuthReady(true);
         return;
       }
@@ -149,10 +197,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     await firebaseSignOut(getFirebaseAuth());
     setHasProfile(null);
+    setIsAdmin(false);
     // Do not leave a previous student's Pro/profile on a shared device.
     demoRef.current.setStage("guest");
     demoRef.current.setProfile({ name: "", district: "Maharashtra", referral: "" });
   }, []);
+
+  const getIdToken = useCallback(async (): Promise<string | null> => {
+    const u = getFirebaseAuth().currentUser;
+    if (!u) return null;
+    return u.getIdToken();
+  }, []);
+
+  const refreshUserState = useCallback(async () => {
+    const u = getFirebaseAuth().currentUser;
+    if (!u) return;
+    await syncFromServer(u);
+  }, [syncFromServer]);
 
   const saveProfile = useCallback(
     async (input: ProfileInput) => {
@@ -186,12 +247,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       authReady,
       hasProfile,
+      isAdmin,
       signInWithGoogle,
       signOut,
       saveProfile,
+      getIdToken,
+      refreshUserState,
       registerPreSignOut,
     }),
-    [user, authReady, hasProfile, signInWithGoogle, signOut, saveProfile, registerPreSignOut],
+    [
+      user,
+      authReady,
+      hasProfile,
+      isAdmin,
+      signInWithGoogle,
+      signOut,
+      saveProfile,
+      getIdToken,
+      refreshUserState,
+      registerPreSignOut,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

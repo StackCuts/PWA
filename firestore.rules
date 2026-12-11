@@ -17,7 +17,8 @@ rules_version = '2';
 //   - updatedAt: timestamp, optional, must equal request.time when written
 // Server-only fields (written via firebase-admin, which bypasses rules).
 // Clients can NEVER create / modify / delete these:
-//   - isPro, plan, validUntil, paymentId, orderId, couponCode, ambassadorId
+//   - isPro, plan, validUntil, paymentId, orderId, couponCode, ambassadorId,
+//     role, amountPaidPaise, grantedBy
 // Any other field is rejected (strict schema).
 //
 // Subcollection: users/{uid}/progress/{docId}
@@ -36,8 +37,12 @@ rules_version = '2';
 //   - pyqMarks:         map (<= 30 keys)
 //   - updatedAt:        timestamp == request.time
 //
-// Everything else (ambassadors/*, orders/*, coupons/*, ...): server-only,
-// denied to all clients.
+// Server-only collections (accessed exclusively via Vercel Serverless routes
+// using firebase-admin, which bypasses rules; denied to all direct clients):
+//   - orders/{orderId}
+//   - coupons/{code}
+//   - ambassadors/{id}
+// Everything else: default-denied to all clients.
 //
 // ===============================================================
 
@@ -65,7 +70,8 @@ service cloud.firestore {
     // Fields only the server (admin SDK) may ever write.
     function serverUserFields() {
       return ['isPro', 'plan', 'validUntil', 'paymentId', 'orderId',
-              'couponCode', 'ambassadorId'];
+              'couponCode', 'ambassadorId', 'role', 'amountPaidPaise',
+              'grantedBy'];
     }
 
     // Fields a client may change on UPDATE (createdAt is immutable).
@@ -192,7 +198,24 @@ service cloud.firestore {
     }
 
     // ===============================================================
-    // Default deny: everything else (ambassadors, orders, coupons, ...)
+    // Server-only collections (Phase 3C): orders, coupons, ambassadors
+    // All reads/writes go through Vercel Serverless routes via firebase-admin.
+    // Direct client access is completely denied.
+    // ===============================================================
+    match /orders/{orderId} {
+      allow read, write: if false;
+    }
+
+    match /coupons/{code} {
+      allow read, write: if false;
+    }
+
+    match /ambassadors/{id} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Default deny: everything else
     // ===============================================================
     match /{document=**} {
       allow read, write: if false;

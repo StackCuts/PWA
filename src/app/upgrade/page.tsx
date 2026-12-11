@@ -2,46 +2,223 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, LockOpen, Tag } from "lucide-react";
+import { CheckCircle2, Loader2, LockOpen, Tag } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/lib/auth-context";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { PRICING_CONFIG } from "@/lib/site-config";
 
+interface RazorpayHandlerResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayCheckoutInstance {
+  open: () => void;
+  on: (event: string, cb: (payload: { error?: { description?: string } }) => void) => void;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => RazorpayCheckoutInstance;
+  }
+}
+
+let razorpayScriptPromise: Promise<boolean> | null = null;
+
+function loadRazorpayCheckoutScript(): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false);
+  if (window.Razorpay) return Promise.resolve(true);
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+
+  razorpayScriptPromise = new Promise<boolean>((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => {
+      razorpayScriptPromise = null;
+      resolve(false);
+    };
+    document.body.appendChild(script);
+  });
+  return razorpayScriptPromise;
+}
+
 export default function UpgradePage() {
   const { t } = useLanguage();
-  const { stage, setStage } = useDemoState();
-  const [coupon, setCoupon] = useState("");
+  const { stage, profile } = useDemoState();
+  const { user, getIdToken, refreshUserState } = useAuth();
+
+  const [couponInput, setCouponInput] = useState<string | null>(null);
+  const [appliedCode, setAppliedCode] = useState("");
   const [appliedDiscount, setAppliedDiscount] = useState(0);
   const [couponMsg, setCouponMsg] = useState("");
-  const [paidPreview, setPaidPreview] = useState(stage === "paid_pro");
+  const [couponError, setCouponError] = useState("");
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
 
+  const [payBusy, setPayBusy] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [paidPreview, setPaidPreview] = useState(false);
+
+  const coupon = couponInput ?? profile.referral ?? "";
   const regularPrice = PRICING_CONFIG.annualRegularPrice;
   const basePrice = PRICING_CONFIG.boardRevisionPrice;
-  const finalPrice = Math.max(0, basePrice - appliedDiscount);
+  const finalPrice = Math.max(1, basePrice - appliedDiscount);
   const isProUnlocked = stage === "paid_pro" || paidPreview;
 
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = async () => {
     const code = coupon.trim().toUpperCase();
     if (!code) return;
-    const discount = PRICING_CONFIG.couponDiscount;
-    const netPrice = Math.max(0, basePrice - discount);
-    setAppliedDiscount(discount);
-    setCouponMsg(
-      t({
-        mr: `कूपन '${code}' लागू झाले! ₹${discount} सूट मिळाली — फक्त ₹${netPrice} भरा (₹${PRICING_CONFIG.ambassadorCommission} अँबेसेडर कमिशन ट्रॅक झाले).`,
-        semi: `Code '${code}' applied! ₹${discount} Student Discount मिळाले (अंतिम किंमत ₹${netPrice}).`,
-        en: `Code '${code}' applied! ₹${discount} instant discount unlocked (Pay ₹${netPrice}).`,
-      })
-    );
+    setCheckingCoupon(true);
+    setCouponMsg("");
+    setCouponError("");
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const json = (await res.json()) as {
+        valid?: boolean;
+        code?: string;
+        discountRupees?: number;
+        finalPriceRupees?: number;
+        reason?: string;
+        error?: string;
+      };
+      if (!res.ok || !json.valid) {
+        setAppliedCode("");
+        setAppliedDiscount(0);
+        setCouponError(json.reason ?? json.error ?? "Invalid coupon code.");
+        return;
+      }
+      const discount = Number(json.discountRupees ?? PRICING_CONFIG.couponDiscount);
+      const netPrice = Number(json.finalPriceRupees ?? Math.max(1, basePrice - discount));
+      setAppliedCode(json.code ?? code);
+      setAppliedDiscount(discount);
+      setCouponMsg(
+        t({
+          mr: `कूपन '${json.code ?? code}' लागू झाले! ₹${discount} सूट — फक्त ₹${netPrice} भरा.`,
+          semi: `Code '${json.code ?? code}' applied! ₹${discount} Student Discount मिळाले (अंतिम किंमत ₹${netPrice}).`,
+          en: `Code '${json.code ?? code}' applied! ₹${discount} instant discount unlocked (Pay ₹${netPrice}).`,
+        }),
+      );
+    } catch {
+      setCouponError("Unable to verify coupon right now. Check your internet connection.");
+    } finally {
+      setCheckingCoupon(false);
+    }
   };
 
-  const handleDemoPay = () => {
-    setPaidPreview(true);
-    setStage("paid_pro");
+  const handleRazorpayPay = async () => {
+    setPayError(null);
+    setPayBusy(true);
+    try {
+      const token = await getIdToken();
+      if (!token || !user) {
+        setPayError("Please sign in with Google before purchasing.");
+        setPayBusy(false);
+        return;
+      }
+
+      const [loaded, orderRes] = await Promise.all([
+        loadRazorpayCheckoutScript(),
+        fetch("/api/razorpay/order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ couponCode: appliedCode }),
+        }),
+      ]);
+
+      const orderJson = (await orderRes.json()) as {
+        orderId?: string;
+        amount?: number;
+        currency?: string;
+        keyId?: string;
+        error?: string;
+      };
+
+      if (!orderRes.ok || !orderJson.orderId || !orderJson.keyId) {
+        throw new Error(orderJson.error ?? "Failed to initiate Razorpay order.");
+      }
+
+      if (!loaded || !window.Razorpay) {
+        throw new Error(
+          "Could not load Razorpay Checkout. Check your internet connection and try again.",
+        );
+      }
+
+      const rzp = new window.Razorpay({
+        key: orderJson.keyId,
+        amount: orderJson.amount,
+        currency: orderJson.currency ?? "INR",
+        name: "Abhyas3D",
+        description: "Class 10th SSC 2027 Board Exam Pass",
+        order_id: orderJson.orderId,
+        prefill: {
+          name: profile.name || user.displayName || "Student",
+          email: user.email ?? "",
+        },
+        notes: {
+          couponCode: appliedCode,
+        },
+        theme: { color: "#1d4ed8" },
+        modal: {
+          ondismiss: () => setPayBusy(false),
+        },
+        handler: async (response: RazorpayHandlerResponse) => {
+          try {
+            const freshToken = (await getIdToken()) ?? token;
+            const verifyRes = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${freshToken}`,
+              },
+              body: JSON.stringify(response),
+            });
+            const verifyJson = (await verifyRes.json()) as { ok?: boolean; error?: string };
+            if (!verifyRes.ok || !verifyJson.ok) {
+              throw new Error(
+                verifyJson.error ??
+                  "Payment captured — verification pending. Please reopen Profile in 10 seconds.",
+              );
+            }
+            await refreshUserState();
+            setPaidPreview(true);
+          } catch (err) {
+            setPayError(
+              err instanceof Error
+                ? err.message
+                : "Payment confirmation delayed. Check Profile in a moment.",
+            );
+          } finally {
+            setPayBusy(false);
+          }
+        },
+      });
+
+      rzp.on("payment.failed", (evt) => {
+        setPayBusy(false);
+        setPayError(
+          evt.error?.description ?? "Payment was not completed. No charges were confirmed.",
+        );
+      });
+
+      rzp.open();
+    } catch (err) {
+      setPayBusy(false);
+      setPayError(err instanceof Error ? err.message : "Could not start checkout.");
+    }
   };
 
   return (
@@ -107,12 +284,17 @@ export default function UpgradePage() {
                 <input
                   type="text"
                   value={coupon}
-                  onChange={(e) => setCoupon(e.target.value.toUpperCase())}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                   placeholder="e.g. SSC50"
                   className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none"
                 />
-                <Button variant="secondary" onClick={handleApplyCoupon}>
-                  Apply
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={checkingCoupon || !coupon.trim()}
+                  onClick={() => void handleApplyCoupon()}
+                >
+                  {checkingCoupon ? "..." : "Apply"}
                 </Button>
               </div>
               {couponMsg && (
@@ -120,9 +302,14 @@ export default function UpgradePage() {
                   {couponMsg}
                 </p>
               )}
+              {couponError && (
+                <p className="mt-1.5 text-xs font-semibold text-red-600">
+                  {couponError}
+                </p>
+              )}
             </div>
 
-            {stage === "guest" ? (
+            {!user || stage === "guest" ? (
               <div className="space-y-2.5 pt-1">
                 <p className="text-xs font-medium text-slate-600">
                   {t({
@@ -148,7 +335,7 @@ export default function UpgradePage() {
                   Pro Unlocked!
                 </p>
                 <p className="text-xs text-emerald-800">
-                  पेमेंट होताच २ सेकंदात तुमचा अकाउंट Pro वर ऑटो-अनलॉक होईल.
+                  तुमचा Board Pass सक्रिय झाला आहे. सर्व १३ प्रकरणे आणि PYQ पेपर्स अनलॉक आहेत!
                 </p>
                 <Link href="/home" className="block">
                   <Button size="default" variant="default" className="w-full">
@@ -161,11 +348,27 @@ export default function UpgradePage() {
                 size="lg"
                 variant="accent"
                 className="w-full"
-                onClick={handleDemoPay}
+                disabled={payBusy}
+                onClick={() => void handleRazorpayPay()}
               >
-                <LockOpen className="h-4 w-4" />
-                Pay ₹{finalPrice} via UPI / Card
+                {payBusy ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <LockOpen className="h-4 w-4" />
+                )}
+                {payBusy
+                  ? "Opening Razorpay…"
+                  : `Pay ₹${finalPrice} via UPI / Card`}
               </Button>
+            )}
+
+            {payError && (
+              <p
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
+              >
+                {payError}
+              </p>
             )}
 
             <p className="text-center text-[11px] text-slate-500">

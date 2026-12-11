@@ -100,7 +100,7 @@ export default function ProfilePage() {
   const { t, lang } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile, setProfile } = useDemoState();
-  const { user, authReady, signOut, saveProfile } = useAuth();
+  const { user, authReady, isAdmin, signOut, saveProfile } = useAuth();
   const { syncStatus, lastSyncedAt, syncNow } = useProgressSync();
   const [cloudError, setCloudError] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -222,7 +222,11 @@ export default function ProfilePage() {
                     <h1 className="truncate text-base font-extrabold text-slate-900">
                       {displayName}
                     </h1>
-                    {stage === "paid_pro" ? (
+                    {isAdmin ? (
+                      <Badge variant="success" className="text-[10px]">
+                        Admin
+                      </Badge>
+                    ) : stage === "paid_pro" ? (
                       <Badge variant="success" className="text-[10px]">
                         Pro Active
                       </Badge>
@@ -288,6 +292,19 @@ export default function ProfilePage() {
                   </Link>
                 )}
               </div>
+            )}
+
+            {authReady && isAdmin && (
+              <Link
+                href="/admin"
+                className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+              >
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                  Admin Panel (Coupons, Orders &amp; Pro Access)
+                </span>
+                <span>Open →</span>
+              </Link>
             )}
 
             {cloudError && (
