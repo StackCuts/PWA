@@ -98,9 +98,9 @@ export default function UpgradePage() {
               <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
                 <Tag className="h-3.5 w-3.5 text-orange-500" />
                 {t({
-                  mr: `अँबेसेडर कूपन कोड टाका (₹${PRICING_CONFIG.couponDiscount} सूट — उदा. DEMO50)`,
-                  semi: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: DEMO50)`,
-                  en: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: DEMO50)`,
+                  mr: `अँबेसेडर कूपन कोड टाका (₹${PRICING_CONFIG.couponDiscount} सूट — उदा. SSC50)`,
+                  semi: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SSC50)`,
+                  en: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SSC50)`,
                 })}
               </label>
               <div className="mt-1.5 flex gap-2">
@@ -108,7 +108,7 @@ export default function UpgradePage() {
                   type="text"
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value.toUpperCase())}
-                  placeholder="DEMO50"
+                  placeholder="e.g. SSC50"
                   className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none"
                 />
                 <Button variant="secondary" onClick={handleApplyCoupon}>

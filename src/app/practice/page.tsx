@@ -461,7 +461,8 @@ export default function PracticePage() {
     setQuizFinished(false);
   };
 
-  const currentQ = deck[qIndex];
+  const safeQIndex = deck.length > 0 ? Math.min(qIndex, deck.length - 1) : 0;
+  const currentQ = deck[safeQIndex];
 
   const handleSelectOption = (optIdx: number) => {
     if (!currentQ || selectedOptIdx !== null) return;
@@ -474,8 +475,8 @@ export default function PracticePage() {
   };
 
   const handleNextQuestion = () => {
-    if (qIndex + 1 < deck.length) {
-      setQIndex((i) => i + 1);
+    if (safeQIndex + 1 < deck.length) {
+      setQIndex(safeQIndex + 1);
       setSelectedOptIdx(null);
     } else {
       setQuizFinished(true);
@@ -666,7 +667,7 @@ export default function PracticePage() {
                     </Badge>
                     <div className="flex items-center gap-2">
                       <span className="text-[11px] font-extrabold text-slate-500 tabular-nums">
-                        Q {qIndex + 1}/{deck.length} • {sessionCorrect}✓
+                        Q {safeQIndex + 1}/{deck.length} • {sessionCorrect}✓
                       </span>
                       <button
                         type="button"
@@ -685,7 +686,7 @@ export default function PracticePage() {
                     <div
                       className="h-full rounded-full bg-blue-700 transition-all"
                       style={{
-                        width: `${Math.round(((qIndex + 1) / deck.length) * 100)}%`,
+                        width: `${Math.round(((safeQIndex + 1) / deck.length) * 100)}%`,
                       }}
                     />
                   </div>
@@ -763,7 +764,7 @@ export default function PracticePage() {
                         variant="default"
                         className="w-full"
                       >
-                        {qIndex + 1 < deck.length
+                        {safeQIndex + 1 < deck.length
                           ? t({ mr: "पुढील प्रश्न", semi: "Next Question", en: "Next Question" })
                           : t({ mr: "निकाल पहा", semi: "Finish & See Score", en: "Finish & See Score" })}
                         <ArrowRight className="h-4 w-4" />
