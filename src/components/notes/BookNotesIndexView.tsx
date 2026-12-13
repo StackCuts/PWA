@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   FileCheck2,
   Lock,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -36,7 +35,7 @@ export function BookNotesIndexView({ bookId }: { bookId: BookId }) {
       })}
     >
       <div className="space-y-4 p-4 pb-8">
-        {/* Top Back + Part Switcher */}
+        {/* Top Back */}
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/books"
@@ -45,15 +44,6 @@ export function BookNotesIndexView({ bookId }: { bookId: BookId }) {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t({ mr: "पुस्तके", semi: "Back to Books", en: "Back to Books" })}
           </Link>
-
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white">
-            <ShieldCheck className="h-3 w-3 text-emerald-400" />
-            {t({
-              mr: "केवळ अॅप वाचन (No PDF)",
-              semi: "Web-Only Notes • No PDF",
-              en: "Web-Only • Non-Downloadable",
-            })}
-          </span>
         </div>
 
         {/* Hero Banner */}

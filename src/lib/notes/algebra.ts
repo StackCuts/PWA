@@ -291,7 +291,7 @@ export const ALGEBRA_EXAM_NOTES: ChapterExamNote[] = [
         steps: [
           {
             text: {
-              mr: "ax² + bx + c = 0 शी तुलना करून a=1, b=k, c=9:",
+              mr: "ax² + bx + c = 0 शी तुलना करून a=1, b=k, c=9. मुळे वास्तव व समान असल्यास Δ = 0:",
               semi: "Comparing with ax² + bx + c = 0: a = 1, b = k, c = 9. Since roots are real & equal, Δ = 0:",
               en: "Compare with ax² + bx + c = 0: a = 1, b = k, c = 9. Since roots are real and equal, Δ = 0:",
             },
@@ -627,7 +627,7 @@ export const ALGEBRA_EXAM_NOTES: ChapterExamNote[] = [
               en: "Calculate ITC and Output Tax:",
             },
             latex:
-              "\\text{ITC}=\\frac{18}{100}\\times 2000=₹360,\\qquad \\text{Output Tax}=\\frac{18}{100}\\times 2500=₹450",
+              "\\text{ITC}=\\frac{18}{100}\\times 2000=\\text{₹}360,\\qquad \\text{Output Tax}=\\frac{18}{100}\\times 2500=\\text{₹}450",
           },
           {
             text: {
@@ -635,7 +635,7 @@ export const ALGEBRA_EXAM_NOTES: ChapterExamNote[] = [
               semi: "Payable GST = Output Tax - ITC:",
               en: "Payable GST = Output Tax - ITC:",
             },
-            latex: "\\text{Payable GST} = 450 - 360 = ₹90\\;(\\text{CGST}=₹45,\\;\\text{SGST}=₹45)",
+            latex: "\\text{Payable GST} = 450 - 360 = \\text{₹}90\\;(\\text{CGST}=\\text{₹}45,\\;\\text{SGST}=\\text{₹}45)",
           },
         ],
         finalAnswer: {
@@ -664,7 +664,7 @@ export const ALGEBRA_EXAM_NOTES: ChapterExamNote[] = [
               en: "Compute Sum Invested and Total Dividend:",
             },
             latex:
-              "\\text{Invested}=150\\times 120=₹18,000,\\quad \\text{Div}=150\\times(7\\%\\text{ of }100)=₹1,050",
+              "\\text{Invested}=150\\times 120=\\text{₹}18,000,\\quad \\text{Div}=150\\times(7\\%\\text{ of }100)=\\text{₹}1,050",
           },
           {
             text: {
@@ -758,7 +758,7 @@ export const ALGEBRA_EXAM_NOTES: ChapterExamNote[] = [
       {
         id: "prob-m2",
         wrong: {
-          mr: "अपहार (Fraction) संक्षिप्त न करता किंवा टक्केवारीत उलटा लिहिणे.",
+          mr: "अपूर्णांक (Fraction) संक्षिप्त न करता किंवा टक्केवारीत उलटा लिहिणे.",
           semi: "Leaving P(A) unsimplified like 16/20 or writing n(S)/n(A) upside down.",
           en: "Forgetting to reduce fractions (e.g., leaving 4/20 instead of 1/5).",
         },

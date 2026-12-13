@@ -193,6 +193,43 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           en: "A(△PQR) = 125 sq.cm.",
         },
       },
+      {
+        id: "sim-ex2",
+        marksLabel: {
+          mr: "२ गुण • BPT प्रत्यक्ष उदाहरण (1.2)",
+          semi: "2 Marks • BPT Direct Numerical",
+          en: "2 Marks • BPT Numerical Pattern",
+        },
+        question: {
+          mr: "△ABC मध्ये रेषा DE || बाजू BC. जर AD = 1.8 सेमी, DB = 5.4 सेमी आणि EC = 7.2 सेमी, तर AE काढा.",
+          semi: "In △ABC, line DE ∥ side BC. If AD = 1.8 cm, DB = 5.4 cm, EC = 7.2 cm, find AE.",
+          en: "In △ABC, DE ∥ BC. If AD = 1.8 cm, DB = 5.4 cm and EC = 7.2 cm, find AE.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "प्रमाणाच्या मूलभूत प्रमेयानुसार (BPT):",
+              semi: "By Basic Proportionality Theorem (BPT):",
+              en: "By Basic Proportionality Theorem (BPT):",
+            },
+            latex:
+              "\\frac{AD}{DB} = \\frac{AE}{EC} \\implies \\frac{1.8}{5.4} = \\frac{AE}{7.2} \\implies \\frac{1}{3} = \\frac{AE}{7.2}",
+          },
+          {
+            text: {
+              mr: "तिरकस गुणाकार करून भाग देऊ:",
+              semi: "Solve for AE:",
+              en: "Solve for AE:",
+            },
+            latex: "AE = \\frac{7.2}{3} = 2.4\\text{ cm}",
+          },
+        ],
+        finalAnswer: {
+          mr: "AE = 2.4 सेमी.",
+          semi: "AE = 2.4 cm.",
+          en: "AE = 2.4 cm.",
+        },
+      },
     ],
     chapterHubHref: "/books/geometry/similarity/",
   },
@@ -329,7 +366,7 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           en: "Forgetting the factor 2 in 2AM² + 2BM².",
         },
         right: {
-          mr: "पूर्ण अर्धी बाजू BM = BC/2 काढा आणि दोनोंकडे 2 गुणा: AB² + AC² = 2AM² + 2BM².",
+          mr: "पूर्ण अर्धी बाजू BM = BC/2 काढा आणि दोन्हीकडे 2 गुणा: AB² + AC² = 2AM² + 2BM².",
           semi: "Find BM = BC/2 first, then apply AB² + AC² = 2AM² + 2BM².",
           en: "Compute BM = BC/2 first, then use 2AM² + 2BM².",
         },
@@ -371,6 +408,35 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           mr: "AM = 7 एकक.",
           semi: "AM = 7 units.",
           en: "AM = 7 units.",
+        },
+      },
+      {
+        id: "pyth-ex2",
+        marksLabel: {
+          mr: "२ गुण • 30°-60°-90° त्रिकोण नियम (2.1)",
+          semi: "2 Marks • 30°-60°-90° Triangle Pattern",
+          en: "2 Marks • 30°-60°-90° Triangle",
+        },
+        question: {
+          mr: "एका काटकोन त्रिकोणाचे कोन 30°-60°-90° असून कर्ण 12 सेमी आहे, तर इतर दोन बाजूंची लांबी काढा.",
+          semi: "Find the other two sides of a 30°-60°-90° triangle whose hypotenuse is 12 cm.",
+          en: "If the hypotenuse of a 30°-60°-90° triangle is 12 cm, find its remaining two sides.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "30°-60°-90° त्रिकोणाच्या प्रमेयानुसार:",
+              semi: "By 30°-60°-90° Triangle Theorem:",
+              en: "By 30°-60°-90° Triangle Theorem:",
+            },
+            latex:
+              "\\text{Side opp }30^\\circ = \\frac{1}{2}\\times 12 = 6\\text{ cm},\\qquad \\text{Side opp }60^\\circ = \\frac{\\sqrt{3}}{2}\\times 12 = 6\\sqrt{3}\\text{ cm}",
+          },
+        ],
+        finalAnswer: {
+          mr: "बाजू अनुक्रमे 6 सेमी आणि 6√3 सेमी आहेत.",
+          semi: "Sides are 6 cm and 6√3 cm.",
+          en: "The other two sides are 6 cm and 6√3 cm.",
         },
       },
     ],
@@ -422,7 +488,7 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           en: "Inscribed Angle & Cyclic Quadrilateral",
         },
         latex:
-          "\\text{Inscribed }\angle = \\frac{1}{2}m(\\text{Arc}),\\quad \\angle A + \\angle C = 180^\\circ",
+          "\\text{Inscribed }\\angle = \\frac{1}{2}m(\\text{Arc}),\\quad \\angle A + \\angle C = 180^\\circ",
         note: {
           mr: "अर्धवर्तुळात आंतरलिखित झालेला कोन नेहमी 90° असतो! चक्रीय चौकोनाचा बाह्यकोन दूरस्थ आंतरकोनाशी एकरूप असतो.",
           semi: "Angle inscribed in a semicircle = 90°. Exterior angle of cyclic quad = interior opposite angle.",
@@ -488,6 +554,52 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
             mr: "(i) + (ii) ⇒ ∠ADC + ∠ABC = 1/2 [m(कंस ABC) + m(कंस ADC)] = 1/2 × 360° = 180°.",
             semi: "Add (i)+(ii): ∠ADC + ∠ABC = 1/2 [m(arc ABC) + m(arc ADC)] = 1/2 × 360° = 180°.",
             en: "Add (i)+(ii): sum = 1/2 × 360° = 180°. Similarly ∠A + ∠C = 180°. Proved!",
+          },
+        ],
+      },
+      {
+        id: "cir-thm-tangent",
+        title: {
+          mr: "स्पर्शिकाखंडाचे प्रमेय (Tangent Segment Theorem)",
+          semi: "Tangent Segment Theorem (3.1)",
+          en: "Tangent Segment Theorem Proof",
+        },
+        marks: "3 Marks • Board Top Proof",
+        statement: {
+          mr: "वर्तुळाच्या बाह्य भागातील बिंदूपासून त्या वर्तुळाला काढलेले दोन स्पर्शिकाखंड एकरूप असतात.",
+          semi: "Tangent segments drawn from an external point to a circle are congruent.",
+          en: "Tangent segments drawn from an external point to a circle are congruent (equal in length).",
+        },
+        given: {
+          mr: "O केंद्र असलेल्या वर्तुळाला बाह्य बिंदू P मधून PA व PB हे स्पर्शिकाखंड A व B स्पर्शबिंदूंत काढले आहेत.",
+          semi: "Circle with centre O; external point P; tangent segments PA and PB touch circle at A and B.",
+          en: "O is circle centre; external point P; tangent segments PA and PB touch at A and B.",
+        },
+        toProve: {
+          mr: "रेख PA ≅ रेख PB (PA = PB).",
+          semi: "seg PA ≅ seg PB (PA = PB).",
+          en: "seg PA ≅ seg PB (PA = PB).",
+        },
+        steps: [
+          {
+            mr: "रचना: त्रिज्या OA, त्रिज्या OB आणि रेख OP काढा.",
+            semi: "Construction: Draw radius OA, radius OB, and seg OP.",
+            en: "Construction: Join OA, OB, and OP.",
+          },
+          {
+            mr: "△OAP व △OBP मध्ये: ∠OAP = ∠OBP = 90° (स्पर्शिका-त्रिज्या प्रमेय).",
+            semi: "In △OAP & △OBP: ∠OAP = ∠OBP = 90° (Tangent Theorem: tangent ⊥ radius).",
+            en: "In △OAP & △OBP: ∠OAP = ∠OBP = 90° (Tangent Theorem).",
+          },
+          {
+            mr: "कर्ण OP ≅ कर्ण OP (सामाईक बाजू) आणि रेख OA ≅ रेख OB (एकाच वर्तुळाच्या त्रिज्या).",
+            semi: "hypotenuse OP ≅ hypotenuse OP (Common side) & seg OA ≅ seg OB (Radii of same circle).",
+            en: "Hypotenuse OP is common, and OA = OB (radii of same circle).",
+          },
+          {
+            mr: "म्हणून कर्ण-भुजा कसोटीनुसार △OAP ≅ △OBP ⇒ रेख PA ≅ रेख PB (एकरूप त्रिकोणांच्या संगत बाजू). सिद्ध!",
+            semi: "By Hypotenuse-Side test, △OAP ≅ △OBP → seg PA ≅ seg PB (c.s.c.t.). Proved!",
+            en: "By Hypotenuse-Side (RHS) test, △OAP ≅ △OBP → PA = PB (c.s.c.t.). Proved!",
           },
         ],
       },
@@ -591,7 +703,7 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
         latex:
           "\\frac{AB}{PQ}=\\frac{BC}{QR}=\\frac{AC}{PR}=\\frac{p}{q} \\implies PQ = AB \\times \\frac{q}{p}",
         note: {
-          mr: "जर दोनों त्रिकोणांमध्ये एकही सामाईक बिंदू (Common Vertex) नसेल, तर आधी गुणोत्तर वापरून तिन्ही बाजूंची लांबी काढणे अनिवार्य असते!",
+          mr: "जर दोन्ही त्रिकोणांमध्ये एकही सामाईक बिंदू (Common Vertex) नसेल, तर आधी गुणोत्तर वापरून तिन्ही बाजूंची लांबी काढणे अनिवार्य असते!",
           semi: "If NO vertex is common (e.g., △ABC ~ △PQR), you MUST first calculate all 3 new side lengths, then draw both triangles!",
           en: "No common vertex → Compute all 3 new sides via proportion first, then construct both triangles.",
         },
@@ -623,7 +735,7 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           en: "3 Tangent Construction Methods",
         },
         latex:
-          "\\text{1) Using Centre: }r\\perp\\text{Tangent}\\;\\mid\\;\\text{2) No Centre: Equal Inscribed }\angle\\;\\mid\\;\\text{3) Outside Pt: }\\perp\\text{ bisector of }OP",
+          "\\text{1) Using Centre: }r\\perp\\text{Tangent}\\;\\mid\\;\\text{2) No Centre: Equal Inscribed }\\angle\\;\\mid\\;\\text{3) Outside Pt: }\\perp\\text{ bisector of }OP",
         note: {
           mr: "बाह्य बिंदू P मधून स्पर्शिका काढताना OP चा लंबदुभाजक काढून मध्यबिंदू M पासून वर्तुळ काढतात — नेहमी २ स्पर्शिका मिळतात!",
           semi: "From exterior point P: draw perpendicular bisector of OP to get midpoint M, draw circle with radius MP → 2 tangents!",
@@ -832,6 +944,35 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           mr: "गुणोत्तर m : n = 2 : 5 आणि k = 6.",
           semi: "Ratio = 2 : 5 and k = 6.",
           en: "Ratio is 2 : 5 and k = 6.",
+        },
+      },
+      {
+        id: "coord-ex2",
+        marksLabel: {
+          mr: "२ गुण • चढावरून एकरेषीयता तपासणे (5.3)",
+          semi: "2 Marks • Collinearity via Slope Check",
+          en: "2 Marks • Slope Collinearity Test",
+        },
+        question: {
+          mr: "बिंदू A(1, -3), B(2, -5) आणि C(-4, 7) हे एकरेषीय (Collinear) आहेत का ते रेषेच्या चढावरून ठरवा.",
+          semi: "Check using Slope if points A(1, -3), B(2, -5) and C(-4, 7) are collinear.",
+          en: "Determine whether A(1, -3), B(2, -5), and C(-4, 7) are collinear using slopes.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "रेषा AB व रेषा BC चे चढ (Slopes) काढा:",
+              semi: "Compute Slope(AB) and Slope(BC):",
+              en: "Find Slope of AB and Slope of BC:",
+            },
+            latex:
+              "m_{AB}=\\frac{-5-(-3)}{2-1}=\\frac{-2}{1}=-2,\\qquad m_{BC}=\\frac{7-(-5)}{-4-2}=\\frac{12}{-6}=-2",
+          },
+        ],
+        finalAnswer: {
+          mr: "Slope(AB) = Slope(BC) = -2 आणि बिंदू B सामाईक आहे ⇒ A, B, C एकरेषीय आहेत.",
+          semi: "Slope(AB) = Slope(BC) = -2 with common point B → Points are collinear.",
+          en: "Equal slopes (-2) with common point B prove A, B, C are collinear.",
         },
       },
     ],
@@ -1132,6 +1273,34 @@ export const GEOMETRY_EXAM_NOTES: ChapterExamNote[] = [
           mr: "बादलीत 48.51 लिटर पाणी मावेल.",
           semi: "Bucket holds 48.51 Litres of water.",
           en: "The bucket can hold 48.51 Litres of water.",
+        },
+      },
+      {
+        id: "men-ex2",
+        marksLabel: {
+          mr: "२ गुण • वर्तुळपाकळी शॉर्टकट (A = lr / 2)",
+          semi: "2 Marks • Sector Area via Arc Length (7.3)",
+          en: "2 Marks • Sector Area Shortcut (7.3)",
+        },
+        question: {
+          mr: "एका वर्तुळाची त्रिज्या 7 सेमी व कंसाची लांबी 10 सेमी असल्यास त्या वर्तुळपाकळीचे क्षेत्रफळ काढा.",
+          semi: "Find the area of a sector whose radius is 7 cm and arc length is 10 cm.",
+          en: "Find the area of a sector with radius 7 cm and length of arc 10 cm.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "θ दिलेला नसल्याने थेट A = (l × r)/2 सूत्र वापरा:",
+              semi: "Apply the direct formula A = (l × r) / 2:",
+              en: "Use A = (l × r) / 2 directly:",
+            },
+            latex: "A_{\\text{sector}} = \\frac{l \\times r}{2} = \\frac{10 \\times 7}{2} = 35\\text{ cm}^2",
+          },
+        ],
+        finalAnswer: {
+          mr: "वर्तुळपाकळीचे क्षेत्रफळ = 35 चौ.सेमी.",
+          semi: "Area of sector = 35 sq.cm.",
+          en: "Area of the sector = 35 sq.cm.",
         },
       },
     ],

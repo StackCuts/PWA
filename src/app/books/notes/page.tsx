@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, FileCheck2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileCheck2, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n";
@@ -26,10 +26,6 @@ export default function ExamNotesLandingPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t({ mr: "पुस्तके", semi: "Back to Books", en: "Back to Books" })}
           </Link>
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white">
-            <ShieldCheck className="h-3 w-3 text-emerald-400" />
-            Web-Only • No PDF
-          </span>
         </div>
 
         <div className="space-y-1">

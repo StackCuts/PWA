@@ -1049,9 +1049,6 @@ export default function HomePage() {
                 en: "Board Exam Notes (Part I & II)",
               })}
             </h2>
-            <span className="text-[10px] font-bold text-slate-500">
-              Web-Only • No PDF
-            </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <Link

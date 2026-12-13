@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, FileCheck2, FileText, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileCheck2, FileText, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { isProUser } from "@/lib/access";
@@ -268,10 +268,6 @@ export default function BooksPage() {
                 })}
               </h2>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white">
-              <ShieldCheck className="h-3 w-3 text-emerald-400" />
-              Web-Only
-            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

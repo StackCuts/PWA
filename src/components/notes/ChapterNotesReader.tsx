@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   FileCheck2,
   Lock,
-  ShieldCheck,
   Sparkles,
   Target,
   Zap,
@@ -45,21 +44,21 @@ export function ChapterNotesReader({ note }: { note: ChapterExamNote }) {
       {/* Print-block message if user invokes browser Print / Save PDF */}
       <div className="hidden print:block p-8 text-center space-y-2">
         <p className="text-base font-extrabold text-slate-900">
-          Abhyas3D — Web-Only SSC Board Exam Notes
+          Abhyas3D — SSC Board Exam Notes
         </p>
         <p className="text-xs text-slate-600">
           Printing or PDF export is disabled. Study interactively inside Abhyas3D (abhyas3d.vercel.app).
         </p>
       </div>
 
-      {/* Protected non-downloadable container */}
+      {/* Protected interactive exam-notes container */}
       <div
         className="notes-protected space-y-4 p-4 pb-10 print:hidden"
         onContextMenu={(e) => e.preventDefault()}
         onCopy={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
       >
-        {/* Top Navigation + Web-Only Lock Pill */}
+        {/* Top Navigation */}
         <div className="flex items-center justify-between gap-2">
           <Link
             href={`/books/notes/${note.bookId}`}
@@ -72,15 +71,6 @@ export function ChapterNotesReader({ note }: { note: ChapterExamNote }) {
               en: isAlgebra ? "Part I Notes" : "Part II Notes",
             })}
           </Link>
-
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white">
-            <ShieldCheck className="h-3 w-3 text-emerald-400" />
-            {t({
-              mr: "Web-Only (डाउनलोड बंद)",
-              semi: "Web-Only • No Download",
-              en: "Web-Only • Protected",
-            })}
-          </span>
         </div>
 
         {/* Chapter Header Card */}

@@ -89,9 +89,9 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                   </p>
                   <p className="truncate text-[11px] text-slate-600">
                     {t({
-                      mr: "प्रमेय सिद्धता, शॉर्टकट्स, सामान्य चुका व सोडवलेली उदाहरणे (No PDF)",
-                      semi: "Theorems, Shortcuts, Mistake Traps & Solved Questions (Web-Only)",
-                      en: "High-Probability Theorems, Mistakes & Solved Examples (Web-Only)",
+                      mr: "प्रमेय सिद्धता, शॉर्टकट्स, सामान्य चुका व सोडवलेली उदाहरणे",
+                      semi: "Theorems, Shortcuts, Mistake Traps & Solved Questions",
+                      en: "High-Probability Theorems, Mistakes & Solved Examples",
                     })}
                   </p>
                 </div>
