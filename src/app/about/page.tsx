@@ -18,14 +18,14 @@ export default function AboutPage() {
               <strong>{SITE_CONFIG.brandName}</strong> ({SITE_CONFIG.marathiBrandName}) is an
               educational technology platform built for Maharashtra State Board (SSC) Class 10th
               students. We transform abstract Mathematics and upcoming Science concepts into
-              lightweight, offline-capable interactive 3D visualizations with clear audio explanations
+              lightweight interactive 3D visualizations with clear audio explanations
               in Marathi, Semi-English, and English, alongside 5 years of solved SSC Board exam
               papers (PYQs).
             </p>
             <p>
               Our mission is to make high-clarity STEM learning affordable and accessible on
-              everyday mobile devices across rural and urban Maharashtra without requiring expensive
-              hardware or continuous high-speed internet.
+              everyday smartphones across rural and urban Maharashtra without requiring expensive
+              hardware or heavy video streaming.
             </p>
             <div className="rounded-xl bg-slate-50 p-4 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
               <p className="font-bold text-slate-900">Business &amp; Support Details</p>

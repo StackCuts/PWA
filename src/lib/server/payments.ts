@@ -100,6 +100,8 @@ export interface ActivateProInput {
   paymentId: string;
   uid: string;
   email?: string;
+  studentName?: string;
+  studentPhone?: string;
   amountPaidPaise: number;
   couponCode?: string;
   ambassadorId?: string;
@@ -126,7 +128,14 @@ export async function activateProInTransaction(input: ActivateProInput) {
     ]);
 
     const existingOrder = orderSnap.exists ? orderSnap.data() ?? {} : {};
+    const userData = userSnap.exists ? userSnap.data() ?? {} : {};
     const alreadyCaptured = existingOrder.status === "captured";
+    const resolvedStudentName =
+      (input.studentName ?? "").trim() ||
+      String(existingOrder.studentName ?? userData.name ?? "").trim();
+    const resolvedStudentPhone =
+      (input.studentPhone ?? "").trim() ||
+      String(existingOrder.studentPhone ?? userData.phone ?? "").trim();
     const resolvedCouponCode =
       couponCode || String(existingOrder.couponCode ?? "").trim().toUpperCase();
     const resolvedAmbassador =
@@ -137,7 +146,8 @@ export async function activateProInTransaction(input: ActivateProInput) {
 
     if (!userSnap.exists) {
       tx.set(userRef, {
-        name: input.email?.split("@")[0] || "Student",
+        name: resolvedStudentName || input.email?.split("@")[0] || "Student",
+        ...(resolvedStudentPhone ? { phone: resolvedStudentPhone } : {}),
         district: "Maharashtra",
         ...(input.email ? { email: input.email } : {}),
         createdAt: FieldValue.serverTimestamp(),
@@ -161,6 +171,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
           paymentId,
           orderId,
           amountPaidPaise: input.amountPaidPaise,
+          ...(!userData.phone && resolvedStudentPhone ? { phone: resolvedStudentPhone } : {}),
           ...(resolvedCouponCode ? { couponCode: resolvedCouponCode } : {}),
           ...(resolvedAmbassador ? { ambassadorId: resolvedAmbassador } : {}),
           updatedAt: FieldValue.serverTimestamp(),
@@ -180,6 +191,8 @@ export async function activateProInTransaction(input: ActivateProInput) {
         paymentId,
         uid,
         ...(input.email ? { email: input.email } : {}),
+        ...(resolvedStudentName ? { studentName: resolvedStudentName } : {}),
+        ...(resolvedStudentPhone ? { studentPhone: resolvedStudentPhone } : {}),
         amountPaidPaise: input.amountPaidPaise,
         currency: "INR",
         plan: BOARD_PASS_PLAN_ID,

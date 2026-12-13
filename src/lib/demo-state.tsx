@@ -11,6 +11,7 @@ export type UserStage =
 
 export interface StudentProfile {
   name: string;
+  phone?: string;
   district: string;
   referral: string;
 }

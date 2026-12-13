@@ -32,6 +32,8 @@ interface AdminOverviewData {
     orderId: string;
     uid: string;
     email: string;
+    studentName: string;
+    studentPhone: string;
     amountPaidPaise: number;
     couponCode: string;
     status: string;
@@ -53,6 +55,7 @@ interface AdminOverviewData {
   users: {
     uid: string;
     name: string;
+    phone: string;
     email: string;
     district: string;
     role: string;
@@ -476,7 +479,7 @@ export default function AdminPage() {
                       <div key={o.orderId} className="py-2 text-xs space-y-0.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="truncate font-semibold text-slate-900">
-                            {o.email || o.uid}
+                            {o.studentName || o.email || o.uid}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             <span className="font-bold text-slate-800">
@@ -496,6 +499,12 @@ export default function AdminPage() {
                             </Badge>
                           </div>
                         </div>
+                        {(o.email || o.studentPhone) && (
+                          <p className="text-[11px] text-slate-600 truncate">
+                            {o.email}
+                            {o.studentPhone ? `${o.email ? " • " : ""}📞 ${o.studentPhone}` : ""}
+                          </p>
+                        )}
                         <p className="text-[10px] text-slate-500 truncate">
                           Order: {o.orderId}
                           {o.couponCode ? ` • Coupon: ${o.couponCode}` : ""}

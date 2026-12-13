@@ -77,9 +77,9 @@ export const UI_COPY = {
     en: "See, Rotate & Master 10th SSC Maths in Interactive 3D",
   },
   heroSubtitle: {
-    mr: "महाराष्ट्र बोर्ड (Algebra व Geometry) चे अवघड प्रश्न आणि सूत्रे सोप्या मराठी ऑडिओसह — इंटरनेटशिवायही अभ्यास करा.",
-    semi: "Algebra आणि Geometry चे कठीण concepts आता 3D मॉडेल्स आणि 60-सेकंद Audio सह — ऑफलाइनही चालते.",
-    en: "Master Maharashtra SSC Algebra & Geometry with interactive 3D models and 60-sec audio — works even offline.",
+    mr: "महाराष्ट्र बोर्ड (Algebra व Geometry) चे अवघड प्रश्न आणि सूत्रे सोप्या मराठी ऑडिओ व ३D मॉडेल्ससह अभ्यासा.",
+    semi: "Algebra आणि Geometry चे कठीण concepts आता 3D मॉडेल्स आणि 60-सेकंद Audio सह सहज शिका.",
+    en: "Master Maharashtra SSC Algebra & Geometry with interactive 3D models and 60-sec audio guides.",
   },
   startFreeTrial: {
     mr: "मोफत सुरू करा",
@@ -127,8 +127,8 @@ export const UI_COPY = {
     en: "Online",
   },
   offlineLabel: {
-    mr: "ऑफलाइन मोड",
-    semi: "Offline Ready",
-    en: "Offline Ready",
+    mr: "इंटरनेट नाही",
+    semi: "No Internet",
+    en: "No Internet",
   },
 } as const;

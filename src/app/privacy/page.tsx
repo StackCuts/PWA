@@ -24,9 +24,10 @@ export default function PrivacyPage() {
             <h2 className="font-bold text-slate-900">1. Information Collected</h2>
             <p>
               When signing in or setting up your learning profile, we collect basic account details
-              (name, email address) along with learning preferences (district, preferred learning
-              medium, chapter progress, and optional ambassador/referral code). Local offline
-              learning progress is also stored securely on your device browser storage.
+              (name, email address, mobile number) along with learning preferences (district,
+              preferred learning medium, chapter progress, and any ambassador/coupon code applied at
+              checkout). Local learning progress is also stored securely in your device browser
+              storage.
             </p>
             <h2 className="font-bold text-slate-900">2. Payments &amp; Security</h2>
             <p>

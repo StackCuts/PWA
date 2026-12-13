@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Crown, Download, Lock, Play, Sparkles } from "lucide-react";
+import { Crown, Lock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { isChapterUnlocked, isProUser } from "@/lib/access";
-import { SSC_BOOKS, type BookId, type ChapterMeta } from "@/lib/curriculum";
+import { SSC_BOOKS, type BookId } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
@@ -17,9 +16,8 @@ import { PRICING_CONFIG } from "@/lib/site-config";
 export function BookChaptersView({ bookId }: { bookId: BookId }) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
-  const { savedOffline, toggleChapterOffline, getChapterSummary } = useProgress();
+  const { getChapterSummary } = useProgress();
   const book = SSC_BOOKS.find((b) => b.id === bookId) ?? SSC_BOOKS[1];
-  const [offlineFeedback, setOfflineFeedback] = useState<string | null>(null);
   const proActive = isProUser(stage);
 
   const totalModules = book.chapters.reduce(
@@ -34,28 +32,6 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
   }, 0);
   const bookPercent =
     totalModules > 0 ? Math.round((completedModules / totalModules) * 100) : 0;
-
-  const handleToggleOffline = (ch: ChapterMeta, storeChapterId: string) => {
-    const willSave = !savedOffline[storeChapterId];
-    toggleChapterOffline(storeChapterId);
-    if (willSave && typeof window !== "undefined") {
-      // Warm-cache chapter entry route via Service Worker / browser cache
-      void fetch(ch.href, { credentials: "same-origin" }).catch(() => {});
-    }
-    setOfflineFeedback(
-      willSave
-        ? `${t(ch.title)} — ${t({
-            mr: "ऑफलाइन अभ्यासासाठी सेव्ह केले ✓",
-            semi: "Saved for Offline Study ✓",
-            en: "Saved for Offline Study ✓",
-          })}`
-        : `${t(ch.title)} — ${t({
-            mr: "ऑफलाइन सूचीतून काढले",
-            semi: "Removed from Offline List",
-            en: "Removed from Offline List",
-          })}`
-    );
-  };
 
   return (
     <AppShell backHref="/books" title={book.shortTitle}>
@@ -95,20 +71,6 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
           </div>
         </div>
 
-        {/* Crisp Inline Offline Feedback Banner */}
-        {offlineFeedback && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-900">
-            <span className="truncate">{offlineFeedback}</span>
-            <button
-              type="button"
-              onClick={() => setOfflineFeedback(null)}
-              className="shrink-0 text-[11px] font-bold text-emerald-700 hover:underline"
-            >
-              OK
-            </button>
-          </div>
-        )}
-
         {/* Chapter List (Ch. 1 Free Forever, Ch. 2+ Pro Pass) */}
         {!proActive && (
           <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs">
@@ -133,7 +95,6 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             const storeChapterId = (
               ch.id === "coordinate-geometry" ? "coordinate" : ch.id
             ) as LiveChapterId;
-            const isSaved = Boolean(savedOffline[storeChapterId]);
             const sum = getChapterSummary(storeChapterId);
             const unlocked = isChapterUnlocked(ch.id, stage);
             const targetHref = unlocked ? ch.href : "/upgrade";
@@ -198,51 +159,15 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
 
                   <div className="flex shrink-0 items-center gap-1.5">
                     {unlocked ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => handleToggleOffline(ch, storeChapterId)}
-                          title={
-                            isSaved
-                              ? t({
-                                  mr: "ऑफलाइन सेव्ह केलेले आहे",
-                                  semi: "Offline Saved",
-                                  en: "Saved Offline",
-                                })
-                              : t({
-                                  mr: "ऑफलाइन सेव्ह करा",
-                                  semi: "Save Offline",
-                                  en: "Save Offline",
-                                })
-                          }
-                          aria-label={
-                            isSaved
-                              ? `${t(ch.title)} offline saved`
-                              : `Save ${t(ch.title)} offline`
-                          }
-                          className={`flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer transition ${
-                            isSaved
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100"
-                          }`}
+                      <Link href={ch.href}>
+                        <Button
+                          size="icon"
+                          variant="default"
+                          aria-label={`Open ${t(ch.title)}`}
                         >
-                          {isSaved ? (
-                            <CheckCircle2 className="h-4 w-4" />
-                          ) : (
-                            <Download className="h-4 w-4" />
-                          )}
-                        </button>
-
-                        <Link href={ch.href}>
-                          <Button
-                            size="icon"
-                            variant="default"
-                            aria-label={`Open ${t(ch.title)}`}
-                          >
-                            <Play className="h-4 w-4 fill-current" />
-                          </Button>
-                        </Link>
-                      </>
+                          <Play className="h-4 w-4 fill-current" />
+                        </Button>
+                      </Link>
                     ) : (
                       <Link href="/upgrade">
                         <Button

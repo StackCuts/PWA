@@ -13,7 +13,6 @@ import {
   Edit3,
   Flame,
   Gamepad2,
-  HardDrive,
   Info,
   LogIn,
   LogOut,
@@ -114,7 +113,6 @@ export default function ProfilePage() {
     rank,
     badges,
     chapterGameStats,
-    savedOffline,
     getChapterSummary,
     resetProgress,
   } = useProgress();
@@ -122,6 +120,7 @@ export default function ProfilePage() {
   // Inline Quick Edit State
   const [editing, setEditing] = useState(false);
   const [draftName, setDraftName] = useState(profile.name);
+  const [draftPhone, setDraftPhone] = useState(profile.phone ?? "");
   const [draftDistrict, setDraftDistrict] = useState(profile.district || "Maharashtra");
   const [showAllBadges, setShowAllBadges] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -142,9 +141,6 @@ export default function ProfilePage() {
     (acc, id) => acc + getChapterSummary(id).completedCount,
     0
   );
-  const savedChaptersCount = CHAPTER_LABELS.filter((c) =>
-    Boolean(savedOffline[c.id])
-  ).length;
   const accuracyPct =
     quizAttemptedTotal > 0
       ? Math.round((quizCorrectTotal / quizAttemptedTotal) * 100)
@@ -162,15 +158,20 @@ export default function ProfilePage() {
 
   const openEditor = () => {
     setDraftName(profile.name);
+    setDraftPhone(profile.phone ?? "");
     setDraftDistrict(profile.district || "Maharashtra");
     setEditing(true);
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    const digits = draftPhone.replace(/\D/g, "");
+    const cleanPhone =
+      digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
     const next = {
       ...profile,
       name: draftName.trim(),
+      phone: cleanPhone.slice(0, 20),
       district: draftDistrict || "Maharashtra",
     };
     setProfile(next);
@@ -243,6 +244,7 @@ export default function ProfilePage() {
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                     <span className="truncate">
                       {profile.district || "Maharashtra"} • Class 10th SSC
+                      {profile.phone ? ` • ${profile.phone}` : ""}
                     </span>
                   </p>
                 </div>
@@ -340,6 +342,23 @@ export default function ProfilePage() {
                         semi: "e.g. Mayur Patil",
                         en: "e.g. Mayur Patil",
                       })}
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700">
+                      {t({
+                        mr: "मोबाईल नंबर",
+                        semi: "Mobile / WhatsApp",
+                        en: "Mobile Number",
+                      })}
+                    </label>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      value={draftPhone}
+                      onChange={(e) => setDraftPhone(e.target.value)}
+                      placeholder="10-digit mobile"
                       className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
@@ -637,23 +656,6 @@ export default function ProfilePage() {
             </div>
 
             <div className="flex items-center justify-between p-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                <HardDrive className="h-4 w-4 text-slate-500" />
-                <span>
-                  {t({
-                    mr: "ऑफलाइन स्टोरेज",
-                    semi: "Offline Storage",
-                    en: "Offline Storage",
-                  })}
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-emerald-700 tabular-nums">
-                {savedChaptersCount}/13{" "}
-                {t({ mr: "प्रकरणे सेव्ह", semi: "Chapters Saved", en: "Chapters Saved" })}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between p-4">
               <span className="text-xs font-bold text-slate-700">
                 {t({
                   mr: "फोनवर ॲप इन्स्टॉल स्थिती",
@@ -727,7 +729,7 @@ export default function ProfilePage() {
                 </button>
               ) : syncStatus === "offline" ? (
                 <Badge variant="outline" className="shrink-0 text-[10px] border-amber-200 bg-amber-50 text-amber-800">
-                  {t({ mr: "ऑफलाइन (फोनवर सेव्ह)", semi: "Offline (Saved locally)", en: "Offline (Saved locally)" })}
+                  {t({ mr: "इंटरनेट बंद (ऑनलाइन होताच सिंक होईल)", semi: "No Internet (Waiting to sync)", en: "No Internet (Pending Sync)" })}
                 </Badge>
               ) : (
                 <button

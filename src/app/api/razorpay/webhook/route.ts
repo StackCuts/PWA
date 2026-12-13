@@ -20,6 +20,7 @@ interface RazorpayWebhookPayload {
         order_id?: string;
         amount?: number;
         email?: string;
+        contact?: string;
         status?: string;
         error_code?: string;
         error_description?: string;
@@ -68,6 +69,10 @@ export async function POST(req: Request) {
         const notes = payment?.notes ?? order?.notes ?? {};
         const uid = String(existing.uid ?? notes.uid ?? "");
         const email = String(existing.email ?? notes.email ?? payment?.email ?? "");
+        const studentName = String(existing.studentName ?? notes.studentName ?? "");
+        const studentPhone = String(
+          existing.studentPhone ?? notes.studentPhone ?? payment?.contact ?? "",
+        );
         const couponCode = String(existing.couponCode ?? notes.couponCode ?? "");
         const amountPaidPaise = Number(
           existing.amountPaidPaise ?? payment?.amount ?? order?.amount ?? 0,
@@ -80,6 +85,8 @@ export async function POST(req: Request) {
             paymentId,
             uid,
             email: email || undefined,
+            studentName: studentName || undefined,
+            studentPhone: studentPhone || undefined,
             amountPaidPaise,
             couponCode,
             ambassadorId: couponCode,

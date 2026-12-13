@@ -10,6 +10,22 @@ import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth-context";
 
+function getSafeNextPath(): string | null {
+  if (typeof window === "undefined") return null;
+  const paramNext = new URLSearchParams(window.location.search).get("next");
+  const storedNext = window.sessionStorage.getItem("abhyas3d_post_login_next");
+  const candidate = (paramNext || storedNext || "").trim();
+  if (
+    candidate.startsWith("/") &&
+    !candidate.startsWith("//") &&
+    !candidate.startsWith("/login") &&
+    !candidate.startsWith("/onboarding")
+  ) {
+    return candidate;
+  }
+  return null;
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const { t } = useLanguage();
@@ -21,7 +37,18 @@ export default function LoginPage() {
   // Already signed in (e.g. opened /login again) -> go straight to the right place.
   useEffect(() => {
     if (authReady && user && !busy) {
-      router.replace(hasProfile === false ? "/onboarding" : "/home");
+      const next = getSafeNextPath();
+      if (hasProfile === false) {
+        if (next && typeof window !== "undefined") {
+          window.sessionStorage.setItem("abhyas3d_post_login_next", next);
+        }
+        router.replace(next ? `/onboarding?next=${encodeURIComponent(next)}` : "/onboarding");
+      } else {
+        if (typeof window !== "undefined") {
+          window.sessionStorage.removeItem("abhyas3d_post_login_next");
+        }
+        router.replace(next ?? "/home");
+      }
     }
   }, [authReady, user, hasProfile, busy, router]);
 
@@ -30,7 +57,18 @@ export default function LoginPage() {
     setError(null);
     const res = await signInWithGoogle();
     if (res.ok) {
-      router.push(res.hasProfile === false ? "/onboarding" : "/home");
+      const next = getSafeNextPath();
+      if (res.hasProfile === false) {
+        if (next && typeof window !== "undefined") {
+          window.sessionStorage.setItem("abhyas3d_post_login_next", next);
+        }
+        router.push(next ? `/onboarding?next=${encodeURIComponent(next)}` : "/onboarding");
+      } else {
+        if (typeof window !== "undefined") {
+          window.sessionStorage.removeItem("abhyas3d_post_login_next");
+        }
+        router.push(next ?? "/home");
+      }
       return;
     }
     setBusy(false);

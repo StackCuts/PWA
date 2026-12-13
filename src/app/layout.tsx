@@ -11,7 +11,7 @@ import { PwaProvider } from "@/components/pwa/PwaRegistrar";
 export const metadata: Metadata = {
   title: "Abhyas3D — Interactive 3D Learning PWA for Class 10th SSC",
   description:
-    "Lightweight offline-capable 3D Learning app for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
+    "Lightweight interactive 3D Learning PWA for Maharashtra State Board (SSC) Class 10th students in Marathi, Semi-English & English.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

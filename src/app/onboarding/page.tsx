@@ -24,14 +24,30 @@ const DISTRICTS = [
   "Other Maharashtra",
 ];
 
+function getSafeNextPath(): string | null {
+  if (typeof window === "undefined") return null;
+  const paramNext = new URLSearchParams(window.location.search).get("next");
+  const storedNext = window.sessionStorage.getItem("abhyas3d_post_login_next");
+  const candidate = (paramNext || storedNext || "").trim();
+  if (
+    candidate.startsWith("/") &&
+    !candidate.startsWith("//") &&
+    !candidate.startsWith("/login") &&
+    !candidate.startsWith("/onboarding")
+  ) {
+    return candidate;
+  }
+  return null;
+}
+
 export default function OnboardingPage() {
   const router = useRouter();
   const { lang, setLang, t } = useLanguage();
   const { stage, setProfile, setStage } = useDemoState();
   const { user, authReady, hasProfile, isAdmin, saveProfile } = useAuth();
   const [nameInput, setNameInput] = useState<string | null>(null);
+  const [phoneInput, setPhoneInput] = useState("");
   const [district, setDistrict] = useState("");
-  const [referral, setReferral] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -41,19 +57,44 @@ export default function OnboardingPage() {
   // Signed-in admin or student who already finished onboarding -> skip setup.
   useEffect(() => {
     if (authReady && user && (hasProfile === true || isAdmin) && !saving) {
-      router.replace("/home");
+      const next = getSafeNextPath();
+      if (typeof window !== "undefined") {
+        window.sessionStorage.removeItem("abhyas3d_post_login_next");
+      }
+      router.replace(next ?? "/home");
     }
   }, [authReady, user, hasProfile, isAdmin, saving, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const finalName = name.trim();
+    const digits = phoneInput.replace(/\D/g, "");
+    const normalizedPhone =
+      digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+
     if (!finalName) return;
+    if (normalizedPhone.length !== 10) {
+      setSaveError(
+        t({
+          mr: "कृपया १० अंकी वैध मोबाईल नंबर टाका.",
+          semi: "कृपया 10-digit Mobile Number टाका.",
+          en: "Please enter a valid 10-digit mobile number.",
+        }),
+      );
+      return;
+    }
+
     if (user) {
       setSaving(true);
       setSaveError(null);
       try {
-        await saveProfile({ name: finalName, district, referral, lang });
+        await saveProfile({
+          name: finalName,
+          phone: normalizedPhone,
+          district,
+          referral: "",
+          lang,
+        });
       } catch {
         setSaving(false);
         setSaveError(
@@ -66,9 +107,13 @@ export default function OnboardingPage() {
         return;
       }
     }
-    setProfile({ name: finalName, district, referral });
+    setProfile({ name: finalName, phone: normalizedPhone, district, referral: "" });
     if (stage !== "paid_pro") setStage("trial_new");
-    router.push("/home");
+    const next = getSafeNextPath();
+    if (typeof window !== "undefined") {
+      window.sessionStorage.removeItem("abhyas3d_post_login_next");
+    }
+    router.push(next ?? "/home");
   };
 
   return (
@@ -98,9 +143,9 @@ export default function OnboardingPage() {
             <div>
               <label className="block text-xs font-semibold text-slate-700">
                 {t({
-                  mr: "विद्यार्थ्याचे नाव",
-                  semi: "Student Name (नाव)",
-                  en: "Student Name",
+                  mr: "विद्यार्थ्याचे पूर्ण नाव",
+                  semi: "Student Name (विद्यार्थ्याचे नाव)",
+                  en: "Student Full Name",
                 })}
               </label>
               <input
@@ -110,6 +155,35 @@ export default function OnboardingPage() {
                 onChange={(e) => setNameInput(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
                 placeholder="e.g. Rahul Patil"
+              />
+              <p className="mt-1 text-[11px] text-slate-500">
+                {t({
+                  mr: "पालकांच्या Google अकाउंटचे नाव असल्यास विद्यार्थ्याचे नाव लिहा.",
+                  semi: "पालकांचे नाव दिसत असल्यास विद्यार्थ्याचे नाव लिहा.",
+                  en: "If your parent's name appears, replace it with the student's name.",
+                })}
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                {t({
+                  mr: "मोबाईल / WhatsApp नंबर (१० अंक)",
+                  semi: "Mobile / WhatsApp Number (10 Digits)",
+                  en: "Mobile / WhatsApp Number",
+                })}
+              </label>
+              <input
+                type="tel"
+                inputMode="numeric"
+                required
+                value={phoneInput}
+                onChange={(e) => {
+                  setPhoneInput(e.target.value);
+                  setSaveError(null);
+                }}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                placeholder="e.g. 9876543210"
               />
             </div>
 
@@ -172,23 +246,6 @@ export default function OnboardingPage() {
                   </button>
                 ))}
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                {t({
-                  mr: "रेफरल / कूपन कोड (ऐच्छिक)",
-                  semi: "Referral / Ambassador Code (Optional)",
-                  en: "Referral / Ambassador Code (Optional)",
-                })}
-              </label>
-              <input
-                type="text"
-                value={referral}
-                onChange={(e) => setReferral(e.target.value.toUpperCase())}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase focus:border-blue-600 focus:outline-none"
-                placeholder="e.g. SSC50"
-              />
             </div>
 
             {saveError && (

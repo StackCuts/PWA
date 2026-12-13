@@ -167,6 +167,7 @@ export default function UpgradePage() {
         prefill: {
           name: profile.name || user.displayName || "Student",
           email: user.email ?? "",
+          ...(profile.phone ? { contact: profile.phone } : {}),
         },
         notes: {
           couponCode: appliedCode,
@@ -258,7 +259,7 @@ export default function UpgradePage() {
             <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                All 13 Class 10th SSC 3D Chapters (Part I &amp; II) + Offline Access
+                All 13 Class 10th SSC 3D Chapters (Part I &amp; II) + Interactive Practice
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -327,7 +328,15 @@ export default function UpgradePage() {
                     en: "Sign in first so your Board Pass is safely saved to your account.",
                   })}
                 </p>
-                <Link href="/login" className="block">
+                <Link
+                  href="/login?next=/upgrade"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.sessionStorage.setItem("abhyas3d_post_login_next", "/upgrade");
+                    }
+                  }}
+                  className="block"
+                >
                   <Button size="lg" variant="accent" className="w-full">
                     <LockOpen className="h-4 w-4" />
                     {t({

@@ -22,12 +22,60 @@ export async function GET(req: Request) {
       db.collection("users").orderBy("updatedAt", "desc").limit(50).get(),
     ]);
 
-    const orders = ordersSnap.docs.map((d) => {
+    const users = usersSnap.docs.map((d) => {
       const data = d.data();
       return {
-        orderId: d.id,
-        uid: String(data.uid ?? ""),
+        uid: d.id,
+        name: String(data.name ?? ""),
+        phone: String(data.phone ?? ""),
         email: String(data.email ?? ""),
+        district: String(data.district ?? ""),
+        role: String(data.role ?? "student"),
+        isPro: data.isPro === true,
+        plan: String(data.plan ?? "free"),
+        couponCode: String(data.couponCode ?? ""),
+      };
+    });
+
+    const userByUid = new Map(users.map((u) => [u.uid, u]));
+    const missingUids = Array.from(
+      new Set(
+        ordersSnap.docs
+          .map((d) => String(d.data().uid ?? ""))
+          .filter((uid) => uid && !userByUid.has(uid)),
+      ),
+    );
+    if (missingUids.length > 0) {
+      const extraSnaps = await db.getAll(
+        ...missingUids.map((uid) => db.collection("users").doc(uid)),
+      );
+      for (const s of extraSnaps) {
+        if (!s.exists) continue;
+        const data = s.data() ?? {};
+        userByUid.set(s.id, {
+          uid: s.id,
+          name: String(data.name ?? ""),
+          phone: String(data.phone ?? ""),
+          email: String(data.email ?? ""),
+          district: String(data.district ?? ""),
+          role: String(data.role ?? "student"),
+          isPro: data.isPro === true,
+          plan: String(data.plan ?? "free"),
+          couponCode: String(data.couponCode ?? ""),
+        });
+      }
+    }
+
+    const orders = ordersSnap.docs.map((d) => {
+      const data = d.data();
+      const uid = String(data.uid ?? "");
+      const linkedUser = uid ? userByUid.get(uid) : undefined;
+      return {
+        orderId: d.id,
+        uid,
+        email: String(data.email ?? linkedUser?.email ?? ""),
+        studentName: String(data.studentName ?? linkedUser?.name ?? ""),
+        studentPhone: String(data.studentPhone ?? linkedUser?.phone ?? ""),
         amountPaidPaise: Number(data.amountPaidPaise ?? 0),
         couponCode: String(data.couponCode ?? ""),
         status: String(data.status ?? "created"),
@@ -49,20 +97,6 @@ export async function GET(req: Request) {
         active: data.active === true,
         totalRedemptions: Number(data.totalRedemptions ?? 0),
         totalCommissionRupees: Number(data.totalCommissionRupees ?? 0),
-      };
-    });
-
-    const users = usersSnap.docs.map((d) => {
-      const data = d.data();
-      return {
-        uid: d.id,
-        name: String(data.name ?? ""),
-        email: String(data.email ?? ""),
-        district: String(data.district ?? ""),
-        role: String(data.role ?? "student"),
-        isPro: data.isPro === true,
-        plan: String(data.plan ?? "free"),
-        couponCode: String(data.couponCode ?? ""),
       };
     });
 

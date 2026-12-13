@@ -10,6 +10,7 @@ rules_version = '2';
 //   - name:      string, required, 1..60 chars
 //   - district:  string, required, 1..40 chars
 //   - createdAt: timestamp, required, set ONLY on create, == request.time, immutable
+//   - phone:     string, optional, 0..20 chars (student mobile / WhatsApp number)
 //   - referral:  string, optional, 0..20 chars (may be empty)
 //   - lang:      string, optional, one of 'mr' | 'semi' | 'en'
 //   - email:     string, optional, must equal request.auth.token.email
@@ -63,8 +64,8 @@ service cloud.firestore {
 
     // Fields a client is allowed to have / write in users/{uid}.
     function clientUserFields() {
-      return ['name', 'district', 'referral', 'lang', 'email', 'photoURL',
-              'createdAt', 'updatedAt'];
+      return ['name', 'district', 'phone', 'referral', 'lang', 'email',
+              'photoURL', 'createdAt', 'updatedAt'];
     }
 
     // Fields only the server (admin SDK) may ever write.
@@ -76,8 +77,8 @@ service cloud.firestore {
 
     // Fields a client may change on UPDATE (createdAt is immutable).
     function clientUpdatableUserFields() {
-      return ['name', 'district', 'referral', 'lang', 'email', 'photoURL',
-              'updatedAt'];
+      return ['name', 'district', 'phone', 'referral', 'lang', 'email',
+              'photoURL', 'updatedAt'];
     }
 
     // Domain validator: type / size / enum checks on every client-owned field
@@ -87,6 +88,8 @@ service cloud.firestore {
         d.name is string && d.name.size() >= 1 && d.name.size() <= 60 &&
         d.district is string && d.district.size() >= 1 && d.district.size() <= 40 &&
         d.createdAt is timestamp &&
+        (!('phone' in d) ||
+          (d.phone is string && d.phone.size() <= 20)) &&
         (!('referral' in d) ||
           (d.referral is string && d.referral.size() <= 20)) &&
         (!('lang' in d) ||

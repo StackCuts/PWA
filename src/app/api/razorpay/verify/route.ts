@@ -44,6 +44,8 @@ export async function POST(req: Request) {
     let orderUid = orderSnap.exists ? String(orderSnap.data()?.uid ?? "") : "";
     let amountPaise = orderSnap.exists ? Number(orderSnap.data()?.amountPaidPaise ?? 0) : 0;
     let couponCode = orderSnap.exists ? String(orderSnap.data()?.couponCode ?? "") : "";
+    let studentName = orderSnap.exists ? String(orderSnap.data()?.studentName ?? "") : "";
+    let studentPhone = orderSnap.exists ? String(orderSnap.data()?.studentPhone ?? "") : "";
 
     if (!orderUid || amountPaise <= 0) {
       const rzpOrder = await razorpay.orders.fetch(orderId);
@@ -51,6 +53,8 @@ export async function POST(req: Request) {
       orderUid = orderUid || String(notes.uid ?? "");
       amountPaise = amountPaise || Number(rzpOrder.amount ?? 0);
       couponCode = couponCode || String(notes.couponCode ?? "");
+      studentName = studentName || String(notes.studentName ?? "");
+      studentPhone = studentPhone || String(notes.studentPhone ?? "");
     }
 
     if (orderUid !== user.uid) {
@@ -71,6 +75,8 @@ export async function POST(req: Request) {
       paymentId,
       uid: user.uid,
       email: user.email,
+      studentName: studentName || undefined,
+      studentPhone: (studentPhone || (payment.contact ? String(payment.contact) : "")) || undefined,
       amountPaidPaise: Number(payment.amount ?? amountPaise),
       couponCode,
       ambassadorId: couponCode,

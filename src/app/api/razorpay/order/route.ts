@@ -47,6 +47,9 @@ export async function POST(req: Request) {
     const razorpay = getRazorpayClient();
     const keyId = getRazorpayKeyId();
 
+    const studentName = String(userData.name ?? "").trim();
+    const studentPhone = String(userData.phone ?? "").trim();
+
     const receipt = `ab3d_${user.uid.slice(0, 8)}_${Date.now().toString(36)}`;
     const order = await razorpay.orders.create({
       amount: amountPaise,
@@ -55,6 +58,8 @@ export async function POST(req: Request) {
       notes: {
         uid: user.uid,
         email: user.email ?? "",
+        studentName,
+        studentPhone,
         plan: BOARD_PASS_PLAN_ID,
         couponCode: appliedCoupon,
         ambassadorId: appliedCoupon,
@@ -65,6 +70,8 @@ export async function POST(req: Request) {
       orderId: order.id,
       uid: user.uid,
       email: user.email ?? "",
+      studentName,
+      studentPhone,
       amountPaidPaise: amountPaise,
       currency: "INR",
       plan: BOARD_PASS_PLAN_ID,

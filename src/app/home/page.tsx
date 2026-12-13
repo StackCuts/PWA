@@ -881,9 +881,9 @@ export default function HomePage() {
                 </p>
                 <p className="truncate text-[11px] text-blue-800">
                   {t({
-                    mr: "होम स्क्रीनवर जोडा आणि इंटरनेटशिवायही वेगाने अभ्यास करा.",
-                    semi: "होम स्क्रीनवर जोडा आणि इंटरनेटशिवायही अभ्यास करा.",
-                    en: "Save to home screen and study smoothly even offline.",
+                    mr: "होम स्क्रीनवर जोडा आणि एका टॅपमध्ये झटपट अभ्यास सुरू करा.",
+                    semi: "होम स्क्रीनवर जोडा आणि 1-Tap मध्ये झटपट अभ्यास सुरू करा.",
+                    en: "Add to home screen for instant 1-tap full-screen launch.",
                   })}
                 </p>
               </div>

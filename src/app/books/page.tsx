@@ -249,7 +249,7 @@ export default function BooksPage() {
           </Link>
         </div>
 
-        {/* Helpful Syllabus & Offline Info Card */}
+        {/* Helpful Syllabus Info Card */}
         <Card className="border-slate-200/80 bg-white">
           <CardContent className="flex items-start gap-3 p-4">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -257,9 +257,9 @@ export default function BooksPage() {
               <p className="text-xs font-bold text-slate-900">
                 {proActive
                   ? t({
-                      mr: "सर्व १३ प्रकरणे (५२ मॉड्यूल्स) ऑफलाइन सज्ज!",
-                      semi: "सर्व 13 Chapters (52 3D Modules) Offline Ready!",
-                      en: "All 13 SSC Chapters (52 3D Modules) Offline Ready!",
+                      mr: "सर्व १३ प्रकरणे (५२ मॉड्यूल्स) अभ्यासासाठी सज्ज!",
+                      semi: "सर्व 13 Chapters (52 3D Modules) Ready!",
+                      en: "All 13 SSC Chapters (52 3D Modules) Unlocked!",
                     })
                   : t({
                       mr: "भाग १ व २ चे पहिले प्रकरण + २०२२ चे बोर्ड पेपर कायमचे मोफत!",
@@ -270,14 +270,14 @@ export default function BooksPage() {
               <p className="text-[11px] leading-relaxed text-slate-500">
                 {proActive
                   ? t({
-                      mr: "कोणत्याही पुस्तकात जाऊन ३D मॉडेल्स, मराठी ऑडिओ आणि संकीर्ण प्रश्नसंग्रह इंटरनेटशिवायही सहज अभ्यासा.",
-                      semi: "तुम्ही कोणतेही प्रकरण उघडून 3D मॉडेल्स, ऑडिओ व सर्व सरावसंच इंटरनेटशिवायही अभ्यासू शकता.",
-                      en: "Open either book to explore 3D models, audio guides, and all textbook exercises offline anytime.",
+                      mr: "कोणत्याही पुस्तकात जाऊन ३D मॉडेल्स, मराठी ऑडिओ आणि संकीर्ण प्रश्नसंग्रह सहज अभ्यासा.",
+                      semi: "तुम्ही कोणतेही प्रकरण उघडून 3D मॉडेल्स, ऑडिओ व सर्व सरावसंच अभ्यासू शकता.",
+                      en: "Open either book to explore 3D models, audio guides, and all textbook exercises anytime.",
                     })
                   : t({
                       mr: "सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड पेपर्स SSC Board Pass (₹२९९, कूपनने ₹२४९) द्वारे अनलॉक होतात.",
                       semi: "सर्व 13 Chapters आणि 2022–2026 PYQs ₹299 (कूपन कोडने ₹249) Board Pass ने अनलॉक होतात.",
-                      en: "Unlock all 13 chapters & 2022–2026 board papers offline with the ₹299 Board Pass (₹249 with coupon).",
+                      en: "Unlock all 13 chapters & 2022–2026 board papers with the ₹299 Board Pass (₹249 with coupon).",
                     })}
               </p>
             </div>

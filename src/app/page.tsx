@@ -9,8 +9,8 @@ import {
   Download,
   ShieldCheck,
   SlidersHorizontal,
+  Smartphone,
   Volume2,
-  WifiOff,
 } from "lucide-react";
 import { PublicHeader } from "@/components/shell/PublicHeader";
 import { PublicFooter } from "@/components/shell/PublicFooter";
@@ -101,16 +101,16 @@ export default function LandingPage() {
       }),
     },
     {
-      icon: WifiOff,
+      icon: Smartphone,
       title: t({
-        mr: "इंटरनेटशिवायही अभ्यास (Offline)",
-        semi: "Offline चालते — इंटरनेटची चिंता नाही",
-        en: "Works Without Internet",
+        mr: "कमी डेटा, वेगवान मोबाइल ॲप",
+        semi: "कमी Data, Fast Mobile App",
+        en: "Lightweight Mobile Web App",
       }),
       desc: t({
-        mr: "एकदा चॅप्टर सेव्ह केल्यावर संध्याकाळी नेटवर्क नसतानाही अखंड अभ्यास करा.",
-        semi: "एकदा Chapter सेव्ह केला की गावात किंवा संध्याकाळी नेटवर्कशिवायही शिका.",
-        en: "Save chapters once and study smoothly anytime with zero internet.",
+        mr: "मोठ्या व्हिडिओऐवजी हलके 3D मॉडेल्स — कमी नेटवर्कमध्येही झटपट चालतात.",
+        semi: "जड Video पेक्षा ९०% कमी डेटा — सामान्य नेटवर्कवरही सहज व वेगवान चालते.",
+        en: "Loads fast on everyday mobile internet and uses far less data than heavy video lectures.",
       }),
     },
     {

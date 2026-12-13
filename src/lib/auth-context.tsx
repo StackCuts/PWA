@@ -55,6 +55,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 interface UserDocData {
   name?: string;
+  phone?: string;
   district?: string;
   referral?: string;
   role?: string;
@@ -100,6 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setStage("paid_pro");
           setProfile({
             name: u.displayName || "Admin",
+            phone: "",
             district: "Maharashtra",
             referral: "",
           });
@@ -125,6 +127,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsAdmin(adminUser);
       setProfile({
         name: data.name ?? (adminUser ? u.displayName || "Admin" : ""),
+        phone: data.phone ?? "",
         district: data.district || "Maharashtra",
         referral: data.referral ?? "",
       });
@@ -203,7 +206,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsAdmin(false);
     // Do not leave a previous student's Pro/profile on a shared device.
     demoRef.current.setStage("guest");
-    demoRef.current.setProfile({ name: "", district: "Maharashtra", referral: "" });
+    demoRef.current.setProfile({ name: "", phone: "", district: "Maharashtra", referral: "" });
   }, []);
 
   const getIdToken = useCallback(async (): Promise<string | null> => {
@@ -225,6 +228,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const ref = doc(getFirebaseDb(), "users", u.uid);
       const base = {
         name: input.name.trim().slice(0, 60),
+        phone: (input.phone ?? "").trim().replace(/[^0-9+ -]/g, "").slice(0, 20),
         district: input.district,
         referral: input.referral.trim().toUpperCase().slice(0, 20),
         lang: input.lang,
