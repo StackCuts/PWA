@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -14,6 +13,7 @@ import { CONSTRUCTIONS_MODULES } from "@/data/chapters/constructions";
 import { CH4_GAME_DECK } from "@/data/chapters/constructions-game";
 import { useLanguage } from "@/lib/i18n";
 import { useProgress, type LiveModuleId } from "@/lib/progress-store";
+import { useFormulasSheet } from "@/lib/use-formulas-sheet";
 
 const CONST_PROGRESS_MAP: Record<string, LiveModuleId> = {
   "similar-triangles": "const-m1",
@@ -25,7 +25,7 @@ const CONST_PROGRESS_MAP: Record<string, LiveModuleId> = {
 export default function ConstructionsHubPage() {
   const { t } = useLanguage();
   const { completedModules, visitedModules, getChapterSummary } = useProgress();
-  const [showCheatSheet, setShowCheatSheet] = useState(false);
+  const { showCheatSheet, toggleCheatSheet } = useFormulasSheet();
   const sum = getChapterSummary("constructions");
 
   return (
@@ -180,7 +180,7 @@ export default function ConstructionsHubPage() {
             <CardContent className="p-3.5">
               <button
                 type="button"
-                onClick={() => setShowCheatSheet((v) => !v)}
+                onClick={toggleCheatSheet}
                 className="flex w-full items-center justify-between gap-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-2 min-w-0">

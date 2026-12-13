@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
@@ -14,6 +13,7 @@ import { MathFormula } from "@/components/ui/MathFormula";
 import { TRIG_MODULES } from "@/data/chapters/trigonometry";
 import { useLanguage } from "@/lib/i18n";
 import { useProgress, type LiveModuleId } from "@/lib/progress-store";
+import { useFormulasSheet } from "@/lib/use-formulas-sheet";
 
 const TRIG_PROGRESS_MAP: Record<string, LiveModuleId> = {
   ratios: "trig-m1",
@@ -25,7 +25,7 @@ const TRIG_PROGRESS_MAP: Record<string, LiveModuleId> = {
 export default function TrigonometryHubPage() {
   const { t } = useLanguage();
   const { completedModules, visitedModules, getChapterSummary } = useProgress();
-  const [showCheatSheet, setShowCheatSheet] = useState(false);
+  const { showCheatSheet, toggleCheatSheet } = useFormulasSheet();
   const sum = getChapterSummary("trigonometry");
 
   return (
@@ -154,7 +154,7 @@ export default function TrigonometryHubPage() {
             <CardContent className="p-3.5">
               <button
                 type="button"
-                onClick={() => setShowCheatSheet((v) => !v)}
+                onClick={toggleCheatSheet}
                 className="flex w-full items-center justify-between gap-2 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">

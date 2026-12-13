@@ -25,8 +25,8 @@ export default function TermsPage() {
             <p>
               Each paid pass grants a personal, non-transferable license for one student account on
               their personal or family device for the validity period specified at checkout (such
-              as the SSC 2027 Board Exam Pass valid till March 2027, or a Full Academic Year Pass
-              for the upcoming batch).
+              as the SSC 2027 Board Exam Pass valid till April 30, 2027, or a Full Academic Year
+              Pass for the upcoming batch).
             </p>
             <h2 className="font-bold text-slate-900">2. Free Starter Access &amp; Transparent Pricing</h2>
             <p>
