@@ -6,10 +6,17 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  Crown,
   Download,
+  FileText,
+  Lock,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   SlidersHorizontal,
   Smartphone,
+  Sparkles,
   Volume2,
 } from "lucide-react";
 import { PublicHeader } from "@/components/shell/PublicHeader";
@@ -20,16 +27,81 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
+import { SSC_BOOKS } from "@/lib/curriculum";
 import { UI_COPY, useLanguage } from "@/lib/i18n";
+import { PRICING_CONFIG, SITE_CONFIG } from "@/lib/site-config";
+
+type SyllabusTab = "algebra" | "geometry" | "pyqs";
+
+const PYQ_YEARS = [
+  { year: "2022", label: "March 2022 (Algebra + Geometry)", free: true },
+  { year: "2023", label: "March 2023 (Algebra + Geometry)", free: false },
+  { year: "2024", label: "March 2024 (Algebra + Geometry)", free: false },
+  { year: "2025", label: "March 2025 (Algebra + Geometry)", free: false },
+  { year: "2026", label: "March 2026 (Algebra + Geometry)", free: false },
+];
 
 export default function LandingPage() {
   const { t } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const [radius, setRadius] = useState(3);
   const [height, setHeight] = useState(4);
+  const [syllabusTab, setSyllabusTab] = useState<SyllabusTab>("algebra");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const slantHeight = Math.sqrt(radius * radius + height * height);
   const volume = (Math.PI * radius * radius * height) / 3;
+
+  const algebraBook = SSC_BOOKS.find((b) => b.id === "algebra") ?? SSC_BOOKS[0];
+  const geometryBook = SSC_BOOKS.find((b) => b.id === "geometry") ?? SSC_BOOKS[1];
+
+  const freeStarters = [
+    {
+      badge: "FREE • Algebra Ch. 1",
+      title: t({
+        mr: "दोन चलांतील रेषीय समीकरणे",
+        semi: "Linear Equations in Two Variables",
+        en: "Linear Equations in Two Variables",
+      }),
+      desc: t({
+        mr: "3D आलेख, क्रेमर पद्धत, शाब्दिक उदाहरणे आणि सराव गेम मोफत पहा.",
+        semi: "3D Graph, Cramer's Rule, Word Problems व Game मोफत तपासा.",
+        en: "Explore 3D Graphs, Balance Lab, Cramer's Rule & Practice Game free.",
+      }),
+      href: "/books/algebra/linear-equations/",
+      accent: "border-indigo-200 bg-indigo-50/60 text-indigo-800",
+    },
+    {
+      badge: "FREE • Geometry Ch. 1",
+      title: t({
+        mr: "समरूपता (Similarity)",
+        semi: "Similarity (समरूपता)",
+        en: "Similarity",
+      }),
+      desc: t({
+        mr: "प्रमाणाचे मूलभूत प्रमेय (BPT), कोनदुभाजक व क्षेत्रफळाचे गुणोत्तर 3D मध्ये पहा.",
+        semi: "BPT Theorem, Angle Bisector आणि Areas Ratio 3D मॉडेल्ससह पहा.",
+        en: "Inspect BPT, Triangle Similarity Tests & Area Ratios in interactive 3D.",
+      }),
+      href: "/books/geometry/similarity/",
+      accent: "border-emerald-200 bg-emerald-50/60 text-emerald-800",
+    },
+    {
+      badge: "FREE • Board Paper 2022",
+      title: t({
+        mr: "मार्च २०२२ बोर्ड प्रश्नपत्रिका",
+        semi: "March 2022 SSC Papers (Study + Test)",
+        en: "March 2022 Board Papers (Part I & II)",
+      }),
+      desc: t({
+        mr: "उत्तरांसह वाचन (Study Mode) किंवा टाइमर टेस्ट (Exam Mode) मोफत सोडवा.",
+        semi: "Step-by-step Solutions (Study) किंवा Live Exam Test Mode अनुभवा.",
+        en: "Try both Study Mode with solutions and Exam Test Mode completely free.",
+      }),
+      href: "/books/pyqs/",
+      accent: "border-amber-200 bg-amber-50/60 text-amber-900",
+    },
+  ];
 
   const howItHelps = [
     {
@@ -41,7 +113,7 @@ export default function LandingPage() {
       }),
       desc: t({
         mr: "पुस्तकातील चपट्या चित्रांऐवजी शंकूची उंची (h) व तिरकस उंची (l) समोर स्पष्ट दिसते.",
-        semi: "पुस्तकातील 2D चित्रांऐवजी Cone ची उंची (h) आणि तिरकस उंची (l) स्वतः फिरवून पहा.",
+        semi: "पुस्तकातील 2D चित्रांऐवजी आकृती बोटाने फिरवून प्रत्येक कोन स्पष्ट पहा.",
         en: "Rotate models to clearly see height (h), radius (r), and slant height (l) instead of flat drawings.",
       }),
     },
@@ -54,21 +126,21 @@ export default function LandingPage() {
       }),
       desc: t({
         mr: "r किंवा h बदलताच आकृती व सूत्राचे उत्तर लगेच बदलते — त्यामुळे सूत्र पाठ करावे लागत नाही!",
-        semi: "r किंवा h बदलल्यावर आकार आणि उत्तर कसे बदलते ते लगेच दिसते — रट्टा मारायची गरज नाही!",
+        semi: "r किंवा h बदलताच आकार आणि उत्तर बदलते — रट्टा मारायची गरज राहत नाही!",
         en: "Change r or h and watch the shape and formula answer update live — zero rote memorization.",
       }),
     },
     {
       step: "3",
       title: t({
-        mr: "ऑडिओ ऐका व सराव करा",
-        semi: "60s Audio ऐका आणि Quiz सोडवा",
-        en: "Listen & Solve MCQs",
+        mr: "ऑडिओ ऐका व बोर्ड सराव करा",
+        semi: "Audio ऐका आणि PYQs सोडवा",
+        en: "Listen & Solve PYQs",
       }),
       desc: t({
-        mr: "मराठी व Semi-English ऑडिओ ऐकून बोर्ड पॅटर्न प्रश्न सोडवा आणि परीक्षेत आत्मविश्वास मिळवा.",
-        semi: "सोप्या मराठी/Semi-English ऑडिओनंतर लगेच SSC बोर्ड पॅटर्न MCQs सोडवा.",
-        en: "Hear 60-sec Marathi/English audio guides and practice SSC board-pattern MCQs.",
+        mr: "मराठी व Semi-English ऑडिओ ऐकून ५ वर्षांचे बोर्ड पेपर्स व MCQs सोडवा.",
+        semi: "सोप्या ऑडिओनंतर लगेच SSC बोर्ड पॅटर्न MCQs आणि 2022–2026 पेपर्स सोडवा.",
+        en: "Hear 60-sec Marathi/English audio guides and practice 5-year Board PYQs.",
       }),
     },
   ];
@@ -77,27 +149,40 @@ export default function LandingPage() {
     {
       icon: BookOpen,
       title: t({
-        mr: "Algebra + Geometry पूर्ण अभ्यास",
-        semi: "Algebra + Geometry (दोन्ही पुस्तके)",
-        en: "Complete Algebra & Geometry",
+        mr: "१३ प्रकरणे • ५२ 3D मॉड्यूल्स",
+        semi: "13 Chapters • 52 3D Modules",
+        en: "All 13 SSC Chapters",
       }),
       desc: t({
-        mr: "इयत्ता १० वी SSC बोर्डाच्या दोन्ही पुस्तकांतील संकल्पना 3D मध्ये व ५ वर्षांचे बोर्ड पेपर्स.",
-        semi: "10th SSC Algebra + Geometry 3D Chapters आणि 5-Year Board PYQs (2022–2026).",
-        en: "Interactive 3D lessons for both SSC Maths books plus 5-year solved Board PYQs.",
+        mr: "बीजगणित (६) व भूमिती (७) दोन्ही पुस्तकांचा संपूर्ण Balbharati आधारित अभ्यास.",
+        semi: "Algebra (6) आणि Geometry (7) दोन्ही पुस्तकांचे पूर्ण Balbharati कव्हरेज.",
+        en: "Complete Algebra (6) & Geometry (7) coverage aligned with Balbharati.",
+      }),
+    },
+    {
+      icon: FileText,
+      title: t({
+        mr: "५ वर्षांचे बोर्ड पेपर्स (PYQs)",
+        semi: "2022–2026 Board PYQ Vault",
+        en: "5-Year Solved PYQ Vault",
+      }),
+      desc: t({
+        mr: "२०२२ ते २०२६ चे १० बोर्ड पेपर्स स्टडी मोड आणि टेस्ट मोडमध्ये उत्तरांसह.",
+        semi: "2022 ते 2026 चे 10 Board Papers (Study Solutions + Exam Test Mode).",
+        en: "10 real SSC Board papers (2022–2026) with step-by-step solutions.",
       }),
     },
     {
       icon: Volume2,
       title: t({
         mr: "सोपा मराठी व Semi-English ऑडिओ",
-        semi: "60-सेकंद मराठी / Semi-English Audio",
-        en: "Bite-Sized Marathi & English Audio",
+        semi: "मराठी / Semi-English Audio",
+        en: "Bite-Sized Audio Guides",
       }),
       desc: t({
-        mr: "लांब कंटाळवाण्या व्हिडिओऐवजी प्रत्येक आकृतीसोबत छोटे व स्पष्ट ऑडिओ स्पष्टीकरण.",
-        semi: "प्रत्येक 3D स्टेपसोबत मराठी, Semi-English किंवा English मध्ये सोपे स्पष्टीकरण.",
-        en: "Clear 30–60 second audio guides paired directly with each 3D model.",
+        mr: "लांब व्हिडिओऐवजी प्रत्येक आकृतीसोबत छोटे व स्पष्ट ऑडिओ स्पष्टीकरण.",
+        semi: "प्रत्येक 3D धड्यासोबत मराठी, Semi-English किंवा English मध्ये सोपे स्पष्टीकरण.",
+        en: "Clear 30–60 second audio guides paired directly with every 3D concept.",
       }),
     },
     {
@@ -105,138 +190,214 @@ export default function LandingPage() {
       title: t({
         mr: "कमी डेटा, वेगवान मोबाइल ॲप",
         semi: "कमी Data, Fast Mobile App",
-        en: "Lightweight Mobile Web App",
+        en: "Lightweight & Ad-Free",
       }),
       desc: t({
-        mr: "मोठ्या व्हिडिओऐवजी हलके 3D मॉडेल्स — कमी नेटवर्कमध्येही झटपट चालतात.",
-        semi: "जड Video पेक्षा ९०% कमी डेटा — सामान्य नेटवर्कवरही सहज व वेगवान चालते.",
-        en: "Loads fast on everyday mobile internet and uses far less data than heavy video lectures.",
-      }),
-    },
-    {
-      icon: ShieldCheck,
-      title: t({
-        mr: "जाहिरातमुक्त व थेट फोनवर इन्स्टॉल",
-        semi: "100% सुरक्षित व जाहिरातमुक्त",
-        en: "Ad-Free & Instant Phone Install",
-      }),
-      desc: t({
-        mr: "कोणत्याही जाहिराती नाहीत; थेट Chrome मधून होम स्क्रीनवर सुरक्षित ॲप जोडा.",
-        semi: "कोणत्याही जाहिराती नाहीत — फक्त अभ्यासावर लक्ष, थेट Chrome मधून Install.",
-        en: "Zero ads or distractions; installs directly on your home screen.",
+        mr: "मोठ्या व्हिडिओंपेक्षा ९०% कमी डेटा; शून्य जाहिराती आणि थेट Chrome वरून इन्स्टॉल.",
+        semi: "Zero Ads — फक्त अभ्यासावर लक्ष; जड व्हिडिओंपेक्षा खूप कमी इंटरनेट वापरतो.",
+        en: "100% ad-free distraction-free app; loads fast using far less mobile data.",
       }),
     },
   ];
+
+  const parentFaqs = [
+    {
+      q: t({
+        mr: "हे ॲप मुलांच्या अभ्यासासाठी सुरक्षित व जाहिरातमुक्त आहे का?",
+        semi: "हे App विद्यार्थ्यांसाठी सुरक्षित आणि जाहिरातमुक्त (Ad-Free) आहे का?",
+        en: "Is Abhyas3D safe and distraction-free for students?",
+      }),
+      a: t({
+        mr: "होय. अभ्यास 3D मध्ये कोणतीही जाहिरात, सोशल मीडिया किंवा अनावश्यक लिंक्स नाहीत — फक्त इयत्ता १० वी SSC गणित आणि बोर्ड प्रश्नपत्रिका आहेत.",
+        semi: "होय, 100% Ad-Free! येथे कोणत्याही जाहिराती किंवा लक्ष विचलित करणारे कंटेंट नाहीत — फक्त Class 10th SSC अभ्यास आहे.",
+        en: "Yes, 100% ad-free and distraction-free — strictly focused on Class 10th Maharashtra SSC Maths & Board PYQs.",
+      }),
+    },
+    {
+      q: t({
+        mr: "पैसे भरल्यानंतर दर महिन्याला आपोआप पैसे कट होतील का?",
+        semi: "Payment केल्यावर दर महिन्याला Auto-Renewal ने पैसे कट होतील का?",
+        en: "Will there be any automatic monthly charges or renewal?",
+      }),
+      a: t({
+        mr: `नाही, अजिबात नाही! ही फक्त एकदाच भरायची फी (₹${PRICING_CONFIG.boardRevisionPrice} किंवा कूपन कोडने ₹${PRICING_CONFIG.boardDiscountedPrice}) आहे. एकदा पेमेंट केल्यावर ३० एप्रिल २०२७ पर्यंत कोणताही अतिरिक्त चार्ज लागत नाही.`,
+        semi: `बिलकुल नाही! ही One-Time Payment (₹${PRICING_CONFIG.boardRevisionPrice}, किंवा कूपन कोडने ₹${PRICING_CONFIG.boardDiscountedPrice}) आहे — ३० एप्रिल २०२७ पर्यंत कोणतेही Auto-Renewal नाही.`,
+        en: `No auto-renewal at all. It is a strictly 1-time payment (₹${PRICING_CONFIG.boardRevisionPrice}, or ₹${PRICING_CONFIG.boardDiscountedPrice} with an ambassador coupon) valid until April 30, 2027.`,
+      }),
+    },
+    {
+      q: t({
+        mr: "खरेदी करण्यापूर्वी आम्ही मोफत तपासून पाहू शकतो का?",
+        semi: "घेण्यापूर्वी आम्ही मोफत Demo पाहू शकतो का?",
+        en: "Can parents & students test the app for free before paying?",
+      }),
+      a: t({
+        mr: "होय! बीजगणित प्रकरण १ (Linear Equations), भूमिती प्रकरण १ (Similarity) आणि मार्च २०२२ चे बोर्ड पेपर्स कायमचे मोफत आहेत. आवडल्यास नंतरच पास घ्या.",
+        semi: "होय! Algebra Ch. 1, Geometry Ch. 1 आणि March 2022 चे दोन्ही Papers कायमचे मोफत आहेत. आधी वापरून पहा आणि खात्री पटल्यावरच अनलॉक करा.",
+        en: "Yes! Algebra Ch. 1, Geometry Ch. 1, and March 2022 Board Papers are Free Forever so you can inspect the quality first.",
+      }),
+    },
+    {
+      q: t({
+        mr: "पेमेंट किंवा लॉगिन करताना काही मदत लागल्यास संपर्क कसा करावा?",
+        semi: "Payment किंवा Login मध्ये मदत लागल्यास थेट संपर्क कसा करावा?",
+        en: "What if we need help with login or activation?",
+      }),
+      a: t({
+        mr: `तुम्ही थेट ${SITE_CONFIG.supportPhoneDisplay} वर WhatsApp किंवा कॉल करू शकता (${SITE_CONFIG.supportHours}). आम्ही पेमेंट व खाते तपासून लगेच मदत करतो.`,
+        semi: `तुम्ही थेट ${SITE_CONFIG.supportPhoneDisplay} वर Call / WhatsApp करू शकता (${SITE_CONFIG.supportHours}).`,
+        en: `You can reach us directly via Call or WhatsApp at ${SITE_CONFIG.supportPhoneDisplay} (${SITE_CONFIG.supportHours}).`,
+      }),
+    },
+  ];
+
+  const activeBook = syllabusTab === "geometry" ? geometryBook : algebraBook;
 
   return (
     <div className="min-h-dvh flex flex-col bg-slate-50">
       <PublicHeader />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         {/* Hero Section */}
-        <section className="mx-auto max-w-5xl px-4 pt-5 pb-8 sm:pt-10">
-          <div className="grid min-w-0 items-center gap-6 lg:grid-cols-2">
-            <div className="min-w-0 space-y-3.5">
-              <Badge variant="default" className="px-3 py-1 text-xs">
-                {t(UI_COPY.heroBadge)}
-              </Badge>
-
-              <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-                {t(UI_COPY.heroTitle)}
-              </h1>
-
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                {t(UI_COPY.heroSubtitle)}
-              </p>
-
-              {/* Clean 2-Button Hero CTA Row */}
-              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
-                <Link href="/home" className="w-full sm:w-auto">
-                  <Button size="lg" variant="accent" className="w-full sm:w-auto">
-                    {t(UI_COPY.startFreeTrial)}
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-
-                {!isStandalone ? (
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    onClick={() => void promptInstall()}
-                    className="w-full sm:w-auto"
-                  >
-                    <Download className="h-4 w-4" />
-                    {t(UI_COPY.installApp)}
-                  </Button>
-                ) : (
-                  <Link href="/demo" className="w-full sm:w-auto">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                      {t(UI_COPY.openAppDemo)}
-                    </Button>
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            {/* Interactive 3D + Inline Sliders + Audio Sample (Zero Login Needed) */}
-            <div className="min-w-0 w-full space-y-2.5">
-              <SampleConeStageLoader compact radius={radius} height={height} />
-
-              {/* Inline Live Sliders Card — Experiment right on Landing Page! */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-blue-700" />
+        <section className="border-b border-slate-200/70 bg-gradient-to-b from-blue-50/80 via-white to-slate-50">
+          <div className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:pt-10 sm:pb-10">
+            <div className="grid min-w-0 items-center gap-7 lg:grid-cols-2">
+              <div className="min-w-0 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="default" className="px-3 py-1 text-xs">
+                    {t(UI_COPY.heroBadge)}
+                  </Badge>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                    <ShieldCheck className="h-3.5 w-3.5" />
                     {t({
-                      mr: "स्लायडर हलवून स्वतः पहा:",
-                      semi: "Sliders हलवून बदल पहा:",
-                      en: "Try Live Sliders:",
+                      mr: "१००% जाहिरातमुक्त",
+                      semi: "100% Ad-Free",
+                      en: "100% Ad-Free",
                     })}
                   </span>
-                  <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-800">
-                    l = {slantHeight.toFixed(1)} cm • V = {volume.toFixed(1)} cm³
-                  </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <div className="flex justify-between text-[11px] font-bold text-slate-700">
-                      <span>Radius (r)</span>
-                      <span className="text-orange-600">{radius} cm</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={1}
-                      max={4.5}
-                      step={0.5}
-                      value={radius}
-                      onChange={(e) => setRadius(Number(e.target.value))}
-                      aria-label="Cone Radius"
-                      className="mt-1 h-2 w-full accent-orange-500 cursor-pointer"
-                    />
-                  </div>
+                <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+                  {t(UI_COPY.heroTitle)}
+                </h1>
 
-                  <div>
-                    <div className="flex justify-between text-[11px] font-bold text-slate-700">
-                      <span>Height (h)</span>
-                      <span className="text-emerald-600">{height} cm</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={2}
-                      max={6}
-                      step={0.5}
-                      value={height}
-                      onChange={(e) => setHeight(Number(e.target.value))}
-                      aria-label="Cone Height"
-                      className="mt-1 h-2 w-full accent-emerald-600 cursor-pointer"
-                    />
+                <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+                  {t(UI_COPY.heroSubtitle)}
+                </p>
+
+                {/* Key Numbers Strip */}
+                <div className="grid grid-cols-3 gap-2 pt-0.5">
+                  <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-center shadow-2xs">
+                    <p className="text-sm font-extrabold text-blue-800">13 Ch.</p>
+                    <p className="text-[10px] font-semibold text-slate-500">52 3D Modules</p>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-center shadow-2xs">
+                    <p className="text-sm font-extrabold text-indigo-700">2022–26</p>
+                    <p className="text-[10px] font-semibold text-slate-500">10 Board PYQs</p>
+                  </div>
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-2.5 py-2 text-center shadow-2xs">
+                    <p className="text-sm font-extrabold text-emerald-700">₹249–299</p>
+                    <p className="text-[10px] font-semibold text-emerald-700">Ch. 1 Free Forever</p>
                   </div>
                 </div>
+
+                {/* Clean Hero CTA Row */}
+                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap">
+                  <Link href="/home" className="w-full sm:w-auto">
+                    <Button size="lg" variant="accent" className="w-full sm:w-auto shadow-sm">
+                      {t(UI_COPY.startFreeTrial)}
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+
+                  {!isStandalone ? (
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      onClick={() => void promptInstall()}
+                      className="w-full sm:w-auto bg-white"
+                    >
+                      <Download className="h-4 w-4" />
+                      {t(UI_COPY.installApp)}
+                    </Button>
+                  ) : (
+                    <Link href="/books/pyqs/" className="w-full sm:w-auto">
+                      <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white">
+                        {t({
+                          mr: "मोफत २०२२ PYQ पहा",
+                          semi: "Try 2022 PYQ Free",
+                          en: "Try 2022 PYQ Free",
+                        })}
+                      </Button>
+                    </Link>
+                  )}
+                </div>
+
+                <p className="text-[11px] font-medium text-slate-500">
+                  {t({
+                    mr: "मोफत प्रकरणे पाहण्यासाठी कार्ड किंवा लॉगिन अनिवार्य नाही • थेट सुरू करा.",
+                    semi: "Ch. 1 आणि 2022 PYQ लगेच तपासा — No credit card required.",
+                    en: "Instant free access to Ch. 1 & 2022 PYQs — no card required.",
+                  })}
+                </p>
               </div>
 
-              {/* Real Marathi + Semi-English Audio Sample */}
-              <div className="space-y-2">
+              {/* Interactive 3D + Inline Sliders + Audio Sample */}
+              <div className="min-w-0 w-full space-y-2.5">
+                <SampleConeStageLoader compact radius={radius} height={height} />
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                      <SlidersHorizontal className="h-3.5 w-3.5 text-blue-700" />
+                      {t({
+                        mr: "स्लायडर हलवून स्वतः पहा:",
+                        semi: "Sliders हलवून बदल पहा:",
+                        en: "Try Live 3D Sliders:",
+                      })}
+                    </span>
+                    <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-800 tabular-nums">
+                      l = {slantHeight.toFixed(1)} cm • V = {volume.toFixed(1)} cm³
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <div className="flex justify-between text-[11px] font-bold text-slate-700">
+                        <span>Radius (r)</span>
+                        <span className="text-orange-600 tabular-nums">{radius} cm</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={1}
+                        max={4.5}
+                        step={0.5}
+                        value={radius}
+                        onChange={(e) => setRadius(Number(e.target.value))}
+                        aria-label="Cone Radius"
+                        className="mt-1 h-2 w-full accent-orange-500 cursor-pointer"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between text-[11px] font-bold text-slate-700">
+                        <span>Height (h)</span>
+                        <span className="text-emerald-600 tabular-nums">{height} cm</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={2}
+                        max={6}
+                        step={0.5}
+                        value={height}
+                        onChange={(e) => setHeight(Number(e.target.value))}
+                        aria-label="Cone Height"
+                        className="mt-1 h-2 w-full accent-emerald-600 cursor-pointer"
+                      />
+                    </div>
+                  </div>
+                </div>
+
                 <AudioGuideCard
                   src="/audio/mensuration/m1-solids.mp3"
                   fallbackDuration="1:02"
@@ -247,9 +408,9 @@ export default function LandingPage() {
                     en: "Real Audio Guide Preview (Marathi + Semi-English)",
                   })}
                   idleSubtitle={t({
-                    mr: "लॉगिनशिवाय Play दाबून खरा मराठी ऑडिओ ऐका",
+                    mr: "Play दाबून खरा मराठी ऑडिओ ऐका",
                     semi: "प्रत्येक 3D धड्यासोबत असा खरा Audio मिळेल — Play दाबा!",
-                    en: "Tap Play to hear a real chapter audio guide without login",
+                    en: "Tap Play to hear a real chapter audio guide",
                   })}
                   playingSubtitle={t({
                     mr: "“शंकू, वृत्तचिती व गोल यांच्या ३D आकृत्या व सूत्रे...”",
@@ -257,25 +418,65 @@ export default function LandingPage() {
                     en: "“Exploring 3D Cone, Cylinder & Sphere surfaces and volumes...”",
                   })}
                 />
-                <div className="flex justify-end">
-                  <Link
-                    href="/books/geometry/similarity/"
-                    className="inline-flex items-center gap-1 rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition"
-                  >
-                    {t({
-                      mr: "मोफत Ch. 1 (समरूपता) पहा →",
-                      semi: "Open Free Ch. 1 (Similarity) →",
-                      en: "Open Free Ch. 1 (Similarity) →",
-                    })}
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How 3D Helps You Study (3-Step Clarity Section) */}
-        <section className="mx-auto max-w-5xl px-4 py-4">
+        {/* Try Free Right Now (3 Instant Previews for Parents & Students) */}
+        <section className="mx-auto max-w-5xl px-4 py-6">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                {t({
+                  mr: "खरेदीपूर्वी मोफत अनुभव घ्या",
+                  semi: "घेण्यापूर्वी Free मध्ये तपासून पहा",
+                  en: "Try Free Before You Decide",
+                })}
+              </p>
+              <h2 className="text-lg font-extrabold text-slate-900">
+                {t({
+                  mr: "हे ३ भाग आताच १ क्लिकमध्ये मोफत पहा",
+                  semi: "हे 3 मॉड्यूल्स आताच Free मध्ये उघडून पहा",
+                  en: "Open These 3 Free Starter Lessons Now",
+                })}
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {freeStarters.map((item) => (
+              <Link key={item.href} href={item.href} className="group block min-w-0">
+                <Card className="h-full min-w-0 border-slate-200/90 bg-white transition hover:border-blue-400 hover:shadow-md">
+                  <CardContent className="flex h-full flex-col justify-between p-4 space-y-3">
+                    <div className="space-y-2">
+                      <span
+                        className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${item.accent}`}
+                      >
+                        {item.badge}
+                      </span>
+                      <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-blue-700">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-slate-600">{item.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-blue-700">
+                      {t({
+                        mr: "मोफत उघडा",
+                        semi: "Open Free",
+                        en: "Open Free",
+                      })}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* How 3D Helps You Study */}
+        <section className="mx-auto max-w-5xl px-4 py-2">
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-xs space-y-4">
             <div className="space-y-1">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
@@ -303,20 +504,133 @@ export default function LandingPage() {
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">
                     {item.step}
                   </span>
-                  <h3 className="text-sm font-extrabold text-slate-900">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-slate-600">
-                    {item.desc}
-                  </p>
+                  <h3 className="text-sm font-extrabold text-slate-900">{item.title}</h3>
+                  <p className="text-xs leading-relaxed text-slate-600">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Highlights Grid */}
+        {/* Complete 13-Chapter Syllabus + 5-Year PYQ Showcase */}
         <section className="mx-auto max-w-5xl px-4 py-6">
+          <Card className="min-w-0 overflow-hidden border-slate-200/90 bg-white shadow-xs">
+            <CardContent className="min-w-0 p-4 sm:p-5 space-y-4">
+              <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                    {t({
+                      mr: "संपूर्ण SSC गणित अभ्यासक्रम",
+                      semi: "Complete SSC Syllabus & Papers",
+                      en: "Complete SSC Syllabus & Papers",
+                    })}
+                  </p>
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    {t({
+                      mr: "१३ प्रकरणे + २०२२–२०२६ बोर्ड प्रश्नपत्रिका",
+                      semi: "13 Chapters + 2022–2026 Board Papers",
+                      en: "All 13 Chapters + 5-Year Board PYQs",
+                    })}
+                  </h2>
+                </div>
+
+                <div className="grid w-full grid-cols-3 rounded-xl border border-slate-200 bg-slate-100 p-1 sm:inline-flex sm:w-auto">
+                  {(
+                    [
+                      { id: "algebra", label: "Algebra (6)" },
+                      { id: "geometry", label: "Geometry (7)" },
+                      { id: "pyqs", label: "PYQs (22–26)" },
+                    ] as { id: SyllabusTab; label: string }[]
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setSyllabusTab(tab.id)}
+                      className={`truncate rounded-lg px-2 py-1.5 text-[11px] sm:px-3 sm:text-xs font-bold cursor-pointer transition ${
+                        syllabusTab === tab.id
+                          ? "bg-white text-blue-800 shadow-2xs"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {syllabusTab === "pyqs" ? (
+                <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {PYQ_YEARS.map((item) => (
+                    <Link
+                      key={item.year}
+                      href={item.free ? "/books/pyqs/" : "/upgrade"}
+                      className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-blue-300 transition"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-extrabold text-slate-900">
+                          {item.label}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-500">
+                          Study Mode + Interactive Test Mode
+                        </p>
+                      </div>
+                      {item.free ? (
+                        <Badge variant="success" className="shrink-0 text-[10px]">
+                          FREE
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline" className="shrink-0 gap-1 text-[10px] border-amber-300 bg-amber-50 text-amber-900">
+                          <Lock className="h-2.5 w-2.5" />
+                          Pass
+                        </Badge>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid min-w-0 gap-2.5 sm:grid-cols-2">
+                  {activeBook.chapters.map((ch) => (
+                    <Link
+                      key={ch.id}
+                      href={ch.number === 1 ? ch.href : "/upgrade"}
+                      className="flex min-w-0 items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-blue-300 transition"
+                    >
+                      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${ch.accentBg} ${ch.accentText}`}
+                        >
+                          {String(ch.number).padStart(2, "0")}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-extrabold text-slate-900">
+                            {t(ch.title)}
+                          </p>
+                          <p className="truncate text-[11px] text-slate-500">
+                            {ch.topicsCount} 3D Modules + Practice Game
+                          </p>
+                        </div>
+                      </div>
+                      {ch.number === 1 ? (
+                        <Badge variant="success" className="shrink-0 text-[10px]">
+                          <Sparkles className="h-2.5 w-2.5" />
+                          FREE
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline" className="shrink-0 gap-1 text-[10px] border-amber-300 bg-amber-50 text-amber-900">
+                          <Lock className="h-2.5 w-2.5" />
+                          Pass
+                        </Badge>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Highlights Grid */}
+        <section className="mx-auto max-w-5xl px-4 py-2">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((item) => {
               const Icon = item.icon;
@@ -326,12 +640,8 @@ export default function LandingPage() {
                     <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h2 className="text-sm font-bold text-slate-900">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {item.desc}
-                    </p>
+                    <h2 className="text-sm font-bold text-slate-900">{item.title}</h2>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.desc}</p>
                   </CardContent>
                 </Card>
               );
@@ -339,11 +649,81 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Parent Trust & FAQ Section */}
+        <section className="mx-auto max-w-5xl px-4 py-6">
+          <Card className="border-slate-200/90 bg-white shadow-xs">
+            <CardContent className="p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                    {t({
+                      mr: "पालकांचे प्रश्न व खात्री",
+                      semi: "Parents FAQ & Direct Support",
+                      en: "For Parents: Common Questions",
+                    })}
+                  </p>
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    {t({
+                      mr: "पालकांच्या मनातील सर्व शंकांचे स्पष्ट उत्तर",
+                      semi: "पालकांच्या महत्त्वाच्या प्रश्नांची स्पष्ट उत्तरे",
+                      en: "Clear Answers Before You Unlock",
+                    })}
+                  </h2>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={SITE_CONFIG.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp Support
+                  </a>
+                  <a
+                    href={SITE_CONFIG.supportPhoneHref}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {SITE_CONFIG.supportPhoneDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/80">
+                {parentFaqs.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={faq.q} className="p-3.5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-2 text-left text-xs sm:text-sm font-extrabold text-slate-900 cursor-pointer"
+                      >
+                        <span>{faq.q}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="mt-2 text-xs leading-relaxed text-slate-600">{faq.a}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         {/* Simple Pricing Preview */}
-        <section className="mx-auto max-w-5xl px-4 py-8 pb-12">
+        <section className="mx-auto max-w-5xl px-4 py-4 pb-12">
           <Card className="overflow-hidden border-blue-200 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
             <CardContent className="flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center">
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <span className="inline-block rounded-full bg-orange-500 px-3 py-0.5 text-xs font-bold">
                   {t({
                     mr: "पहिले प्रकरण व २०२२ पेपर मोफत",
@@ -353,49 +733,59 @@ export default function LandingPage() {
                 </span>
                 <div className="flex flex-wrap items-baseline gap-2.5">
                   <span className="text-lg font-bold text-blue-200 line-through sm:text-xl">
-                    ₹799
+                    ₹{PRICING_CONFIG.annualRegularPrice}
                   </span>
                   <h2 className="text-xl font-extrabold sm:text-2xl">
                     {t({
-                      mr: "SSC २०२७ बोर्ड पास — फक्त ₹२९९!",
-                      semi: "SSC 2027 बोर्ड पास — फक्त ₹299!",
-                      en: "SSC 2027 Board Exam Pass — ₹299",
+                      mr: `SSC २०२७ बोर्ड पास — फक्त ₹${PRICING_CONFIG.boardRevisionPrice}!`,
+                      semi: `SSC 2027 बोर्ड पास — फक्त ₹${PRICING_CONFIG.boardRevisionPrice}!`,
+                      en: `SSC 2027 Board Exam Pass — ₹${PRICING_CONFIG.boardRevisionPrice}`,
                     })}
                   </h2>
                 </div>
-                <ul className="space-y-1 text-xs text-blue-100 sm:text-sm">
+                <ul className="space-y-1.5 text-xs text-blue-100 sm:text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
-                      mr: "स्टुडंट अँबेसेडर कूपन कोड वापरल्यास ₹५० सवलत (फक्त ₹२४९!)",
-                      semi: "Ambassador Coupon Code वर त्वरित ₹50 डिस्काउंट (फक्त ₹249!)",
-                      en: "Get ₹50 instant discount with Ambassador Coupon (Pay only ₹249!)",
+                      mr: `स्टुडंट अँबेसेडर कूपन कोड वापरल्यास ₹${PRICING_CONFIG.couponDiscount} सवलत (फक्त ₹${PRICING_CONFIG.boardDiscountedPrice}!)`,
+                      semi: `Ambassador Coupon Code वर त्वरित ₹${PRICING_CONFIG.couponDiscount} डिस्काउंट (फक्त ₹${PRICING_CONFIG.boardDiscountedPrice}!)`,
+                      en: `Get ₹${PRICING_CONFIG.couponDiscount} instant discount with Ambassador Coupon (Pay only ₹${PRICING_CONFIG.boardDiscountedPrice}!)`,
                     })}
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
-                      mr: "सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड प्रश्नपत्रिका (मार्च २०२७ परीक्षेपर्यंत) • पूर्ण वर्ष पास: ₹७९९",
-                      semi: "All 13 Chapters + 2022–2026 PYQs (Valid till March 2027) • 2027–28 Full Year: ₹799",
-                      en: "All 13 Chapters + 2022–2026 PYQs (Valid till March 2027) • Full Year Pass (2027–28): ₹799",
+                      mr: `सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड प्रश्नपत्रिका (३० एप्रिल २०२७ पर्यंत वैध) • पूर्ण वर्ष पास: ₹${PRICING_CONFIG.annualRegularPrice}`,
+                      semi: `All 13 Chapters + 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity}) • Full Year: ₹${PRICING_CONFIG.annualRegularPrice}`,
+                      en: `All 13 Chapters + 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity}) • Full Year Pass: ₹${PRICING_CONFIG.annualRegularPrice}`,
                     })}
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
-                      mr: "UPI / GPay / PhonePe द्वारे झटपट अ‍ॅक्टिव्हेशन",
-                      semi: "UPI / GPay / PhonePe पेमेंटनंतर 2 सेकंदात अनलॉक",
-                      en: "Instant auto-activation via UPI / GPay / PhonePe",
+                      mr: "UPI / GPay / PhonePe द्वारे झटपट अ‍ॅक्टिव्हेशन • Zero Auto-Renewal",
+                      semi: "UPI / GPay / PhonePe पेमेंटनंतर लगेच अनलॉक • Zero Auto-Renewal",
+                      en: "Instant activation via UPI / GPay / PhonePe • Zero Auto-Renewal",
                     })}
                   </li>
                 </ul>
               </div>
-              <div className="flex shrink-0 flex-col gap-2">
+              <div className="flex shrink-0 flex-col gap-2.5">
+                <Link href="/upgrade">
+                  <Button size="lg" variant="accent" className="w-full sm:w-auto">
+                    <Crown className="h-4 w-4" />
+                    {t({
+                      mr: `बोर्ड पास अनलॉक करा (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                      semi: `Unlock Board Pass (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                      en: `Unlock Board Pass (₹${PRICING_CONFIG.boardRevisionPrice})`,
+                    })}
+                  </Button>
+                </Link>
                 <Link href="/home">
                   <Button
-                    size="lg"
-                    variant="accent"
-                    className="w-full sm:w-auto"
+                    size="default"
+                    variant="outline"
+                    className="w-full bg-white/10 text-white border-white/30 hover:bg-white/20 hover:text-white"
                   >
                     {t(UI_COPY.startFreeTrial)}
                     <ArrowRight className="h-4 w-4" />

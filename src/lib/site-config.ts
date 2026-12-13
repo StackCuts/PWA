@@ -19,6 +19,6 @@ export const PRICING_CONFIG = {
   couponDiscount: 50,
   boardDiscountedPrice: 249,
   ambassadorCommission: 50,
-  boardPassValidity: "Valid till March 2027 Board Exam",
+  boardPassValidity: "Valid till April 30, 2027 (Board Exam Season)",
   fullYearValidity: "2027–28 Academic Year (Class 9 → 10)",
 } as const;
