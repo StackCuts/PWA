@@ -1039,6 +1039,42 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* QUICK EXAM NOTES SPLIT (Part I & Part II) */}
+        <section className="space-y-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-extrabold text-slate-900">
+              {t({
+                mr: "हाय-प्रोबॅबिलिटी परीक्षा नोट्स",
+                semi: "SSC Exam Notes (Part I & II)",
+                en: "Board Exam Notes (Part I & II)",
+              })}
+            </h2>
+            <span className="text-[10px] font-bold text-slate-500">
+              Web-Only • No PDF
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <Link
+              href="/books/notes/algebra"
+              className="flex items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3 py-2.5 text-xs font-extrabold text-indigo-900 hover:bg-indigo-100/70 transition-colors"
+            >
+              <span className="truncate">
+                {t({ mr: "भाग १ नोट्स (६)", semi: "Part I Notes (6)", en: "Part I Notes (6)" })}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </Link>
+            <Link
+              href="/books/notes/geometry"
+              className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2.5 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100/70 transition-colors"
+            >
+              <span className="truncate">
+                {t({ mr: "भाग २ नोट्स (७)", semi: "Part II Notes (7)", en: "Part II Notes (7)" })}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </Link>
+          </div>
+        </section>
+
         {/* BLOCK 5: 3-STEP GUIDE (Before starting) OR QUICK BOARD PRACTICE */}
         {!lastVisited ? (
           <Card className="border-slate-200/80 bg-white">

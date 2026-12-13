@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Crown, Lock, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Crown, FileCheck2, Lock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,6 +70,39 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
             </div>
           </div>
         </div>
+
+        {/* Book-Specific High-Probability Exam Notes Entry */}
+        <Link href={`/books/notes/${bookId}`} className="block group">
+          <Card className="border-indigo-200/90 bg-gradient-to-r from-indigo-50/85 via-white to-emerald-50/75 hover:shadow-sm transition">
+            <CardContent className="flex items-center justify-between gap-3 p-3.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                  <FileCheck2 className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-slate-900">
+                    {t({
+                      mr: `${t(book.title)} — संभाव्य बोर्ड नोट्स (${book.chapters.length} प्रकरणे)`,
+                      semi: `${t(book.title)} Exam Notes (${book.chapters.length} Chapters)`,
+                      en: `${t(book.title)} Exam Notes (${book.chapters.length} Chapters)`,
+                    })}
+                  </p>
+                  <p className="truncate text-[11px] text-slate-600">
+                    {t({
+                      mr: "प्रमेय सिद्धता, शॉर्टकट्स, सामान्य चुका व सोडवलेली उदाहरणे (No PDF)",
+                      semi: "Theorems, Shortcuts, Mistake Traps & Solved Questions (Web-Only)",
+                      en: "High-Probability Theorems, Mistakes & Solved Examples (Web-Only)",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white">
+                {t({ mr: "नोट्स", semi: "Notes", en: "Notes" })}
+                <ArrowRight className="h-3 w-3" />
+              </span>
+            </CardContent>
+          </Card>
+        </Link>
 
         {/* Chapter List (Ch. 1 Free Forever, Ch. 2+ Pro Pass) */}
         {!proActive && (
@@ -159,15 +192,27 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
 
                   <div className="flex shrink-0 items-center gap-1.5">
                     {unlocked ? (
-                      <Link href={ch.href}>
-                        <Button
-                          size="icon"
-                          variant="default"
-                          aria-label={`Open ${t(ch.title)}`}
+                      <>
+                        <Link
+                          href={`/books/notes/${bookId}/${ch.id}`}
+                          aria-label={`Exam Notes for ${t(ch.title)}`}
+                          className="inline-flex h-9 items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100"
                         >
-                          <Play className="h-4 w-4 fill-current" />
-                        </Button>
-                      </Link>
+                          <FileCheck2 className="h-3.5 w-3.5 shrink-0" />
+                          <span className="hidden sm:inline">
+                            {t({ mr: "नोट्स", semi: "Notes", en: "Notes" })}
+                          </span>
+                        </Link>
+                        <Link href={ch.href}>
+                          <Button
+                            size="icon"
+                            variant="default"
+                            aria-label={`Open ${t(ch.title)}`}
+                          >
+                            <Play className="h-4 w-4 fill-current" />
+                          </Button>
+                        </Link>
+                      </>
                     ) : (
                       <Link href="/upgrade">
                         <Button

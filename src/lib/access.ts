@@ -70,5 +70,17 @@ export function getRouteLockStatus(
     };
   }
 
+  // /books/notes/<bookId>/<chapterId>
+  if (
+    segments[1] === "notes" &&
+    (segments[2] === "algebra" || segments[2] === "geometry") &&
+    segments[3]
+  ) {
+    return {
+      locked: !isChapterFree(segments[3]),
+      kind: "chapter",
+    };
+  }
+
   return { locked: false };
 }

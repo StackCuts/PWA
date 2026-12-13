@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileCheck2, FileText, ShieldCheck, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { isProUser } from "@/lib/access";
@@ -248,6 +248,106 @@ export default function BooksPage() {
             </Card>
           </Link>
         </div>
+
+        {/* Dedicated Board Exam Notes Section (Part I & Part II Separate) */}
+        <section className="space-y-2.5 pt-1">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
+                {t({
+                  mr: "हाय-प्रोबॅबिलिटी परीक्षा तयारी",
+                  semi: "High-Probability Board Notes",
+                  en: "High-Probability Exam Notes",
+                })}
+              </p>
+              <h2 className="text-base font-extrabold text-slate-900">
+                {t({
+                  mr: "बोर्ड परीक्षा नोट्स (भाग १ व भाग २ स्वतंत्र)",
+                  semi: "SSC Exam Notes (Part I & Part II)",
+                  en: "Board Exam Notes (Part I & Part II)",
+                })}
+              </h2>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-bold text-white">
+              <ShieldCheck className="h-3 w-3 text-emerald-400" />
+              Web-Only
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link href="/books/notes/algebra" className="block group min-w-0">
+              <Card className="h-full border-indigo-200/90 bg-gradient-to-br from-indigo-50 via-white to-blue-50/70 transition-all group-hover:-translate-y-0.5 group-hover:shadow-md">
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-800">
+                      {t({ mr: "गणित भाग १", semi: "Mathematics Part I", en: "Mathematics Part I" })}
+                    </span>
+                    <FileCheck2 className="h-4 w-4 text-indigo-700 shrink-0" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900">
+                      {t({
+                        mr: "बीजगणित परीक्षा नोट्स (६ प्रकरणे)",
+                        semi: "Algebra Exam Notes (6 Ch.)",
+                        en: "Algebra Exam Notes (6 Ch.)",
+                      })}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-slate-600 leading-relaxed">
+                      {t({
+                        mr: "सूत्रे, शॉर्टकट्स, सामान्य चुका व संभाव्य बोर्ड उदाहरणे.",
+                        semi: "Formulas, Shortcuts, Common Mistakes & Solved Sums.",
+                        en: "Formulas, Shortcuts, Common Mistakes & Solved Sums.",
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 text-[11px] font-bold text-indigo-700">
+                    <span>Ch. 1 Free • Ch. 2–6 Pro</span>
+                    <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      {t({ mr: "पहा", semi: "Open", en: "Open" })}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/books/notes/geometry" className="block group min-w-0">
+              <Card className="h-full border-emerald-200/90 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 transition-all group-hover:-translate-y-0.5 group-hover:shadow-md">
+                <CardContent className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
+                      {t({ mr: "गणित भाग २", semi: "Mathematics Part II", en: "Mathematics Part II" })}
+                    </span>
+                    <FileCheck2 className="h-4 w-4 text-emerald-700 shrink-0" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900">
+                      {t({
+                        mr: "भूमिती परीक्षा नोट्स (७ प्रकरणे)",
+                        semi: "Geometry Exam Notes (7 Ch.)",
+                        en: "Geometry Exam Notes (7 Ch.)",
+                      })}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-slate-600 leading-relaxed">
+                      {t({
+                        mr: "BPT/पायथागोरस/वर्तुळ प्रमेय सिद्धता, सूत्रे व चुका टाळा.",
+                        semi: "Board Theorem Proofs, Shortcuts, Mistakes & Examples.",
+                        en: "Board Theorem Proofs, Shortcuts, Mistakes & Examples.",
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 text-[11px] font-bold text-emerald-700">
+                    <span>Ch. 1 Free • Ch. 2–7 Pro</span>
+                    <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      {t({ mr: "पहा", semi: "Open", en: "Open" })}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </section>
 
         {/* Helpful Syllabus Info Card */}
         <Card className="border-slate-200/80 bg-white">

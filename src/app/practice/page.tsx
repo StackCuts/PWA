@@ -897,6 +897,19 @@ export default function PracticePage() {
         {/* MODE 3: ALL 13 CHAPTER FORMULA VAULT */}
         {mode === "formulas" && (
           <div className="space-y-2.5">
+            <Link
+              href="/books/notes"
+              className="flex items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-emerald-50 px-3.5 py-2.5 text-xs font-extrabold text-slate-900 hover:shadow-xs transition"
+            >
+              <span className="truncate">
+                {t({
+                  mr: "पूर्ण बोर्ड नोट्स पहा (प्रमेय सिद्धता, सामान्य चुका व उदाहरणे)",
+                  semi: "Open Full Board Exam Notes (Theorems, Traps & Solved Sums)",
+                  en: "Open Full Board Exam Notes (Theorems, Mistakes & Solved Sums)",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-indigo-700" />
+            </Link>
             {visibleChapters.map((ch) => {
               const unlocked = isChapterUnlocked(ch.id, stage);
               const targetHref = unlocked ? `${ch.hubHref}#formulas` : "/upgrade";

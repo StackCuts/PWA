@@ -18,3 +18,15 @@ body {
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
 }
+
+.notes-protected {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .notes-protected {
+    display: none !important;
+  }
+}
