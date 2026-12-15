@@ -42,7 +42,9 @@ export interface ComicPageSpec {
   sceneAlt?: string;
   cutoutImage?: string;
   cutoutAlt?: string;
-  cutoutSide?: "left" | "right";
+  cutoutSide?: "left" | "right" | "duo";
+  secondaryCutoutImage?: string;
+  secondaryCutoutAlt?: string;
   caption: LocalizedText;
   bubbles: ComicSpeechBubble[];
   workedExample?: ComicWorkedExample;

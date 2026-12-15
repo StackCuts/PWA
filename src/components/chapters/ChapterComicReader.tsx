@@ -67,7 +67,7 @@ export function ChapterComicCoverCard({
     setDone(readComicDone(deck.chapterId));
   }, [deck.chapterId]);
 
-  const coverPreview = deck.pages[0]?.sceneImage;
+  const coverPreview = deck.pages[0]?.sceneImage ?? deck.pages[0]?.cutoutImage;
 
   return (
     <Link href={comicHref} className="block group">
@@ -322,7 +322,48 @@ export function FullPageComicBook({
                 </>
               )}
 
-              {page.backdrop !== "scene" && (
+              {page.backdrop !== "scene" && page.cutoutSide === "duo" && (
+                <div className="p-3 pt-4 space-y-2.5 sm:space-y-0 sm:flex sm:items-end sm:gap-2.5">
+                  <div className="flex items-end justify-center gap-4 sm:contents">
+                    {page.cutoutImage && (
+                      <img
+                        src={page.cutoutImage}
+                        alt={page.cutoutAlt ?? "Character"}
+                        className="h-28 w-20 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
+                      />
+                    )}
+                    {page.secondaryCutoutImage && (
+                      <img
+                        src={page.secondaryCutoutImage}
+                        alt={page.secondaryCutoutAlt ?? "Co-host character"}
+                        className="h-28 w-20 sm:order-3 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-2 pb-1 min-w-0 sm:order-2">
+                    {page.bubbles.map((b, idx) => (
+                      <div
+                        key={idx}
+                        className={cn(
+                          "rounded-2xl border-2 border-slate-900 px-3 py-2 shadow-[2px_2px_0px_#0f172a]",
+                          b.tone === "blue" && "bg-sky-50 text-slate-900",
+                          b.tone === "emerald" && "bg-emerald-50 text-slate-900",
+                          b.tone === "amber" && "bg-amber-100 text-slate-950",
+                        )}
+                      >
+                        <p className="text-[10px] font-black uppercase tracking-wide text-blue-900">
+                          {b.speaker}
+                        </p>
+                        <p className="mt-0.5 text-xs font-bold leading-snug">
+                          {t(b.text)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {page.backdrop !== "scene" && page.cutoutSide !== "duo" && (
                 <div className="flex items-end gap-2.5 p-3 pt-4">
                   {page.cutoutSide !== "right" && page.cutoutImage && (
                     <img

@@ -38,7 +38,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
       sceneImage: "/comics/alg2/garden-plot-scene.webp",
       sceneAlt: "Mayur with glasses and Sia measuring a rectangular community garden plot",
       caption: {
-        mr: "प्रकरण १ मधील रेषीय समीकरणांत चलाचा घातांक १ होता. पण क्षेत्रफळ = लांबी × रुंदी काढताना x गुणोत्तरात गेल्यावर कोटी २ चे वर्गसमीकरण तयार होते!",
+        mr: "प्रकरण १ मधील रेषीय समीकरणांत चलाचा घातांक १ होता. पण क्षेत्रफळ = लांबी × रुंदी काढताना x गुणाकारात गेल्यावर कोटी २ चे वर्गसमीकरण तयार होते!",
         semi: "In Ch. 1 every variable had degree 1. Multiplying length × breadth turns the problem into degree 2: a quadratic equation!",
         en: "Multiplying two linear expressions (length × breadth) raises the highest exponent to 2 — creating a quadratic equation.",
       },
@@ -307,7 +307,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
       caption: {
         mr: "दर वेळी पूर्ण वर्ग बनवायची कसरत का करायची? सामान्य समीकरण ax² + bx + c = 0 वर एकदाच पूर्ण वर्ग लावला (पान ३९–४०) की आपल्याला मिळते एकच मास्टर की — वर्गसमीकरण सूत्र!",
         semi: "Why repeat completing-the-square every time? Applying it once to ax² + bx + c = 0 (pp. 39–40) gives the universal Quadratic Formula — and p. 42 shows roots are where parabola y = x² meets line y = 2x + 3!",
-        en: "Completing the square once on ax² + bx + c = 0 derives the Quadratic Formula — matching where parabola y = x² crosses line y = −bx − c / 2x+3!",
+        en: "Completing the square once on ax² + bx + c = 0 derives the Quadratic Formula — matching where parabola y = x² crosses line y = 2x + 3!",
       },
       bubbles: [
         {
