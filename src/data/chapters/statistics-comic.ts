@@ -41,7 +41,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
       secondaryCutoutImage: "/comics/characters/sia-eureka.png",
       secondaryCutoutAlt: "Sia pointing to grouped mean methods",
       caption: {
-        mr: "वर्गीकृत सारणीत पहीले काम प्रत्येक वर्गाचा मध्य बिंदू म्हणजे वर्गमध्य xᵢ = (खालची + वरची सीमा) ÷ 2 काढणे. आकडे छोटे असल्यास सरळ पद्धत (∑xᵢfᵢ / ∑fᵢ), आणि मोठे असल्यास 'गृहीतमध्य A' पद्धतीने A + d̄ वापरा!",
+        mr: "वर्गीकृत सारणीत पहिले काम प्रत्येक वर्गाचा मध्य बिंदू म्हणजे वर्गमध्य xᵢ = (खालची + वरची सीमा) ÷ 2 काढणे. आकडे छोटे असल्यास सरळ पद्धत (∑xᵢfᵢ / ∑fᵢ), आणि मोठे असल्यास 'गृहीतमध्य A' पद्धतीने A + d̄ वापरा!",
         semi: "Step 1 of every grouped mean problem: find Class Mark xᵢ = (Lower + Upper)/2. Use Direct Method (∑xᵢfᵢ/N) for small numbers; shift origin by Assumed Mean A (dᵢ = xᵢ − A ⇒ X̄ = A + d̄) for big numbers!",
         en: "Find class marks xᵢ first; use Direct Method for small values or shift by Assumed Mean A (dᵢ = xᵢ − A) when numbers are large.",
       },
@@ -351,7 +351,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
           },
           {
             hint: {
-              mr: "अपूणाक × h करून 3.5 मध्ये मिळवा:",
+              mr: "अपूर्णांक × h करून 3.5 मध्ये मिळवा:",
               semi: "Evaluate 21/20 = 1.05 and add to L = 3.5:",
               en: "Add 1.05 to L = 3.5:",
             },
