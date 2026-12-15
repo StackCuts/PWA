@@ -370,7 +370,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
             label: "Equilateral triangle (समभुज)",
             correct: true,
             feedback: {
-              mr: "उत्कृष्ट! m(arc AB) = m(arc BC) = m(arc AC) = 120° ⇒ एकाच वर्तुळाचे तीनही संगत जीवा AB = BC = AC ⇒ समभुज त्रिकोण!",
+              mr: "उत्कृष्ट! m(arc AB) = m(arc BC) = m(arc AC) = 120° ⇒ एकाच वर्तुळाच्या तिन्ही संगत जीवा AB = BC = AC ⇒ समभुज त्रिकोण!",
               semi: "Spot on! All 3 arcs measure 120° ⇒ corresponding chords AB, BC, AC are equal ⇒ Equilateral triangle!",
               en: "Exact! Three equal 120° arcs in the same circle force three equal chords ⇒ Equilateral!",
             },
@@ -433,7 +433,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
           align: "right",
           tone: "emerald",
           text: {
-            mr: "आणि पान ७३ PS 3.4 Q4 व Set 3 Q1(10) मध्ये अर्धवर्तुळ प्रमेयाचे दोन कमाल नियम आहेत: व्यासावरील बिंदू वर्तुळाबाहेर (Exterior) असेल तर कोन लघुकोन (< 90°), आणि वर्तुळाच्या आत (Interior) असेल तर विशालकोन (> 90°)!",
+            mr: "आणि पान ७३ PS 3.4 Q4 व Set 3 Q1(10) मध्ये अर्धवर्तुळ प्रमेयाचे दोन कमाल नियम आहेत: व्यासासमोरचा कोन-शिरोबिंदू वर्तुळाबाहेर (Exterior) असेल तर लघुकोन (< 90°), आणि वर्तुळाच्या आत (Interior) असेल तर विशालकोन (> 90°) होतो!",
             semi: "And check that semicircle bonus (PS 3.4 Q4 & Set 3 Q1(10)): On diameter RS, vertex on circle = 90°, vertex OUTSIDE circle = ACUTE (< 90°), vertex INSIDE circle = OBTUSE (> 90°)!",
             en: "On a diameter: vertex ON the circle = 90°, OUTSIDE = acute (< 90°), and INSIDE = obtuse (> 90°)!",
           },
@@ -935,7 +935,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Alternate Segment, Chords & Tangent-Secant (Set 3.5)",
       },
       method: {
-        mr: "आत +, बाहेर − (कोन); ई पासून पूर्ण छेदिका → M3 3D",
+        mr: "आत +, बाहेर − (कोन); E पासून पूर्ण छेदिका → M3 3D",
         semi: "Angles (+ in / − out); Segments from outer E → M3",
         en: "Angle sum/diff & EA·EB = ET² → M3 3D",
       },
