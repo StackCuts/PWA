@@ -93,7 +93,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         ],
       },
       examTrap: {
-        mr: "परीक्षा सापळा: पान ९३ ('अधिक माहितीसाठी') प्रमाणे जर एखादी बाजू 11.6/3 cm सारखी मोजता न येणारी असेल, तर आधी दोनही त्रिकोणांच्या आधी 'कच्ची आकृती' (Rough Figure) बाजूंच्या मापांसह नक्की काढा — रचना विषयात कच्च्या आकृतीला १ स्वतंत्र मार्क असतो!",
+        mr: "परीक्षा सापळा: पान ९३ ('अधिक माहितीसाठी') प्रमाणे जर एखादी बाजू 11.6/3 cm सारखी मोजता न येणारी असेल, तर रेषेचे ३ समान भाग करा; तसेच मुख्य रचनेपूर्वी बाजूंच्या मापांसह 'कच्ची आकृती' (Rough Figure) नक्की काढा — कच्च्या आकृतीला स्वतंत्र गुण असतात!",
         semi: "Exam Trap: NEVER skip the labelled Rough Figure (कच्ची आकृती) before your main construction — SSC examiners deduct up to 1 full mark if rough sketch with measures or scale arrows is missing!",
         en: "Exam Trap: Always draw a neat Rough Figure with dimensions before constructing, and keep corresponding angles unchanged when scaling sides!",
       },
@@ -792,7 +792,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
       secondaryCutoutImage: "/comics/characters/sia-eureka.png",
       secondaryCutoutAlt: "Sia reviewing complete Ch. 4 constructions checklist",
       caption: {
-        mr: "संकीर्ण ४ मधील प्रश्न ५ ('केंद्र P घेऊन 100° मापाचा कंस AB काढा व A, B बिंदूंतून स्पर्शिका काढा') प्रकरण ३ व ४ ची एकत्र कसोटी पाहतो: प्रथम कोणतीही त्रिज्या PA काढून कोनमापकाने ∠APB = 100° मोजा, मग किरण PA व PB पुढे वाढवून A व B वर लंब स्पर्शिका काढा!",
+        mr: "संकीर्ण ४ मधील प्रश्न ५ ('केंद्र P घेऊन 100° मापाचा कंस AB काढा व A, B बिंदूंतून स्पर्शिका काढा') हा प्रकरण ३ व ४ ची एकत्र कसोटी पाहतो: प्रथम त्रिज्या PA काढून कोनमापकाने ∠APB = 100° मोजा, मग किरण PA व PB पुढे वाढवून A व B वर लंब स्पर्शिका काढा!",
         semi: "Set 4 Q5 connects Ch. 3 & Ch. 4: draw circle (P), draw radius PA, measure central ∠APB = 100° with a protractor so m(arc AB) = 100°, then extend rays PA & PB and compass-construct 90° tangents at both A and B!",
         en: "Set 4 Q5 blends Ch. 3 & Ch. 4 cleanly: mark central ∠APB = 100° using radius PA + protractor (giving m(arc AB) = 100°), extend both radii, and construct 90° tangents at A & B!",
       },
