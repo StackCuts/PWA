@@ -301,7 +301,7 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
           align: "left",
           tone: "blue",
           text: {
-            mr: "सिया, पान ३३ वरची आकृती फिरवून विचारली (जसे ∠P = 90° व PM ⊥ QR) तरी घाबरायचे नाही! फक्त 90° कोनातून कर्णावर पडलेला 'लंब' (PM) शोधा — तिचा वर्ग म्हणजे कर्णाच्या दोन्ही तुकड्यांचा गुणाकार!",
+            mr: "सिया, पान ३३ वरची आकृती फिरवून विचारली (जसे ∠P = 90° व PM ⊥ QR) तरी घाबरायचे नाही! फक्त 90° कोनातून कर्णावर पडलेला 'लंब' (PM) शोधा — त्याचा वर्ग म्हणजे कर्णाच्या दोन्ही तुकड्यांचा गुणाकार!",
             semi: "Even when the 90° corner sits on top, left, or bottom, spot the ONE perpendicular drawn from the 90° vertex to the opposite hypotenuse: (Perp)² = Part₁ × Part₂!",
             en: "Always identify the altitude dropped FROM the 90° vertex TO the hypotenuse: (Altitude)² = segment₁ × segment₂!",
           },
