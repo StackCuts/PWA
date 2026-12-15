@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, BookOpenText, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
+import { BookOpen, BookOpenText, ChevronDown, Clock, FileCheck2, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { ChapterComicReader } from "@/components/chapters/ChapterComicReader";
 import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
@@ -41,15 +41,37 @@ export default function LinearEquationsHubPage() {
         en: "1. Linear Equations in 2 Variables",
       })}
     >
-      <div className="space-y-5 p-4">
-        {/* Interactive Comic Story + Real-Life Mission OR 1-Min Visual Intro */}
-        <section className="space-y-2.5">
+      <div className="space-y-4 p-4">
+        {/* Clear 3-Step Student Learning Path */}
+        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 text-center shadow-2xs">
+          <div className="rounded-lg bg-amber-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-amber-900">1. Comic Story</p>
+            <p className="text-[9px] font-semibold text-amber-700 truncate">
+              {t({ mr: "१ मिनिट हुक", semi: "1-Min Hook", en: "1-Min Hook" })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-indigo-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-indigo-900">2. 3D Labs</p>
+            <p className="text-[9px] font-semibold text-indigo-700 truncate">
+              {t({ mr: "M1 ते M4 धडे", semi: "M1–M4 Modules", en: "M1–M4 Modules" })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-emerald-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-emerald-900">3. Game &amp; Notes</p>
+            <p className="text-[9px] font-semibold text-emerald-700 truncate">
+              {t({ mr: "सराव व सूत्रे", semi: "Practice & Notes", en: "Practice & Notes" })}
+            </p>
+          </div>
+        </div>
+
+        {/* Step 1: Comic Story Cover OR 1-Min Visual Intro */}
+        <section className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
               {t({
-                mr: "कॉमिक स्टोरी व अध्याय परिचय",
-                semi: "Comic Story & Visual Guide",
-                en: "Comic Story & Chapter Intro",
+                mr: "पायरी १ • कॉमिक स्टोरी व परिचय",
+                semi: "Step 1 • Story & Visual Guide",
+                en: "Step 1 • Story & Intro",
               })}
             </h1>
             <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs">
@@ -87,14 +109,14 @@ export default function LinearEquationsHubPage() {
           )}
         </section>
 
-        {/* Chapter Modules */}
+        {/* Step 2: Chapter Modules */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
+            <h2 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
               {t({
-                mr: "प्रकरण मॉड्यूल्स (४ भाग)",
-                semi: "Chapter Modules (4 Parts)",
-                en: "Chapter Modules (4 Parts)",
+                mr: "पायरी २ • प्रकरण मॉड्यूल्स (४ भाग)",
+                semi: "Step 2 • 3D Modules (M1–M4)",
+                en: "Step 2 • 3D Modules (4 Parts)",
               })}
             </h2>
             <div className="flex items-center gap-1.5">
@@ -206,9 +228,23 @@ export default function LinearEquationsHubPage() {
           </div>
         </section>
 
-        {/* Interactive Challenge Arena */}
-        <div className="space-y-2">
+        {/* Step 3: Challenge, Notes & Formula Cheat Sheet */}
+        <div className="space-y-2.5">
           <ChapterGameArena deck={ALG_CH1_GAME_DECK} accent="indigo" />
+          <Link
+            href="/books/notes/algebra/linear-equations/"
+            className="flex items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white px-3.5 py-2.5 text-xs font-extrabold text-indigo-900 shadow-2xs hover:bg-indigo-50 transition"
+          >
+            <span className="inline-flex items-center gap-2">
+              <FileCheck2 className="h-4 w-4 text-indigo-700 shrink-0" />
+              {t({
+                mr: "प्रकरण १ परीक्षा नोट्स (सूत्रे व प्रश्न)",
+                semi: "Ch. 1 Board Exam Notes (Formulas & Theorems)",
+                en: "Ch. 1 Board Exam Notes (Formulas & Examples)",
+              })}
+            </span>
+            <span className="text-indigo-700">→</span>
+          </Link>
         </div>
 
         {/* Algebra Decision & Formula Cheat Sheet */}
