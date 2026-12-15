@@ -343,9 +343,9 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
       ],
       workedExample: {
         title: {
-          mr: "पान १२१ उदाहरण ४ • दोन फासे फेकले असता बेरीज (i) किमान १० (ii) ३३ (iii) पहिल्या फास्यावर मोठा अंक",
-          semi: "Textbook p. 121 Ex (4) • Prime Sum & Impossible Events on Two Dice",
-          en: "Textbook p. 121 Ex (4) • Scanning Two-Dice Events (n(S) = 36)",
+          mr: "पान १२१ उदाहरण ४ • दोन फासे: (i) समान अंक (Doublets) व (ii) बेरीज ३३ (अशक्य घटना)",
+          semi: "Textbook p. 121 Ex (4) • Doublets & Impossible Sum on Two Dice",
+          en: "Textbook p. 121 Ex (4) • Doublets & Impossible Event (n(S) = 36)",
         },
         steps: [
           {
