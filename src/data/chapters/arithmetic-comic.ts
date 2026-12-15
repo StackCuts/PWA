@@ -230,7 +230,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
       cutoutAlt: "Sia pointing upward explaining the simultaneous AP shortcut",
       cutoutSide: "right",
       caption: {
-        mr: "जेव्हा पहिले पद a दिलेले नसते, फक्त तिसरे व अठरावे पद दिले जाते (पान ६५ उदाहरण ५), तेव्हा दोन एकसामयिक समीकरणे मांडून वजाबाकी करताच 'a' कट होतो आणि थेट 'd' मिळतो!",
+        mr: "जेव्हा पहिले पद a दिलेले नसते, फक्त दहावे व अठरावे पद दिले जाते (पान ६५ उदाहरण ५), तेव्हा दोन एकसामयिक समीकरणे मांडून वजाबाकी करताच 'a' कट होतो आणि थेट 'd' मिळतो!",
         semi: "When a isn't given directly — only two terms like t₁₀ = 25 and t₁₈ = 41 (p. 65 Ex 5) — subtracting the two equations cancels 'a' automatically!",
         en: "When two arbitrary terms are given, subtract their tₙ equations to eliminate 'a' instantly, then evaluate any term or count bounded integers.",
       },
@@ -539,7 +539,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
           },
           {
             hint: {
-              mr: "पहिले हप्ते ₹1000 मिळाल्यावर १२ वा (शेवटचा) हप्ता t₁₂ काढा:",
+              mr: "पहिला हप्ता ₹1000 मिळाल्यावर १२ वा (शेवटचा) हप्ता t₁₂ काढा:",
               semi: "Now evaluate the 12th (final) instalment t₁₂ = a + 11d:",
               en: "Find the final 12th instalment using tₙ:",
             },

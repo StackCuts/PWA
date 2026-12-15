@@ -78,7 +78,7 @@ export function ChapterComicCoverCard({
               <img
                 src={coverPreview}
                 alt={t(deck.title)}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
               <span className="absolute bottom-1 left-1 right-1 rounded bg-slate-950/85 px-1 py-0.5 text-center text-[9px] font-extrabold text-amber-300">
                 {deck.pages.length} Pages
