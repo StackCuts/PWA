@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { BookOpen, BookOpenText, ChevronDown, Clock, FileCheck2, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
-import { ChapterComicReader } from "@/components/chapters/ChapterComicReader";
+import { ChapterComicCoverCard } from "@/components/chapters/ChapterComicReader";
 import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
 import { LinearEqStoryIntro } from "@/components/chapters/LinearEqStoryIntro";
 import { Badge } from "@/components/ui/badge";
@@ -103,7 +103,10 @@ export default function LinearEquationsHubPage() {
           </div>
 
           {introMode === "comic" ? (
-            <ChapterComicReader deck={ALG1_COMIC_DECK} />
+            <ChapterComicCoverCard
+              deck={ALG1_COMIC_DECK}
+              comicHref="/books/algebra/linear-equations/comic/"
+            />
           ) : (
             <LinearEqStoryIntro />
           )}
