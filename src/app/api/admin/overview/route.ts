@@ -16,10 +16,24 @@ export async function GET(req: Request) {
     await requireAdminUser(req);
     const db = getAdminDb();
 
-    const [ordersSnap, couponsSnap, usersSnap] = await Promise.all([
+    const [
+      ordersSnap,
+      couponsSnap,
+      usersSnap,
+      capturedOrdersMetaSnap,
+      proUsersCountSnap,
+      totalUsersCountSnap,
+    ] = await Promise.all([
       db.collection("orders").orderBy("createdAt", "desc").limit(50).get(),
       db.collection("coupons").limit(100).get(),
       db.collection("users").orderBy("updatedAt", "desc").limit(50).get(),
+      db
+        .collection("orders")
+        .where("status", "==", "captured")
+        .select("amountPaidPaise")
+        .get(),
+      db.collection("users").where("isPro", "==", true).count().get(),
+      db.collection("users").count().get(),
     ]);
 
     const users = usersSnap.docs.map((d) => {
@@ -73,9 +87,9 @@ export async function GET(req: Request) {
       return {
         orderId: d.id,
         uid,
-        email: String(data.email ?? linkedUser?.email ?? ""),
-        studentName: String(data.studentName ?? linkedUser?.name ?? ""),
-        studentPhone: String(data.studentPhone ?? linkedUser?.phone ?? ""),
+        email: String(data.email || linkedUser?.email || ""),
+        studentName: String(data.studentName || linkedUser?.name || ""),
+        studentPhone: String(data.studentPhone || linkedUser?.phone || ""),
         amountPaidPaise: Number(data.amountPaidPaise ?? 0),
         couponCode: String(data.couponCode ?? ""),
         status: String(data.status ?? "created"),
@@ -100,9 +114,11 @@ export async function GET(req: Request) {
       };
     });
 
-    const capturedOrders = orders.filter((o) => o.status === "captured");
     const totalRevenueRupees = Math.round(
-      capturedOrders.reduce((sum, o) => sum + o.amountPaidPaise, 0) / 100,
+      capturedOrdersMetaSnap.docs.reduce(
+        (sum, d) => sum + Number(d.data().amountPaidPaise ?? 0),
+        0,
+      ) / 100,
     );
     const totalCommissionRupees = coupons.reduce(
       (sum, c) => sum + c.totalCommissionRupees,
@@ -112,10 +128,10 @@ export async function GET(req: Request) {
     return NextResponse.json({
       summary: {
         totalRevenueRupees,
-        paidOrdersCount: capturedOrders.length,
+        paidOrdersCount: capturedOrdersMetaSnap.size,
         totalCommissionRupees,
-        proUsersCount: users.filter((u) => u.isPro).length,
-        totalUsersCount: users.length,
+        proUsersCount: proUsersCountSnap.data().count,
+        totalUsersCount: totalUsersCountSnap.data().count,
       },
       orders,
       coupons,

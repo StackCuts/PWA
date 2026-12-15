@@ -73,7 +73,7 @@ export default function PricingPage() {
                   ₹{PRICING_CONFIG.boardRevisionPrice}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
-                  / till March 2027 exam
+                  / till April 30, 2027
                 </span>
               </div>
               <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">

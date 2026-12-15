@@ -64,6 +64,7 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
   const [stage, setStageState] = useState<UserStage>("guest");
   const [profile, setProfileState] = useState<StudentProfile>({
     name: "",
+    phone: "",
     district: "Maharashtra",
     referral: "",
   });
@@ -83,6 +84,7 @@ export function DemoStateProvider({ children }: { children: React.ReactNode }) {
         const parsed = JSON.parse(rawProfile) as Partial<StudentProfile>;
         setProfileState((prev) => ({
           name: parsed.name ?? prev.name,
+          phone: parsed.phone ?? prev.phone,
           district: parsed.district || prev.district,
           referral: parsed.referral || prev.referral,
         }));

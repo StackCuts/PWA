@@ -142,7 +142,7 @@ export function AudioGuideCard({
             </div>
             <p className="truncate text-[11px] text-slate-500">
               {hasError
-                ? "Audio file unavailable offline"
+                ? "Audio unavailable — check internet & retry"
                 : isPlaying
                   ? playingSubtitle
                   : idleSubtitle}

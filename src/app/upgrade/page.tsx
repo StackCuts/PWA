@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2, LockOpen, Tag } from "lucide-react";
+import { CheckCircle2, Loader2, LockOpen, RefreshCw, Tag } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,6 +65,7 @@ export default function UpgradePage() {
   const [payBusy, setPayBusy] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
   const [paidPreview, setPaidPreview] = useState(false);
+  const [syncingAccount, setSyncingAccount] = useState(false);
 
   const coupon = couponInput ?? profile.referral ?? "";
   const regularPrice = PRICING_CONFIG.annualRegularPrice;
@@ -72,9 +73,12 @@ export default function UpgradePage() {
   const finalPrice = Math.max(1, basePrice - appliedDiscount);
   const isProUnlocked = stage === "paid_pro" || paidPreview;
 
-  const handleApplyCoupon = async () => {
-    const code = coupon.trim().toUpperCase();
+  const handleApplyCoupon = async (overrideCode?: string) => {
+    const code = (overrideCode ?? coupon).trim().toUpperCase();
     if (!code) return;
+    if (overrideCode !== undefined) {
+      setCouponInput(code);
+    }
     setCheckingCoupon(true);
     setCouponMsg("");
     setCouponError("");
@@ -307,6 +311,23 @@ export default function UpgradePage() {
                   {checkingCoupon ? "..." : "Apply"}
                 </Button>
               </div>
+              {!appliedCode && coupon.trim().toUpperCase() !== "SSC50" && (
+                <div className="mt-2 flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={checkingCoupon}
+                    onClick={() => void handleApplyCoupon("SSC50")}
+                    className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-orange-800 hover:bg-orange-100 cursor-pointer disabled:opacity-60"
+                  >
+                    <Tag className="h-3 w-3" />
+                    {t({
+                      mr: `१-टॅप: SSC50 वापरा (₹${PRICING_CONFIG.couponDiscount} सूट)`,
+                      semi: `1-Tap: Apply SSC50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
+                      en: `1-Tap: Apply SSC50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
+                    })}
+                  </button>
+                </div>
+              )}
               {couponMsg && (
                 <p className="mt-1.5 text-xs font-semibold text-emerald-700">
                   {couponMsg}
@@ -319,7 +340,7 @@ export default function UpgradePage() {
               )}
             </div>
 
-            {!user || stage === "guest" ? (
+            {!user ? (
               <div className="space-y-2.5 pt-1">
                 <p className="text-xs font-medium text-slate-600">
                   {t({
@@ -362,22 +383,47 @@ export default function UpgradePage() {
                 </Link>
               </div>
             ) : (
-              <Button
-                size="lg"
-                variant="accent"
-                className="w-full"
-                disabled={payBusy}
-                onClick={() => void handleRazorpayPay()}
-              >
-                {payBusy ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <LockOpen className="h-4 w-4" />
+              <div className="space-y-2.5">
+                {stage === "guest" && (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+                    <span className="font-medium">
+                      {t({
+                        mr: "अकाउंट स्टेटस सिंक प्रलंबित आहे.",
+                        semi: "Account sync pending — धीमे इंटरनेटमुळे असू शकते.",
+                        en: "Account sync pending due to network.",
+                      })}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={syncingAccount}
+                      onClick={() => {
+                        setSyncingAccount(true);
+                        void refreshUserState().finally(() => setSyncingAccount(false));
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2 py-1 font-bold text-amber-900 hover:bg-amber-100 cursor-pointer disabled:opacity-60"
+                    >
+                      <RefreshCw className={`h-3 w-3 ${syncingAccount ? "animate-spin" : ""}`} />
+                      Retry
+                    </button>
+                  </div>
                 )}
-                {payBusy
-                  ? "Opening Razorpay…"
-                  : `Pay ₹${finalPrice} via UPI / Card`}
-              </Button>
+                <Button
+                  size="lg"
+                  variant="accent"
+                  className="w-full"
+                  disabled={payBusy}
+                  onClick={() => void handleRazorpayPay()}
+                >
+                  {payBusy ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <LockOpen className="h-4 w-4" />
+                  )}
+                  {payBusy
+                    ? "Opening Razorpay…"
+                    : `Pay ₹${finalPrice} via UPI / Card`}
+                </Button>
+              </div>
             )}
 
             {payError && (

@@ -643,20 +643,32 @@ export default function PracticePage() {
                       })}
                     </h2>
                     <p className="text-xs text-slate-500">
-                      {t({
-                        mr: "अधिक प्रश्नांसाठी नवीन १० प्रश्नांचा संच सुरू करा.",
-                        semi: "नवीन १० Board MCQs साठी Shuffle करा!",
-                        en: "Start a freshly shuffled 10-question Board MCQ set.",
-                      })}
+                      {deck.length < 10
+                        ? t({
+                            mr: `अधिक सरावासाठी ${deck.length} प्रश्नांचा नवीन संच सुरू करा.`,
+                            semi: `नवीन ${deck.length} Board MCQs साठी Shuffle करा!`,
+                            en: `Start a freshly shuffled ${deck.length}-question Board MCQ set.`,
+                          })
+                        : t({
+                            mr: "अधिक प्रश्नांसाठी नवीन १० प्रश्नांचा संच सुरू करा.",
+                            semi: "नवीन १० Board MCQs साठी Shuffle करा!",
+                            en: "Start a freshly shuffled 10-question Board MCQ set.",
+                          })}
                     </p>
                   </div>
                   <Button onClick={handleRestartQuiz} variant="default" size="sm">
                     <RotateCcw className="h-4 w-4" />
-                    {t({
-                      mr: "नवीन १० प्रश्न खेळा",
-                      semi: "New 10-Q Shuffle",
-                      en: "New 10-Q Shuffle",
-                    })}
+                    {deck.length < 10
+                      ? t({
+                          mr: `पुन्हा ${deck.length} प्रश्न खेळा`,
+                          semi: `New ${deck.length}-Q Shuffle`,
+                          en: `New ${deck.length}-Q Shuffle`,
+                        })
+                      : t({
+                          mr: "नवीन १० प्रश्न खेळा",
+                          semi: "New 10-Q Shuffle",
+                          en: "New 10-Q Shuffle",
+                        })}
                   </Button>
                 </div>
               ) : currentQ ? (

@@ -208,9 +208,16 @@ export async function activateProInTransaction(input: ActivateProInput) {
     );
 
     if (couponRef && resolvedCouponCode) {
+      const rawComm =
+        existingOrder.commissionRupees ??
+        input.commissionRupees ??
+        couponSnap?.data()?.commissionRupees;
       const commission =
-        Number(existingOrder.commissionRupees ?? input.commissionRupees) ||
-        PRICING_CONFIG.ambassadorCommission;
+        rawComm !== undefined &&
+        rawComm !== null &&
+        Number.isFinite(Number(rawComm))
+          ? Math.max(0, Math.round(Number(rawComm)))
+          : PRICING_CONFIG.ambassadorCommission;
       if (couponSnap && couponSnap.exists) {
         tx.update(couponRef, {
           totalRedemptions: FieldValue.increment(1),
@@ -299,9 +306,14 @@ export async function revokeProOnRefundInTransaction(input: RefundInput) {
     }
 
     if (couponRef && couponSnap?.exists) {
+      const rawComm =
+        order.commissionRupees ?? couponSnap.data()?.commissionRupees;
       const commission =
-        Number(order.commissionRupees ?? PRICING_CONFIG.ambassadorCommission) ||
-        PRICING_CONFIG.ambassadorCommission;
+        rawComm !== undefined &&
+        rawComm !== null &&
+        Number.isFinite(Number(rawComm))
+          ? Math.max(0, Math.round(Number(rawComm)))
+          : PRICING_CONFIG.ambassadorCommission;
       const prevCount = Number(couponSnap.data()?.totalRedemptions ?? 0);
       const prevCommission = Number(couponSnap.data()?.totalCommissionRupees ?? 0);
       tx.update(couponRef, {

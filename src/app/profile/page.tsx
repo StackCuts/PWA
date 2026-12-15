@@ -122,6 +122,7 @@ export default function ProfilePage() {
   const [draftName, setDraftName] = useState(profile.name);
   const [draftPhone, setDraftPhone] = useState(profile.phone ?? "");
   const [draftDistrict, setDraftDistrict] = useState(profile.district || "Maharashtra");
+  const [editError, setEditError] = useState<string | null>(null);
   const [showAllBadges, setShowAllBadges] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -160,23 +161,50 @@ export default function ProfilePage() {
     setDraftName(profile.name);
     setDraftPhone(profile.phone ?? "");
     setDraftDistrict(profile.district || "Maharashtra");
+    setEditError(null);
     setEditing(true);
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    const digits = draftPhone.replace(/\D/g, "");
+    const trimmedName = draftName.trim();
+    if (!trimmedName) {
+      setEditError(
+        t({
+          mr: "कृपया विद्यार्थ्याचे नाव टाका.",
+          semi: "कृपया Student Name टाका.",
+          en: "Please enter the student's name.",
+        }),
+      );
+      return;
+    }
+
+    const rawPhoneInput = draftPhone.trim();
+    const digits = rawPhoneInput.replace(/\D/g, "");
     const cleanPhone =
       digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+
+    if (rawPhoneInput.length > 0 && cleanPhone.length !== 10) {
+      setEditError(
+        t({
+          mr: "कृपया १० अंकी वैध मोबाईल नंबर टाका.",
+          semi: "कृपया 10-digit वैध Mobile Number टाका.",
+          en: "Please enter a valid 10-digit mobile number.",
+        }),
+      );
+      return;
+    }
+
+    setEditError(null);
     const next = {
       ...profile,
-      name: draftName.trim(),
+      name: trimmedName,
       phone: cleanPhone.slice(0, 20),
       district: draftDistrict || "Maharashtra",
     };
     setProfile(next);
     setCloudError(false);
-    if (user && next.name) {
+    if (user) {
       try {
         await saveProfile({ ...next, lang });
       } catch {
@@ -383,6 +411,11 @@ export default function ProfilePage() {
                     </select>
                   </div>
                 </div>
+                {editError && (
+                  <p role="alert" className="rounded-lg bg-red-50 px-2.5 py-1.5 text-[11px] font-medium text-red-700">
+                    {editError}
+                  </p>
+                )}
                 <div className="flex justify-end gap-2">
                   <Button
                     type="button"
@@ -760,9 +793,9 @@ export default function ProfilePage() {
                 </p>
                 <p className="truncate text-[11px] text-slate-500">
                   {t({
-                    mr: "अँबेसेडर कोडने ₹५० सूट (फक्त ₹२४९) • मार्च २०२७ पर्यंत वैध",
-                    semi: "₹50 discount with Ambassador code (₹249) • Valid till March 2027",
-                    en: "₹50 off with Ambassador coupon (₹249) • Valid till March 2027",
+                    mr: "अँबेसेडर कोडने ₹५० सूट (फक्त ₹२४९) • ३० एप्रिल २०२७ पर्यंत वैध",
+                    semi: "₹50 discount with Ambassador code (₹249) • Valid till April 30, 2027",
+                    en: "₹50 off with Ambassador coupon (₹249) • Valid till April 30, 2027",
                   })}
                 </p>
               </div>

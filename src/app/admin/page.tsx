@@ -6,6 +6,8 @@ import {
   BadgeIndianRupee,
   CheckCircle2,
   Crown,
+  MessageCircle,
+  Phone,
   Plus,
   RefreshCw,
   ShieldAlert,
@@ -19,6 +21,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
 import { PRICING_CONFIG } from "@/lib/site-config";
+
+function formatPhoneWaHref(raw: string): string | null {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 10) return `https://wa.me/91${digits}`;
+  if (digits.length >= 11) return `https://wa.me/${digits}`;
+  return null;
+}
+
+function formatTelHref(raw: string): string | null {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  return digits.length === 10 ? `tel:+91${digits}` : `tel:+${digits}`;
+}
 
 interface AdminOverviewData {
   summary: {
@@ -412,6 +427,30 @@ export default function AdminPage() {
                             {c.ambassadorName || "Ambassador"} • {c.totalRedemptions} uses • ₹
                             {c.totalCommissionRupees} comm.
                           </p>
+                          {c.ambassadorPhone && (
+                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-semibold">
+                              {formatTelHref(c.ambassadorPhone) && (
+                                <a
+                                  href={formatTelHref(c.ambassadorPhone)!}
+                                  className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                                >
+                                  <Phone className="h-3 w-3" />
+                                  {c.ambassadorPhone}
+                                </a>
+                              )}
+                              {formatPhoneWaHref(c.ambassadorPhone) && (
+                                <a
+                                  href={formatPhoneWaHref(c.ambassadorPhone)!}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 text-emerald-700 hover:underline"
+                                >
+                                  <MessageCircle className="h-3 w-3" />
+                                  WhatsApp
+                                </a>
+                              )}
+                            </div>
+                          )}
                         </div>
                         <Button
                           type="button"
@@ -500,10 +539,35 @@ export default function AdminPage() {
                           </div>
                         </div>
                         {(o.email || o.studentPhone) && (
-                          <p className="text-[11px] text-slate-600 truncate">
-                            {o.email}
-                            {o.studentPhone ? `${o.email ? " • " : ""}📞 ${o.studentPhone}` : ""}
-                          </p>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-600">
+                            {o.email && <span className="truncate">{o.email}</span>}
+                            {o.studentPhone && (
+                              <span className="inline-flex items-center gap-2 shrink-0">
+                                {formatTelHref(o.studentPhone) ? (
+                                  <a
+                                    href={formatTelHref(o.studentPhone)!}
+                                    className="inline-flex items-center gap-0.5 font-semibold text-blue-700 hover:underline"
+                                  >
+                                    <Phone className="h-3 w-3" />
+                                    {o.studentPhone}
+                                  </a>
+                                ) : (
+                                  <span>{o.studentPhone}</span>
+                                )}
+                                {formatPhoneWaHref(o.studentPhone) && (
+                                  <a
+                                    href={formatPhoneWaHref(o.studentPhone)!}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-0.5 font-semibold text-emerald-700 hover:underline"
+                                  >
+                                    <MessageCircle className="h-3 w-3" />
+                                    WA
+                                  </a>
+                                )}
+                              </span>
+                            )}
+                          </div>
                         )}
                         <p className="text-[10px] text-slate-500 truncate">
                           Order: {o.orderId}

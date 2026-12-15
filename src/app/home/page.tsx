@@ -753,6 +753,19 @@ export default function HomePage() {
                   </Button>
                 </Link>
               </div>
+              <Link
+                href="/books/pyqs/"
+                className="flex items-center justify-between rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-[11px] font-bold text-blue-100 hover:bg-white/20 transition"
+              >
+                <span>
+                  {t({
+                    mr: "मोफत मार्च २०२२ बोर्ड प्रश्नपत्रिका (उत्तरांसह)",
+                    semi: "Free March 2022 SSC Board Papers (Study + Test)",
+                    en: "Free March 2022 Board Papers (Study + Test)",
+                  })}
+                </span>
+                <span>→</span>
+              </Link>
             </CardContent>
           </Card>
         )}
@@ -1070,6 +1083,19 @@ export default function HomePage() {
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </div>
+          <Link
+            href="/books/pyqs/"
+            className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/80 px-3 py-2.5 text-xs font-extrabold text-teal-950 hover:bg-teal-100/70 transition-colors"
+          >
+            <span className="truncate">
+              {t({
+                mr: "SSC बोर्ड मागील पेपर्स (२०२२–२०२६) • मार्च २०२२ मोफत",
+                semi: "SSC Board PYQs (2022–2026) • March 2022 Free",
+                en: "SSC Board PYQs (2022–2026) • March 2022 Free",
+              })}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+          </Link>
         </section>
 
         {/* BLOCK 5: 3-STEP GUIDE (Before starting) OR QUICK BOARD PRACTICE */}
