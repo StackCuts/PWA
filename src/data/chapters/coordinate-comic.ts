@@ -48,7 +48,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
           align: "left",
           tone: "blue",
           text: {
-            mr: "पहा सिया! अंतर काढताना क्रम उलटला — म्हणजे (x₁−x₂)² घेतले — तरी उत्तर तंतोतंत तेच येते का? कारण वर्ग नेहमी वजाचिन्ह (+) करतो!",
+            mr: "पहा सिया! अंतर काढताना क्रम उलटला — म्हणजे (x₁−x₂)² घेतले — तरी उत्तर तंतोतंत तेच येते का? कारण वर्ग नेहमी वजाचे अधिक (+) करतो!",
             semi: "Look Sia: even if you swap points P and Q inside (x₁−x₂)² + (y₁−y₂)², squaring removes the minus sign, so the distance is ALWAYS positive and identical!",
             en: "Notice that swapping (x₂−x₁) with (x₁−x₂) never changes the distance because squaring turns any negative sign positive!",
           },
@@ -810,9 +810,9 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
           align: "left",
           tone: "blue",
           text: {
-            mr: "पण Q21★ मध्ये फक्त 'समांतरभुज चौकोनाचे तीन शिरोबिंदू' म्हटले आहे (क्रम दिलेला नाही!) — म्हणून ३ शक्यता: D = A+C−B = (7, 6), D = A+B−C = (3, -10), आणि D = B+C−A = (-1, 6)! संकीर्ण ५ मधील सर्व ★ प्रश्न पूर्ण सरावासाठी M4 मध्ये आहेत.",
-            semi: "Right! Whereas Q21★ omits order ('three vertices'), yielding all 3 solutions: (7, 6), (3, -10), and (-1, 6)! All complete step-by-step proofs sit ready in M4!",
-            en: "Because Q21★ doesn't fix vertex order, pairing AC, AB, or BC as the opposite diagonal yields all 3 answers: (7, 6), (3, -10), and (-1, 6)!",
+            mr: "पण Q21★ मध्ये फक्त 'समांतरभुज चौकोनाचे तीन शिरोबिंदू' म्हटले आहे (क्रम दिलेला नाही!) — म्हणून ३ शक्यता: D = A+C−B = (7, 6), D = A+B−C = (3, 6), आणि D = B+C−A = (-1, -10)! संकीर्ण ५ मधील सर्व ★ प्रश्न पूर्ण सरावासाठी M4 मध्ये आहेत.",
+            semi: "Right! Whereas Q21★ omits order ('three vertices'), yielding all 3 solutions: (7, 6), (3, 6), and (-1, -10)! All complete step-by-step proofs sit ready in M4!",
+            en: "Because Q21★ doesn't fix vertex order, pairing AC, AB, or BC as the opposite diagonal yields all 3 answers: (7, 6), (3, 6), and (-1, -10)!",
           },
         },
       ],
