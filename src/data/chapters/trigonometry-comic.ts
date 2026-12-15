@@ -91,7 +91,7 @@ export const GEOM6_COMIC_DECK: ChapterComicDeck = {
         ],
       },
       examTrap: {
-        mr: "परीक्षा सापळा: मुले घाईत Ex. 3 (5 sin θ − 12 cos θ = 0 → tan = 12/5) आणि PS 6.1 Q4 (5 sec θ − 12 cosec θ = 0) गोंधळतात! चिन्ह नसले तरी sec=1/cos आणि cosec=1/sin लिहून क्रॉस-गुणाकार करा: 5/cos = 12/sin ⇒ sin/cos = 12/5 (5/12 नाही!).",
+        mr: "परीक्षा सापळा: मुले घाईत Ex. 3 (5 sin θ − 12 cos θ = 0 → tan = 12/5) आणि PS 6.1 Q4 (5 sec θ − 12 cosec θ = 0) गोंधळतात! म्हणून sec=1/cos आणि cosec=1/sin नीट लिहून क्रॉस-गुणाकार करा: 5/cos = 12/sin ⇒ sin/cos = 12/5 (5/12 नाही!).",
         semi: "Exam Trap: Don't confuse Ex. 3 (5 sin θ = 12 cos θ) with PS 6.1 Q4 (5 sec θ = 12 cosec θ)! Wait — both give tan θ = 12/5 ONLY when you write 5/cos = 12/sin carefully instead of flipping to 5/12!",
         en: "Exam Trap: Always write sec θ = 1/cos θ and cosec θ = 1/sin θ explicitly before cross-multiplying so you don't accidentally invert tan θ to 5/12!",
       },
@@ -301,7 +301,7 @@ export const GEOM6_COMIC_DECK: ChapterComicDeck = {
           align: "right",
           tone: "emerald",
           text: {
-            mr: "पहा मयूर, PS 6.1 Q6(7) तर ३ ओळींचे आहे: sin⁴θ − cos⁴θ = (sin²θ − cos²θ)(sin²θ + cos²θ) = sin²θ − cos²θ × 1, आणि sin²θ = 1 − cos²θ ठेवल्यास लगेच 1 − 2cos²θ मिळते!",
+            mr: "पहा मयूर, PS 6.1 Q6(7) तर ३ ओळींचे आहे: sin⁴θ − cos⁴θ = (sin²θ − cos²θ)(sin²θ + cos²θ) = (sin²θ − cos²θ) × 1, आणि sin²θ = 1 − cos²θ ठेवल्यास लगेच 1 − 2cos²θ मिळते!",
             semi: "Look Mayur, PS 6.1 Q6(7) finishes in 3 lines: factor sin⁴θ−cos⁴θ into (sin²θ−cos²θ)(sin²θ+cos²θ), drop the (1), and replace sin²θ = 1−cos²θ → 1 − 2cos²θ!",
             en: "Sia spots how factoring (sin²θ−cos²θ)(sin²θ+cos²θ) turns PS 6.1 Q6(7) into 1 − 2cos²θ in seconds!",
           },
@@ -393,7 +393,7 @@ export const GEOM6_COMIC_DECK: ChapterComicDeck = {
             label: "1",
             correct: false,
             feedback: {
-              mr: "sec²x − tan²x = 1 असते, पण घन (⁶ घात) केल्यावर मधले 3ab(a−b) पद शिल्लक राहते!",
+              mr: "sec²x − tan²x = 1 असते, पण (sec²x) चा घन (⁶ वा घात) केल्यावर मधले 3ab(a−b) पद शिल्लक राहते!",
               semi: "Only sec²x − tan²x = 1! Cubing retains the extra +3 sec²x · tan²x middle term!",
               en: "Wait: sec²x − tan²x is 1, NOT sec⁶x − tan⁶x — don't drop +3 sec²x · tan²x!",
             },
