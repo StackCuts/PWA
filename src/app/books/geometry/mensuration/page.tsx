@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
+import { BookOpen, BookOpenText, ChevronDown, Clock, FileCheck2, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ChapterComicCoverCard } from "@/components/chapters/ChapterComicReader";
 import { MensurationStoryIntro } from "@/components/chapters/MensurationStoryIntro";
 import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
+import { GEOM7_COMIC_DECK } from "@/data/chapters/mensuration-comic";
 import { CH7_GAME_DECK } from "@/data/chapters/mensuration-game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,38 +28,97 @@ export default function MensurationHubPage() {
   const { t } = useLanguage();
   const { completedModules, visitedModules, getChapterSummary } = useProgress();
   const [showCheatSheet, setShowCheatSheet] = useState(true);
+  const [introMode, setIntroMode] = useState<"comic" | "visual">("comic");
   const sum = getChapterSummary("mensuration");
 
   return (
     <AppShell
-      backHref="/books/geometry"
+      backHref="/books/geometry/"
       title={t({
-        mr: "७. महत्त्वमापन",
-        semi: "7. Mensuration",
+        mr: "७. महत्त्वमापन (Mensuration)",
+        semi: "7. Mensuration (महत्त्वमापन)",
         en: "7. Mensuration",
       })}
     >
-      <div className="space-y-5 p-4">
-        {/* Compact Story Intro */}
+      <div className="space-y-4 p-4">
+        {/* Clear 3-Step Student Learning Path */}
+        <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 text-center shadow-2xs">
+          <div className="rounded-lg bg-amber-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-amber-900">1. Comic Story</p>
+            <p className="text-[9px] font-semibold text-amber-700 truncate">
+              {t({ mr: "मयूर व सिया", semi: "Mayur & Sia", en: "Mayur & Sia" })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-orange-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-orange-900">2. 3D Labs</p>
+            <p className="text-[9px] font-semibold text-orange-700 truncate">
+              {t({ mr: "M1 ते M4 धडे", semi: "M1–M4 Modules", en: "M1–M4 Modules" })}
+            </p>
+          </div>
+          <div className="rounded-lg bg-emerald-50 px-1.5 py-1">
+            <p className="text-[10px] font-black text-emerald-900">3. Game &amp; Notes</p>
+            <p className="text-[9px] font-semibold text-emerald-700 truncate">
+              {t({ mr: "सराव व सूत्रे", semi: "Practice & Notes", en: "Practice & Notes" })}
+            </p>
+          </div>
+        </div>
+
+        {/* Step 1: Comic Story Cover OR 1-Min Visual Intro */}
         <section className="space-y-2">
-          <h1 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-            {t({
-              mr: "महत्त्वमापन परिचय",
-              semi: "Mensuration Intro",
-              en: "Mensuration Intro",
-            })}
-          </h1>
-          <MensurationStoryIntro />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+              {t({
+                mr: "पायरी १ • कॉमिक स्टोरी व परिचय",
+                semi: "Step 1 • Story & Visual Guide",
+                en: "Step 1 • Story & Intro",
+              })}
+            </h1>
+            <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setIntroMode("comic")}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  introMode === "comic"
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <BookOpenText className="h-3 w-3" />
+                {t({ mr: "कॉमिक मिशन", semi: "Comic Story", en: "Comic Story" })}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntroMode("visual")}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  introMode === "visual"
+                    ? "bg-orange-600 text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Sparkles className="h-3 w-3" />
+                {t({ mr: "१-मिनिट नकाशा", semi: "1-Min Intro", en: "1-Min Intro" })}
+              </button>
+            </div>
+          </div>
+
+          {introMode === "comic" ? (
+            <ChapterComicCoverCard
+              deck={GEOM7_COMIC_DECK}
+              comicHref="/books/geometry/mensuration/comic/"
+            />
+          ) : (
+            <MensurationStoryIntro />
+          )}
         </section>
 
-        {/* 4 Bite-Sized Modules List */}
+        {/* Step 2: 4 Bite-Sized Modules List */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
               {t({
-                mr: "या प्रकरणातील ४ भाग (Modules)",
-                semi: "Chapter Modules (4 Parts)",
-                en: "Chapter Modules (4 Parts)",
+                mr: "पायरी २ • प्रकरण मॉड्यूल्स (४ भाग)",
+                semi: "Step 2 • Chapter Modules (4 Parts)",
+                en: "Step 2 • Chapter Modules (4 Parts)",
               })}
             </h2>
             <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold text-orange-800">
@@ -145,8 +206,26 @@ export default function MensurationHubPage() {
           </div>
         </section>
 
-        {/* Chapter-Wise 60s Sprint & Formula Match Game Arena */}
-        <ChapterGameArena deck={CH7_GAME_DECK} accent="orange" />
+        {/* Step 3: Challenge, Notes & Formula Blueprint */}
+        <div className="space-y-2.5">
+          <section id="challenge" className="scroll-mt-20 space-y-2">
+            <ChapterGameArena deck={CH7_GAME_DECK} accent="orange" />
+          </section>
+          <Link
+            href="/books/notes/geometry/mensuration/"
+            className="flex items-center justify-between gap-2 rounded-xl border border-orange-200 bg-white px-3.5 py-2.5 text-xs font-extrabold text-orange-900 shadow-2xs hover:bg-orange-50 transition"
+          >
+            <span className="inline-flex items-center gap-2">
+              <FileCheck2 className="h-4 w-4 text-orange-700 shrink-0" />
+              {t({
+                mr: "प्रकरण ७ परीक्षा नोट्स (घनाकृती, शंकूछेद व पाकळी)",
+                semi: "Ch. 7 Board Exam Notes (Solids, Frustum & Sectors)",
+                en: "Ch. 7 Board Exam Notes (All Formulas & Traps)",
+              })}
+            </span>
+            <span className="text-orange-700">→</span>
+          </Link>
+        </div>
 
         {/* One-Page Board Revision Formula Cheat Sheet */}
         <section id="formulas" className="space-y-2">
