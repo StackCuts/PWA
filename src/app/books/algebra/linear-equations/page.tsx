@@ -1,14 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
+import { BookOpen, BookOpenText, ChevronDown, Clock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ChapterComicReader } from "@/components/chapters/ChapterComicReader";
 import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
 import { LinearEqStoryIntro } from "@/components/chapters/LinearEqStoryIntro";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
+import { ALG1_COMIC_DECK } from "@/data/chapters/linear-comic";
 import { ALGEBRA_CH1_MODULES } from "@/data/chapters/linear-equations";
 import { ALG_CH1_GAME_DECK } from "@/data/chapters/linear-game";
 import { useLanguage } from "@/lib/i18n";
@@ -26,6 +29,7 @@ export default function LinearEquationsHubPage() {
   const { t } = useLanguage();
   const { completedModules, visitedModules, getChapterSummary } = useProgress();
   const { showCheatSheet, toggleCheatSheet } = useFormulasSheet();
+  const [introMode, setIntroMode] = useState<"comic" | "visual">("comic");
   const sum = getChapterSummary("linear-equations");
 
   return (
@@ -38,16 +42,49 @@ export default function LinearEquationsHubPage() {
       })}
     >
       <div className="space-y-5 p-4">
-        {/* Visual Algebra Story Intro */}
-        <section className="space-y-2">
-          <h1 className="text-sm font-extrabold uppercase tracking-wide text-slate-500">
-            {t({
-              mr: "दृश्य बीजगणित परिचय • १ मिनिट",
-              semi: "Visual Algebra Guide • 1 Min",
-              en: "Visual Algebra Intro • 1 Min",
-            })}
-          </h1>
-          <LinearEqStoryIntro />
+        {/* Interactive Comic Story + Real-Life Mission OR 1-Min Visual Intro */}
+        <section className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+              {t({
+                mr: "कॉमिक स्टोरी व अध्याय परिचय",
+                semi: "Comic Story & Visual Guide",
+                en: "Comic Story & Chapter Intro",
+              })}
+            </h1>
+            <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setIntroMode("comic")}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  introMode === "comic"
+                    ? "bg-slate-900 text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <BookOpenText className="h-3 w-3" />
+                {t({ mr: "कॉमिक मिशन", semi: "Comic Story", en: "Comic Story" })}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIntroMode("visual")}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  introMode === "visual"
+                    ? "bg-indigo-700 text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Sparkles className="h-3 w-3" />
+                {t({ mr: "१-मिनिट नकाशा", semi: "1-Min Intro", en: "1-Min Intro" })}
+              </button>
+            </div>
+          </div>
+
+          {introMode === "comic" ? (
+            <ChapterComicReader deck={ALG1_COMIC_DECK} />
+          ) : (
+            <LinearEqStoryIntro />
+          )}
         </section>
 
         {/* Chapter Modules */}

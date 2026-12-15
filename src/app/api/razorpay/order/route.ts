@@ -2,9 +2,8 @@ import { FieldValue } from "firebase-admin/firestore";
 import { NextResponse } from "next/server";
 import { handleRouteError, jsonError } from "@/lib/server/api-error";
 import { getAdminDb, requireSignedInUser } from "@/lib/server/firebase-admin";
-import { BOARD_PASS_PLAN_ID, resolveCouponCode } from "@/lib/server/payments";
+import { getActivePassPlan, resolveCouponCode } from "@/lib/server/payments";
 import { getRazorpayClient, getRazorpayKeyId } from "@/lib/server/razorpay";
-import { PRICING_CONFIG } from "@/lib/site-config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,16 +23,21 @@ export async function POST(req: Request) {
       return jsonError("Board Pass is already active on this account.", 409);
     }
 
-    const body = (await req.json().catch(() => ({}))) as { couponCode?: unknown };
+    const body = (await req.json().catch(() => ({}))) as {
+      couponCode?: unknown;
+      planId?: unknown;
+    };
+    const requestedPlanId = typeof body.planId === "string" ? body.planId.trim() : undefined;
+    const planSpec = getActivePassPlan(requestedPlanId);
     const rawCoupon = typeof body.couponCode === "string" ? body.couponCode.trim().toUpperCase() : "";
 
-    let amountRupees: number = PRICING_CONFIG.boardRevisionPrice;
+    let amountRupees: number = planSpec.priceRupees;
     let discountRupees = 0;
     let commissionRupees = 0;
     let appliedCoupon = "";
 
     if (rawCoupon) {
-      const coupon = await resolveCouponCode(db, rawCoupon);
+      const coupon = await resolveCouponCode(db, rawCoupon, planSpec);
       if (!coupon.valid) {
         return jsonError(coupon.reason ?? "Invalid coupon code.", 400);
       }
@@ -60,7 +64,7 @@ export async function POST(req: Request) {
         email: user.email ?? "",
         studentName,
         studentPhone,
-        plan: BOARD_PASS_PLAN_ID,
+        plan: planSpec.id,
         couponCode: appliedCoupon,
         ambassadorId: appliedCoupon,
       },
@@ -74,7 +78,7 @@ export async function POST(req: Request) {
       studentPhone,
       amountPaidPaise: amountPaise,
       currency: "INR",
-      plan: BOARD_PASS_PLAN_ID,
+      plan: planSpec.id,
       couponCode: appliedCoupon,
       ambassadorId: appliedCoupon,
       commissionRupees,

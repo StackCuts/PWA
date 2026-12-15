@@ -30,3 +30,25 @@ body {
     display: none !important;
   }
 }
+
+@keyframes comicFlipNext {
+  0% {
+    opacity: 0.45;
+    transform: perspective(900px) rotateY(14deg) translateX(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes comicFlipPrev {
+  0% {
+    opacity: 0.45;
+    transform: perspective(900px) rotateY(-14deg) translateX(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateX(0);
+  }
+}

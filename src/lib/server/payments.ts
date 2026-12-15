@@ -1,8 +1,27 @@
 import { FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore";
-import { PRICING_CONFIG } from "@/lib/site-config";
+import {
+  ACTIVE_CHECKOUT_PLAN_ID,
+  PASS_PLANS,
+  PRICING_CONFIG,
+  type PassPlanId,
+  type PassPlanSpec,
+} from "@/lib/site-config";
 
-export const BOARD_PASS_PLAN_ID = "board_2027";
-export const BOARD_PASS_VALID_UNTIL_MS = Date.parse("2027-04-30T23:59:59+05:30");
+export const BOARD_PASS_PLAN_ID: PassPlanId = ACTIVE_CHECKOUT_PLAN_ID;
+export const BOARD_PASS_VALID_UNTIL_MS = Date.parse(
+  PASS_PLANS[ACTIVE_CHECKOUT_PLAN_ID].validUntilIso,
+);
+
+export function getActivePassPlan(requestedPlanId?: string | null): PassPlanSpec {
+  if (
+    requestedPlanId &&
+    requestedPlanId in PASS_PLANS &&
+    PASS_PLANS[requestedPlanId as PassPlanId].enabledForCheckout
+  ) {
+    return PASS_PLANS[requestedPlanId as PassPlanId];
+  }
+  return PASS_PLANS[ACTIVE_CHECKOUT_PLAN_ID];
+}
 
 export interface ResolvedCoupon {
   valid: boolean;
@@ -18,9 +37,10 @@ export interface ResolvedCoupon {
 export async function resolveCouponCode(
   db: Firestore,
   rawCode: string,
+  planSpec: PassPlanSpec = getActivePassPlan(),
 ): Promise<ResolvedCoupon> {
   const code = rawCode.trim().toUpperCase();
-  const basePrice = PRICING_CONFIG.boardRevisionPrice;
+  const basePrice = planSpec.priceRupees;
 
   if (!code) {
     return {
@@ -106,6 +126,7 @@ export interface ActivateProInput {
   couponCode?: string;
   ambassadorId?: string;
   commissionRupees?: number;
+  planId?: string;
   source: "checkout_verify" | "webhook_payment_captured" | "webhook_order_paid" | "admin_grant";
 }
 
@@ -142,7 +163,12 @@ export async function activateProInTransaction(input: ActivateProInput) {
       (input.ambassadorId ?? "").trim().toUpperCase() ||
       String(existingOrder.ambassadorId ?? "").trim().toUpperCase() ||
       resolvedCouponCode;
-    const validUntil = Timestamp.fromMillis(BOARD_PASS_VALID_UNTIL_MS);
+    const rawPlanId = String(input.planId ?? existingOrder.plan ?? BOARD_PASS_PLAN_ID);
+    const planSpec =
+      rawPlanId in PASS_PLANS
+        ? PASS_PLANS[rawPlanId as PassPlanId]
+        : PASS_PLANS[ACTIVE_CHECKOUT_PLAN_ID];
+    const validUntil = Timestamp.fromMillis(Date.parse(planSpec.validUntilIso));
 
     if (!userSnap.exists) {
       tx.set(userRef, {
@@ -153,7 +179,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
         createdAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),
         isPro: true,
-        plan: BOARD_PASS_PLAN_ID,
+        plan: planSpec.id,
         validUntil,
         paymentId,
         orderId,
@@ -166,7 +192,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
         userRef,
         {
           isPro: true,
-          plan: BOARD_PASS_PLAN_ID,
+          plan: planSpec.id,
           validUntil,
           paymentId,
           orderId,
@@ -195,7 +221,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
         ...(resolvedStudentPhone ? { studentPhone: resolvedStudentPhone } : {}),
         amountPaidPaise: input.amountPaidPaise,
         currency: "INR",
-        plan: BOARD_PASS_PLAN_ID,
+        plan: planSpec.id,
         couponCode: resolvedCouponCode,
         ambassadorId: resolvedAmbassador,
         status: "captured",
