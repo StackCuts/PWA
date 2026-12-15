@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
-import type { ChapterComicDeck } from "@/data/chapters/linear-comic";
+import type { ChapterComicDeck } from "@/lib/comic-types";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -91,7 +91,7 @@ export function ChapterComicCoverCard({
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-md border border-slate-900 bg-yellow-300 px-1.5 py-0.5 text-[10px] font-black uppercase text-slate-950">
                   <BookOpenText className="h-3 w-3" />
-                  Sets 1.1–1.5 Lecture
+                  {deck.coverBadge ?? "Chapter Comic Lecture"}
                 </span>
                 {done && (
                   <span className="inline-flex items-center gap-1 rounded-md border border-emerald-700 bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
@@ -394,11 +394,13 @@ export function FullPageComicBook({
               {pageIdx === totalPages - 1 && deck.summaryDecisionRows && (
                 <div className="space-y-1.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 p-3">
                   <p className="text-[11px] font-black uppercase tracking-wide text-indigo-900">
-                    {t({
-                      mr: "कोणत्या प्रश्नाला कोणती पद्धत व 3D लॅब वापरायची?",
-                      semi: "Method Selector (1-Glance Ch. 1 Cheat Map)",
-                      en: "Which Method & 3D Lab to Pick?",
-                    })}
+                    {t(
+                      deck.summaryTitle ?? {
+                        mr: "कोणत्या प्रश्नाला कोणती पद्धत व 3D लॅब वापरायची?",
+                        semi: "Method Selector Cheat Map",
+                        en: "Which Method & 3D Lab to Pick?",
+                      },
+                    )}
                   </p>
                   <div className="divide-y divide-indigo-100 rounded-xl border border-indigo-200 bg-white">
                     {deck.summaryDecisionRows.map((row, idx) => (
@@ -521,11 +523,13 @@ export function FullPageComicBook({
                   {lectureCompleted && (
                     <div className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 py-1.5 text-xs font-extrabold text-emerald-800">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      {t({
-                        mr: "प्रकरण १ कॉमिक लेक्चर पूर्ण झाले!",
-                        semi: "Ch. 1 Comic Lecture Completed!",
-                        en: "Ch. 1 Comic Lecture Completed!",
-                      })}
+                      {t(
+                        deck.completedLabel ?? {
+                          mr: "प्रकरण कॉमिक लेक्चर पूर्ण झाले!",
+                          semi: "Comic Lecture Completed!",
+                          en: "Comic Lecture Completed!",
+                        },
+                      )}
                     </div>
                   )}
                   <div className="grid gap-2 sm:grid-cols-2">

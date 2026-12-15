@@ -1,78 +1,17 @@
-import type { LocalizedText } from "@/lib/i18n";
-
-export interface ComicSpeechBubble {
-  speaker: string;
-  align: "left" | "right";
-  tone: "blue" | "emerald" | "amber";
-  text: LocalizedText;
-}
-
-export interface ComicWorkedStep {
-  hint: LocalizedText;
-  latex: string;
-}
-
-export interface ComicWorkedExample {
-  title: LocalizedText;
-  steps: ComicWorkedStep[];
-}
-
-export interface ComicMissionOption {
-  id: string;
-  label: string;
-  correct: boolean;
-  feedback: LocalizedText;
-}
-
-export interface ComicMissionSpec {
-  badge: LocalizedText;
-  prompt: LocalizedText;
-  equationLatex?: string;
-  options: ComicMissionOption[];
-}
-
-export interface ComicPageSpec {
-  id: string;
-  pageNumber: number;
-  topicShort: string;
-  bookRef: string;
-  tag: LocalizedText;
-  backdrop: "scene" | "chalkboard" | "notebook";
-  sceneImage?: string;
-  sceneAlt?: string;
-  cutoutImage?: string;
-  cutoutAlt?: string;
-  cutoutSide?: "left" | "right";
-  caption: LocalizedText;
-  bubbles: ComicSpeechBubble[];
-  workedExample?: ComicWorkedExample;
-  examTrap?: LocalizedText;
-  mission?: ComicMissionSpec;
-  labLink?: {
-    label: LocalizedText;
-    href: string;
-  };
-}
-
-export interface ChapterComicDeck {
-  chapterId: string;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  pages: ComicPageSpec[];
-  summaryDecisionRows?: {
-    situation: LocalizedText;
-    method: LocalizedText;
-    href: string;
-  }[];
-  nextLinks: {
-    label: LocalizedText;
-    href: string;
-    primary?: boolean;
-  }[];
-}
+export type {
+  ChapterComicDeck,
+  ComicMissionOption,
+  ComicMissionSpec,
+  ComicPageSpec,
+  ComicSpeechBubble,
+  ComicWorkedExample,
+  ComicWorkedStep,
+} from "@/lib/comic-types";
+import type { ChapterComicDeck } from "@/lib/comic-types";
 
 export const ALG1_COMIC_DECK: ChapterComicDeck = {
   chapterId: "linear-equations",
+  coverBadge: "Sets 1.1–1.5 Lecture",
   title: {
     mr: "कॉमिक लेक्चर: दोन चलांतील रेषीय समीकरणे",
     semi: "Comic Lecture: Linear Equations (Ch. 1)",
@@ -82,6 +21,16 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
     mr: "Balbharati पान १–२९ • संपूर्ण धडा सोप्या कथेतून + 3D जोड",
     semi: "Balbharati pp. 1–29 • Complete Chapter Story + 3D Bridge",
     en: "Balbharati pp. 1–29 • Full Chapter Lecture + 3D Bridge",
+  },
+  summaryTitle: {
+    mr: "कोणत्या प्रश्नाला कोणती पद्धत व 3D लॅब वापरायची?",
+    semi: "Method Selector (1-Glance Ch. 1 Cheat Map)",
+    en: "Which Method & 3D Lab to Pick?",
+  },
+  completedLabel: {
+    mr: "प्रकरण १ कॉमिक लेक्चर पूर्ण झाले!",
+    semi: "Ch. 1 Comic Lecture Completed!",
+    en: "Ch. 1 Comic Lecture Completed!",
   },
   pages: [
     {
