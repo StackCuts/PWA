@@ -282,7 +282,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
       topicShort: "Bisector & 3∥",
       bookRef: "pp. 8–15 • Bisector & Intercepts",
       tag: {
-        mr: "पान ३ • कोनदुभाजक प्रमेय व तीन समांतर रेषांचे अंतरछेद",
+        mr: "पान ३ • कोनदुभाजक प्रमेय व तीन समांतर रेषांचे आंतरछेद",
         semi: "Page 3 • Angle Bisector & 3 Parallel Lines Theorems",
         en: "Page 3 • Angle Bisector & Three Parallel Lines",
       },
@@ -291,7 +291,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
       cutoutAlt: "Mayur pointing to vertex matching for Angle Bisector Theorem",
       cutoutSide: "left",
       caption: {
-        mr: "त्रिकोणाचा कोनदुभाजक समोरील बाजूला उरलेल्या दोन बाजूंच्या गुणोत्तरात विभागतो (AB/BC = AD/DC). तर तीन समांतर रेषांनी एका छेदिकेवर केलेल्या अंतरछेदांचे गुणोत्तर दुसऱ्या छेदिकेवरील अंतरछेदांइतकेच असते (AB/BC = PQ/QR)!",
+        mr: "त्रिकोणाचा कोनदुभाजक समोरील बाजूला उरलेल्या दोन बाजूंच्या गुणोत्तरात विभागतो (AB/BC = AD/DC). तर तीन समांतर रेषांनी एका छेदिकेवर केलेल्या आंतरछेदांचे गुणोत्तर दुसऱ्या छेदिकेवरील आंतरछेदांइतकेच असते (AB/BC = PQ/QR)!",
         semi: "Angle Bisector splits the opposite side in the ratio of the TWO adjacent sides meeting at that bisected angle! And 3 parallel lines make proportional intercepts across ANY two transversals: AB/BC = PQ/QR!",
         en: "An angle bisector divides the opposite side in the ratio of the two sides forming that angle. Three parallel lines cut equal-ratio intercepts on all transversals!",
       },
@@ -362,7 +362,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
           en: "Quick Check 3 • Three Parallel Lines Activity",
         },
         prompt: {
-          mr: "रेषा AB ∥ CD ∥ EF असताना AC = 5.4, CE = 9, BD = 7.5 दिले असल्यास दुसऱ्या छेदिकेवरील अंतरछेद DF किती?",
+          mr: "रेषा AB ∥ CD ∥ EF असताना AC = 5.4, CE = 9, BD = 7.5 दिले असल्यास दुसऱ्या छेदिकेवरील आंतरछेद DF किती?",
           semi: "Given AB ∥ CD ∥ EF with AC = 5.4, CE = 9, BD = 7.5 (p. 12 Activity). Find DF!",
           en: "If AB ∥ CD ∥ EF, AC = 5.4, CE = 9 and BD = 7.5, find intercept DF.",
         },

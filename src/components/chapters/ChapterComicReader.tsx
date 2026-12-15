@@ -67,18 +67,25 @@ export function ChapterComicCoverCard({
     setDone(readComicDone(deck.chapterId));
   }, [deck.chapterId]);
 
-  const coverPreview = deck.pages[0]?.sceneImage ?? deck.pages[0]?.cutoutImage;
+  const scenePreview = deck.pages.find((p) => p.sceneImage)?.sceneImage;
+  const coverPreview = scenePreview ?? deck.pages[0]?.cutoutImage;
 
   return (
     <Link href={comicHref} className="block group">
       <Card className="overflow-hidden border-2 border-slate-900 bg-gradient-to-br from-amber-50 via-[#FFFDF7] to-yellow-50 shadow-[3px_3px_0px_#0f172a] transition-transform group-hover:-translate-y-0.5">
         <div className="flex items-stretch gap-3 p-3">
           {coverPreview && (
-            <div className="relative w-24 sm:w-28 shrink-0 overflow-hidden rounded-xl border-2 border-slate-900 bg-slate-900">
+            <div
+              className={`relative shrink-0 overflow-hidden rounded-xl border-2 border-slate-900 bg-slate-900 ${
+                scenePreview ? "w-28 sm:w-36" : "w-24 sm:w-28"
+              }`}
+            >
               <img
                 src={coverPreview}
                 alt={t(deck.title)}
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                  scenePreview ? "object-center" : "object-top"
+                }`}
               />
               <span className="absolute bottom-1 left-1 right-1 rounded bg-slate-950/85 px-1 py-0.5 text-center text-[9px] font-extrabold text-amber-300">
                 {deck.pages.length} Pages
