@@ -582,7 +582,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
           en: "Final Check • Net Amount Received on Share Sale",
         },
         prompt: {
-          mr: "बाजारभाव Rs. 1000 चा १ शेअर 0.1% दलाली (GST सोडून/लागू नसता) देऊन विकल्यास हातात किती रुपये येतील?",
+          mr: "बाजारभाव Rs. 1000 चा १ शेअर 0.1% दलाली देऊन विकल्यास (GST न पकडता, Set 4.4 Q2) हातात किती रुपये येतील?",
           semi: "A share of MV = Rs. 1000 is SOLD with 0.1% brokerage (ignoring GST here as in Set 4.4 Q2). How much cash is received?",
           en: "When selling a share at MV = Rs. 1000 paying 0.1% brokerage (Set 4.4 Q2), what is the net amount received?",
         },
@@ -677,7 +677,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Brokerage + 18% GST & Mutual Fund Units (4.4)",
       },
       method: {
-        mr: "Buy (+), Sell (−), Units = सम÷NAV → M4",
+        mr: "Buy (+), Sell (−), Units = गुंतवणूक÷NAV → M4",
         semi: "GST on brokerage only & Units = Sum÷NAV → M4",
         en: "Check Buy/Sell signs & Units = Sum÷NAV → M4",
       },
