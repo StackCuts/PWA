@@ -49,7 +49,7 @@ export const GEOM7_COMIC_DECK: ChapterComicDeck = {
           align: "left",
           tone: "blue",
           text: {
-            mr: "पहा सिया! पान १४१ आकृती 7.3 मध्ये दंडगोलात (वृत्तचितीत) तंतोतंत मावणारा गोल ठेवला (ऊंची h = 2r) तर दोघांचे वक्रपृष्ठफळ 2πr(2r) = 4πr² तंतोतंत समान (1:1) येते, तर घनफळाचे गुणोत्तर नेहमी 3 : 2 असते!",
+            mr: "पहा सिया! पान १४१ आकृती 7.3 मध्ये दंडगोलात (वृत्तचितीत) तंतोतंत मावणारा गोल ठेवला (उंची h = 2r) तर दोघांचे वक्रपृष्ठफळ 2πr(2r) = 4πr² तंतोतंत समान (1:1) येते, तर घनफळाचे गुणोत्तर नेहमी 3 : 2 असते!",
             semi: "Look at p. 141 Fig. 7.3, Sia: when a sphere sits tightly inside a cylinder of radius r (so h = 2r), Cylinder CSA = 2πr(2r) = 4πr² matches Sphere SA (1:1), while Volume(Cyl) : Volume(Sphere) is ALWAYS 3 : 2!",
             en: "Mayur points to p. 141's classic Sphere-in-Cylinder result: equal CSA (1:1) and Volume ratio 2πr³ : (4/3)πr³ = 3 : 2!",
           },
@@ -553,7 +553,7 @@ export const GEOM7_COMIC_DECK: ChapterComicDeck = {
           align: "left",
           tone: "blue",
           text: {
-            mr: "पहा सिया, PS 7.3 Q12 (आयत 14 × 21) तर डोळ्यांची पारणे फेडणारे आहे: डाव्या पाकळीची त्रिज्या आयताची रुंदी 14 cm (90° ⇒ 154 cm²), तर उरलेली रुंदी 21 − 14 = 7 cm ही उजव्या पाकळीची त्रिज्या बनते (90° ⇒ 38.5 cm²) — मग z = 294 − 192.5 = 101.5 cm²!",
+            mr: "पहा सिया, PS 7.3 Q12 (आयत 14 × 21) तर डोळ्यांची पारणे फेडणारे आहे: डाव्या पाकळीची त्रिज्या आयताची रुंदी 14 cm (90° ⇒ 154 cm²), तर उरलेली लांबी 21 − 14 = 7 cm ही उजव्या पाकळीची त्रिज्या बनते (90° ⇒ 38.5 cm²) — मग z = 294 − 192.5 = 101.5 cm²!",
             semi: "Look how clean PS 7.3 Q12 (14×21 rectangle) is, Sia: left quadrant takes radius PQ = 14 cm (area 154 cm²), which leaves 21 − 14 = 7 cm for the right quadrant's radius (area 38.5 cm²), so shaded z = 294 − 192.5 = 101.5 cm²!",
             en: "In PS 7.3 Q12, subtracting the first quadrant radius 14 cm from total length 21 cm automatically gives radius 7 cm for the second quadrant!",
           },
@@ -595,7 +595,7 @@ export const GEOM7_COMIC_DECK: ChapterComicDeck = {
         ],
       },
       examTrap: {
-        mr: "परीक्षा सापळा: पान १५३ Ex. (2) (स्पर्शिका QR, त्रिज्या PQ = 6 cm, PR = 12 cm) मध्ये 'त्रिज्या ही काटकोनाच्या समोरच्या कर्णाच्या निम्मी (6 = 12/2) असल्यामुळे ∠R = 30° व केंद्रीय कोन ∠P = 60° येतो' — मुले अनेकदा घाईत ∠P = 30° घेऊन पाकळी अर्धी मोजतात!",
+        mr: "परीक्षा सापळा: पान १५३ Ex. (2) (स्पर्शिका QR, त्रिज्या PQ = 6 cm, कर्ण PR = 12 cm) मध्ये 'बाजू PQ ही कर्ण PR च्या निम्मी (6 = 12/2) असल्यामुळे ∠R = 30° व केंद्रीय कोन ∠P = 60° येतो' — मुले अनेकदा घाईत ∠P = 30° घेऊन पाकळी अर्धी मोजतात!",
         semi: "Exam Trap: In Textbook p. 153 Ex. (2) (radius PQ = 6, hypotenuse PR = 12), PQ = PR/2 makes opposite angle ∠R = 30° — so the sector's CENTRAL angle at P is 60° (NOT 30°)!",
         en: "Exam Trap: In p. 153 Ex. (2), PQ = 6 is opposite ∠R = 30°, making central sector angle ∠P = 60° (many students wrongly plug 30° for the sector!).",
       },
@@ -720,8 +720,8 @@ export const GEOM7_COMIC_DECK: ChapterComicDeck = {
         ],
       },
       examTrap: {
-        mr: "परीक्षा सापळा: Set 7 Q10 मध्ये जीवा AB ची लांबी दिलेली नसून केंद्रापासून अंतर 4 cm आणि त्रिज्या 8 cm दिली आहे! समद्विभुज लंब त्रिकोणात cos(α) = 4/8 = 1/2 ⇒ α = 60°, म्हणून पूर्ण केंद्रीय कोन θ = ∠APB = 120° (> 90°!) होतो — अशा वेळी सरळ सूत्रात sin 120° न ठेवता दोन 30°-60°-90° त्रिकोण जोडून आधार 8√3 व उंची 4 घ्या (उत्तर 39.28 cm²)!",
-        semi: "Exam Trap: Never blindly plug θ = 120° into sin θ if you only know acute angles (p. 157 note)! In Set 7 Q10 (r = 8, dist = 4 → central angle 120°), use two 30°-60°-90° triangles to find △PAB = 1/2 × 8√3 × 4 = 16√3 ⇒ Segment = 39.28 cm²!",
+        mr: "परीक्षा सापळा: Set 7 Q10 मध्ये जीवा AB ची लांबी दिलेली नसून केंद्रापासून अंतर 4 cm आणि त्रिज्या 8 cm दिली आहे! समद्विभुज लंब त्रिकोणात cos(α) = 4/8 = 1/2 ⇒ α = 60°, म्हणून पूर्ण केंद्रीय कोन θ = ∠APB = 120° (> 90°!) होतो — अशा वेळी सरळ सूत्रात sin 120° न ठेवता दोन 30°-60°-90° त्रिकोण जोडून आधार 8√3 व उंची 4 घ्या (उत्तर ≈ 39.28–39.31 cm²)!",
+        semi: "Exam Trap: Never blindly plug θ = 120° into sin θ if you only know acute angles (p. 157 note)! In Set 7 Q10 (r = 8, dist = 4 → central angle 120°), use two 30°-60°-90° triangles to find △PAB = 1/2 × 8√3 × 4 = 16√3 ⇒ Segment ≈ 39.28–39.31 cm²!",
         en: "Exam Trap: When central angle exceeds 90° (like 120° in Set 7 Q10), drop the perpendicular from centre and solve △PAB using 30°-60°-90° right triangles.",
       },
       labLink: {
