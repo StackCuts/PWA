@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { PyqPaper } from "@/lib/pyqs/types";
 
 const PRACTICED_KEY = "ganit3d_pyq_practiced_v1";
 const MARKS_KEY = "ganit3d_pyq_marks_v1";
@@ -197,12 +196,24 @@ export function usePyqPaperMarks() {
   return { allMarks, setQuestionMark, clearPaperMarks };
 }
 
+export interface ScorablePaperLike {
+  maxMarks: number;
+  sections: ReadonlyArray<{
+    id: string;
+    totalMarks: number;
+    maxCountedQuestions?: number;
+    attemptRule: string;
+    questions?: ReadonlyArray<{ id: string }>;
+    questionIds?: ReadonlyArray<string>;
+  }>;
+}
+
 /**
  * Computes SSC Board score out of 40 by taking the highest N scores per section
  * (capped at section.totalMarks), matching official Maharashtra SSC rules (e.g. Any 2 of 3, Any 4 of 5).
  */
 export function computePaperScore(
-  paper: PyqPaper,
+  paper: ScorablePaperLike,
   paperMarks: Record<string, number>
 ): { totalScore: number; attemptedCount: number; sectionScores: Record<string, number> } {
   let totalScore = 0;
@@ -210,15 +221,17 @@ export function computePaperScore(
   const sectionScores: Record<string, number> = {};
 
   for (const section of paper.sections) {
+    const qIds =
+      section.questionIds ?? section.questions?.map((q) => q.id) ?? [];
     const capCount =
       section.maxCountedQuestions ??
-      parseAttemptRuleCount(section.attemptRule, section.questions.length);
+      parseAttemptRuleCount(section.attemptRule, qIds.length);
 
     const scores: number[] = [];
-    for (const q of section.questions) {
-      if (typeof paperMarks[q.id] === "number") {
+    for (const qId of qIds) {
+      if (typeof paperMarks[qId] === "number") {
         attemptedCount++;
-        scores.push(paperMarks[q.id]);
+        scores.push(paperMarks[qId]);
       }
     }
     scores.sort((a, b) => b - a);

@@ -35,7 +35,7 @@ const serwist = new Serwist({
         cacheName: "static-assets",
         plugins: [
           new ExpirationPlugin({
-            maxEntries: 80,
+            maxEntries: 140,
             maxAgeSeconds: 60 * 60 * 24 * 30,
           }),
         ],
@@ -48,7 +48,7 @@ const serwist = new Serwist({
         cacheName: "media-cache",
         plugins: [
           new ExpirationPlugin({
-            maxEntries: 60,
+            maxEntries: 100,
             maxAgeSeconds: 60 * 60 * 24 * 30,
           }),
         ],

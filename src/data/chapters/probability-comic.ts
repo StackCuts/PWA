@@ -35,10 +35,10 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • Random Experiments & 52-Card Deck Breakdown",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining fair probability and 52 playing cards",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia pointing to equal likelihood",
       caption: {
         mr: "पान ११३ चा वर्ग-संवाद: रांगेत पहिली अरुणा असो वा शेवटची झरीना — न पाहता उचललेल्या चिठ्ठीत 'तुळस' मिळण्याची शक्यता समानच असते! अशा प्रयोगांना 'यादृच्छिक प्रयोग' आणि प्रत्येक निष्पत्तीला 'समसंभाव्य' म्हणतात.",
@@ -117,7 +117,7 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Sample Space S & Counting n(S)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Sample Space S and n(S) counts",
       cutoutSide: "left",
       caption: {
@@ -192,7 +192,7 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Events, At-Least/At-Most & Set 5.3 Q4 Trap",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia comparing at-least and at-most tail conditions",
       cutoutSide: "right",
       caption: {
@@ -311,7 +311,7 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Systematic Counting on 3 Coins & Two Dice",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur showing row-by-row counting for two dice",
       cutoutSide: "left",
       caption: {
@@ -383,7 +383,7 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Probability Formula & Bounds (0 to 1)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia emphasizing that probability always lies between 0 and 1",
       cutoutSide: "right",
       caption: {
@@ -495,7 +495,7 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • PS 5 Word Cards ('mathematics') & Student Survey",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur warning not to deduplicate physical letter cards",
       cutoutSide: "left",
       caption: {
@@ -567,10 +567,10 @@ export const ALG5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Geometric Area Probability & Chapter Summary",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur celebrating Ch. 5 Probability mastery",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia celebrating Ch. 5 Probability mastery",
       caption: {
         mr: "जेव्हा बागेतील गोलाकार तळ्यात टॉवेल पडण्याची संभाव्यता विचारतात (संकीर्ण ५ मधील ४–५ मार्कांचा स्टार प्रश्न!), तेव्हा मोजायला संच नसतो — म्हणून थेट क्षेत्रफळांचे गुणोत्तर घेतात: P(तळे) = वर्तुळाचे क्षेत्रफळ ÷ आयताचे क्षेत्रफळ!",

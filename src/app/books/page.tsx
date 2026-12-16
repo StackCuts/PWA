@@ -9,7 +9,7 @@ import { SSC_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
-import { LIVE_PYQ_PAPERS, SSC_PYQ_VAULT } from "@/lib/pyqs";
+import { LIVE_PYQ_PAPER_IDS, SSC_PYQ_VAULT } from "@/lib/pyqs/vault";
 import { usePyqProgress } from "@/lib/pyqs/progress";
 
 export default function BooksPage() {
@@ -18,10 +18,10 @@ export default function BooksPage() {
   const proActive = isProUser(stage);
   const { getChapterSummary } = useProgress();
   const { practicedIds } = usePyqProgress();
-  const livePyqCount = LIVE_PYQ_PAPERS.length;
+  const livePyqCount = LIVE_PYQ_PAPER_IDS.length;
   const totalPyqCount = SSC_PYQ_VAULT.length;
   const practicedPyqCount = practicedIds.filter((id) =>
-    LIVE_PYQ_PAPERS.some((p) => p.id === id)
+    LIVE_PYQ_PAPER_IDS.includes(id)
   ).length;
   const pyqPercent =
     livePyqCount > 0 ? Math.round((practicedPyqCount / livePyqCount) * 100) : 0;

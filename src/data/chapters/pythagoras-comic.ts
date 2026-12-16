@@ -35,10 +35,10 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • Pythagorean Triplets & Formula",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Pythagorean Triplet check",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia checking (a²+b², a²−b², 2ab) triplet generator",
       caption: {
         mr: "काटकोन त्रिकोणात कर्णाचा वर्ग इतर दोन बाजूंच्या वर्गांच्या बेरजेइतका असतो! नैसर्गिक संख्यांच्या त्रिकुटात सर्वांत मोठ्या संख्येचा वर्ग उरलेल्या दोन संख्यांच्या वर्गांच्या बेरजेइतका असेल, तर ते 'पायथागोरसचे त्रिकुट' असते.",
@@ -162,7 +162,7 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Special Right-Triangle Shortcuts",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia showing 30-60-90 and 45-45-90 hypotenuse multipliers",
       cutoutSide: "right",
       caption: {
@@ -287,7 +287,7 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Geometric Mean Theorem (QS² = PS × SR)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur highlighting the perpendicular altitude QS on hypotenuse PR",
       cutoutSide: "left",
       caption: {
@@ -536,7 +536,7 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Applications & Apollonius Theorem (Set 2.2)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia presenting Apollonius Theorem relating sides and median",
       cutoutSide: "right",
       caption: {
@@ -661,7 +661,7 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Quadrilaterals & Centroid Board Specials",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur linking Apollonius to parallelogram diagonals and centroid ratio",
       cutoutSide: "left",
       caption: {
@@ -786,10 +786,10 @@ export const GEOM2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Problem Set 2 High-Scoring HOTS",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur solving Set 2 Q16★ equilateral 1/3 proof",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia finishing Ch. 2 Pythagoras Board Revision",
       caption: {
         mr: "संकीर्ण २ मधील सर्व स्टार प्रश्नांमागे एकच 'रचना-रहस्य' लपलेले आहे: समभुज त्रिकोणात ⅓ पायाचा तुकडा दिला (Q7★, Q16★) की ताबडतोब मध्यबिंदूवर लंब PT ⊥ QR काढा! यामुळे उंची (√3/2)a व मधला छोटा पाया (a/2 − a/3 = a/6) मिळतो.",

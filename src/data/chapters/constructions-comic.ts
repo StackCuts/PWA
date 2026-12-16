@@ -35,10 +35,10 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • Constructing Separate Similar Triangles",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur calculating scaled sides before compass construction",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia keeping angles unchanged in similar triangles",
       caption: {
         mr: "सरावसंच 4.1 सुरू करताना प्रथम 'सामाईक शिरोबिंदू आहे का?' ते पहा! जर △ABC ~ △LMN मध्ये एकही अक्षर सामाईक नसेल, तर आधी गुणोत्तर समीकरणातून दुसऱ्या त्रिकोणाच्या सर्व बाजू (किंवा बाकोबा बाजू + कोन) काढा, मग दोन वेगळे त्रिकोण काढा.",
@@ -286,7 +286,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Extending Sides for Larger Similar Triangles",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia tracing extended rays BA' and BC' for 5:7 construction",
       cutoutSide: "right",
       caption: {
@@ -411,7 +411,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Tangent Using Centre & Diameter Chord Trick",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur marking 90 degree perpendicular on extended radius ray CP",
       cutoutSide: "left",
       caption: {
@@ -536,7 +536,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Tangent Without Using Circle Centre",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia demonstrating SSS congruent angle copy without circle centre",
       cutoutSide: "right",
       caption: {
@@ -661,7 +661,7 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Tangents from an Exterior Point (Set 4.2 & Set 4)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur bisecting OP perpendicularly at M to find A and B",
       cutoutSide: "left",
       caption: {
@@ -786,10 +786,10 @@ export const GEOM4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Problem Set 4 Mastery & Board Scoring Checklist",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur checking 100 degree arc tangents angle at intersection",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia reviewing complete Ch. 4 constructions checklist",
       caption: {
         mr: "संकीर्ण ४ मधील प्रश्न ५ ('केंद्र P घेऊन 100° मापाचा कंस AB काढा व A, B बिंदूंतून स्पर्शिका काढा') हा प्रकरण ३ व ४ ची एकत्र कसोटी पाहतो: प्रथम त्रिज्या PA काढून कोनमापकाने ∠APB = 100° मोजा, मग किरण PA व PB पुढे वाढवून A व B वर लंब स्पर्शिका काढा!",

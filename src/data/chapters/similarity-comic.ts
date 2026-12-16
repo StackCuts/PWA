@@ -35,10 +35,10 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • Triangle Area Ratios & Equal h / Base",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Triangle Area Ratios",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia checking common vertex and parallel lines",
       caption: {
         mr: "कोणत्याही दोन त्रिकोणांच्या क्षेत्रफळांचे गुणोत्तर हे त्यांच्या पाया व संगत उंचीच्या गुणाकाराच्या प्रमाणात असते — कारण सूत्रातील ½ नेहमी रद्द होते! समान उंची ⇒ पायांचे गुणोत्तर (b₁/b₂), आणि समान पाया ⇒ उंचीचे गुणोत्तर (h₁/h₂)!",
@@ -162,7 +162,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • BPT Proof & Converse of BPT",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia reading BPT construction seg PC and seg BQ",
       cutoutSide: "right",
       caption: {
@@ -287,7 +287,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Angle Bisector & Three Parallel Lines",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur pointing to vertex matching for Angle Bisector Theorem",
       cutoutSide: "left",
       caption: {
@@ -536,7 +536,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Mastering Similarity Proofs (PS 1.3)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur breaking down bow-tie vertically opposite triangles",
       cutoutSide: "left",
       caption: {
@@ -661,7 +661,7 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Areas of Similar Triangles: Side² Ratio",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia highlighting s1 squared over s2 squared formula",
       cutoutSide: "right",
       caption: {
@@ -786,10 +786,10 @@ export const GEOM1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Problem Set 1 High-Value Exam Patterns",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur solving Problem Set 1 multi-step activities",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia reviewing PS 1 trapezium subtraction and componendo",
       caption: {
         mr: "बोर्ड परीक्षेतील ३ व ४ मार्कांचे मोठे प्रश्न (PS 1.4 Q7, PS 1 Q8, Q12, Q13★) एकाच वेळी दोन संकल्पना एकत्र करतात: भाग + संपूर्ण बाजू (योग क्रिया / Addition) करून मोठ्या त्रिकोणाचा भाग शोधायचा, आणि शेवटी समलंब चौकोनाचे क्षेत्रफळ = मोठा त्रिकोण − लहान त्रिकोण!",

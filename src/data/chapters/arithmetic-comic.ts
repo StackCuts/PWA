@@ -114,7 +114,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Deriving & Using the nth Term Formula",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur wearing glasses explaining the (n-1)d jump rule",
       cutoutSide: "left",
       caption: {
@@ -226,7 +226,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Two-Term Trick & 3-Digit Divisibility",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia pointing upward explaining the simultaneous AP shortcut",
       cutoutSide: "right",
       caption: {
@@ -301,7 +301,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Carl Gauss's Trick & Sum of n Terms (Sn)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Carl Gauss pairing addition trick",
       cutoutSide: "left",
       caption: {
@@ -373,7 +373,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Smart Term Assumptions (a − d, a, a + d)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining symmetric AP term assumptions",
       cutoutSide: "right",
       caption: {
@@ -492,7 +492,7 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • 3 Classic Set 3.4 Exam Traps",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur highlighting calendar, fencepost, and negative d traps",
       cutoutSide: "left",
       caption: {
@@ -564,10 +564,10 @@ export const ALG3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Problem Set 3 Mastery & Chapter Cheat Map",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur celebrating Ch. 3 AP completion",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia celebrating Ch. 3 AP completion",
       caption: {
         mr: "पान ७६ चे अर्धवर्तुळ वक्र उदाहरण (0.5, 1.0, 1.5... सेमी त्रिज्या ⇒ लांबी 0.5π, π, 1.5π...) असो वा सभागृहाच्या २७ रांगा — एकदा a आणि d मिळाले की संपूर्ण प्रश्न चुटकीत सुटतो!",

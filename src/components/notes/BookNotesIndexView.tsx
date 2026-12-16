@@ -16,14 +16,19 @@ import { isChapterUnlocked, isProUser } from "@/lib/access";
 import { type BookId, SSC_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { getNotesByBook } from "@/lib/notes";
+import type { ChapterNoteIndexItem } from "@/lib/notes/types";
 
-export function BookNotesIndexView({ bookId }: { bookId: BookId }) {
+export function BookNotesIndexView({
+  bookId,
+  notes,
+}: {
+  bookId: BookId;
+  notes: ChapterNoteIndexItem[];
+}) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
   const proActive = isProUser(stage);
   const book = SSC_BOOKS.find((b) => b.id === bookId) ?? SSC_BOOKS[0];
-  const notes = getNotesByBook(bookId);
   const isAlgebra = bookId === "algebra";
 
   return (
@@ -184,21 +189,21 @@ export function BookNotesIndexView({ bookId }: { bookId: BookId }) {
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] font-semibold text-slate-500">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-700">
-                          {note.formulasAndShortcuts.length}{" "}
+                          {note.formulasCount}{" "}
                           {t({ mr: "सूत्रे", semi: "Formulas", en: "Formulas" })}
                         </span>
-                        {note.theorems.length > 0 && (
+                        {note.theoremsCount > 0 && (
                           <span className="rounded-md bg-purple-50 px-1.5 py-0.5 text-purple-700">
-                            {note.theorems.length}{" "}
+                            {note.theoremsCount}{" "}
                             {t({ mr: "प्रमेय सिद्धता", semi: "Proof", en: "Proof" })}
                           </span>
                         )}
                         <span className="rounded-md bg-rose-50 px-1.5 py-0.5 text-rose-700">
-                          {note.commonMistakes.length}{" "}
+                          {note.mistakesCount}{" "}
                           {t({ mr: "सावधगिरी", semi: "Traps", en: "Traps" })}
                         </span>
                         <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
-                          {note.solvedExamples.length}{" "}
+                          {note.solvedCount}{" "}
                           {t({ mr: "उदाहरणे", semi: "Solved", en: "Solved" })}
                         </span>
                       </div>

@@ -114,7 +114,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Method 1: Factorisation",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur wearing glasses explaining factorisation",
       cutoutSide: "left",
       caption: {
@@ -226,7 +226,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Completing the Square Geometry",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia pointing upward with an eureka idea",
       cutoutSide: "right",
       caption: {
@@ -301,7 +301,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Universal Quadratic Formula & Graph",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining the universal quadratic formula",
       cutoutSide: "left",
       caption: {
@@ -373,7 +373,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Discriminant Δ & Nature of Roots",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining the 3 cases of discriminant Δ",
       cutoutSide: "right",
       caption: {
@@ -493,7 +493,7 @@ export const ALG2_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Roots–Coefficient Relations (α, β)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Vieta relations alpha and beta",
       cutoutSide: "left",
       caption: {

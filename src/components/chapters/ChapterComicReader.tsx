@@ -83,6 +83,8 @@ export function ChapterComicCoverCard({
               <img
                 src={coverPreview}
                 alt={t(deck.title)}
+                loading="lazy"
+                decoding="async"
                 className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
                   scenePreview ? "object-center" : "object-top"
                 }`}
@@ -300,6 +302,7 @@ export function FullPageComicBook({
                     <img
                       src={page.sceneImage}
                       alt={page.sceneAlt ?? "Comic panel"}
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -336,6 +339,7 @@ export function FullPageComicBook({
                       <img
                         src={page.cutoutImage}
                         alt={page.cutoutAlt ?? "Character"}
+                        decoding="async"
                         className="h-28 w-20 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
                       />
                     )}
@@ -343,6 +347,8 @@ export function FullPageComicBook({
                       <img
                         src={page.secondaryCutoutImage}
                         alt={page.secondaryCutoutAlt ?? "Co-host character"}
+                        loading="lazy"
+                        decoding="async"
                         className="h-28 w-20 sm:order-3 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
                       />
                     )}
@@ -376,6 +382,7 @@ export function FullPageComicBook({
                     <img
                       src={page.cutoutImage}
                       alt={page.cutoutAlt ?? "Character"}
+                      decoding="async"
                       className="h-32 w-24 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
                     />
                   )}
@@ -405,6 +412,7 @@ export function FullPageComicBook({
                     <img
                       src={page.cutoutImage}
                       alt={page.cutoutAlt ?? "Character"}
+                      decoding="async"
                       className="h-32 w-24 sm:h-40 sm:w-32 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
                     />
                   )}

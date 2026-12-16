@@ -35,10 +35,10 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • Grouped Mean: Direct vs Assumed Mean",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Class Mark and Assumed Mean A",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia pointing to grouped mean methods",
       caption: {
         mr: "वर्गीकृत सारणीत पहिले काम प्रत्येक वर्गाचा मध्य बिंदू म्हणजे वर्गमध्य xᵢ = (खालची + वरची सीमा) ÷ 2 काढणे. आकडे छोटे असल्यास सरळ पद्धत (∑xᵢfᵢ / ∑fᵢ), आणि मोठे असल्यास 'गृहीतमध्य A' पद्धतीने A + d̄ वापरा!",
@@ -117,7 +117,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Step Deviation Method & Class Clubbing",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining step deviation divisor g",
       cutoutSide: "left",
       caption: {
@@ -229,7 +229,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Grouped Median, Cumulative cf & ±0.5 Fix",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining continuous class bounds and preceding cf",
       cutoutSide: "right",
       caption: {
@@ -304,7 +304,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Grouped Mode Formula & Discontinuous Bounds",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur pointing out L and f0 f1 f2 order in Mode",
       cutoutSide: "left",
       caption: {
@@ -376,7 +376,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Histogram, Krink Mark (~) & Frequency Polygon",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining continuous histogram bars and flanking zero classes",
       cutoutSide: "right",
       caption: {
@@ -470,7 +470,7 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Pie Diagram Angles & Reverse Decoding",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur showing 360 degree pie chart central angle formula",
       cutoutSide: "left",
       caption: {
@@ -542,10 +542,10 @@ export const ALG6_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Final Stats Challenge & Algebra I Summary",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur celebrating completion of Algebra Statistics",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia celebrating finishing all 6 Algebra chapters",
       caption: {
         mr: "अभिनंदन! सांख्यिकीसोबतच तुम्ही SSC गणित भाग १ (बीजगणित) चे संपूर्ण सहाही अध्याय कॉमिक लेक्चरमधून समजून घेतले आहेत. आता खालील संकीर्ण ६ मधील शेवटचा प्रश्न सोडवून 3D लॅब्स व परीक्षा नोट्स पक्क्या करा!",

@@ -154,7 +154,7 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Elimination & Swap Trick (1.1)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/alg1/aarav-thinking.png",
+      cutoutImage: "/comics/alg1/aarav-thinking.webp",
       cutoutAlt: "Aarav examining simultaneous equations elimination steps",
       cutoutSide: "left",
       bubbles: [
@@ -234,7 +234,7 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Graphical Method (1.2)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/alg1/sai-idea.png",
+      cutoutImage: "/comics/alg1/sai-idea.webp",
       cutoutAlt: "Sai explaining ordered pairs and line intersection on XY plane",
       cutoutSide: "right",
       bubbles: [
@@ -314,7 +314,7 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Determinants & Cramer's Rule (1.3)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/alg1/aarav-thinking.png",
+      cutoutImage: "/comics/alg1/aarav-thinking.webp",
       cutoutAlt: "Aarav learning 2x2 determinant columns D Dx Dy",
       cutoutSide: "left",
       bubbles: [
@@ -439,7 +439,7 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Reducible to Linear Form (1.4)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/alg1/sai-idea.png",
+      cutoutImage: "/comics/alg1/sai-idea.webp",
       cutoutAlt: "Sai showing 1/x = m substitution method",
       cutoutSide: "right",
       bubbles: [
@@ -519,7 +519,7 @@ export const ALG1_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Word Problems & Mission (1.5)",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/alg1/aarav-thinking.png",
+      cutoutImage: "/comics/alg1/aarav-thinking.webp",
       cutoutAlt: "Aarav solving word problem equations",
       cutoutSide: "left",
       bubbles: [

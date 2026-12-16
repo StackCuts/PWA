@@ -17,7 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { isProUser, isPyqUnlocked } from "@/lib/access";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { LIVE_PYQ_PAPERS, SSC_PYQ_VAULT, getPyqPaperById } from "@/lib/pyqs";
+import { LIVE_PYQ_PAPER_IDS, PYQ_SCORE_META, SSC_PYQ_VAULT } from "@/lib/pyqs/vault";
 import { computePaperScore, usePyqPaperMarks, usePyqProgress } from "@/lib/pyqs/progress";
 import type { PyqSubject, PyqYear } from "@/lib/pyqs/types";
 import { PRICING_CONFIG } from "@/lib/site-config";
@@ -40,7 +40,7 @@ export default function PyqsHubPage() {
     return true;
   });
 
-  const liveCount = LIVE_PYQ_PAPERS.length;
+  const liveCount = LIVE_PYQ_PAPER_IDS.length;
   const totalCount = SSC_PYQ_VAULT.length;
 
   return (
@@ -142,11 +142,11 @@ export default function PyqsHubPage() {
         <div className="space-y-3">
           {filtered.map((paper) => {
             const practiced = isPracticed(paper.id);
-            const fullPaper = getPyqPaperById(paper.id);
+            const scoreMeta = PYQ_SCORE_META[paper.id];
             const savedMarks = allMarks[paper.id];
             const scoreSummary =
-              fullPaper && savedMarks
-                ? computePaperScore(fullPaper, savedMarks)
+              scoreMeta && savedMarks
+                ? computePaperScore(scoreMeta, savedMarks)
                 : null;
             const subjectTag =
               paper.subject === "algebra"

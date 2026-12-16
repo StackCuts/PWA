@@ -57,3 +57,19 @@ export interface ChapterExamNote {
   solvedExamples: NoteSolvedExample[];
   chapterHubHref: string;
 }
+
+export interface ChapterNoteNavLink {
+  chapterId: string;
+  bookId: BookId;
+  chapterNumber: number;
+  title: LocalizedText;
+}
+
+export interface ChapterNoteIndexItem extends ChapterNoteNavLink {
+  weightageMarks: string;
+  examProbabilityLabel: LocalizedText;
+  formulasCount: number;
+  theoremsCount: number;
+  mistakesCount: number;
+  solvedCount: number;
+}

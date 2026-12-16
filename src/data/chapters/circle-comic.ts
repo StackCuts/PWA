@@ -159,7 +159,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Touching Circles & Direct Common Tangent",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia illustrating external vs internal touching circles",
       cutoutSide: "right",
       caption: {
@@ -284,7 +284,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Arcs, Congruence Rules & Set 3.3",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur warning about concentric arcs having equal angle but unequal radii",
       cutoutSide: "left",
       caption: {
@@ -409,7 +409,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Inscribed Angles & Intercepted Arcs",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining Inscribed Angle = 1/2 intercepted arc",
       cutoutSide: "right",
       caption: {
@@ -534,7 +534,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Cyclic Quadrilateral & Concyclic Theorems",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining cyclic opposite angles = 180 and exterior angle equality",
       cutoutSide: "left",
       caption: {
@@ -659,7 +659,7 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Chord Angle Sum/Diff & Alternate Segment Theorem",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia contrasting internal half-sum vs external half-difference formulas",
       cutoutSide: "right",
       caption: {
@@ -784,10 +784,10 @@ export const GEOM3_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Intersecting Segments & Set 3 HOTS",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur showing full outer segment EA times EB rule",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia reviewing PS 3.5 tangent secant segment theorem",
       caption: {
         mr: "दोन्ही जीवा आत किंवा बाहेर छेदोत: AE × EB = CE × ED लागू होते! आणि एक स्पर्शिका व एक छेदिका बाहेर E मध्ये भेटल्यास: स्पर्शिकाखंडाचा वर्ग ET² = बाहेरील भाग × संपूर्ण छेदिका (EA × EB). लक्षात ठेवा: बाहेरून छेदताना नेहमी 'संपूर्ण लांबी E पासून' मोजायची असते!",

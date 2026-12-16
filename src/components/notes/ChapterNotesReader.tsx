@@ -22,20 +22,20 @@ import { MathFormula } from "@/components/ui/MathFormula";
 import { isChapterUnlocked } from "@/lib/access";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { type ChapterExamNote, getNotesByBook } from "@/lib/notes";
+import type { ChapterExamNote, ChapterNoteNavLink } from "@/lib/notes/types";
 
-export function ChapterNotesReader({ note }: { note: ChapterExamNote }) {
+export function ChapterNotesReader({
+  note,
+  prevNote = null,
+  nextNote = null,
+}: {
+  note: ChapterExamNote;
+  prevNote?: ChapterNoteNavLink | null;
+  nextNote?: ChapterNoteNavLink | null;
+}) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
   const [onlyFormulasMode, setOnlyFormulasMode] = useState(false);
-
-  const bookNotes = getNotesByBook(note.bookId);
-  const currentIdx = bookNotes.findIndex((n) => n.chapterId === note.chapterId);
-  const prevNote = currentIdx > 0 ? bookNotes[currentIdx - 1] : null;
-  const nextNote =
-    currentIdx >= 0 && currentIdx < bookNotes.length - 1
-      ? bookNotes[currentIdx + 1]
-      : null;
 
   const isAlgebra = note.bookId === "algebra";
 

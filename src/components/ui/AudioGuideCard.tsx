@@ -114,7 +114,7 @@ export function AudioGuideCard({
 
   return (
     <div className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-xs">
-      <audio ref={audioRef} src={src} preload="metadata" />
+      <audio ref={audioRef} src={src} preload="none" />
 
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-1 items-center gap-2.5 min-w-0">

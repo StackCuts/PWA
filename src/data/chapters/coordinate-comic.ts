@@ -159,7 +159,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Equidistant Point Locus & Distance Geometry",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia checking equidistant point (0, y) on Y-axis",
       cutoutSide: "right",
       caption: {
@@ -284,7 +284,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • Section Formula & Midpoint Formula",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur cross-multiplying m with x2 and n with x1 in section formula",
       cutoutSide: "left",
       caption: {
@@ -409,7 +409,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Centroid G, Trisection & Multi-Part Splits",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia finding triangle centroid G and equal divisions",
       cutoutSide: "right",
       caption: {
@@ -534,7 +534,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Slope of a Line & Angle Relationship",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur checking matching y2-y1 and x2-x1 order in slope formula",
       cutoutSide: "left",
       caption: {
@@ -659,7 +659,7 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Using Slope for Parallel Lines & Collinearity",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia proving collinearity and parallelograms fast via slope equality",
       cutoutSide: "right",
       caption: {
@@ -784,10 +784,10 @@ export const GEOM5_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Problem Set 5 Challenging Board Masterclass",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur walking 5 equal step intervals between Q(12,14) and S(4,18)",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia reviewing Set 5 Q18 parallelogram and Q21 three vertices",
       caption: {
         mr: "संकीर्ण ५ मधले ३ स्टार प्रश्न सर्वात जास्त गुण देतात: (१) Q19★ ('५ समान भाग' मध्ये A–P–Q–R–S–B असता Q(12,14) व S(4,18) मधला R हा मध्यबिंदू ⇒ समान पाऊल चालत एका मिनिटात A, P, R, B मिळतात!); (२) Q21★ (३ शिरोबिंदू A, B, C दिले तर तीन वेगळ्या क्रमाने D च्या ३ जोड्या मिळतात!).",

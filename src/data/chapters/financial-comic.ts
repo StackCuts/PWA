@@ -35,10 +35,10 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 1 • GST Tax Invoice, HSN/SAC & 50–50 Split",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Tax Invoice and 50-50 CGST/SGST split",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia pointing to GST bill breakdown",
       caption: {
         mr: "संपूर्ण भारतात एकच अप्रत्यक्ष कर — GST! वस्तूंवर HSN कोड आणि सेवांवर SAC कोड असतो (पान ८३–८४). विक्री किमतीवर (करपात्र किंमत) लागणारा GST नेहमी अर्धा केंद्राला (CGST) व अर्धा राज्याला (SGST) जातो.",
@@ -117,7 +117,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 2 • Trading Chain, Input Tax Credit (ITC) & Reverse GST",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur explaining Input Tax Credit subtraction",
       cutoutSide: "left",
       caption: {
@@ -237,7 +237,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 3 • B2B/B2C, Composition Scheme & IGST Rules",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia explaining B2B, B2C, Composition Scheme and IGST",
       cutoutSide: "right",
       caption: {
@@ -309,7 +309,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 4 • Shares, Face Value vs Market Value & Dividend",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur holding rule card separating Face Value from Market Value",
       cutoutSide: "left",
       caption: {
@@ -384,7 +384,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 5 • Comparing Investments (Set 4.3 Q6)",
       },
       backdrop: "notebook",
-      cutoutImage: "/comics/characters/sia-eureka.png",
+      cutoutImage: "/comics/characters/sia-eureka.webp",
       cutoutAlt: "Sia warning not to judge companies by dividend rate alone",
       cutoutSide: "right",
       caption: {
@@ -471,7 +471,7 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 6 • Brokerage on MV & 18% GST on Brokerage",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur pointing out 18% GST applies ONLY on brokerage fee",
       cutoutSide: "left",
       caption: {
@@ -543,10 +543,10 @@ export const ALG4_COMIC_DECK: ChapterComicDeck = {
         en: "Page 7 • Mutual Funds (NAV), SIP & Method Selector",
       },
       backdrop: "chalkboard",
-      cutoutImage: "/comics/characters/mayur-glasses.png",
+      cutoutImage: "/comics/characters/mayur-glasses.webp",
       cutoutAlt: "Mayur celebrating Chapter 4 Financial Planning mastery",
       cutoutSide: "duo",
-      secondaryCutoutImage: "/comics/characters/sia-eureka.png",
+      secondaryCutoutImage: "/comics/characters/sia-eureka.webp",
       secondaryCutoutAlt: "Sia celebrating Chapter 4 mastery",
       caption: {
         mr: "एखाद्याला एकाच कंपनीची मोठी जोखीम नको असेल तर अनेक लोक मिळून तज्ज्ञांकडे पैसे गुंतवतात — तोच म्युच्युअल फंड (MF)! एका युनिटची किंमत म्हणजे NAV (Net Asset Value) आणि दरमहा नियमित गुंतवणूक म्हणजे SIP (पान १०७–१०८).",
