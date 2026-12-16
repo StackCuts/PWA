@@ -5,17 +5,17 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  BookOpenText,
   CheckCircle2,
   ChevronDown,
   Crown,
   Download,
-  FileText,
+  FileCheck2,
   Lock,
   MessageCircle,
   Phone,
   ShieldCheck,
   SlidersHorizontal,
-  Smartphone,
   Sparkles,
   Volume2,
 } from "lucide-react";
@@ -101,46 +101,61 @@ export default function LandingPage() {
       href: "/books/pyqs/",
       accent: "border-amber-200 bg-amber-50/60 text-amber-900",
     },
+    {
+      badge: "FREE • Ch. 1 Comic + Notes",
+      title: t({
+        mr: "प्रकरण १ कॉमिक लेक्चर व नोट्स",
+        semi: "Ch. 1 Comic Lecture & Exam Notes",
+        en: "Ch. 1 Comic Lecture & Exam Notes",
+      }),
+      desc: t({
+        mr: "गोष्टीच्या रूपात गणित शिका — सोडवलेली उदाहरणे, बोर्डाच्या चुका (Traps) व ३D लिंक मोफत पहा.",
+        semi: "Storyline + Blackboard Worked Sums + Exam Traps आणि हाय-प्रोबॅबिलिटी नोट्स मोफत वाचा.",
+        en: "Learn via interactive comic pages with worked sums, exam traps & high-probability notes free.",
+      }),
+      href: "/books/algebra/linear-equations/comic/",
+      accent: "border-rose-200 bg-rose-50/60 text-rose-800",
+    },
   ];
 
   const howItHelps = [
     {
       step: "1",
       title: t({
-        mr: "डोळ्यांसमोर 3D पहा",
-        semi: "आकृती 3D मध्ये फिरवून पहा",
-        en: "Visualize in 3D",
+        mr: "कॉमिक स्टोरी व 3D मध्ये पहा",
+        semi: "Comic Story आणि 3D मध्ये पहा",
+        en: "Read Comic Story & See in 3D",
       }),
       desc: t({
-        mr: "पुस्तकातील चपट्या चित्रांऐवजी शंकूची उंची (h) व तिरकस उंची (l) समोर स्पष्ट दिसते.",
-        semi: "पुस्तकातील 2D चित्रांऐवजी आकृती बोटाने फिरवून प्रत्येक कोन स्पष्ट पहा.",
-        en: "Rotate models to clearly see height (h), radius (r), and slant height (l) instead of flat drawings.",
+        mr: "कठीण प्रकरणे आधी गोष्टीच्या कॉमिकमधून समजा आणि मग आकृती बोटाने 3D मध्ये फिरवून पहा.",
+        semi: "प्रत्येक प्रकरण आधी सोप्या कॉमिक लेक्चरमधून समजा आणि नंतर आकृती 3D मध्ये फिरवून पहा.",
+        en: "Grasp tough concepts through 7-page comic lectures first, then rotate 3D models from every angle.",
       }),
     },
     {
       step: "2",
       title: t({
-        mr: "स्लायडरने स्वतः प्रयोग करा",
-        semi: "Sliders ने सूत्र स्वतः तपासा",
-        en: "Experiment Live",
+        mr: "स्लायडर व ऑडिओने सूत्र पक्के करा",
+        semi: "Sliders आणि Audio ने सूत्र तपासा",
+        en: "Experiment Live & Hear Audio",
       }),
       desc: t({
-        mr: "r किंवा h बदलताच आकृती व सूत्राचे उत्तर लगेच बदलते — त्यामुळे सूत्र पाठ करावे लागत नाही!",
-        semi: "r किंवा h बदलताच आकार आणि उत्तर बदलते — रट्टा मारायची गरज राहत नाही!",
-        en: "Change r or h and watch the shape and formula answer update live — zero rote memorization.",
+        mr: "r किंवा h बदलताच आकृती व उत्तर लगेच बदलते; मराठी व Semi-English ऑडिओमुळे सूत्र पाठ करावे लागत नाही!",
+        semi: "r किंवा h बदलताच आकार आणि उत्तर बदलते; सोप्या ऑडिओमुळे रट्टा मारायची गरज राहत नाही!",
+        en: "Adjust sliders to watch formulas update live alongside bite-sized Marathi & Semi-English audio.",
       }),
     },
     {
       step: "3",
       title: t({
-        mr: "ऑडिओ ऐका व बोर्ड सराव करा",
-        semi: "Audio ऐका आणि PYQs सोडवा",
-        en: "Listen & Solve PYQs",
+        mr: "एक्झाम नोट्स, गेम व बोर्ड PYQs सोडवा",
+        semi: "Exam Notes, Game आणि PYQs सोडवा",
+        en: "Revise Notes, Play & Solve PYQs",
       }),
       desc: t({
-        mr: "मराठी व Semi-English ऑडिओ ऐकून ५ वर्षांचे बोर्ड पेपर्स व MCQs सोडवा.",
-        semi: "सोप्या ऑडिओनंतर लगेच SSC बोर्ड पॅटर्न MCQs आणि 2022–2026 पेपर्स सोडवा.",
-        en: "Hear 60-sec Marathi/English audio guides and practice 5-year Board PYQs.",
+        mr: "परीक्षा नोट्स, ६०-सेकंद गेम आणि २०२२–२०२६ च्या १० बोर्ड प्रश्नपत्रिकांनी पक्की तयारी करा.",
+        semi: "हाय-प्रोबॅबिलिटी नोट्स, मिनी-गेम आणि 2022–2026 बोर्ड पेपर्स सोडवून आत्मविश्वास वाढवा.",
+        en: "Lock in full marks using Board Exam Notes, 60-sec games, and 2022–2026 solved PYQ papers.",
       }),
     },
   ];
@@ -151,51 +166,51 @@ export default function LandingPage() {
       title: t({
         mr: "१३ प्रकरणे • ५२ 3D मॉड्यूल्स",
         semi: "13 Chapters • 52 3D Modules",
-        en: "All 13 SSC Chapters",
+        en: "All 13 SSC Chapters (52 3D Labs)",
       }),
       desc: t({
-        mr: "बीजगणित (६) व भूमिती (७) दोन्ही पुस्तकांचा संपूर्ण Balbharati आधारित अभ्यास.",
-        semi: "Algebra (6) आणि Geometry (7) दोन्ही पुस्तकांचे पूर्ण Balbharati कव्हरेज.",
-        en: "Complete Algebra (6) & Geometry (7) coverage aligned with Balbharati.",
+        mr: "बीजगणित (६) व भूमिती (७) दोन्ही पुस्तकांचा १००% Balbharati उत्तरसूची आधारित अभ्यास.",
+        semi: "Algebra (6) आणि Geometry (7) दोन्ही पुस्तकांचे 100% Balbharati उत्तरसूचीनुसार कव्हरेज.",
+        en: "Complete Algebra (6) & Geometry (7) coverage 100% verified against Balbharati answer keys.",
       }),
     },
     {
-      icon: FileText,
+      icon: BookOpenText,
       title: t({
-        mr: "५ वर्षांचे बोर्ड पेपर्स (PYQs)",
-        semi: "2022–2026 Board PYQ Vault",
-        en: "5-Year Solved PYQ Vault",
+        mr: "१३ फुल-पेज कॉमिक लेक्चर्स",
+        semi: "13 Interactive Comic Lectures",
+        en: "13 Full-Page Comic Lectures",
       }),
       desc: t({
-        mr: "२०२२ ते २०२६ चे १० बोर्ड पेपर्स स्टडी मोड आणि टेस्ट मोडमध्ये उत्तरांसह.",
-        semi: "2022 ते 2026 चे 10 Board Papers (Study Solutions + Exam Test Mode).",
-        en: "10 real SSC Board papers (2022–2026) with step-by-step solutions.",
+        mr: "बोरिंग लेक्चरऐवजी स्वाइप करता येणारे कॉमिक पेजेस — सोडवलेली उदाहरणे, Exam Traps व Quick Checks.",
+        semi: "मयूर आणि सियाच्या गोष्टीतून संपूर्ण प्रकरण — Worked Sums, Exam Traps आणि थेट 3D लॅब लिंक्स.",
+        en: "Swipeable full-page story lectures with blackboard sums, exam traps, quick checks & 3D lab links.",
+      }),
+    },
+    {
+      icon: FileCheck2,
+      title: t({
+        mr: "१३ परीक्षा नोट्स + ५ वर्षांचे PYQs",
+        semi: "13 Exam Notes + 2022–2026 PYQs",
+        en: "13 Exam Notes & 5-Yr Board PYQs",
+      }),
+      desc: t({
+        mr: "प्रकरणानुसार हाय-प्रोबॅबिलिटी सूत्रे/प्रमेये नोट्स आणि २०२२–२०२६ चे १० बोर्ड पेपर्स उत्तरांसह.",
+        semi: "हाय-प्रोबॅबिलिटी Exam Notes (भाग १ व २) + 2022–2026 चे 10 Board Papers (Study + Test Mode).",
+        en: "Chapter-wise high-probability notes & theorems plus 10 solved SSC Board papers (2022–2026).",
       }),
     },
     {
       icon: Volume2,
       title: t({
-        mr: "सोपा मराठी व Semi-English ऑडिओ",
-        semi: "मराठी / Semi-English Audio",
-        en: "Bite-Sized Audio Guides",
+        mr: "मराठी ऑडिओ, गेम्स व वेगवान ॲप",
+        semi: "मराठी Audio, Games व Fast App",
+        en: "Audio Guides, Games & Ad-Free PWA",
       }),
       desc: t({
-        mr: "लांब व्हिडिओऐवजी प्रत्येक आकृतीसोबत छोटे व स्पष्ट ऑडिओ स्पष्टीकरण.",
-        semi: "प्रत्येक 3D धड्यासोबत मराठी, Semi-English किंवा English मध्ये सोपे स्पष्टीकरण.",
-        en: "Clear 30–60 second audio guides paired directly with every 3D concept.",
-      }),
-    },
-    {
-      icon: Smartphone,
-      title: t({
-        mr: "कमी डेटा, वेगवान मोबाइल ॲप",
-        semi: "कमी Data, Fast Mobile App",
-        en: "Lightweight & Ad-Free",
-      }),
-      desc: t({
-        mr: "मोठ्या व्हिडिओंपेक्षा ९०% कमी डेटा; शून्य जाहिराती आणि थेट Chrome वरून इन्स्टॉल.",
-        semi: "Zero Ads — फक्त अभ्यासावर लक्ष; जड व्हिडिओंपेक्षा खूप कमी इंटरनेट वापरतो.",
-        en: "100% ad-free distraction-free app; loads fast using far less mobile data.",
+        mr: "३ भाषा स्विच (मराठी/Semi/EN), प्रत्येक प्रकरणात गेम, शून्य जाहिराती आणि कमी डेटा वापर.",
+        semi: "3 भाषा सपोर्ट, प्रत्येक प्रकरणात क्विझ गेम, 100% Ad-Free आणि खूप कमी डेटा वापरणारे वेगवान वेब ॲप.",
+        en: "Switch Marathi/Semi/English anytime, play chapter sprint games, and study ad-free on mobile data.",
       }),
     },
   ];
@@ -289,11 +304,11 @@ export default function LandingPage() {
                 <div className="grid grid-cols-3 gap-2 pt-0.5">
                   <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-center shadow-2xs">
                     <p className="text-sm font-extrabold text-blue-800">13 Ch.</p>
-                    <p className="text-[10px] font-semibold text-slate-500">52 3D Modules</p>
+                    <p className="text-[10px] font-semibold text-slate-500">52 3D Labs + Comics</p>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-center shadow-2xs">
-                    <p className="text-sm font-extrabold text-indigo-700">2022–26</p>
-                    <p className="text-[10px] font-semibold text-slate-500">10 Board PYQs</p>
+                    <p className="text-sm font-extrabold text-indigo-700">13 + 10</p>
+                    <p className="text-[10px] font-semibold text-slate-500">Notes &amp; 22–26 PYQs</p>
                   </div>
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-2.5 py-2 text-center shadow-2xs">
                     <p className="text-sm font-extrabold text-emerald-700">₹249–299</p>
@@ -436,15 +451,15 @@ export default function LandingPage() {
               </p>
               <h2 className="text-lg font-extrabold text-slate-900">
                 {t({
-                  mr: "हे ३ भाग आताच १ क्लिकमध्ये मोफत पहा",
-                  semi: "हे 3 मॉड्यूल्स आताच Free मध्ये उघडून पहा",
-                  en: "Open These 3 Free Starter Lessons Now",
+                  mr: "हे ४ भाग आताच १ क्लिकमध्ये मोफत पहा",
+                  semi: "हे 4 भाग आताच Free मध्ये उघडून पहा",
+                  en: "Open These 4 Free Starter Previews Now",
                 })}
               </h2>
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {freeStarters.map((item) => (
               <Link key={item.href} href={item.href} className="group block min-w-0">
                 <Card className="h-full min-w-0 border-slate-200/90 bg-white transition hover:border-blue-400 hover:shadow-md">
@@ -606,7 +621,7 @@ export default function LandingPage() {
                             {t(ch.title)}
                           </p>
                           <p className="truncate text-[11px] text-slate-500">
-                            {ch.topicsCount} 3D Modules + Practice Game
+                            {ch.topicsCount} 3D Labs • Comic • Exam Notes • Game
                           </p>
                         </div>
                       </div>
@@ -755,9 +770,9 @@ export default function LandingPage() {
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" />
                     {t({
-                      mr: `सर्व १३ प्रकरणे व २०२२–२०२६ बोर्ड प्रश्नपत्रिका (३० एप्रिल २०२७ पर्यंत वैध) • पूर्ण वर्ष पास: ₹${PRICING_CONFIG.annualRegularPrice}`,
-                      semi: `All 13 Chapters + 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity}) • Full Year: ₹${PRICING_CONFIG.annualRegularPrice}`,
-                      en: `All 13 Chapters + 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity}) • Full Year Pass: ₹${PRICING_CONFIG.annualRegularPrice}`,
+                      mr: `सर्व १३ प्रकरणे (५२ 3D लॅब, १३ कॉमिक्स, १३ नोट्स) व २०२२–२०२६ PYQs (${PRICING_CONFIG.boardPassValidity})`,
+                      semi: `13 Chapters (52 3D Labs + 13 Comics + 13 Exam Notes) व 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity})`,
+                      en: `All 13 Chapters (52 3D Labs, 13 Comic Lectures, 13 Exam Notes) + 2022–2026 PYQs (${PRICING_CONFIG.boardPassValidity})`,
                     })}
                   </li>
                   <li className="flex items-center gap-2">

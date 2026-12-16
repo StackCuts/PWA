@@ -263,15 +263,35 @@ export default function UpgradePage() {
             <ul className="space-y-1.5 text-xs text-slate-600">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                All 13 Class 10th SSC 3D Chapters (Part I &amp; II) + Interactive Practice
+                {t({
+                  mr: "सर्व १३ प्रकरणे (५२ 3D लॅब) + परस्परसंवादी सराव व गेम्स",
+                  semi: "All 13 SSC 3D Chapters (52 Labs) + Interactive Practice & Games",
+                  en: "All 13 Class 10th SSC 3D Chapters (52 Labs) + Chapter Games",
+                })}
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                Complete 5-Year SSC Board PYQ Vault (2022–2026) with Solutions
+                {t({
+                  mr: "१३ फुल-पेज कॉमिक लेक्चर्स (सोडवलेली उदाहरणे व Exam Traps)",
+                  semi: "13 Full-Page Comic Lectures (Worked Sums, Exam Traps & Quick Checks)",
+                  en: "13 Full-Page Interactive Comic Lectures (Worked Sums & Exam Traps)",
+                })}
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                Marathi, Semi-English &amp; English Audio Explanations + MCQs
+                {t({
+                  mr: "१३ प्रकरणांचे हाय-प्रोबॅबिलिटी बोर्ड परीक्षा नोट्स (सूत्रे, प्रमेये व चुका)",
+                  semi: "13 High-Probability Board Exam Notes (Theorems, Shortcuts & Mistakes)",
+                  en: "13 High-Probability Board Exam Notes (Theorems, Shortcuts & Mistakes)",
+                })}
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                {t({
+                  mr: "२०२२–२०२६ चे १० बोर्ड PYQ पेपर्स + मराठी/Semi/EN ऑडिओ व MCQs",
+                  semi: "5-Year SSC Board PYQs (2022–2026) + Marathi/Semi/EN Audio & MCQs",
+                  en: "5-Year SSC Board PYQ Vault (2022–2026) + Audio Guides & MCQs",
+                })}
               </li>
             </ul>
 

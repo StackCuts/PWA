@@ -36,7 +36,7 @@ export default function PricingPage() {
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  Algebra Ch. 1 (Linear Equations) &amp; Geometry Ch. 1 (Similarity) in 3D
+                  Algebra Ch. 1 &amp; Geometry Ch. 1 (3D Labs + Comic Lectures + Exam Notes)
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
@@ -83,19 +83,23 @@ export default function PricingPage() {
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  All 13 Interactive 3D Chapters (Algebra &amp; Geometry)
+                  All 13 Interactive 3D Chapters (52 Modules across Algebra &amp; Geometry)
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  Complete 5-Year SSC Board PYQ Vault (2022–2026) with Solutions
+                  13 Full-Page Interactive Comic Lectures (Worked Sums &amp; Exam Traps)
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  60-Sec Marathi, Semi-English &amp; English Audio Guides
+                  13 High-Probability Board Exam Notes (Theorems, Shortcuts &amp; Mistakes)
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  Board-pattern MCQs &amp; Ambassador coupon discounts
+                  Complete 5-Year SSC Board PYQ Vault (2022–2026, 10 Papers) with Solutions
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  Marathi, Semi-English &amp; English Audio Guides, Sprint Games &amp; MCQs
                 </li>
               </ul>
               <Link href="/upgrade" className="block pt-2">
