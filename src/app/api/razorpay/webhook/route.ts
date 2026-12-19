@@ -65,8 +65,16 @@ export async function POST(req: Request) {
 
       if (orderId) {
         const orderSnap = await db.collection("orders").doc(orderId).get();
-        const existing = orderSnap.exists ? orderSnap.data() ?? {} : {};
         const notes = payment?.notes ?? order?.notes ?? {};
+        // Ignore webhooks belonging to sibling apps sharing the same Razorpay merchant account (e.g. Spardha3D).
+        if (!orderSnap.exists || (notes.app && notes.app !== "abhyas3d")) {
+          return NextResponse.json({
+            received: true,
+            event,
+            ignored: "other_app_order",
+          });
+        }
+        const existing = orderSnap.data() ?? {};
         const uid = String(existing.uid ?? notes.uid ?? "");
         const email = String(existing.email ?? notes.email ?? payment?.email ?? "");
         const studentName = String(existing.studentName ?? notes.studentName ?? "");
@@ -103,7 +111,14 @@ export async function POST(req: Request) {
       if (orderId) {
         const orderRef = db.collection("orders").doc(orderId);
         const snap = await orderRef.get();
-        const currentStatus = snap.exists ? snap.data()?.status : undefined;
+        if (!snap.exists) {
+          return NextResponse.json({
+            received: true,
+            event,
+            ignored: "other_app_order",
+          });
+        }
+        const currentStatus = snap.data()?.status;
         if (currentStatus !== "captured" && currentStatus !== "refunded") {
           await orderRef.set(
             {

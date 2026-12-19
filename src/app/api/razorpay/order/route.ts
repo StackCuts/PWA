@@ -60,6 +60,7 @@ export async function POST(req: Request) {
       currency: "INR",
       receipt,
       notes: {
+        app: "abhyas3d",
         uid: user.uid,
         email: user.email ?? "",
         studentName,
@@ -72,6 +73,7 @@ export async function POST(req: Request) {
 
     await db.collection("orders").doc(order.id).set({
       orderId: order.id,
+      app: "abhyas3d",
       uid: user.uid,
       email: user.email ?? "",
       studentName,
